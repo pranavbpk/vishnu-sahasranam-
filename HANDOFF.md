@@ -928,3 +928,6 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Header (guru face, Hari Om), 3 numbers (streak, verses known, parayanams), toggle My path now / One year on (example), SVG hill path to a gopuram with 5 stations (tap → scroll to card), one card per step with real data: verses learned (+ Hanuman Chalisa test), meanings opened (S.mseen), dharma cards opened (S.dsSeen), parayanams (S.parc), days this month, Swamy's classes (S.swlog, S.swd), next-step buttons; This month list; one-line reflection (S.pathRefl).
 - Dharma sandehalu sample cards inside step 2 (DSQ: lamp, namaste, 108, Ekādaśī), Children / Young people level, story, try today. DRAFTS for Swamy's review. Principle: open to every child any time, never gated behind finishing a sloka.
 - Public preview pages (preview-app-plan, preview-daily-journey, preview-sadhana) removed from the site at the owner's request (still in git history). Private previews now go to Claude artifacts.
+
+## Build 499 (30 Nov 2026) — Guru Dev only
+- Two more dharma sandehalu cards (owner asked): why we wear tilak (ājñā point; ūrdhva puṇḍram / vibhūti / kumkum by tradition) and "33 crore gods" (33 koṭi = 33 kinds: 8 Vasus, 11 Rudras, 12 Ādityas + 2; one Truth, many names; Yājñavalkya's 3,306 → one). Drafts for Swamy.
