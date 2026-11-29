@@ -867,3 +867,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - S.fcskl now also stores oc and w. No server; no live "online" counts.
 - Own palette (.fnd.skl, cream/maroon/gold), ignores the chant colour. All saṅkalpa text drafts for guru review.
 - Test 393×852: lamp, lit, together, share, settings, classic unchanged; no JS errors. Screens: docs/screens-nov29a/.
+
+## Guru Test build 489 (29 Nov 2026) — not live
+- Owner: add taniyan and the 48-day mandala to the Lamp style.
+- Taniyan row (fcTanRow) on the Lamp and Together screens: closed = "📿 Taniyan · say first"; tap opens the card: guru paramparā taniyan (lakṣmīnātha samārambhāṁ…) + ācārya taniyan by Settings (S.fctan th = Maṇavāḷa Māmunigaḷ, default · va = Vedānta Deśika · gp = paramparā only), Devanagari + roman, "🙏 I have said the taniyan" → S.fctand=today, row shows "✓ Taniyan said" for the day. No taniyan audio yet.
+- Mandala (fcMd/fcMdRow), beside the lamp: "Start a 48-day mandala" → S.mand={s:start,d:[days]}. A day counts when a full parayanam is completed (same place as S.parc). Shows "Mandala · day N of 48" + bar, "✓ chanted today" / "chant today to keep going"; a missed day → "A day was missed · N of 48" + "Start again from today"; 48 done → "Mandala complete 🙏" + start new. Settings: Show / Hide (S.fcmd).
+- Chant settings shows the two new rows only when Lamp style is chosen.
+- Lamp smaller (100×70), "+ Add a prayer" moved into the Saṅkalpa label row so the screen still fits 393×852 without scrolling (taniyan card open scrolls, as a reading card).
+- Screens: docs/screens-nov29b/.
