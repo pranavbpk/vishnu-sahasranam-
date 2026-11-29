@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Preview · future-ready app</title>
+<style>
+:root{--mar:#9b2226;--mar2:#7a1b1f;--gold:#c8891e;--cream:#fbf6ec;--card:#fffdf8;--line:#eadfca;--ink:#2b2118;--mute:#7b6a55;--ok:#3f7d3a;--okb:#e6f1dc;--tdb:#fbe3df;--td:#9b2c2c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif}
+#app{max-width:440px;margin:0 auto;min-height:100vh;padding:0 14px 96px}
+.pv{position:sticky;top:0;z-index:5;background:#123;color:#fff;font-size:12px;text-align:center;padding:5px;margin:0 -14px 10px}
+.hd{background:linear-gradient(160deg,#d2561c,#9b2226 70%);color:#fff;border-radius:22px;padding:16px;margin-bottom:14px}
+.hd h1{margin:0;font:600 26px Georgia,serif;color:#ffe6a8}
+.hd .r{display:flex;justify-content:space-between;align-items:center}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+.h2{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 4px}
+.h2 b{font-size:20px}.h2 span{color:#b86e00;font-weight:700}
+.row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid var(--line);cursor:pointer}
+.row:first-of-type{border-top:0}
+.ck{flex:none;width:26px;height:26px;border-radius:50%;border:2.5px solid #e2b48c;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.ck.ok{background:var(--ok);border-color:var(--ok)}
+.ck.pt{border-color:transparent;background:conic-gradient(var(--mar) 0 50%,#ecdfcc 50%);-webkit-mask:radial-gradient(circle,transparent 8px,#000 9px);mask:radial-gradient(circle,transparent 8px,#000 9px)}
+.tx{flex:1;min-width:0}.tx b{display:block;font-size:16px}.tx small{color:var(--mute);font-size:13px}
+.dn .tx b{color:#9a9a9a}
+.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px}
+.tag{font-size:12px;color:var(--mute);margin-right:1px}
+.c{font-size:13px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--tdb);color:var(--td);border:1px solid #efb1a6}
+.c.ok{background:var(--okb);color:var(--ok);border-color:#a9cf8a}
+.ic{font-size:20px;flex:none}.ar{color:#c4b8a3;font-size:22px}
+.more{text-align:center;color:var(--mar);font-weight:700;font-size:14px;padding:10px 0 2px;border-top:1px solid var(--line);cursor:pointer}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--mar);color:#fff;font-family:inherit;font-weight:700;font-size:17px;padding:14px;margin-top:10px;cursor:pointer}
+.btn.o{background:none;color:var(--mar);border:1.5px solid var(--mar)}
+.sec{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--mute);margin:16px 4px 6px}
+.it{display:flex;gap:12px;align-items:center;padding:11px 2px;border-top:1px solid var(--line);cursor:pointer}
+.it:first-child{border-top:0}
+.cov{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#f6e7cf}
+.bar{height:6px;border-radius:9px;background:#efe4d1;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.bk{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 12px;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;margin-bottom:12px}
+.big{font:600 24px Georgia,serif;margin:4px 0 2px}
+.note{background:#fff3d1;border:1px dashed #d9b04f;border-radius:12px;padding:10px 12px;font-size:13px;color:#6b4e12;margin-bottom:14px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fffaf1;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+.nav div{max-width:440px;width:100%;display:flex}
+.nav button{flex:1;border:0;background:none;font-family:inherit;font-weight:600;font-size:12px;color:#8a6a3a;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer}
+.nav button i{font-style:normal;font-size:21px;width:52px;border-radius:999px;padding:2px 0}
+.nav button.on{color:var(--mar)}.nav button.on i{background:var(--mar);color:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}
+.cal span{padding:6px 0;border-radius:50%;position:relative}
+.cal .hd2{color:var(--mute);font-weight:700}
+.cal .ev::after{content:"";position:absolute;left:50%;bottom:0;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--gold)}
+.cal .rt::after{background:#6b4fbf}.cal .sel{background:var(--mar);color:#fff;font-weight:800}
+.msg{border-left:4px solid var(--mar);background:var(--card);border-radius:4px 14px 14px 4px;padding:10px 12px;margin-bottom:10px;cursor:pointer}
+.msg.new{border-left-color:var(--gold)}
+.msg small{color:var(--mute)}
+.player{background:#0f5f5a;color:#fff;border-radius:18px;padding:16px}
+.player .pb{height:6px;background:rgba(255,255,255,.25);border-radius:9px;margin:12px 0 8px}.player .pb i{display:block;width:35%;height:100%;background:#f3c35a;border-radius:9px}
+.player .ctl{display:flex;justify-content:center;gap:22px;font-size:22px;align-items:center}
+.player .pp{width:54px;height:54px;border-radius:50%;background:#f3c35a;color:#123;display:grid;place-items:center;font-size:22px;cursor:pointer}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-top:1px solid var(--line)}
+.tg{width:46px;height:28px;border-radius:99px;background:#d9cdb8;position:relative;cursor:pointer;flex:none}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
+.tg.on{background:var(--ok)}.tg.on::after{left:21px}
+input.nm{width:100%;font-family:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.verse{font:20px/1.7 Georgia,serif;text-align:center;padding:10px 4px;color:#5a1c12}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="nav"><div id="nav"></div></nav>
+<script>
+/* Preview only. Everything below comes from one list (CATALOG), like the real app would. */
+var APP_NAME='Sloka Guru';
+var CATALOG=[
+ {id:'vsn',kind:'learn',name:'Vishnu Sahasranamam',ic:'🪷',total:108,learned:88,pace:2,rev:[[86,1],[87,0],[88,0]],nw:[[89,0],[90,0]],on:1},
+ {id:'lsn',kind:'learn',name:'Lalitha Sahasranamam',ic:'🌺',total:183,learned:4,pace:1,rev:[[4,1]],nw:[[5,1,1]],on:1},
+ {id:'tpv',kind:'learn',name:'Thiruppavai',ic:'🌼',total:30,learned:0,pace:1,rev:[],nw:[[1,0]],on:0,note:'Margazhi month'},
+ {id:'hc',kind:'learn',name:'Hanuman Chalisa',ic:'🙏',total:40,learned:0,pace:2,rev:[],nw:[],on:0},
+ {id:'gita',kind:'read',name:'Bhagavad Gita',ic:'📜',sub:'Chapter 2 · verse 14 of 72',pct:19,on:1,today:'Today’s portion: 3 verses'},
+ {id:'ram',kind:'read',name:'Ramayana stories',ic:'🏹',sub:'Bala Kanda · story 6',pct:8,on:0},
+ {id:'swa',kind:'audio',name:'Swamy’s class',ic:'📿',sub:'Module 6 · class 3',mins:[0,60],on:1,own:1},
+ {id:'pod',kind:'audio',name:'Weekly discourse (podcast)',ic:'🎙',sub:'New episode · 42 min',on:0},
+ {id:'ek',kind:'event',name:'Ekādaśī chant',ic:'🌙',when:'Thu 3 Dec',day:3,sub:'Whole Sahasranamam',today:0},
+ {id:'gj',kind:'event',name:'Gītā Jayantī',ic:'📜',when:'Mon 7 Dec',day:7,sub:'Chant chapter 12 together'},
+ {id:'sat',kind:'event',name:'Satsang online',ic:'👥',when:'Sat 5 Dec · 7 pm',day:5,sub:'Parayanam + Q&A'},
+ {id:'rt',kind:'event',name:'Summer retreat',ic:'🏞',when:'15–17 Jan',day:0,sub:'3 days · Dandenong Ranges',retreat:1},
+ {id:'m1',kind:'msg',name:'Swamy: no class next Sunday',ic:'✉️',when:'Today',new:1,body:'Next Sunday’s class moves to Monday 7 pm. Please listen to Module 6 class 3 before then.'},
+ {id:'m2',kind:'msg',name:'Gītā Jayantī plan',ic:'✉️',when:'2 days ago',body:'We will chant chapter 12 together on 7 Dec. Practise it in Library › Bhagavad Gita.'}
+];
+var KINDS={learn:['Learn by heart','🪷'],read:['Read and listen','📖'],audio:['Listen','🎧'],event:['Days and events','📅'],msg:['Messages','✉️']};
+var tab='today',page=null,showMore=false,selDay=3;
+function $(id){return document.getElementById(id)}
+function byId(id){return CATALOG.filter(function(x){return x.id===id})[0]}
+function chips(a,tag){if(!a.length)return '';return '<span class="tag">'+tag+'</span>'+a.map(function(c){return '<span class="c'+(c[1]?' ok':'')+'">'+(c[1]?'✓ ':'')+c[0]+(c[2]?' 🎙':'')+'</span>'}).join('')}
+/* Each kind hands Today one row */
+function todayRows(){var R=[],L=CATALOG.filter(function(x){return x.on&&x.kind==='learn'});
+ L.forEach(function(x){var all=x.rev.concat(x.nw),d=all.filter(function(c){return c[1]}).length,st=!all.length?0:d===all.length?2:d?1:0;
+  var body=L.length>1?'<div class="chips">'+chips(x.rev,'Revise')+'</div><div class="chips">'+chips(x.nw,'New')+'</div>':null;
+  if(L.length>1)R.push({id:x.id,st:st,t:x.name,b:body,ic:x.ic});
+  else{if(x.rev.length)R.push({id:x.id,st:0,t:'Revise',b:'<div class="chips">'+chips(x.rev,'')+'</div>',ic:'🔁'});if(x.nw.length)R.push({id:x.id,st:0,t:'New verses',b:'<div class="chips">'+chips(x.nw,'')+'</div>',ic:'🌱'})}});
+ CATALOG.filter(function(x){return x.on&&x.kind==='read'}).forEach(function(x){R.push({id:x.id,st:0,t:x.name,b:'<small>'+x.today+'</small>',ic:x.ic})});
+ CATALOG.filter(function(x){return x.on&&x.kind==='audio'}).forEach(function(x){R.push({id:x.id,st:0,t:x.name,b:'<small>'+x.mins[0]+' of '+x.mins[1]+' min</small>',ic:x.ic})});
+ CATALOG.filter(function(x){return x.kind==='event'&&x.day===3}).forEach(function(x){R.push({id:x.id,st:0,t:x.name,b:'<small>'+x.when+' · '+x.sub+'</small>',ic:x.ic})});
+ return R}
+function rowH(r){return '<div class="row'+(r.st===2?' dn':'')+'" onclick="go(\''+r.id+'\')"><span class="ck'+(r.st===2?' ok':r.st===1?' pt':'')+'">'+(r.st===2?'✓':'')+'</span><div class="tx"><b>'+r.t+'</b>'+r.b+'</div><span class="ic">'+r.ic+'</span><span class="ar">›</span></div>'}
+function vToday(){var R=todayRows(),MAX=4,sh=showMore?R:R.slice(0,MAX),d=R.filter(function(r){return r.st===2}).length,m=CATALOG.filter(function(x){return x.kind==='msg'&&x.new});
+ var h='<div class="hd"><div class="r"><span class="pill">🔥 24 days</span><span class="pill" onclick="setTab(\'together\')">🔔 '+m.length+'</span></div><h1 style="margin-top:10px">'+APP_NAME+'</h1><div style="opacity:.9;font-size:14px">Mon 30 Nov · '+CATALOG.filter(function(x){return x.on&&x.kind==='learn'}).length+' slokas in progress</div></div>';
+ if(m.length)h+='<div class="msg new" onclick="go(\''+m[0].id+'\')"><b>'+m[0].name+'</b><br><small>'+m[0].when+' · tap to read</small></div>';
+ h+='<div class="card"><div class="h2"><b>Today’s practice</b><span>'+d+' of '+R.length+'</span></div>'+sh.map(rowH).join('');
+ if(R.length>MAX)h+='<div class="more" onclick="showMore=!showMore;draw()">'+(showMore?'Show less ‹':'+'+(R.length-MAX)+' more · '+R.slice(MAX).map(function(r){return r.t}).join(', ')+' ›')+'</div>';
+ h+='<button class="btn" onclick="go(\'vsn\')">Start today’s practice</button></div>';
+ h+='<div class="note">Preview. Try: switch Lalitha or Gita off in Library to see Today shrink. Rename the app in You.</div>';
+ return h}
+function vLibrary(){var h='<div class="big" style="margin:6px 4px 8px">Library</div>';
+ Object.keys(KINDS).filter(function(k){return k!=='msg'&&k!=='event'}).forEach(function(k){var L=CATALOG.filter(function(x){return x.kind===k});if(!L.length)return;
+  h+='<div class="sec">'+KINDS[k][0].toUpperCase()+'</div><div class="card" style="padding:4px 12px">'+L.map(function(x){var pct=x.total?Math.round(x.learned/x.total*100):x.pct||0;
+   return '<div class="it" onclick="go(\''+x.id+'\')"><span class="cov">'+x.ic+'</span><div class="tx"><b>'+x.name+'</b><small>'+(x.total?x.learned+' of '+x.total+' learned'+(x.note?' · '+x.note:''):x.sub)+(x.on?' · <b style="display:inline;color:var(--ok);font-size:13px">in Today</b>':'')+'</small>'+(pct?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+'</div><span class="tg'+(x.on?' on':'')+'" onclick="event.stopPropagation();tog(\''+x.id+'\')"></span></div>'}).join('')+'</div>'});
+ return h+'<div class="note">Each item here is one file plus one line in the list. Adding Thiruppavai or a podcast does not change any screen.</div>'}
+function vTogether(){var ev=CATALOG.filter(function(x){return x.kind==='event'}),ms=CATALOG.filter(function(x){return x.kind==='msg'}),c='';
+ 'MTWTFSS'.split('').forEach(function(d){c+='<span class="hd2">'+d+'</span>'});c+='<span></span>';for(var i=1;i<=13;i++){var e=ev.filter(function(x){return x.day===i})[0];c+='<span class="'+(e?'ev':'')+(i===selDay?' sel':'')+'" onclick="selDay='+i+';draw()">'+i+'</span>'}
+ var se=ev.filter(function(x){return x.day===selDay})[0];
+ var h='<div class="big" style="margin:6px 4px 8px">Together</div><div class="sec">MESSAGES</div>'+ms.map(function(m){return '<div class="msg'+(m.new?' new':'')+'" onclick="go(\''+m.id+'\')"><b>'+m.name+'</b><br><small>'+m.when+'</small></div>'}).join('');
+ h+='<div class="sec">DECEMBER</div><div class="card"><div class="cal">'+c+'</div>'+(se?'<div class="msg" style="margin:12px 0 0" onclick="go(\''+se.id+'\')"><b>'+se.ic+' '+se.name+'</b><br><small>'+se.when+' · '+se.sub+'</small></div>':'<div style="margin-top:10px;color:var(--mute);font-size:14px">Nothing on this day</div>')+'</div>';
+ var rt=ev.filter(function(x){return x.retreat})[0];
+ h+='<div class="sec">RETREATS</div><div class="card" onclick="go(\''+rt.id+'\')" style="cursor:pointer"><div style="display:flex;gap:12px;align-items:center"><span class="cov">'+rt.ic+'</span><div class="tx"><b>'+rt.name+'</b><small>'+rt.when+' · '+rt.sub+'</small></div><span class="ar">›</span></div></div>';
+ return h}
+function vRevise(){var L=CATALOG.filter(function(x){return x.kind==='learn'&&x.learned});
+ return '<div class="big" style="margin:6px 4px 8px">Revise</div>'+L.map(function(x){return '<div class="sec">'+x.name.toUpperCase()+'</div><div class="card"><div class="chips">'+chips(x.rev,'Due today')+'</div><div style="font-size:13px;color:var(--mute);margin-top:8px">'+x.learned+' learned · same revision rules for every sloka (1, 3, 7 days)</div></div>'}).join('')}
+function vYou(){return '<div class="big" style="margin:6px 4px 8px">You</div><div class="card"><b>App name</b><div style="font-size:13px;color:var(--mute);margin:2px 0 8px">Kept in one place. Change it and every screen updates.</div><input class="nm" value="'+APP_NAME+'" oninput="APP_NAME=this.value||\'Sloka Guru\'"><button class="btn o" onclick="setTab(\'today\')">See it on Today</button></div>'
+ +'<div class="card"><b>What’s in Today</b>'+CATALOG.filter(function(x){return x.kind!=='event'&&x.kind!=='msg'}).map(function(x){return '<div class="sw"><span>'+x.ic+' '+x.name+'</span><span class="tg'+(x.on?' on':'')+'" onclick="tog(\''+x.id+'\')"></span></div>'}).join('')+'</div>'}
+/* One page per kind, shared by every item of that kind */
+function vItem(x){var h='<button class="bk" onclick="page=null;draw()">‹ Back</button>';
+ if(x.kind==='learn'){var all=x.rev.concat(x.nw);h+='<div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="cov">'+x.ic+'</span><div><div class="big">'+x.name+'</div><small style="color:var(--mute)">'+x.learned+' of '+x.total+' learned · '+x.pace+' a day</small></div></div><div class="bar"><i style="width:'+Math.round(x.learned/x.total*100)+'%"></i></div></div>';
+  h+='<div class="card"><b>Today</b><div class="chips">'+chips(x.rev,'Revise')+'</div><div class="chips">'+chips(x.nw,'New')+'</div>'+(all.length?'<button class="btn">'+(all.every(function(c){return c[1]})?'Done for today ✓':'Start · listen, repeat, record')+'</button>':'<button class="btn" onclick="tog(\''+x.id+'\');page=null;setTab(\'today\')">Start learning this</button>')+'</div><div class="note">Same practice screens as Vishnu Sahasranamam: one engine for every sloka.</div>'}
+ else if(x.kind==='read')h+='<div class="card"><div class="big">'+x.ic+' '+x.name+'</div><small style="color:var(--mute)">'+x.sub+'</small><div class="bar"><i style="width:'+x.pct+'%"></i></div><div class="verse">Today’s portion<br><span style="font-size:15px;color:var(--mute)">Verse text, meaning and audio show here</span></div><button class="btn">▶ Listen and read</button><button class="btn o">📖 Meaning only</button></div>';
+ else if(x.kind==='audio')h+='<div class="player"><div style="font-size:13px;opacity:.8">'+x.ic+' '+x.name+'</div><div style="font:600 20px Georgia,serif;margin-top:4px">'+x.sub+'</div><div class="pb"><i></i></div><div style="display:flex;justify-content:space-between;font-size:12px;opacity:.8"><span>14:20</span><span>1× speed</span><span>41:00</span></div><div class="ctl" style="margin-top:8px"><span>⏪</span><span class="pp">▶</span><span>⏩</span></div></div><div class="note" style="margin-top:12px">One player for classes, discourses and podcasts: speed, resume, minutes.</div>';
+ else if(x.kind==='event')h+='<div class="card"><div class="big">'+x.ic+' '+x.name+'</div><div style="color:var(--mute)">'+x.when+'</div><p>'+x.sub+'</p>'+(x.retreat?'<button class="btn">I’m interested</button><div class="note" style="margin-top:10px">Real sign-ups need a server later (Azure). Until then this can open a form or WhatsApp.</div>':'<button class="btn">🔔 Remind me</button><button class="btn o">Add to my calendar</button>')+'</div>';
+ else if(x.kind==='msg'){x.new=0;h+='<div class="card"><small style="color:var(--mute)">'+x.when+'</small><div class="big" style="font-size:20px">'+x.name+'</div><p>'+x.body+'</p></div><div class="note">Messages come from a small file you edit on GitHub. Replies and push alerts need a server later.</div>'}
+ return h}
+function tog(id){var x=byId(id);x.on=x.on?0:1;showMore=false;draw()}
+function go(id){page=id;draw();scrollTo(0,0)}
+function setTab(t){tab=t;page=null;draw();scrollTo(0,0)}
+function draw(){var v=page?vItem(byId(page)):tab==='today'?vToday():tab==='library'?vLibrary():tab==='together'?vTogether():tab==='revise'?vRevise():vYou();
+ $('app').innerHTML='<div class="pv">PREVIEW · not the app · nothing saved</div>'+v;document.title=APP_NAME+' · preview';
+ $('nav').innerHTML=[['today','🪔','Today'],['revise','🔁','Revise'],['together','👥','Together'],['library','📚','Library'],['you','🙂','You']].map(function(t){return '<button class="'+(tab===t[0]?'on':'')+'" onclick="setTab(\''+t[0]+'\')"><i>'+t[1]+'</i>'+t[2]+'</button>'}).join('')}
+draw();
+</script>
+</body>
+</html>
