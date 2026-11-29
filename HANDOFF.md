@@ -908,3 +908,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Today checklist (tckRows): at most 3 rows — Revise, New verses, Swamy's class. Verse numbers are chips: red = to do, green ✓ = done, 🎙 = recorded. "Record your take" row removed (recording is part of each new verse). Rows show a part ring when some verses are done.
 - Revise chips now start the short revision of that verse (act rev1), not the meaning page (mvopen).
 - My journey: selected day = filled circle in the theme colour with a white number (no orange box); day card = plain card with a thin line on the left (no yellow box).
+
+## Build 494 (30 Nov 2026) — Guru Dev only (index-dev.html). New rule: new work goes to Guru Dev first.
+- App name in one place: `var APP={name:'Sahasranama Guru',short:'Sloka Guru'}` right after the ENV line. All in-app uses read it (Today header, welcome, backup/share, calendar files, lock-screen player). Translation table key "Sahasranama Guru" and page <title>/manifest (set per copy by tools/promote.py) are separate.
+- Today list builder: `TODAY_SRC` + `todaySrc({...})`. kind 'learn' gives rev()/nw() chips; one learn source = Revise and New rows (same as 493), two or more = one row per sloka with Revise/New chips. Other kinds give rows(). who() limits who sees a source. TCKMAX=4, rest under "+N more" (act tckmore). Sources now: vsn (Vishnu Sahasranamam), swa (Swamy's class, owner/invited).
+- Tested in a phone-sized browser: same look as 493 with one sloka; with test sources added: 2 sloka rows, Gita row, "+1 more · Ekādaśī chant", rename shows on the header, revise chip still starts the revision. No errors.
