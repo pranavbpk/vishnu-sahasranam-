@@ -922,3 +922,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 
 ## Build 496 (30 Nov 2026) — Guru Dev only
 - Sloka pictures: a Today source can give img() (+ zoom); Today's per-sloka row and Learn › Learn by heart show a round picture. Vishnu Sahasranamam uses the existing Vishnu picture (IMG, zoomed 190%). Hanuman Chalisa picture: img/deity/hanuman.jpg (owner-made with Gemini, 30 Nov; 480px), set in content/hanuman-chalisa.json ("img", "zoom") — build 497.
+
+## Build 498 (30 Nov 2026) — Guru Dev only. OWNER-ONLY "My path" preview
+- You tab: row "🛕 My path · Preview · only you can see this" shown only when OWN. Page HT='path' (pathPage) returns "Not available." for anyone else.
+- Header (guru face, Hari Om), 3 numbers (streak, verses known, parayanams), toggle My path now / One year on (example), SVG hill path to a gopuram with 5 stations (tap → scroll to card), one card per step with real data: verses learned (+ Hanuman Chalisa test), meanings opened (S.mseen), dharma cards opened (S.dsSeen), parayanams (S.parc), days this month, Swamy's classes (S.swlog, S.swd), next-step buttons; This month list; one-line reflection (S.pathRefl).
+- Dharma sandehalu sample cards inside step 2 (DSQ: lamp, namaste, 108, Ekādaśī), Children / Young people level, story, try today. DRAFTS for Swamy's review. Principle: open to every child any time, never gated behind finishing a sloka.
+- Public preview pages (preview-app-plan, preview-daily-journey, preview-sadhana) removed from the site at the owner's request (still in git history). Private previews now go to Claude artifacts.

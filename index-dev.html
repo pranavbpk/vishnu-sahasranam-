@@ -4135,6 +4135,27 @@ html[data-vbg]:has(.rpsheet.g2d) body::after,html[data-vbg]:has(.rpsheet.g2d) bo
 .tck-im{width:38px;height:38px;border-radius:50%;border:2px solid #e3b25c;display:block;background:#fff8e6 50% 38%/cover no-repeat}
 .lci-im{padding:0!important;overflow:hidden;background-color:#fff8e6!important;background-position:50% 38%!important;background-repeat:no-repeat!important}.lci-im img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:inherit;display:block}
 .hc-im{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 30%;vertical-align:-8px;margin-right:6px;border:2px solid #e3b25c}
+.pth-hi{display:flex;gap:12px;align-items:center;background:#7e1420;color:#fff;border-radius:20px;padding:12px 14px;margin:0 0 10px}.pth-hi img{width:52px;height:52px;border-radius:50%;border:2px solid #e9b44c;object-fit:cover}.pth-hi b{display:block;font-size:1.15rem}.pth-hi span{color:#f3d9c4;font-size:.88rem}
+.pth-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.pth-sum div{background:#fff1dc;border-radius:14px;padding:8px 10px;text-align:center}.pth-sum b{display:block;font-size:1.3rem;color:#7e1420}.pth-sum small{color:#8a5030;font-size:.78rem}
+.ds-wrap{margin:10px 0 0;padding:12px;border-radius:16px;background:#fff8ec;border:1px dashed #e9b44c}.ds-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.ds-open{display:block;color:#3f7d3a;font-weight:700;font-size:.82rem;margin:4px 0 8px}
+.ds-row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.ds-c{flex:0 0 132px;scroll-snap-align:start;text-align:left;border:1px solid #f1dcc8;background:#fff;border-radius:14px;padding:10px;font:inherit;cursor:pointer;color:inherit}.ds-c span{font-size:24px;display:block}.ds-c b{font-size:.88rem;line-height:1.25;display:block;margin-top:4px}.ds-c.on{border:2px solid #e8742a;background:#fff1dc}
+.ds-open-card{margin-top:10px;background:#fff;border-radius:14px;padding:12px;border:1px solid #f1dcc8}.ds-q{font-weight:800;font-size:1.02rem}.ds-open-card p{margin:6px 0}.ds-lb{font-size:.75rem;font-weight:800;letter-spacing:.06em;color:#a0611a;margin-top:8px}.ds-try{background:#fff1dc;border-radius:12px;padding:8px 10px;margin-top:8px;font-weight:600}.ds-open-card small{display:block;color:#8a7a6a;margin-top:6px}
+.pth-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid #e8742a;background:linear-gradient(90deg,#fff1dc,#ffe4c4);border-radius:16px;padding:12px 14px;margin:12px 0 4px;font:inherit;cursor:pointer;color:#5a1a10}.pth-row>span:first-child{font-size:26px}.pth-row b{display:block}.pth-row small{color:#8a5030}.pth-row i{margin-left:auto;font-style:normal;font-size:22px}
+.pth-own{display:inline-block;font-size:.78rem;font-weight:700;color:#8a3c12;background:#fde3cc;border-radius:99px;padding:2px 10px;margin:0 0 10px}
+.pth-seg{margin:0 0 10px}.pth-fig{border-radius:22px;overflow:hidden;margin:0 0 12px}.pth-st{cursor:pointer}
+@keyframes pthg{0%,100%{opacity:.5}50%{opacity:1}}.pth-halo{animation:pthg 2.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.pth-halo{animation:none}}
+.pth-lead{font-size:1.02rem;margin:0 2px 14px}
+.pth-step{background:var(--card,#fffaf3);border:1px solid var(--line,#eadfca);border-radius:20px;padding:14px;margin:0 0 12px;scroll-margin-top:12px}.pth-step.cu{border:2px solid #e8742a}
+.pth-h{display:flex;gap:10px;align-items:center}.pth-h b{display:block;font-size:1.15rem;line-height:1.1}.pth-sa{font-family:'Tiro Devanagari Sanskrit',serif;color:var(--mut,#7b6a55);font-size:.9rem}
+.pth-n{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:#7e1420}.pth-step.dn .pth-n{background:#3f7d3a}.pth-step.cu .pth-n{background:#e8742a}
+.pth-tag{margin-left:auto;font-size:.78rem;font-weight:700;border-radius:99px;padding:2px 10px;background:#fbe6d6;color:#8a3c12;white-space:nowrap}
+.pth-r{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line,#eadfca)}.pth-h+.pth-r{border-top:0;margin-top:8px}
+.pth-im,.pth-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fde9d6 50% 30%/cover no-repeat;font-size:17px}
+.pth-r b{display:block;font-size:.95rem;line-height:1.25}.pth-r small{color:var(--mut,#7b6a55);font-size:.8rem}.pth-v{font-weight:800;white-space:nowrap}
+.pth-bar{height:6px;border-radius:6px;background:#f3e2d2;margin-top:5px;overflow:hidden}.pth-bar i{display:block;height:100%;background:linear-gradient(90deg,#e8742a,#e9b44c)}
+.pth-next{display:flex;gap:10px;align-items:center;margin-top:10px;background:#fff1dc;border-radius:14px;padding:9px 12px;font-size:.92rem}.pth-next button{margin-left:auto;flex:none;min-height:40px;border:0;border-radius:12px;background:#7e1420;color:#fff;font:inherit;font-weight:700;padding:0 14px;cursor:pointer}
+.pth-month{background:#7e1420;color:#fff;border-radius:20px;padding:16px;margin:0 0 12px}.pth-month ul{margin:6px 0 0;padding-left:20px}
+.pth-ta{display:block;width:100%;min-height:70px;margin:8px 0;border:1px solid var(--line,#eadfca);border-radius:12px;padding:10px;font:inherit}
 .tck-mo{text-align:center;font-weight:700;font-size:.9rem;color:var(--acc);padding:10px 0 2px;border-top:1px solid var(--line,#eadfca);cursor:pointer}
 .wkrs{display:flex;justify-content:space-between;margin:12px 2px 2px;padding:10px 6px 4px;border-top:1px dashed var(--line,#e6dcc8)}
 .wkr{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mute);font:inherit;cursor:pointer}
@@ -4830,6 +4851,73 @@ function hcAct(a,v){var h=hcS(),i=+v,dy=hcDay(),G=[1,3,7];
  else if(a==='hcgo'){HT='hc';HMS='';panel=''}
  else return false;
  sv();render(1);return true}
+
+/* b498: "My path" — OWNER ONLY preview (You tab row + HT='path'). Five steps of the guru-sishya path, from data the app already keeps. Not shown to anyone else. */
+var PATHY=false;
+function pathData(){var L=S.learned.length,ms=Object.keys(S.mseen||{}).length,mo=new Date(),mk=mo.getFullYear()+'-'+(mo.getMonth()+1)+'-',swm=0;
+ for(var k in (S.swd||{}))if(k.indexOf(mk)===0)swm+=S.swd[k]||0;swm=Math.round(swm/60);
+ var hc=S.hc&&S.hc.on?hcN():null,pm=(S.parm&&S.parm.m===(mo.getMonth()+1+'-'+mo.getFullYear())?S.parm.c:null),dm=0;
+ (S.days||[]).forEach(function(d){if(d.indexOf(mk)===0)dm++});
+ var cur=L>=TOTAL?2:0;
+ return {cur:cur,lead:cur===0?'You are on the first step, learning by heart: '+L+' of '+TOTAL+' verses. Every other step is already open to you.':'Vishnu Sahasranamam is known by heart. Now you are living it every day.',
+  st:[{tag:cur===0?'Here now':'Walked',rows:[['img',IMG,'Vishnu Sahasranamam','Verses learned',L,TOTAL]].concat(hc!=null?[['img',(HC&&HC.img)||'','Hanuman Chalisa','Verses learned (test)',hc,43]]:[]),next:[todayV()?'Today: verse '+todayV():'Revise today’s verses','Start','ht:today']},
+   {tag:'Open',rows:[['ic','📖','Verse meanings opened','',ms,TOTAL],['ic','❓','Dharma questions explored','Sample cards below',Object.keys(S.dsSeen||{}).length,DSQ.length]],next:['Read the meaning of verse '+(S.lastMv||1),'Read','mvopen:'+(S.lastMv||1)]},
+   {tag:cur===2?'Here now':'Open',rows:[['ic','🪔','Parayanams in all','',S.parc||0,''],['ic','📅','Days of practice this month','',dm,''],['ic','📿','Japa malas','Coming with Daily sadhana',0,'']],next:['Chant along with the whole Sahasranamam','Begin','ht:lib']},
+   {tag:'Open',rows:[['ic','👥','Satsang and group parayanam','See what is coming',(S.parc||0)?'':'',''],['ic','🙏','Group sankalpa','Coming with the server',0,'']],next:['Special days and satsang','Open','ht:sat']},
+   {tag:(OWN||S.swinv)?'Begun':'Open',rows:[['ic','🎧','Swamy’s classes heard','',(S.swlog||[]).length,''],['ic','⏱','Swadhyayam this month','minutes',swm,'']],next:['Today’s class: '+swMin(tdy())+' of '+swGoal()+' min','Listen','ownp:sw']}],
+  month:[dm+' days of practice this month',L+' verses known, '+ms+' meanings opened',(S.parc||0)+' parayanams in all',swm+' minutes of Swamy’s classes this month']}}
+var PATH_ST=[['Listen and learn','श्रवणम्'],['Understand','मननम्'],['Live it','आचरणम्'],['Together','सत्सङ्गम्'],['Go deeper','शिष्यत्वम्']];
+function pathFig(D,W){var H=Math.round(W*0.92),pts=[[.22,.86],[.70,.72],[.30,.55],[.68,.38],[.42,.2]].map(function(p){return [p[0]*W,p[1]*H]}),r=W<420?17:21,
+ d='M '+W*.5+' '+(H+10)+' Q '+W*.05+' '+H*.95+' '+pts[0][0]+' '+pts[0][1];
+ for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],my=(a[1]+b[1])/2;d+=' C '+a[0]+' '+my+', '+b[0]+' '+my+', '+b[0]+' '+b[1]}
+ var gx=W*.5,gy=H*.03,gw=Math.min(W*.2,110),g='';
+ for(i=0;i<5;i++){var w=gw*(1-i*.16);g+='<rect x="'+(gx-w/2)+'" y="'+(gy+gw*.62-i*gw*.13)+'" width="'+w+'" height="'+gw*.13+'" rx="2" fill="'+(i%2?'#f2c66b':'#e3a63f')+'"/>'}
+ g+='<path d="M'+(gx-gw*.08)+' '+(gy+gw*.1)+' L'+gx+' '+(gy-gw*.06)+' L'+(gx+gw*.08)+' '+(gy+gw*.1)+' Z" fill="#ffd977"/>';
+ var st='';pts.forEach(function(p,i){var dn=i<D.cur,cu=i===D.cur,left=p[0]<W/2;
+  st+='<g class="pth-st" data-act="pathgo" data-v="'+i+'">'+(cu?'<circle class="pth-halo" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r+14)+'" fill="#ffd977" opacity=".6"/>':'')+'<ellipse cx="'+p[0]+'" cy="'+(p[1]+r*.75)+'" rx="'+r*1.3+'" ry="'+r*.35+'" fill="rgba(0,0,0,.25)"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+(dn?'#3f7d3a':cu?'#fff3d6':'rgba(255,255,255,.22)')+'" stroke="'+(cu?'#ffd977':'#fff')+'" stroke-width="2.5"/><text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" font-size="17" font-weight="800" fill="'+(cu?'#7e1420':'#fff')+'">'+(dn?'✓':i+1)+'</text><text x="'+(p[0]+(left?r+10:-r-10))+'" y="'+(p[1]+5)+'" text-anchor="'+(left?'start':'end')+'" font-size="15" font-weight="700" fill="#fff">'+PATH_ST[i][0]+'</text></g>'});
+ var lp=pts[D.cur];
+ return '<svg class="notr" viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block"><defs><radialGradient id="pthsun" cx="50%" cy="10%" r="45%"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient><linearGradient id="pthbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e1420"/><stop offset=".45" stop-color="#a3302a"/><stop offset="1" stop-color="#e8742a"/></linearGradient></defs><rect width="'+W+'" height="'+H+'" fill="url(#pthbg)"/><rect width="'+W+'" height="'+H+'" fill="url(#pthsun)"/><path d="M0 '+H*.62+' Q '+W*.3+' '+H*.5+' '+W*.55+' '+H*.6+' T '+W+' '+H*.55+' L '+W+' '+H+' L 0 '+H+' Z" fill="rgba(90,10,20,.35)"/><path d="'+d+'" fill="none" stroke="#ffe3b3" stroke-width="18" stroke-linecap="round" opacity=".35"/><path d="'+d+'" fill="none" stroke="#fff4dc" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>'+g+st+'<g transform="translate('+lp[0]+' '+(lp[1]-r-16)+')"><path d="M-9 0 Q0 -22 9 0 Z" fill="#ffcf4d"/><path d="M-14 2 Q0 14 14 2 Z" fill="#c8651e"/></g></svg>'}
+var PATH_YEAR={cur:2,lead:'Example, one year on: two slokas known by heart and part of your daily prayer; living it, and going deeper with Swamy.',
+ st:[{tag:'Walked',rows:[['img','IMG','Vishnu Sahasranamam','Known by heart',108,108],['img','HC','Hanuman Chalisa','Known by heart',43,43],['ic','🌺','Lalitha Sahasranamam','Learning',40,183]],next:['Keep it fresh: 3 quick checks','Check','']},
+  {tag:'Walked',rows:[['ic','📖','Verse meanings opened','',108,108],['ic','❓','Dharma questions explored','',24,30]],next:['New card: what is a sankalpa?','Read','']},
+  {tag:'Here now',rows:[['ic','🪔','Parayanams this year','',210,''],['ic','📿','Japa malas this year','',320,''],['ic','🌅','Days with a daily prayer','',288,365]],next:['Morning prayer · about 39 min','Begin','']},
+  {tag:'Open',rows:[['ic','👥','Satsangs joined','This year',22,''],['ic','🙏','Chants offered to the group sankalpa','',64,'']],next:['Lead the group parayanam once?','Offer','']},
+  {tag:'Here now',rows:[['ic','🎧','Swamy’s classes heard','Modules 1 to 9',96,''],['ic','⏱','Swadhyayam this year','hours',88,'']],next:['Swamy invites students to the next module','Ask','']}],
+ month:['29 days of practice','22 parayanams, 31 malas of japa','8 hours of classes, 1 satsang led','Taught your daughter 5 verses']};
+
+/* b498: dharma sandehalu sample cards (DRAFTS for Swamy's review). Open to every child and young person at any time: no sloka needs to be finished first. */
+var DSQ=[
+ {ic:'🪔',q:'Why do we light a lamp?',kid:'A lamp chases away darkness. In the same way, knowledge chases away not-knowing. So we light a lamp before we pray, to ask for light in our mind.',youth:'Light stands for knowledge (jñāna) and darkness for ignorance. The flame always rises upward, a reminder to raise our thoughts. Lighting a lamp at dawn and dusk marks the day as an offering.',story:'Children in many homes light the lamp at sunset and say a small prayer together. Grandparents call it "inviting light into the home".',tr:'Light a lamp this evening and say one prayer you know.'},
+ {ic:'🙏',q:'Why do we fold our hands to greet?',kid:'Namaste means "I bow to you". We fold our hands to show respect, as if saying: the good in me greets the good in you.',youth:'Namaḥ means "not mine": bowing lowers the ego. Joining the palms brings us to one point of attention, and honours the same divine presence in the other person.',story:'Rama greeted everyone, from sages to the boatman Guha, with the same folded hands.',tr:'Greet an elder with namaste today and notice how it feels.'},
+ {ic:'📿',q:'Why do we chant 108 times?',kid:'A japa mala has 108 beads and one big bead at the top. Counting on beads helps our mind stay with God’s name, instead of counting with our heads.',youth:'108 is a sacred number in our tradition; many name-hymns (aṣṭottaram) have 108 names. The mala keeps count so the mind can rest on the mantra; at the top bead (meru) we turn back rather than cross it.',story:'Sages kept a mala in hand all day, chanting quietly while they walked and worked.',tr:'Chant "Om Namo Nārāyaṇāya" on a mala, even just once around.'},
+ {ic:'🌙',q:'What is Ekādaśī?',kid:'Ekādaśī is the 11th day after the new moon and after the full moon. It is a special day for Lord Vishnu. Many people eat light food and chant His names.',youth:'Ekādaśī comes twice a lunar month. Eating lightly or fasting and chanting Vishnu’s names helps the body rest and the mind turn inward. Each Ekādaśī of the year has its own name and story.',story:'The story of King Ambarīṣa tells how Vishnu protected a devotee who kept Ekādaśī with love.',tr:'On the next Ekādaśī, chant Vishnu Sahasranamam once.'}];
+var PTHQ=-1,PTHK='kid';
+function dsCards(){var o='<div class="ds-wrap"><div class="ds-h"><b>Dharma sandehalu</b><span class="chips"><button class="chip" data-act="pathk" data-v="kid" aria-pressed="'+(PTHK==='kid')+'">Children</button><button class="chip" data-act="pathk" data-v="youth" aria-pressed="'+(PTHK==='youth')+'">Young people</button></span></div><small class="ds-open">Open to every child, any time. No sloka needs to be finished first.</small><div class="ds-row">'
+ +DSQ.map(function(c,i){return '<button class="ds-c'+(PTHQ===i?' on':'')+'" data-act="pathq" data-v="'+i+'"><span>'+c.ic+'</span><b>'+c.q+'</b></button>'}).join('')+'</div>';
+ if(PTHQ>=0){var c=DSQ[PTHQ];o+='<div class="ds-open-card"><div class="ds-q">'+c.ic+' '+c.q+'</div><p>'+(PTHK==='kid'?c.kid:c.youth)+'</p><div class="ds-lb">A short story</div><p>'+c.story+'</p><div class="ds-try">🌱 Try today: '+c.tr+'</div><small>Draft for Swamy’s review</small></div>'}
+ return o+'</div>'}
+function pathPage(){if(!OWN)return '<div class="card">Not available.</div>';hcLoad();var D=PATHY?PATH_YEAR:pathData(),W=Math.min(window.innerWidth||390,640)-28;
+ var o='<div class="fth"><b>🛕 My path</b><button class="chip" data-act="ht" data-v="me">‹ You</button></div><div class="pth-own">Preview · only you can see this page</div>'
+  +'<div class="pth-hi"><img src="art/guru-face.jpg" alt=""><div><b>Hari Om, '+(S.name||'Pranav')+'</b><span>One step at a time, the guru-sishya way.</span></div></div>'
+  +'<div class="pth-sum"><div><b>'+streak()+'</b><small>day streak</small></div><div><b>'+S.learned.length+'</b><small>verses known</small></div><div><b>'+(S.parc||0)+'</b><small>parayanams</small></div></div>'
+  +'<div class="chips pth-seg"><button class="chip" data-act="pathy" data-v="0" aria-pressed="'+!PATHY+'">My path now</button><button class="chip" data-act="pathy" data-v="1" aria-pressed="'+PATHY+'">One year on (example)</button></div>'
+  +'<div class="pth-fig">'+pathFig(D,W)+'</div><p class="pth-lead">'+D.lead+'</p>';
+ o+=D.st.map(function(x,i){var cls=i<D.cur?' dn':i===D.cur?' cu':'';
+  return '<section class="pth-step'+cls+'" id="pth'+i+'"><div class="pth-h"><span class="pth-n">'+(i<D.cur?'✓':i+1)+'</span><div><b>'+PATH_ST[i][0]+'</b><span class="pth-sa notr">'+PATH_ST[i][1]+'</span></div><span class="pth-tag">'+x.tag+'</span></div>'
+   +x.rows.map(function(r){var src=r[1]==='IMG'?IMG:r[1]==='HC'?((HC&&HC.img)||''):r[1],pic=r[0]==='img'&&src?'<span class="pth-im" style="background-image:url(\''+src+'\')"></span>':'<span class="pth-ic">'+(r[0]==='img'?'🙏':r[1])+'</span>',pct=r[5]?Math.round(r[4]/r[5]*100):0;
+    return '<div class="pth-r">'+pic+'<div><b>'+r[2]+'</b>'+(r[3]?'<small>'+r[3]+'</small>':'')+(pct?'<div class="pth-bar"><i style="width:'+pct+'%"></i></div>':'')+'</div><span class="pth-v">'+(r[4]===''?'':r[4])+(r[5]?' / '+r[5]:'')+'</span></div>'}).join('')
+   +(i===1?dsCards():'')+'<div class="pth-next"><span>'+x.next[0]+'</span>'+(x.next[2]?'<button data-act="pathnext" data-v="'+x.next[2]+'">'+x.next[1]+'</button>':'')+'</div></section>'}).join('');
+ o+='<div class="pth-month"><b>'+(PATHY?'A month, one year on':'This month')+'</b><ul>'+D.month.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>'
+  +'<div class="card"><b>One line for yourself</b><small style="display:block;color:var(--mut,#7b6a55)">What moved you this month? Stays on this phone.</small><textarea id="pthrefl" class="pth-ta" placeholder="Chanting with my daughter on Sunday…">'+oEsc(S.pathRefl||'')+'</textarea><button class="chip" data-act="pathrefl">Save</button></div>'
+  +'<small style="display:block;color:var(--mut,#7b6a55);margin:8px 2px 20px">Your numbers come from what the app already records. Dharma questions, japa and group sankalpa are coming later. Owner-only preview in Guru Dev.</small>';
+ return o}
+function pathAct(a,v){if(a==='pathy'){PATHY=v==='1';render(1);return true}
+ if(a==='pathk'){PTHK=v;render();return true}
+ if(a==='pathq'){var n=+v;PTHQ=PTHQ===n?-1:n;if(PTHQ>=0){S.dsSeen=S.dsSeen||{};S.dsSeen[n]=1;sv()}render();return true}
+ if(a==='pathgo'){var e=document.getElementById('pth'+v);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});return true}
+ if(a==='pathrefl'){var t=document.getElementById('pthrefl');S.pathRefl=t?t.value:'';sv();render();return true}
+ if(a==='pathnext'){var q=v.split(':');if(q[0]==='ht'){HT=q[1];HMS='';panel='';render(1);scrollTo(0,0)}else if(q[0]==='mvopen'){HT='lib';render(1);setTimeout(function(){var b=document.querySelector('[data-act="mvopen"][data-v="'+q[1]+'"]');if(b)b.click()},50)}else if(q[0]==='ownp'){var b2=document.querySelector('[data-act="ownp"]');HT='today';render(1);setTimeout(function(){var x=document.querySelector('[data-act="ownp"][data-v="sw"]');if(x)x.click()},50)}return true}
+ return false}
 function tckRows(rvL,nwL){var c={rvL:rvL,nwL:nwL},R=[],src=TODAY_SRC.filter(function(x){try{return !x.who||x.who()}catch(e){return false}}),
  lrn=src.filter(function(x){return x.kind==='learn'});
  lrn.forEach(function(x){var rv=[],nw=[];try{rv=x.rev(c)||[];nw=x.nw(c)||[]}catch(e){}
@@ -6509,6 +6597,7 @@ function home(){if(OWNP)return ownPage();var P=hsParts();if(!P)return homeOld();
   else if(HT==='sat')b='<div class="fth"><b>👥 Satsang</b>'+(MEFROM?'<button class="chip" data-act="meclose">\u2715 Close</button>':'')+'</div>'+hsSat();
   else if(HT==='lib')b='<div class="fth"><b>📚 Learn</b></div>'+learnBody();
   else if(HT==='hc')b=hcPage();
+  else if(HT==='path')b=pathPage();
   else b=meView(P);
   return (HT==='me'?offBar():bar.replace(hsBar(),''))+b+(HT==='me'?hsBar():'')+P.END+hsTabs()}
  if(HS==='F'){var dn=S.doneDay===tdy(),nw=mkList().filter(function(x){return !x.r}),nv=nw.length?V[nw[0].i].n:(V[Math.min(S.pos,V.length-1)]||{}).n;
@@ -6644,6 +6733,7 @@ function meView(P){var tabs=HS==='B'||HS==='E',sk=streak(),L=S.learned.length,wk
  if(NEWORG()){var sw=OWN||S.swinv,yr=function(act,v,ic,bg,t,sub){return '<button class="swst-it" data-act="'+act+'" data-v="'+v+'"><span class="swst-ic" style="background:'+bg+'">'+ic+'</span><span class="swst-tx"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="swst-ch">›</span></button>'},
   rmt='Sahasranamam '+remList().map(hm12).join(', ')+(sw&&swSlot()?' · Swadhyayam '+swSlot():'');
   var h='<div class="fth"><b>🙂 You</b>'+back+'</div><div class="yousub">Your practice, progress and settings</div><div class="card mesum"><div class="mssw-h msvs"><b>🪷 Vishnu Sahasranamam</b><span>'+L+' / '+TOTAL+' verses</span></div><div class="msr"><div><b>🔥 '+sk+'</b><small>day streak</small></div><div><b>'+L+'<span>/'+TOTAL+'</span></b><small>verses learned</small></div><div><b>'+wk+'<span>/7</span></b><small>days this week</small></div></div><div class="msb"><i style="width:'+Math.max(L?3:0,L/TOTAL*100)+'%"></i></div><div class="yln"><span>Finish by '+finLabel()+' at '+S.pace+' verse'+(S.pace>1?'s':'')+' a day</span><button class="ygo" data-act="mesub" data-v="jr">Journey ›</button></div>'+(sw?swSumRow().replace(/<\/div>$/,'<div class="yln"><span></span><button class="ygo" data-act="ymyl">My listening ›</button></div></div>'):'')+'</div>';
+  if(OWN)h+='<button class="pth-row" data-act="ht" data-v="path"><span>🛕</span><span><b>My path</b><small>Preview · only you can see this</small></span><i>›</i></button>';
   h+='<div class="swst-gh">My practice</div><div class="swst-g">'+(sw?yr('ownp','sw',SWIC,'#fff1d6','Swadhyayam','Swamy’s classes, notes and doubts'):'')+yr('mesub','recs','🎙','#e3eef8','My recordings','Hear yourself, compare with the guru, send to the guru')+yr('mesub','jr','📅','#f3e6f7','My journey',sw?'Calendar of Sahasranamam and Swadhyayam days':'Practice calendar and each verse’s history')+'</div>';
   h+='<div class="swst-gh">Settings</div><div class="swst-g">'+yr('mesub','set','🎨','#e6f2f0','Language and display','Script, text size, colours, full chant')+yr('mesub','rem','⏰','#fde3e0',sw?'Reminders':'Daily reminder',rmt)+yr('mesub','bk','💾','#eef3e6','Back up my progress','Keep your streak safe, or move to a new phone')+yr('mesub','again','🔄','#f2ead8','Start again','Pick a starting verse')+'</div>';
   if(OWN)h+='<div class="swst-gh">Only you <span>others don’t see this</span></div><div class="swst-g">'+yr('ownp','my','🎵','#fff1d6','My slokas','Trial · add any sloka or song')+yr('mesub','guru','🎓','#e3eef8','Guru tools','For the guide: audio and timing')+yr('ownp','plan','🗒','#f2ead8','My plans','Future ideas, so nothing is forgotten')+yr('ownlock','','🔒','#f2ead8',OLK?'Tap again to lock':'Lock this area',OLK?'You will need your passcode to open it again':'Only if someone else uses this phone')+'</div>';
@@ -7777,7 +7867,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=497,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=498,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -8096,6 +8186,7 @@ app.addEventListener('click',function(e){
  if(a==='revny'&&RP&&RP.on&&RP.phase==='revdone'){RVNY[RP.n]=1;revGo();return}
  if(a==='tckmore'){TCKMORE=!TCKMORE;render();return}
  if(/^hc/.test(a)&&hcAct(a,v))return;
+ if(/^path/.test(a)&&pathAct(a,v))return;
  if(a==='appnm'){if(v==='reset')delete S.appNm;else{var nE=document.getElementById('appnmN'),sE=document.getElementById('appnmS');S.appNm={name:(nE&&nE.value.trim())||APP0.name,short:(sE&&sE.value.trim())||APP0.short}}APP.name=(S.appNm||APP0).name;APP.short=(S.appNm||APP0).short;sv();render(1);return}
 if(a==='rev1'){revOne(+v);return}
  if(RP&&RP.on&&RP.phase==='revdone'&&RP.adv&&a!=='revgo'){clearTimeout(RP.adv);RP.adv=0;RP.hold=1}
