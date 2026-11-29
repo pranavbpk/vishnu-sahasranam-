@@ -934,3 +934,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 
 ## Build 500 (30 Nov 2026) — Guru Dev only, owner-only
 - My path page now has two views (PMODE): "My path" (unchanged) and "Sishya's way" (sishyaPage): guru as the ground (guru face + "gurur brahmā" line + classes heard), a five-wick lamp lit from the guru's lamp (flame size from progress), five threads Śravaṇam (hear and learn) · Kīrtanam (chant) · Mananam (understand and ask; dharma sandehalu cards here as paripraśna) · Smaraṇam (remember daily) · Sevā/kaiṅkaryam (serve, coming), and "Offered at the Lord's feet this month". Draft for Swamy.
+
+## Build 501 (30 Nov 2026) — Guru Dev only: two looks to choose from (owner-only "Look A / B" switch on each screen; S.uiJr, S.uiSat, S.uiTd; default A)
+- My journey (calCard): summary (days this month, in a row, Swadhyayam) + A Circles (filled = done, half = part, plain = missed, purple corner dot = Swadhyayam, gold ring today, maroon ring selected) or B Lamps (flame per day: full, small, unlit; purple dot).
+- Satsang (hsSat; old one kept as hsSatOld): A Picture first (guru-sishya hero, next satsang + plan, next special day with Gajendra picture + Remind, coming days list + "See the calendar", group row, Coming later folded) or B Calendar first (header with picture, month calendar, coming days, satsang + plan, group, Coming later).
+- Today's practice: A Slim rows (tck-slim: smaller rows, no arrows) or B Tiles (tdTiles: a tile per sloka with picture, ring and "2 to revise · 2 new"; class / other rows as wide tiles).
