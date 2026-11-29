@@ -919,3 +919,6 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Own progress in S.hc {on, pace, lr{i:date}, rv{i:{st,due}}, day{date:{l,r}}}. Revision 1/3/7 days, then known. No guide audio yet: learn by reading, "I've learned it", Good / Not yet.
 - Page HT='hc' (hcPage). Learn tab has a "Learn by heart" block (Vishnu Sahasranamam, Hanuman Chalisa test). Today: registered with todaySrc({id:'hc'}) — once switched on, Today shows one row per sloka automatically.
 - App name: owner-only "App name (only you)" in You › Language & display (S.appNm overrides APP on this phone only; Reset goes back). Changing it for everyone = edit the APP line.
+
+## Build 496 (30 Nov 2026) — Guru Dev only
+- Sloka pictures: a Today source can give img() (+ zoom); Today's per-sloka row and Learn › Learn by heart show a round picture. Vishnu Sahasranamam uses the existing Vishnu picture (IMG, zoomed 190%). Hanuman Chalisa shows 🙏 until a picture exists: add "img":"img/deity/hanuman.jpg" to content/hanuman-chalisa.json (owner to supply; no web photos).

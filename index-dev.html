@@ -4132,6 +4132,9 @@ html[data-vbg]:has(.rpsheet.g2d) body::after,html[data-vbg]:has(.rpsheet.g2d) bo
 .hcall summary{cursor:pointer}.hcli{padding:8px 0;border-top:1px solid var(--line,#eadfca)}.hcli small{color:var(--mut,#7b6a55)}.hcdone{text-align:center;font-weight:700;color:#3f7d3a}
 .hctest{font-style:normal;font-size:.7rem;background:#fff3d1;color:#8a5a00;border-radius:6px;padding:1px 6px;margin-left:4px}
 .appnm label{display:block;font-size:.85rem;margin-bottom:8px}.appnm input{display:block;width:100%;margin-top:3px;padding:9px;border:1px solid var(--line,#eadfca);border-radius:10px;font:inherit}.appnm small{display:block;margin-top:6px;color:var(--mut,#7b6a55)}
+.tck-im{width:38px;height:38px;border-radius:50%;border:2px solid #e3b25c;display:block;background:#fff8e6 50% 38%/cover no-repeat}
+.lci-im{padding:0!important;overflow:hidden;background-color:#fff8e6!important;background-position:50% 38%!important;background-repeat:no-repeat!important}.lci-im img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:inherit;display:block}
+.hc-im{width:30px;height:30px;border-radius:50%;object-fit:cover;vertical-align:-8px;margin-right:6px;border:2px solid #e3b25c}
 .tck-mo{text-align:center;font-weight:700;font-size:.9rem;color:var(--acc);padding:10px 0 2px;border-top:1px solid var(--line,#eadfca);cursor:pointer}
 .wkrs{display:flex;justify-content:space-between;margin:12px 2px 2px;padding:10px 6px 4px;border-top:1px dashed var(--line,#e6dcc8)}
 .wkr{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mute);font:inherit;cursor:pointer}
@@ -4781,7 +4784,7 @@ var TODAY_SRC=[],TCKMAX=4,TCKMORE=false;
 function todaySrc(o){TODAY_SRC=TODAY_SRC.filter(function(x){return x.id!==o.id});TODAY_SRC.push(o)}
 function tckChips(L){return L.map(function(c){var d=c.d||c.n;return c.ok?'<i class="ok">✓ '+d+(c.rec?' 🎙':'')+'</i>':c.act?'<i role="button" class="due" data-act="'+c.act+'" data-v="'+c.n+'" aria-label="Revise '+d+' now">'+d+'</i>':'<i class="nw">'+d+'</i>'}).join('')}
 function tckState(L){var d=L.filter(function(c){return c.ok}).length;return {k:!L.length?0:d===L.length?2:d?1:0,p:L.length?d/L.length:0}}
-todaySrc({id:'vsn',kind:'learn',name:'Vishnu Sahasranamam',ic:'🪷',
+todaySrc({id:'vsn',kind:'learn',name:'Vishnu Sahasranamam',ic:'🪷',img:function(){return IMG},zoom:'190%',
  rev:function(c){var dl=dvT('l'),dr=dvT('r').filter(function(n){return dl.indexOf(n)<0});return dr.map(function(n){return {n:n,ok:1}}).concat(c.rvL.map(function(x){return {n:V[x.i].n,act:'rev1'}}))},
  nw:function(c){var dv=(S.dayv||{})[tdy()]||{},dk=(dv.k||[]).map(Number);return dvT('l').map(function(n){return {n:n,ok:1,rec:dk.indexOf(+n)>=0}}).concat(c.nwL.map(function(x){return {n:V[x.i].n}}))}});
 todaySrc({id:'swa',kind:'audio',who:function(){return OWN||(S.swinv&&S.swok)},
@@ -4800,15 +4803,15 @@ function hcToday(){var h=hcS(),dy=(h.day||{})[tdy()]||{l:[],r:[]},rv=[],nw=[];if
  return {rv:rv,nw:nw,dy:dy}}
 function hcN(){return Object.keys(hcS().lr).length}
 function hcTxt(p){return p.l.map(function(x){return S.lang==='te'?toTe(x):x})}
-todaySrc({id:'hc',kind:'learn',name:'Hanuman Chalisa',ic:'🙏',act:'ht',v:'hc',who:function(){if(!(S.hc&&S.hc.on))return false;hcLoad();return !!HC},
+todaySrc({id:'hc',kind:'learn',name:'Hanuman Chalisa',ic:'🙏',img:function(){return HC&&HC.img||''},act:'ht',v:'hc',who:function(){if(!(S.hc&&S.hc.on))return false;hcLoad();return !!HC},
  rev:function(){var T=hcToday();return T.dy.r.map(function(i){return {n:i,d:HC.parts[i].chip,ok:1}}).concat(T.rv.map(function(i){return {n:i,d:HC.parts[i].chip,act:'hcgo'}}))},
  nw:function(){var T=hcToday();return T.dy.l.map(function(i){return {n:i,d:HC.parts[i].chip,ok:1}}).concat(T.nw.map(function(i){return {n:i,d:HC.parts[i].chip}}))}});
 function hcCard(i,kind){var p=HC.parts[i],L=hcTxt(p);
  return '<div class="hcv'+(kind?' '+kind:'')+'"><div class="hcl">'+p.lb+(kind==='rv'?' · revise':kind==='nw'?' · new':'')+'</div><div class="hct'+(S.lang==='te'?' te':' sa')+'">'+L.join('<br>')+'</div>'+
   (kind==='nw'?'<div class="hcb"><button class="hcy" data-act="hclearn" data-v="'+i+'">✓ I’ve learned it</button></div>':kind==='rv'?'<div class="hcb"><button class="hcy" data-act="hcgood" data-v="'+i+'">👍 Good</button><button class="hcn" data-act="hcnot" data-v="'+i+'">🔁 Not yet</button></div>':'')+'</div>'}
 function hcPage(){hcLoad();var h=hcS(),back='<button class="chip" data-act="ht" data-v="today">‹ Today</button>';
- if(!HC)return '<div class="fth"><b>🙏 Hanuman Chalisa</b>'+back+'</div><div class="card">Loading…</div>';
- var T=hcToday(),n=hcN(),tot=HC.parts.length,o='<div class="fth"><b>🙏 Hanuman Chalisa</b>'+back+'</div>';
+ if(!HC)return '<div class="fth"><b>🙏 Hanuman Chalisa</b>'+back+'</div><div class="card">Loading…</div>';var hi=HC.img?'<img class="hc-im" src="'+HC.img+'" alt="">':'🙏 ';
+ var T=hcToday(),n=hcN(),tot=HC.parts.length,o='<div class="fth"><b>'+hi+'Hanuman Chalisa</b>'+back+'</div>';
  o+='<div class="card hcc"><div class="hcp"><b>'+n+' of '+tot+'</b> learned · '+(h.pace||1)+' a day<div class="hcbar"><i style="width:'+Math.round(n/tot*100)+'%"></i></div></div>'+
   '<div class="hcsw"><span>Show in Today’s practice</span><button class="hctg'+(h.on?' on':'')+'" data-act="hcon" aria-pressed="'+!!h.on+'" aria-label="Show in Today"></button></div>'+
   '<div class="hcsw"><span>Verses a day</span><span class="chips">'+[1,2,3].map(function(k){return '<button class="chip" data-act="hcpace" data-v="'+k+'" aria-pressed="'+((h.pace||1)===k)+'">'+k+'</button>'}).join('')+'</span></div>'+
@@ -4834,13 +4837,13 @@ function tckRows(rvL,nwL){var c={rvL:rvL,nwL:nwL},R=[],src=TODAY_SRC.filter(func
    if(rv.length){var a=tckState(rv);R.push({k:a.k,p:a.p,ic:'🔁',t:'Revise',s:'<span class="tck-c">'+tckChips(rv)+'</span>',act:'start'})}
    if(nw.length){var b=tckState(nw),left=nw.filter(function(q){return !q.ok}).length;R.push({k:b.k,p:b.p,ic:'🌱',t:'New verse'+(nw.length>1?'s':''),s:'<span class="tck-c">'+tckChips(nw)+'</span>'+(left?'<small class="tck-m">learn + record · ~'+left*6+' min</small>':''),act:'start'})}}
   else if(rv.length||nw.length){var al=rv.concat(nw),st=tckState(al);
-   R.push({k:st.k,p:st.p,ic:x.ic||'🪷',t:x.name,s:(rv.length?'<span class="tck-c"><em class="tck-g">Revise</em>'+tckChips(rv)+'</span>':'')+(nw.length?'<span class="tck-c"><em class="tck-g">New</em>'+tckChips(nw)+'</span>':''),act:x.act||'start',v:x.v})}});
+   R.push({k:st.k,p:st.p,ic:x.ic||'🪷',img:x.img?x.img():'',zoom:x.zoom,t:x.name,s:(rv.length?'<span class="tck-c"><em class="tck-g">Revise</em>'+tckChips(rv)+'</span>':'')+(nw.length?'<span class="tck-c"><em class="tck-g">New</em>'+tckChips(nw)+'</span>':''),act:x.act||'start',v:x.v})}});
  src.filter(function(x){return x.kind!=='learn'}).forEach(function(x){try{R=R.concat(x.rows(c)||[])}catch(e){}});
  return R}
 function tckHead(rvL,nwL){var R=tckRows(rvL,nwL),d=R.filter(function(r){return r.k===2}).length;TCKSW=false;return R.length?'<span class="tck-n">'+d+' of '+R.length+'</span>':''}
 function tdCheck(rvL,nwL){var R=tckRows(rvL,nwL);if(!R.length)return '';var X=R.length>TCKMAX&&!TCKMORE?R.slice(TCKMAX):[];if(X.length)R=R.slice(0,TCKMAX);
  return '<div class="tck">'+R.map(function(r){var ck=r.k===2?'<span class="tck-k ok">✓</span>':r.k===1?'<span class="tck-k pt" style="--p:'+Math.round(r.p*100)+'%"></span>':'<span class="tck-k"></span>';
-  return '<div class="tck-r'+(r.k===2?' dn':'')+'" role="button" data-act="'+r.act+'"'+(r.v!=null?' data-v="'+r.v+'"':'')+'>'+ck+'<span class="tck-t"><b>'+r.t+'</b><small>'+r.s+'</small></span><span class="tck-i">'+r.ic+'</span>'+(r.play?'<i class="tck-pl" role="button" data-act="swhplay" aria-label="Play">▶</i>':'<span class="tck-a">›</span>')+'</div>'}).join('')+(X.length?'<div class="tck-mo" role="button" data-act="tckmore">+'+X.length+' more · '+X.map(function(r){return r.t}).join(', ')+' ›</div>':TCKMORE&&R.length>TCKMAX?'<div class="tck-mo" role="button" data-act="tckmore">Show less ‹</div>':'')+'</div>'}
+  return '<div class="tck-r'+(r.k===2?' dn':'')+'" role="button" data-act="'+r.act+'"'+(r.v!=null?' data-v="'+r.v+'"':'')+'>'+ck+'<span class="tck-t"><b>'+r.t+'</b><small>'+r.s+'</small></span><span class="tck-i">'+(r.img?'<span class="tck-im" style="background-image:url(\''+r.img+'\')'+(r.zoom?';background-size:'+r.zoom:'')+'"></span>':r.ic)+'</span>'+(r.play?'<i class="tck-pl" role="button" data-act="swhplay" aria-label="Play">▶</i>':'<span class="tck-a">›</span>')+'</div>'}).join('')+(X.length?'<div class="tck-mo" role="button" data-act="tckmore">+'+X.length+' more · '+X.map(function(r){return r.t}).join(', ')+' ›</div>':TCKMORE&&R.length>TCKMAX?'<div class="tck-mo" role="button" data-act="tckmore">Show less ‹</div>':'')+'</div>'}
 function wkRings(){var d=new Date(),wd=(d.getDay()+6)%7,c='';d.setDate(d.getDate()-wd);
  for(var i=0;i<7;i++){var ds=dstr(d),k=dayKind(ds),td=ds===tdy();c+='<button class="wkr'+(td?' td':'')+'" data-act="wkday" data-v="'+ds+'"><small>'+'MTWTFSS'[i]+'</small><span class="rg k-'+(k||'n')+'"><i>'+d.getDate()+'</i></span></button>';d.setDate(d.getDate()+1)}
  return '<div class="wkrs">'+c+'</div>'}
@@ -6725,7 +6728,7 @@ function calDet(ds){if(!ds)return '';var dv=(S.dayv||{})[ds]||{},k=dayKind(ds),l
 function todayV(){var l=dvT('l');if(S.doneDay===tdy()&&l.length)return l[l.length-1];var nw=mkList().filter(function(x){return !x.r});return nw.length?V[nw[0].i].n:(V[Math.min(S.pos,V.length-1)]||{}).n}
 function learnBody(){var nv=todayV(),h='<button class="libq" data-act="libq">\ud83d\udd0d Find a name of Vishnu <span class="libe">\u00b7 e.g. Govinda</span></button>';
  if(nv&&M[nv])h+='<div class="ltoday"><button class="ltm" data-act="mvopen" data-v="'+nv+'"><span class="lti">\ud83e\ude94</span><span><b>Today: verse '+nv+'</b> <span class="lte">\u00b7 meaning</span></span><span class="rla">\u203a</span></button>'+(S.lastMv&&S.lastMv!==nv&&M[S.lastMv]?'<button class="ltc" data-act="mvopen" data-v="'+S.lastMv+'">Continue verse '+S.lastMv+' \u203a</button>':'')+'</div>';
- h+='<div class="hh">LEARN BY HEART</div><div class="rlist"><button class="rli lrow" data-act="ht" data-v="today"><span class="lci">🪷</span><span class="rlt"><b>Vishnu Sahasranamam</b><small>'+S.learned.length+' of 108 learned</small></span><span class="rla">›</span></button><button class="rli lrow" data-act="ht" data-v="hc"><span class="lci">🙏</span><span class="rlt"><b>Hanuman Chalisa <em class="hctest">test</em></b><small>'+(S.hc&&S.hc.on?hcN()+' of 43 learned · in Today':'Not started')+'</small></span><span class="rla">›</span></button></div>';
+ h+='<div class="hh">LEARN BY HEART</div><div class="rlist"><button class="rli lrow" data-act="ht" data-v="today"><span class="lci lci-im" style="background-image:url(\''+IMG+'\');background-size:190%"></span><span class="rlt"><b>Vishnu Sahasranamam</b><small>'+S.learned.length+' of 108 learned</small></span><span class="rla">›</span></button><button class="rli lrow" data-act="ht" data-v="hc"><span class="lci'+(HC&&HC.img?' lci-im':'')+'">'+(HC&&HC.img?'<img src="'+HC.img+'" alt="">':'🙏')+'</span><span class="rlt"><b>Hanuman Chalisa <em class="hctest">test</em></b><small>'+(S.hc&&S.hc.on?hcN()+' of 43 learned · in Today':'Not started')+'</small></span><span class="rla">›</span></button></div>';
  var t=function(c,act,v,e,ti,sub){return '<button class="rli lrow" data-act="'+act+'" data-v="'+v+'"><span class="lci '+c+'">'+e+'</span><span class="rlt"><b>'+ti+'</b><small>'+sub+'</small></span><span class="rla">\u203a</span></button>'};
  if(NEWORG())return h+'<div class="hh">LISTEN &amp; READ</div><div class="rlist">'+t('lt-saff','paray','','🪔','Parayanam mode','Chant along · whole chant or any part')+t('lt-maroon','fcread2','','📜','The full chant','Read and listen · every part, verse by verse')+t('lt-blue','lpopen','mean','📖','Meanings','All 108 verses, search a name')+'</div>'
   +'<div class="hh">CHANT CORRECTLY</div><div class="rlist">'+t('lt-saff','lpopen','read','🔤','How to read the dash lines','Simple chanting rules')+t('lt-saff','lpopen','dhy','🙏','Dhyānam','Picture the Lord before the names')+t('lt-saff','lpopen','ft','📄','Full text and PDF','All verses to read or print')+'</div>'
@@ -7774,7 +7777,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=495,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=496,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
