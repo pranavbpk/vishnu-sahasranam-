@@ -903,3 +903,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Compact: one row each with the current choice (pTxt = text of the pressed chip); tap → slide-up sheet (SETB) with the same choices + Done.
 - "More settings": 🗣 Practice & Parayanam (old How I practise section, note: also in the ⚙ on those screens) and 🎨 Look & more (old Look section + Show all three scripts). Sub-page = SETSUB, cut from setBodyOld() output with that section forced open and its header removed; "‹ Language & display" goes back. SETSUB/SETB reset on mesub.
 - Tests: node --check, smoke.py 13 screens no errors, all three looks + sheet + both sub-pages at 393×852.
+
+## Build 493 (30 Nov 2026) — Guru Test only
+- Today checklist (tckRows): at most 3 rows — Revise, New verses, Swamy's class. Verse numbers are chips: red = to do, green ✓ = done, 🎙 = recorded. "Record your take" row removed (recording is part of each new verse). Rows show a part ring when some verses are done.
+- Revise chips now start the short revision of that verse (act rev1), not the meaning page (mvopen).
+- My journey: selected day = filled circle in the theme colour with a white number (no orange box); day card = plain card with a thin line on the left (no yellow box).

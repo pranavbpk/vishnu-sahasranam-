@@ -4114,6 +4114,11 @@ html[data-vbg]:has(.rpsheet.g2d) body::after,html[data-vbg]:has(.rpsheet.g2d) bo
 .tck-a{color:#c4b8a3;font-size:1.3rem;flex:none}
 .tck-pl{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:.8rem}
 .tck-n{font-weight:800;color:#c77a00;font-size:1rem;white-space:nowrap}
+.tck-c{margin-top:3px}
+.tck-c i.due{background:#fbe3df;color:#9b2c2c;border:1px solid #efb1a6;cursor:pointer}
+.tck-c i.nw{background:#fbe3df;color:#9b2c2c;border:1px solid #efb1a6}
+.tck-c i.ok{background:#e6f1dc;color:#2f6b1e;border:1px solid #a9cf8a}
+.tck-m{display:block;font-size:.8rem;margin-top:4px}
 .wkrs{display:flex;justify-content:space-between;margin:12px 2px 2px;padding:10px 6px 4px;border-top:1px dashed var(--line,#e6dcc8)}
 .wkr{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mute);font:inherit;cursor:pointer}
 .wkr small{font-size:.72rem;font-weight:700}
@@ -4163,6 +4168,11 @@ html[data-vbg]:has(.rpsheet.g2d) body::after,html[data-vbg]:has(.rpsheet.g2d) bo
 .calc .cd2.td{border-color:transparent!important;outline:none!important;box-shadow:none!important;background:transparent!important}
 .calc .cd2.td>span:first-child{color:#c77a00;font-weight:800}
 .calc .cd2.td::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-22px 0 0 -20px;border-radius:50%;border:2px solid #c77a00}
+/* b493: selected day = filled circle (no orange box); day card = plain card with a thin line on the left */
+.calc .calg .cd2.sel{outline:none!important;background:transparent!important}
+.calc .cd2.sel::before{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-19px 0 0 -17px;border-radius:50%;background:var(--acc)!important;-webkit-mask:none!important;mask:none!important}
+.calc .cd2.sel>span:first-child{color:#fff!important;font-weight:800}
+.calc .cdd{background:var(--card,#fff)!important;border:1px solid var(--line,#eadfca)!important;border-left:4px solid var(--acc)!important;border-radius:4px 12px 12px 4px!important;box-shadow:none!important}
 /* 5 interrupted sheet */
 #intrsh{display:none}
 #intrsh.on{display:block;position:fixed;inset:0;z-index:200}
@@ -4742,13 +4752,14 @@ function b492(a,v){
  if(a==='mesub'){SETSUB='';SETB=''}
  return false}
 
-function tckRows(rvL,nwL){var dl=dvT('l'),dr=dvT('r').filter(function(n){return dl.indexOf(n)<0}),dv=(S.dayv||{})[tdy()]||{},dk=(dv.k||[]),fm=S.main||'sa',cl=fm==='te'?'te':fm==='en'?'enb':'sa',R=[];
+function tckRows(rvL,nwL){var dl=dvT('l'),dr=dvT('r').filter(function(n){return dl.indexOf(n)<0}),dv=(S.dayv||{})[tdy()]||{},dk=(dv.k||[]).map(Number),R=[];
+ /* b493: always 3 rows at most (Revise, New verses, Swamy's class). Verse numbers are chips: red = to do, green ✓ = done, 🎙 = recorded. Recording is part of each new verse, not its own row. */
  var rn=rvL.map(function(x){return V[x.i].n});
- if(rn.length||dr.length){var dn=!rn.length;R.push({k:dn?2:0,ic:'🔁',t:'Revise',s:dn?'Verse'+(dr.length>1?'s ':' ')+dr.join(', ')+' · done':'<span class="tck-c">'+rn.map(function(n){return '<i role="button" data-act="mvopen" data-v="'+n+'">'+n+'</i>'}).join('')+'</span>'+(dr.length?' <small>'+dr.length+' done</small>':''),act:'start'})}
- dl.forEach(function(n){R.push({k:2,ic:'🌱',t:'New verse '+n,s:'Learned today',act:'mvopen',v:n})});
- nwL.forEach(function(x){var v=V[x.i];R.push({k:0,ic:'🌱',t:'New verse '+v.n,s:'<span class="'+cl+' tck-v">'+(v[fm]?v[fm][0]:'')+'</span>',act:'start'})});
- var rv=nwL.length?V[nwL[0].i].n:dl.length?dl[dl.length-1]:0;
- if(rv)R.push({k:dk.length?2:0,ic:'🎙',t:'Record your take',s:dk.length?'Recorded today':'Chant verse '+rv+' on your own',act:'start'});
+ if(rn.length||dr.length){var dn=!rn.length,tot=rn.length+dr.length;
+  R.push({k:dn?2:dr.length?1:0,p:tot?dr.length/tot:0,ic:'🔁',t:'Revise',s:'<span class="tck-c">'+dr.map(function(n){return '<i class="ok">✓ '+n+'</i>'}).join('')+rn.map(function(n){return '<i role="button" class="due" data-act="rev1" data-v="'+n+'" aria-label="Revise verse '+n+' now">'+n+'</i>'}).join('')+'</span>',act:'start'})}
+ var nn=nwL.map(function(x){return V[x.i].n});
+ if(dl.length||nn.length){var tot2=dl.length+nn.length,mins=nn.length*6;
+  R.push({k:!nn.length?2:dl.length?1:0,p:tot2?dl.length/tot2:0,ic:'🌱',t:'New verse'+(tot2>1?'s':''),s:'<span class="tck-c">'+dl.map(function(n){return '<i class="ok">✓ '+n+(dk.indexOf(+n)>=0?' 🎙':'')+'</i>'}).join('')+nn.map(function(n){return '<i class="nw">'+n+'</i>'}).join('')+'</span>'+(nn.length?'<small class="tck-m">learn + record · ~'+mins+' min</small>':''),act:'start'})}
  if(OWN||(S.swinv&&S.swok)){var m=swMin(tdy()),g=swGoal(),p=Math.min(1,m/g);R.push({k:p>=1?2:p>0?1:0,p:p,ic:'📿',t:'Swamy’s class',s:m+' of '+g+' min',act:'ownp',v:'sw',play:1});TCKSW=true}
  return R}
 function tckHead(rvL,nwL){var R=tckRows(rvL,nwL),d=R.filter(function(r){return r.k===2}).length;TCKSW=false;return R.length?'<span class="tck-n">'+d+' of '+R.length+'</span>':''}
@@ -7686,7 +7697,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=492,NEWV=0,VCHK=0;VLBL='Guru Test \u00b7 build '+APPV;
+var APPV=493,NEWV=0,VCHK=0;VLBL='Guru Test \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
