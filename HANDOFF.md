@@ -931,3 +931,6 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 
 ## Build 499 (30 Nov 2026) — Guru Dev only
 - Two more dharma sandehalu cards (owner asked): why we wear tilak (ājñā point; ūrdhva puṇḍram / vibhūti / kumkum by tradition) and "33 crore gods" (33 koṭi = 33 kinds: 8 Vasus, 11 Rudras, 12 Ādityas + 2; one Truth, many names; Yājñavalkya's 3,306 → one). Drafts for Swamy.
+
+## Build 500 (30 Nov 2026) — Guru Dev only, owner-only
+- My path page now has two views (PMODE): "My path" (unchanged) and "Sishya's way" (sishyaPage): guru as the ground (guru face + "gurur brahmā" line + classes heard), a five-wick lamp lit from the guru's lamp (flame size from progress), five threads Śravaṇam (hear and learn) · Kīrtanam (chant) · Mananam (understand and ask; dharma sandehalu cards here as paripraśna) · Smaraṇam (remember daily) · Sevā/kaiṅkaryam (serve, coming), and "Offered at the Lord's feet this month". Draft for Swamy.

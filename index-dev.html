@@ -4140,6 +4140,8 @@ html[data-vbg]:has(.rpsheet.g2d) body::after,html[data-vbg]:has(.rpsheet.g2d) bo
 .ds-wrap{margin:10px 0 0;padding:12px;border-radius:16px;background:#fff8ec;border:1px dashed #e9b44c}.ds-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.ds-open{display:block;color:#3f7d3a;font-weight:700;font-size:.82rem;margin:4px 0 8px}
 .ds-row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.ds-c{flex:0 0 132px;scroll-snap-align:start;text-align:left;border:1px solid #f1dcc8;background:#fff;border-radius:14px;padding:10px;font:inherit;cursor:pointer;color:inherit}.ds-c span{font-size:24px;display:block}.ds-c b{font-size:.88rem;line-height:1.25;display:block;margin-top:4px}.ds-c.on{border:2px solid #e8742a;background:#fff1dc}
 .ds-open-card{margin-top:10px;background:#fff;border-radius:14px;padding:12px;border:1px solid #f1dcc8}.ds-q{font-weight:800;font-size:1.02rem}.ds-open-card p{margin:6px 0}.ds-lb{font-size:.75rem;font-weight:800;letter-spacing:.06em;color:#a0611a;margin-top:8px}.ds-try{background:#fff1dc;border-radius:12px;padding:8px 10px;margin-top:8px;font-weight:600}.ds-open-card small{display:block;color:#8a7a6a;margin-top:6px}
+.sw-guru{display:flex;gap:12px;align-items:center;background:#2a1410;color:#f6e9dc;border-radius:20px;padding:12px 14px;margin:0 0 10px}.sw-guru img{width:54px;height:54px;border-radius:50%;border:2px solid #e9b44c;object-fit:cover}.sw-guru b{display:block;font-size:1.08rem;color:#ffe3a3}.sw-sl{display:block;font-family:'Tiro Devanagari Sanskrit',serif;font-size:.95rem}.sw-guru small{color:#c4a896}
+.sw-n{background:#2a1410!important;font-size:18px}@keyframes swg{0%,100%{opacity:.7}50%{opacity:1}}.sw-glow{animation:swg 2.6s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.sw-glow{animation:none}}
 .pth-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid #e8742a;background:linear-gradient(90deg,#fff1dc,#ffe4c4);border-radius:16px;padding:12px 14px;margin:12px 0 4px;font:inherit;cursor:pointer;color:#5a1a10}.pth-row>span:first-child{font-size:26px}.pth-row b{display:block}.pth-row small{color:#8a5030}.pth-row i{margin-left:auto;font-style:normal;font-size:22px}
 .pth-own{display:inline-block;font-size:.78rem;font-weight:700;color:#8a3c12;background:#fde3cc;border-radius:99px;padding:2px 10px;margin:0 0 10px}
 .pth-seg{margin:0 0 10px}.pth-fig{border-radius:22px;overflow:hidden;margin:0 0 12px}.pth-st{cursor:pointer}
@@ -4898,11 +4900,49 @@ function dsCards(){var o='<div class="ds-wrap"><div class="ds-h"><b>Dharma sande
  +DSQ.map(function(c,i){return '<button class="ds-c'+(PTHQ===i?' on':'')+'" data-act="pathq" data-v="'+i+'"><span>'+c.ic+'</span><b>'+c.q+'</b></button>'}).join('')+'</div>';
  if(PTHQ>=0){var c=DSQ[PTHQ];o+='<div class="ds-open-card"><div class="ds-q">'+c.ic+' '+c.q+'</div><p>'+(PTHK==='kid'?c.kid:c.youth)+'</p><div class="ds-lb">A short story</div><p>'+c.story+'</p><div class="ds-try">🌱 Try today: '+c.tr+'</div><small>Draft for Swamy’s review</small></div>'}
  return o+'</div>'}
-function pathPage(){if(!OWN)return '<div class="card">Not available.</div>';hcLoad();var D=PATHY?PATH_YEAR:pathData(),W=Math.min(window.innerWidth||390,640)-28;
+
+/* b500: "Sishya's way" — second owner-only view on My path, the guru-parampara shape (draft for Swamy):
+   guru as the ground; five threads Śravaṇam, Kīrtanam, Mananam (+paripraśna = dharma sandehalu), Smaraṇam, Sevā/kaiṅkaryam;
+   progress as what has been offered. Picture: a five-wick lamp lit from the guru's lamp. */
+var PMODE='path';
+function pmSeg(){return '<div class="chips pth-seg"><button class="chip" data-act="pmode" data-v="path" aria-pressed="'+(PMODE==='path')+'">My path</button><button class="chip" data-act="pmode" data-v="sishya" aria-pressed="'+(PMODE==='sishya')+'">Sishya’s way</button></div>'}
+function swData(){var L=S.learned.length,ms=Object.keys(S.mseen||{}).length,ds=Object.keys(S.dsSeen||{}).length,mo=new Date(),mk=mo.getFullYear()+'-'+(mo.getMonth()+1)+'-',dm=0,swm=0;
+ (S.days||[]).forEach(function(d){if(d.indexOf(mk)===0)dm++});for(var k in (S.swd||{}))if(k.indexOf(mk)===0)swm+=S.swd[k]||0;swm=Math.round(swm/60);
+ var hc=S.hc&&S.hc.on?hcN():null,pc=S.parc||0,rec=0;try{rec=Object.keys(S.cuts||{}).length}catch(e){}
+ function lv(x,full){return Math.max(x>0?.18:0,Math.min(1,x/full))}
+ return [[
+  {k:'śravaṇam',sa:'श्रवणम्',n:'Hear and learn',lv:lv(L+(hc||0),TOTAL),rows:[['img',IMG,'Vishnu Sahasranamam','Verses learned',L,TOTAL]].concat(hc!=null?[['img','HC','Hanuman Chalisa','Verses learned (test)',hc,43]]:[]),nx:['Today: verse '+(todayV()||'—'),'Learn','ht:today']},
+  {k:'kīrtanam',sa:'कीर्तनम्',n:'Chant',lv:lv(pc,30),rows:[['ic','🪔','Parayanams offered','in all',pc,'']],nx:['Chant along with the whole Sahasranamam','Chant','ht:lib']},
+  {k:'mananam',sa:'मननम्',n:'Understand and ask',lv:lv(ms+ds*4,TOTAL),rows:[['ic','📖','Meanings reflected on','',ms,TOTAL],['ic','❓','Questions asked (paripraśna)','dharma sandehalu below',ds,DSQ.length]],ds:1,nx:['Read the meaning of verse '+(S.lastMv||1),'Read','mvopen:'+(S.lastMv||1)]},
+  {k:'smaraṇam',sa:'स्मरणम्',n:'Remember daily',lv:lv(dm,25),rows:[['ic','📅','Days of remembrance this month','',dm,''],['ic','🔥','Days in a row','',streak(),'']],nx:['Daily prayer and japa: coming with Daily sadhana','','']},
+  {k:'sevā',sa:'सेवा · कैङ्कर्यम्',n:'Serve',lv:0,rows:[['ic','🤲','Kaiṅkaryam','Teach a child a verse, chant for others, help at satsang',0,'']],nx:['Coming: mark a verse you taught someone','','']}],
+  {L:L,dm:dm,pc:pc,swm:swm,cls:(S.swlog||[]).length}]}
+function swLamp(T,W){var H=Math.round(W*.62),cx=W/2,xs=[.16,.33,.5,.67,.84].map(function(f){return f*W}),o='';
+ o+='<rect width="'+W+'" height="'+H+'" fill="#2a1410"/><circle cx="'+cx+'" cy="'+H*.42+'" r="'+W*.38+'" fill="#7a3a12" opacity=".35"/>';
+ o+='<g transform="translate('+cx+' '+H*.1+')"><ellipse cx="0" cy="-9" rx="4" ry="9" fill="#ffd45a"/><path d="M-14 0 Q0 9 14 0 Z" fill="#d9a441"/></g><text x="'+(cx+22)+'" y="'+(H*.1+2)+'" font-size="12" fill="#f3d9c4">Guru’s lamp</text>';
+ xs.forEach(function(x,i){var l=T[i].lv,fy=H*.56-(i===2?10:i===1||i===3?5:0);
+  o+='<path d="M'+cx+' '+(H*.1+6)+' Q'+((cx+x)/2)+' '+H*.3+' '+x+' '+(fy-4)+'" stroke="#ffd977" stroke-width="1" stroke-dasharray="2 5" opacity="'+(l>0?.6:.2)+'" fill="none"/>';
+  if(l>0){var h=10+l*30,w=4+l*7;o+='<ellipse class="sw-glow" cx="'+x+'" cy="'+(fy-h/2)+'" rx="'+w*2.4+'" ry="'+h*1.1+'" fill="#ffb84a" opacity="'+(.12+l*.2)+'"/><ellipse cx="'+x+'" cy="'+(fy-h/2)+'" rx="'+w+'" ry="'+h/2+'" fill="#ffd45a"/><ellipse cx="'+x+'" cy="'+(fy-h/4)+'" rx="'+w*.4+'" ry="'+h/4+'" fill="#fff6c8"/>'}
+  else o+='<ellipse cx="'+x+'" cy="'+(fy-3)+'" rx="2" ry="3" fill="#a0603a"/>';
+  o+='<text x="'+x+'" y="'+(H*.93)+'" text-anchor="middle" font-size="'+(W<380?10:11)+'" fill="#f3d9c4">'+T[i].n.split(' ')[0]+'</text>'});
+ o+='<path d="M'+W*.08+' '+H*.6+' Q'+cx+' '+H*.75+' '+W*.92+' '+H*.6+' L'+W*.84+' '+H*.7+' Q'+cx+' '+H*.82+' '+W*.16+' '+H*.7+' Z" fill="#d9a441"/><rect x="'+(cx-7)+'" y="'+H*.76+'" width="14" height="'+H*.1+'" fill="#c8913a"/>';
+ return '<svg class="notr" viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">'+o+'</svg>'}
+function sishyaPage(){var R=swData(),T=R[0],X=R[1],W=Math.min(window.innerWidth||390,640)-28;
+ var o='<div class="fth"><b>🪔 Sishya’s way</b><button class="chip" data-act="ht" data-v="me">‹ You</button></div><div class="pth-own">Preview · only you can see this page · draft for Swamy</div>'+pmSeg();
+ o+='<div class="sw-guru"><img src="art/guru-face.jpg" alt=""><div><b>Begin at the guru’s feet</b><span class="notr sw-sl">गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः</span><small>Swamy’s classes heard: '+X.cls+' · this month '+X.swm+' min</small></div></div>';
+ o+='<div class="pth-fig">'+swLamp(T,W)+'</div><p class="pth-lead">Your lamp is lit from the guru’s lamp. Each wick is one way of bhakti; it grows brighter, slowly, for life. Humility, questions and service run through all five.</p>';
+ o+=T.map(function(x,i){return '<section class="pth-step" id="sw'+i+'"><div class="pth-h"><span class="pth-n sw-n">'+(x.lv>0?'🔥':'·')+'</span><div><b>'+x.n+'</b><span class="pth-sa notr">'+x.sa+'</span></div></div>'
+  +x.rows.map(function(r){var src=r[1]==='HC'?((HC&&HC.img)||''):r[1],pic=r[0]==='img'&&src?'<span class="pth-im" style="background-image:url(\''+src+'\')"></span>':'<span class="pth-ic">'+(r[0]==='img'?'🙏':r[1])+'</span>',pct=r[5]?Math.round(r[4]/r[5]*100):0;
+   return '<div class="pth-r">'+pic+'<div><b>'+r[2]+'</b>'+(r[3]?'<small>'+r[3]+'</small>':'')+(pct?'<div class="pth-bar"><i style="width:'+pct+'%"></i></div>':'')+'</div><span class="pth-v">'+(r[4]||r[4]===0&&r[5]!==''?r[4]:'')+(r[5]?' / '+r[5]:'')+'</span></div>'}).join('')
+  +(x.ds?dsCards():'')+'<div class="pth-next"><span>'+x.nx[0]+'</span>'+(x.nx[2]?'<button data-act="pathnext" data-v="'+x.nx[2]+'">'+x.nx[1]+'</button>':'')+'</div></section>'}).join('');
+ o+='<div class="pth-month"><b>Offered at the Lord’s feet this month</b><ul><li>'+X.dm+' days of remembrance</li><li>'+X.L+' verses learned in all</li><li>'+X.pc+' parayanams in all</li><li>'+X.swm+' minutes at the guru’s feet (classes)</li></ul></div>'
+  +'<small style="display:block;color:var(--mut,#7b6a55);margin:8px 2px 20px">Based on the Upaniṣad (hear, reflect, remember), Gītā 4.34 (humility, questions, service) and the nine ways of bhakti. Names and wording are drafts for Swamy to confirm.</small>';
+ return o}
+function pathPage(){if(!OWN)return '<div class="card">Not available.</div>';if(PMODE==='sishya'){hcLoad();return sishyaPage()}hcLoad();var D=PATHY?PATH_YEAR:pathData(),W=Math.min(window.innerWidth||390,640)-28;
  var o='<div class="fth"><b>🛕 My path</b><button class="chip" data-act="ht" data-v="me">‹ You</button></div><div class="pth-own">Preview · only you can see this page</div>'
   +'<div class="pth-hi"><img src="art/guru-face.jpg" alt=""><div><b>Hari Om, '+(S.name||'Pranav')+'</b><span>One step at a time, the guru-sishya way.</span></div></div>'
   +'<div class="pth-sum"><div><b>'+streak()+'</b><small>day streak</small></div><div><b>'+S.learned.length+'</b><small>verses known</small></div><div><b>'+(S.parc||0)+'</b><small>parayanams</small></div></div>'
-  +'<div class="chips pth-seg"><button class="chip" data-act="pathy" data-v="0" aria-pressed="'+!PATHY+'">My path now</button><button class="chip" data-act="pathy" data-v="1" aria-pressed="'+PATHY+'">One year on (example)</button></div>'
+  +pmSeg()+'<div class="chips pth-seg"><button class="chip" data-act="pathy" data-v="0" aria-pressed="'+!PATHY+'">My path now</button><button class="chip" data-act="pathy" data-v="1" aria-pressed="'+PATHY+'">One year on (example)</button></div>'
   +'<div class="pth-fig">'+pathFig(D,W)+'</div><p class="pth-lead">'+D.lead+'</p>';
  o+=D.st.map(function(x,i){var cls=i<D.cur?' dn':i===D.cur?' cu':'';
   return '<section class="pth-step'+cls+'" id="pth'+i+'"><div class="pth-h"><span class="pth-n">'+(i<D.cur?'✓':i+1)+'</span><div><b>'+PATH_ST[i][0]+'</b><span class="pth-sa notr">'+PATH_ST[i][1]+'</span></div><span class="pth-tag">'+x.tag+'</span></div>'
@@ -4914,6 +4954,7 @@ function pathPage(){if(!OWN)return '<div class="card">Not available.</div>';hcLo
   +'<small style="display:block;color:var(--mut,#7b6a55);margin:8px 2px 20px">Your numbers come from what the app already records. Dharma questions, japa and group sankalpa are coming later. Owner-only preview in Guru Dev.</small>';
  return o}
 function pathAct(a,v){if(a==='pathy'){PATHY=v==='1';render(1);return true}
+ if(a==='pmode'){PMODE=v;render(1);scrollTo(0,0);return true}
  if(a==='pathk'){PTHK=v;render();return true}
  if(a==='pathq'){var n=+v;PTHQ=PTHQ===n?-1:n;if(PTHQ>=0){S.dsSeen=S.dsSeen||{};S.dsSeen[n]=1;sv()}render();return true}
  if(a==='pathgo'){var e=document.getElementById('pth'+v);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});return true}
@@ -7869,7 +7910,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=499,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=500,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -8188,7 +8229,7 @@ app.addEventListener('click',function(e){
  if(a==='revny'&&RP&&RP.on&&RP.phase==='revdone'){RVNY[RP.n]=1;revGo();return}
  if(a==='tckmore'){TCKMORE=!TCKMORE;render();return}
  if(/^hc/.test(a)&&hcAct(a,v))return;
- if(/^path/.test(a)&&pathAct(a,v))return;
+ if(/^(path|pmode)/.test(a)&&pathAct(a,v))return;
  if(a==='appnm'){if(v==='reset')delete S.appNm;else{var nE=document.getElementById('appnmN'),sE=document.getElementById('appnmS');S.appNm={name:(nE&&nE.value.trim())||APP0.name,short:(sE&&sE.value.trim())||APP0.short}}APP.name=(S.appNm||APP0).name;APP.short=(S.appNm||APP0).short;sv();render(1);return}
 if(a==='rev1'){revOne(+v);return}
  if(RP&&RP.on&&RP.phase==='revdone'&&RP.adv&&a!=='revgo'){clearTimeout(RP.adv);RP.adv=0;RP.hold=1}
