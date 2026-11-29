@@ -13,7 +13,8 @@ body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;background:var(--b
 .hd{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
 .hd h1{font-size:1.35rem;color:var(--acc)}
 .back{border:1px solid #cfe3e2;background:var(--acc2);color:var(--acc);font:inherit;font-weight:700;border-radius:12px;padding:7px 14px}
-.lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:#8a7f6c;font-weight:700;margin:18px 6px 7px}
+.lbl{display:flex;align-items:center;gap:8px;font-size:1.02rem;font-weight:700;color:var(--acc);margin:22px 2px 8px;padding-left:10px;border-left:4px solid var(--acc);line-height:1.2}
+.lbl i{font-style:normal;font-size:1.05rem}
 .grp{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .it{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;font:inherit;color:var(--ink);text-align:left;padding:10px 14px;min-height:46px;font-size:1rem}
 .it+.it{border-top:1px solid var(--line)}
@@ -34,16 +35,16 @@ body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;background:var(--b
 .dot.on{outline:2.5px solid var(--ink);outline-offset:3px}
 .cn{font-size:.82rem;color:var(--mute);margin:7px 8px 0}
 .moved{margin-top:20px;background:#fff6e2;border:1px dashed #e2c98f;border-radius:14px;padding:12px 14px;font-size:.9rem;line-height:1.5}
-.moved b{display:block;margin-bottom:4px}
+.moved b{display:block;margin-bottom:4px;color:#8a5a00}
 .moved li{margin-left:18px}
 details.more{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-details.more summary{list-style:none;padding:13px 14px;font-weight:700;display:flex;justify-content:space-between;cursor:pointer}
+details.more summary{list-style:none;padding:13px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:var(--acc);font-size:1.02rem;border-left:4px solid var(--acc)}
 details.more summary::-webkit-details-marker{display:none}
 details.more summary::after{content:"▾";color:var(--acc)}
 details.more[open] summary::after{content:"▴"}
 details.more summary small{font-weight:400;color:var(--mute);font-size:.82rem;display:block}
 .mi{border-top:1px solid var(--line);padding:10px 14px}
-.mi h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:#8a7f6c;margin-bottom:6px}
+.mi h3{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:7px}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:1rem}
 .tg{flex:none;width:46px;height:28px;border-radius:14px;border:0;background:radial-gradient(circle at 14px 50%,#fff 10px,transparent 11px),#d9d2c5}
 .tg.on{background:radial-gradient(circle at 32px 50%,#fff 10px,transparent 11px),var(--acc)}
@@ -57,14 +58,14 @@ details.more summary small{font-weight:400;color:var(--mute);font-size:.82rem;di
 <div class="wrap">
  <div class="hd"><h1>🎨 Language &amp; display</h1><button class="back" onclick="history.back()">‹ Back</button></div>
 
- <div class="lbl">App language</div>
+ <div class="lbl"><i>🌐</i>App language</div>
  <div class="grp" data-g="lang">
   <button class="it on" data-v="en"><span class="t">English</span></button>
   <button class="it" data-v="te"><span class="t te">తెలుగు</span></button>
   <button class="it" data-v="hi"><span class="t sa">हिन्दी</span></button>
  </div>
 
- <div class="lbl">Show the verses in</div>
+ <div class="lbl"><i>📜</i>Show the verses in</div>
  <div class="grp" data-g="scr">
   <button class="it on" data-v="sa"><span class="t"><span class="sa">संस्कृतम्</span><small>Sanskrit script · read aloud in English letters</small></span></button>
   <button class="it" data-v="te"><span class="t"><span class="te">తెలుగు</span><small>Telugu script · read aloud in Telugu</small></span></button>
@@ -72,7 +73,7 @@ details.more summary small{font-weight:400;color:var(--mute);font-size:.82rem;di
  </div>
  <div class="ex" id="ex">Example: <span class="sa">विश्वं विष्णुर्वषट्कारो</span></div>
 
- <div class="lbl">While chanting, show</div>
+ <div class="lbl"><i>👁</i>While chanting, show</div>
  <div class="grp" data-g="show">
   <button class="it on" data-v="both"><span class="t">Verse + read aloud<small>The usual</small></span></button>
   <button class="it" data-v="scr"><span class="t">Verse only<small>When you know the sounds well</small></span></button>
@@ -80,23 +81,23 @@ details.more summary small{font-weight:400;color:var(--mute);font-size:.82rem;di
  </div>
  <div class="demo" id="demo"><div class="v sa">विश्वं विष्णुर्वषट्कारो भूतभव्यभवत्प्रभुः ।</div><div class="d">Vish-vam Vish-nur Va-shat-kaa-ro Bhoo-ta-bhav-ya-bha-vat-pra-bhuh</div></div>
 
- <div class="lbl">Text size</div>
+ <div class="lbl"><i>🔠</i>Text size</div>
  <div class="grp pad"><div class="seg" data-g="fs"><button class="a1" data-v="0">Normal</button><button class="a2 on" data-v="1">Large</button><button class="a3" data-v="2">Extra large</button></div></div>
 
- <div class="lbl">Colour</div>
+ <div class="lbl"><i>🎨</i>Colour</div>
  <div class="grp"><div class="dots" data-g="col">
   <button class="dot on" data-v="Mayur peacock" style="background:#0f6b6b"></button><button class="dot" data-v="Maroon and gold" style="background:#7a1f1f"></button><button class="dot" data-v="Lotus pink" style="background:#a8336a"></button><button class="dot" data-v="Tulasi green" style="background:#2f6b3a"></button><button class="dot" data-v="Vishnu blue" style="background:#1d4f91"></button><button class="dot" data-v="Kumkum red" style="background:#b3261e"></button><button class="dot" data-v="Haldi turmeric" style="background:#b88400"></button><button class="dot" data-v="Chandan sandalwood" style="background:#8a5a33"></button><button class="dot" data-v="Sunrise orange" style="background:#d9661f"></button>
  </div></div>
  <div class="cn" id="cn">Mayur peacock</div>
 
- <div class="lbl">Help while learning</div>
+ <div class="lbl"><i>🌱</i>Help while learning</div>
  <div class="grp" data-g="lvl">
   <button class="it" data-v="b"><span class="t">🌱 Beginner<small>More time, more help</small></span></button>
   <button class="it on" data-v="n"><span class="t">🌿 Normal</span></button>
   <button class="it" data-v="a"><span class="t">🌳 Advanced<small>Less waiting, text hidden on revision</small></span></button>
  </div>
 
- <details class="more"><summary><span>More<small>Rarely needed</small></span></summary>
+ <details class="more"><summary><span>⚙️ More<small>Rarely needed</small></span></summary>
   <div class="mi"><h3>Picture behind verses</h3><div class="seg" data-g="pic"><button class="on">Soft</button><button>Clear</button><button>Off</button></div></div>
   <div class="mi"><h3>Full chant text look</h3><div class="seg" data-g="fcl"><button class="on">Cards</button><button>Book</button><button>Simple</button></div></div>
   <div class="mi"><div class="sw">Messages and tips<button class="tg on"></button></div></div>
