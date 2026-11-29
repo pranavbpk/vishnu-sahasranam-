@@ -858,3 +858,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Owner still saw read-aloud mismatch. Agreed rule: Sanskrit → English read aloud, Telugu → Telugu, Hindi → Hindi, English → English. The tab is the only thing that decides.
 - rdL() no longer turns Sanskrit into Hindi when the app language is Hindi, and ignores a stale S.rd that doesn't match the shown script (S.main). Settings main-script dropdown now clears S.rd; choosing Hindi as app language at first setup sets the Hindi tab.
 - Tested: app language en/te/hi × Mix/Lotus/Old × tapping each of the 4 tabs, with the old S.dl='en' saved — verse and read aloud match every time.
+
+## Guru Test build 488 (29 Nov 2026) — not live
+- Owner: keep the existing Parayanam start screen, add the new one (preview C + D, from the Gemini round 2 talk) as a style chosen in Settings.
+- Chant settings › Parayanam style › "Start screen style": Classic (default, fcSankalpa unchanged) · 🪔 Lamp & together (S.fcskst='lamp'). Hook is one line at the top of fcSankalpa.
+- Lamp screen (fcSkLamp): ॥ श्रीः ॥, shankha · tirumaṇ · chakra, śrīmate rāmānujāya namaḥ, date + next special day from SAT.days (satsang.json), lamp (tap → flame + bell; no second bell at begin), occasion chips (S.fcskoc), On my own / Together (S.fcskw), kaiṅkaryam saṅkalpa करिष्ये/करिष्यामः + English, + Add a prayer (S.fcskn, same field as classic), 5 dots from FCORD (Opening › Question › Nyāsa › Dhyānam › 1000 names, from S.fcres), Carry on (fcbegin res), Start from the beginning, Choose a part (fcskmap), "N this month · N in all" (new S.parm {m,c}, counted with S.parc).
+- Together screen (fcSkTog, FCSKT): occasion chips, names on this phone (S.fcppl, default Amma/Nanna/Me; tap = leave out S.fcppo; add; remove greyed), How we chant S.fcgm: all / leader first half (sets existing S.fcgrp='1') / share → split 108 by people + "Send each person their part" (navigator.share, else wa.me). Begin together = fcbegin.
+- S.fcskl now also stores oc and w. No server; no live "online" counts.
+- Own palette (.fnd.skl, cream/maroon/gold), ignores the chant colour. All saṅkalpa text drafts for guru review.
+- Test 393×852: lamp, lit, together, share, settings, classic unchanged; no JS errors. Screens: docs/screens-nov29a/.
