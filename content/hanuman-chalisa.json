@@ -3,6 +3,8 @@
  "name": "Hanuman Chalisa",
  "kind": "learn",
  "ic": "🙏",
+ "img": "img/deity/hanuman.jpg",
+ "zoom": "170%",
  "script": "deva",
  "note": "TEST content in Guru Dev. Text typed from the common Awadhi version (public domain, Tulsidas). Draft for guru review; owner's Telugu PDF has some different readings. No guide audio yet.",
  "parts": [

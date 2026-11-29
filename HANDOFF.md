@@ -921,4 +921,4 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - App name: owner-only "App name (only you)" in You › Language & display (S.appNm overrides APP on this phone only; Reset goes back). Changing it for everyone = edit the APP line.
 
 ## Build 496 (30 Nov 2026) — Guru Dev only
-- Sloka pictures: a Today source can give img() (+ zoom); Today's per-sloka row and Learn › Learn by heart show a round picture. Vishnu Sahasranamam uses the existing Vishnu picture (IMG, zoomed 190%). Hanuman Chalisa shows 🙏 until a picture exists: add "img":"img/deity/hanuman.jpg" to content/hanuman-chalisa.json (owner to supply; no web photos).
+- Sloka pictures: a Today source can give img() (+ zoom); Today's per-sloka row and Learn › Learn by heart show a round picture. Vishnu Sahasranamam uses the existing Vishnu picture (IMG, zoomed 190%). Hanuman Chalisa picture: img/deity/hanuman.jpg (owner-made with Gemini, 30 Nov; 480px), set in content/hanuman-chalisa.json ("img", "zoom") — build 497.
