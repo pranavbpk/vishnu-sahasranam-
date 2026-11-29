@@ -895,3 +895,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - 5 "You were interrupted last time" sheet (#intrsh, outside #app so page inputs survive): shown when you tap Start practice or Begin parayanam and S.intr=1. S.intr set by rpAway (left the app during Repeat after me) or when the whole chant was playing, the app was hidden and the audio came back paused. Begin re-sends the original tap; Not now closes; Don't show again → S.intrOff. Begin also sets QTSH so the Quiet time tip doesn't show twice.
 - 6 Satsang › Special days: month calendar (sdCal) above the list; dots from satsang.json days (ek/vk = Ekādaśī green, id starting pu = Pūrṇimā gold) and SAT.events (Satsang teal); tap a day shows its name; ‹ › moves -1..+6 months. Pūrṇimā shows only once such days are added to satsang.json.
 - Tests: node --check; tools/smoke.py all screens no errors; 393×852 and 375×667; parayanam begin through the sheet starts the chant (FCA.k=open:1).
+
+## Guru Test build 492 (29 Nov 2026) — not live. Language & display: Open / Compact / Old page
+- Patch: tools/patches/p492.py. Screens: docs/screens-nov29e/. Previews it came from: preview-settings.html (A) and preview-settings-b.html (B).
+- setBody() is now a switch (S.setlk: 'a' Open default, 'b' Compact, 'old' Old page); the old page is setBodyOld(), unchanged. Nothing removed.
+- Open and Compact show 6 everyday settings with the existing actions: lang (chipsApp), main (+ example line), prshow (+ live sample, stnDemo), fs (fsChips), theme (themeBtns), level (levelChips). Headings: coloured band (.stn-h) in the theme colour.
+- Compact: one row each with the current choice (pTxt = text of the pressed chip); tap → slide-up sheet (SETB) with the same choices + Done.
+- "More settings": 🗣 Practice & Parayanam (old How I practise section, note: also in the ⚙ on those screens) and 🎨 Look & more (old Look section + Show all three scripts). Sub-page = SETSUB, cut from setBodyOld() output with that section forced open and its header removed; "‹ Language & display" goes back. SETSUB/SETB reset on mesub.
+- Tests: node --check, smoke.py 13 screens no errors, all three looks + sheet + both sub-pages at 393×852.
