@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Preview · simpler Language &amp; display</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Tiro+Devanagari+Sanskrit&family=Noto+Serif+Telugu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#0f6b6b;--acc2:#dcefee;--ink:#1b2340;--mute:#6b6457;--line:#ece2cf;--bg:#faf5ec;--card:#fffdf8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+.pv{background:#1b2340;color:#fff;font-size:13px;text-align:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;line-height:1.4}
+.pv b{background:#f2b53a;color:#1b2340;border-radius:8px;padding:1px 7px;margin-right:4px}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.hd h1{font-size:1.35rem;color:var(--acc)}
+.back{border:1px solid #cfe3e2;background:var(--acc2);color:var(--acc);font:inherit;font-weight:700;border-radius:12px;padding:7px 14px}
+.lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:#8a7f6c;font-weight:700;margin:18px 6px 7px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.it{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;font:inherit;color:var(--ink);text-align:left;padding:10px 14px;min-height:46px;font-size:1rem}
+.it+.it{border-top:1px solid var(--line)}
+.it .t{flex:1;display:flex;flex-direction:column}
+.it .t small{font-size:.8rem;color:var(--mute)}
+.it.on{font-weight:700}.it.on small{font-weight:400}
+.it.on::after{content:"✓";color:var(--acc);font-weight:800;font-size:1.15rem}
+.te{font-family:'Noto Serif Telugu',serif}.sa{font-family:'Tiro Devanagari Sanskrit',serif}
+.ex{font-size:.85rem;color:var(--mute);margin:7px 8px 0}
+.ex span{font-size:1.02rem;color:var(--ink)}
+.seg{display:flex;background:#efe8da;border-radius:11px;padding:3px}
+.seg button{flex:1;border:0;background:none;font:inherit;padding:8px 0;border-radius:9px;color:var(--ink)}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:700}
+.seg .a1{font-size:.9rem}.seg .a2{font-size:1.05rem}.seg .a3{font-size:1.2rem}
+.pad{padding:10px}
+.dots{display:flex;justify-content:space-between;padding:12px 14px}
+.dot{width:30px;height:30px;border-radius:50%;border:0;position:relative}
+.dot.on{outline:2.5px solid var(--ink);outline-offset:3px}
+.cn{font-size:.82rem;color:var(--mute);margin:7px 8px 0}
+.moved{margin-top:20px;background:#fff6e2;border:1px dashed #e2c98f;border-radius:14px;padding:12px 14px;font-size:.9rem;line-height:1.5}
+.moved b{display:block;margin-bottom:4px}
+.moved li{margin-left:18px}
+details.more{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.more summary{list-style:none;padding:13px 14px;font-weight:700;display:flex;justify-content:space-between;cursor:pointer}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"▾";color:var(--acc)}
+details.more[open] summary::after{content:"▴"}
+details.more summary small{font-weight:400;color:var(--mute);font-size:.82rem;display:block}
+.mi{border-top:1px solid var(--line);padding:10px 14px}
+.mi h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:#8a7f6c;margin-bottom:6px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:1rem}
+.tg{flex:none;width:46px;height:28px;border-radius:14px;border:0;background:radial-gradient(circle at 14px 50%,#fff 10px,transparent 11px),#d9d2c5}
+.tg.on{background:radial-gradient(circle at 32px 50%,#fff 10px,transparent 11px),var(--acc)}
+.gone{margin-top:18px;font-size:.85rem;color:var(--mute);line-height:1.5;padding:0 6px}
+.gone b{color:var(--ink)}
+.demo{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.demo .v{line-height:1.5}
+.demo .d{color:#7a1f1f;margin-top:4px}
+</style></head><body>
+<div class="pv"><b>PREVIEW</b>Simpler Language &amp; display · try tapping · nothing here changes your app</div>
+<div class="wrap">
+ <div class="hd"><h1>🎨 Language &amp; display</h1><button class="back" onclick="history.back()">‹ Back</button></div>
+
+ <div class="lbl">App language</div>
+ <div class="grp" data-g="lang">
+  <button class="it on" data-v="en"><span class="t">English</span></button>
+  <button class="it" data-v="te"><span class="t te">తెలుగు</span></button>
+  <button class="it" data-v="hi"><span class="t sa">हिन्दी</span></button>
+ </div>
+
+ <div class="lbl">Show the verses in</div>
+ <div class="grp" data-g="scr">
+  <button class="it on" data-v="sa"><span class="t"><span class="sa">संस्कृतम्</span><small>Sanskrit script · read aloud in English letters</small></span></button>
+  <button class="it" data-v="te"><span class="t"><span class="te">తెలుగు</span><small>Telugu script · read aloud in Telugu</small></span></button>
+  <button class="it" data-v="en"><span class="t">English letters<small>Easy to read</small></span></button>
+ </div>
+ <div class="ex" id="ex">Example: <span class="sa">विश्वं विष्णुर्वषट्कारो</span></div>
+
+ <div class="lbl">While chanting, show</div>
+ <div class="grp" data-g="show">
+  <button class="it on" data-v="both"><span class="t">Verse + read aloud<small>The usual</small></span></button>
+  <button class="it" data-v="scr"><span class="t">Verse only<small>When you know the sounds well</small></span></button>
+  <button class="it" data-v="dash"><span class="t">Read aloud only<small>Easiest for beginners</small></span></button>
+ </div>
+ <div class="demo" id="demo"><div class="v sa">विश्वं विष्णुर्वषट्कारो भूतभव्यभवत्प्रभुः ।</div><div class="d">Vish-vam Vish-nur Va-shat-kaa-ro Bhoo-ta-bhav-ya-bha-vat-pra-bhuh</div></div>
+
+ <div class="lbl">Text size</div>
+ <div class="grp pad"><div class="seg" data-g="fs"><button class="a1" data-v="0">Normal</button><button class="a2 on" data-v="1">Large</button><button class="a3" data-v="2">Extra large</button></div></div>
+
+ <div class="lbl">Colour</div>
+ <div class="grp"><div class="dots" data-g="col">
+  <button class="dot on" data-v="Mayur peacock" style="background:#0f6b6b"></button><button class="dot" data-v="Maroon and gold" style="background:#7a1f1f"></button><button class="dot" data-v="Lotus pink" style="background:#a8336a"></button><button class="dot" data-v="Tulasi green" style="background:#2f6b3a"></button><button class="dot" data-v="Vishnu blue" style="background:#1d4f91"></button><button class="dot" data-v="Kumkum red" style="background:#b3261e"></button><button class="dot" data-v="Haldi turmeric" style="background:#b88400"></button><button class="dot" data-v="Chandan sandalwood" style="background:#8a5a33"></button><button class="dot" data-v="Sunrise orange" style="background:#d9661f"></button>
+ </div></div>
+ <div class="cn" id="cn">Mayur peacock</div>
+
+ <div class="lbl">Help while learning</div>
+ <div class="grp" data-g="lvl">
+  <button class="it" data-v="b"><span class="t">🌱 Beginner<small>More time, more help</small></span></button>
+  <button class="it on" data-v="n"><span class="t">🌿 Normal</span></button>
+  <button class="it" data-v="a"><span class="t">🌳 Advanced<small>Less waiting, text hidden on revision</small></span></button>
+ </div>
+
+ <details class="more"><summary><span>More<small>Rarely needed</small></span></summary>
+  <div class="mi"><h3>Picture behind verses</h3><div class="seg" data-g="pic"><button class="on">Soft</button><button>Clear</button><button>Off</button></div></div>
+  <div class="mi"><h3>Full chant text look</h3><div class="seg" data-g="fcl"><button class="on">Cards</button><button>Book</button><button>Simple</button></div></div>
+  <div class="mi"><div class="sw">Messages and tips<button class="tg on"></button></div></div>
+  <div class="mi"><div class="sw">Show all three scripts under the verse<button class="tg"></button></div></div>
+ </details>
+
+ <div class="moved"><b>Moved to where you use them</b><ul>
+  <li>Practice settings (repeat after me, each line, sound at your turn): ⚙ on the practice screen</li>
+  <li>Full chant settings (speed, pauses, sound, page follows, Quiet time, chanting tradition): ⚙ on the Parayanam screen</li>
+ </ul></div>
+ <div class="gone"><b>Taken out:</b> the test settings (two picture tests, Home screen style) and the echo settings. They stay saved in the 490 benchmark if we want them back.</div>
+</div>
+<script>
+var EX={sa:['sa','विश्वं विष्णुर्वषट्कारो भूतभव्यभवत्प्रभुः ।','Vish-vam Vish-nur Va-shat-kaa-ro Bhoo-ta-bhav-ya-bha-vat-pra-bhuh'],te:['te','విశ్వం విష్ణుర్వషట్కారో భూతభవ్యభవత్ప్రభుః |','విశ్-వం విష్-ణుర్ వ-షట్-కా-రో భూ-త-భవ్-య-భ-వత్-ప్ర-భుః'],en:['','Vishvam Vishnur Vashatkaro Bhutabhavyabhavatprabhuh','Vish-vam Vish-nur Va-shat-kaa-ro Bhoo-ta-bhav-ya-bha-vat-pra-bhuh']};
+var st={scr:'sa',show:'both'};
+function demo(){var e=EX[st.scr],d=document.getElementById('demo');d.innerHTML=(st.show!=='dash'?'<div class="v '+e[0]+'">'+e[1]+'</div>':'')+(st.show!=='scr'?'<div class="d '+(st.scr==='te'?'te':'')+'">'+e[2]+'</div>':'');
+ document.getElementById('ex').innerHTML='Example: <span class="'+e[0]+'">'+e[1].split(' ').slice(0,2).join(' ')+'</span>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-g] > button, [data-g] .it');if(b){var g=b.closest('[data-g]');g.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var k=g.dataset.g;
+  if(k==='scr'||k==='show'){st[k]=b.dataset.v;demo()}
+  if(k==='col'){document.getElementById('cn').textContent=b.dataset.v;document.documentElement.style.setProperty('--acc',b.style.background)}
+  if(k==='fs'){document.body.style.fontSize=['16px','18px','20px'][+b.dataset.v]}return}
+ var t=e.target.closest('.tg');if(t)t.classList.toggle('on')});
+document.body.style.fontSize='18px';
+</script>
+</body></html>
