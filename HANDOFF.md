@@ -913,3 +913,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - App name in one place: `var APP={name:'Sahasranama Guru',short:'Sloka Guru'}` right after the ENV line. All in-app uses read it (Today header, welcome, backup/share, calendar files, lock-screen player). Translation table key "Sahasranama Guru" and page <title>/manifest (set per copy by tools/promote.py) are separate.
 - Today list builder: `TODAY_SRC` + `todaySrc({...})`. kind 'learn' gives rev()/nw() chips; one learn source = Revise and New rows (same as 493), two or more = one row per sloka with Revise/New chips. Other kinds give rows(). who() limits who sees a source. TCKMAX=4, rest under "+N more" (act tckmore). Sources now: vsn (Vishnu Sahasranamam), swa (Swamy's class, owner/invited).
 - Tested in a phone-sized browser: same look as 493 with one sloka; with test sources added: 2 sloka rows, Gita row, "+1 more · Ekādaśī chant", rename shows on the header, revise chip still starts the revision. No errors.
+
+## Build 495 (30 Nov 2026) — Guru Dev only. TEST: Hanuman Chalisa
+- content/hanuman-chalisa.json: first sloka as its own content file (43 parts: Dohā 1–2, Chaupāī 1–40, Dohā 3; Devanagari, common Awadhi text typed by Claude, draft for guru review; owner's Telugu PDF has some different readings). Telugu shown via toTe().
+- Own progress in S.hc {on, pace, lr{i:date}, rv{i:{st,due}}, day{date:{l,r}}}. Revision 1/3/7 days, then known. No guide audio yet: learn by reading, "I've learned it", Good / Not yet.
+- Page HT='hc' (hcPage). Learn tab has a "Learn by heart" block (Vishnu Sahasranamam, Hanuman Chalisa test). Today: registered with todaySrc({id:'hc'}) — once switched on, Today shows one row per sloka automatically.
+- App name: owner-only "App name (only you)" in You › Language & display (S.appNm overrides APP on this phone only; Reset goes back). Changing it for everyone = edit the APP line.
