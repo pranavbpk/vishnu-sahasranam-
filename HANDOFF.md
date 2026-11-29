@@ -875,3 +875,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Chant settings shows the two new rows only when Lamp style is chosen.
 - Lamp smaller (100×70), "+ Add a prayer" moved into the Saṅkalpa label row so the screen still fits 393×852 without scrolling (taniyan card open scrolls, as a reading card).
 - Screens: docs/screens-nov29b/.
+
+## Guru Test build 490 (29 Nov 2026) — not live
+- Owner: a parayanam start screen that works for any sampradayam, as another setting.
+- Start screen style is now Classic · 🪔 Lamp · Universal (S.fcskst='uni') · 🪔 Lamp · Sri Vaishnava ('lamp'). fcLampOn() = either lamp style; fcUni() = universal.
+- Universal differences: ॐ in place of the tirumaṇ; "oṁ śrī gurubhyo namaḥ" in place of śrīmate rāmānujāya namaḥ; occasion chips Nitya · Ekādaśī · Pūrṇimā · Satsang · Special (no Tiruvōṇam); saṅkalpa श्रीभगवत्प्रीत्यर्थं श्रीविष्णुसहस्रनामपारायणं करिष्ये/करिष्यामः ("For the Lord's joy, I/we chant…"); Guru vandanam row (fcGvRow) in place of the taniyan: ॐ श्री गुरुभ्यो नमः । हरिः ॐ ॥ + optional "My guru's prayer" typed in Chant settings (S.fcgv, up to 600 chars, Save prayer). Same "I have said it" (S.fctand).
+- Shared by both lamp styles: lamp, mandala, Together screen, step dots, Carry on. Taniyan setting shows only for Sri Vaishnava; guru prayer box only for Universal.
+- Classic unchanged. Screens: docs/screens-nov29c/.
