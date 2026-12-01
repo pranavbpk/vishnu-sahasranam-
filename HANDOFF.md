@@ -946,3 +946,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - iastOf(s) makes IAST from the Sanskrit text (ṁ for anusvāra, ḥ for visarga, ' for avagraha, dandas and verse numbers dropped). enStyle() swaps V[i].en for the IAST lines (original kept in v.en0); called at the top of render() and only redoes work when S.enst changes. Everything that shows English letters (verse card, guided sheet, full chant, Read in chips) follows automatically. Dash lines are unchanged.
 - Shown only in the Open/Compact page (stnItems), not in Old page.
 - Patch: tools/patches/p502.py. Tests: node --check; tools/smoke.py 13 screens no errors; verse 32 shows "kāmahā kāmakṛtkāntaḥ kāmaḥ kāmapradaḥ prabhuḥ"; switching back to Simple restores the old English line.
+
+## Guru Test build 494 (2 Dec 2026) — IAST only
+- Owner asked to move only the IAST option to Guru Test (not Dev builds 494–501). p502.py applied to index-proto.html with APPV 493→494. Guru Test is now 494 = 493 + IAST; Guru Dev stays 502.
+- Next full "dev test" promotion will bring 494–501 as well (Dev already has IAST, so nothing is lost). Test numbers jump from 494 to the Dev number then.
+- Tests: node --check; smoke.py 13 screens no errors; IAST on/off on verse 32.
