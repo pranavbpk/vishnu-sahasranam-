@@ -939,3 +939,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - My journey (calCard): summary (days this month, in a row, Swadhyayam) + A Circles (filled = done, half = part, plain = missed, purple corner dot = Swadhyayam, gold ring today, maroon ring selected) or B Lamps (flame per day: full, small, unlit; purple dot).
 - Satsang (hsSat; old one kept as hsSatOld): A Picture first (guru-sishya hero, next satsang + plan, next special day with Gajendra picture + Remind, coming days list + "See the calendar", group row, Coming later folded) or B Calendar first (header with picture, month calendar, coming days, satsang + plan, group, Coming later).
 - Today's practice: A Slim rows (tck-slim: smaller rows, no arrows) or B Tiles (tdTiles: a tile per sloka with picture, ring and "2 to revise · 2 new"; class / other rows as wide tiles).
+
+## Build 502 (2 Dec 2026) — Guru Dev only. IAST option for English letters
+- Owner asked for the scholarly spelling (as in chanting videos, e.g. kāmahā kāmakṛtkāntaḥ) as an option for advanced users.
+- You › Language & display › Show the verses in › English letters now has a second choice: Simple (default, as before) · IAST (advanced), with a one-line note. Setting S.enst ('' or 'ia').
+- iastOf(s) makes IAST from the Sanskrit text (ṁ for anusvāra, ḥ for visarga, ' for avagraha, dandas and verse numbers dropped). enStyle() swaps V[i].en for the IAST lines (original kept in v.en0); called at the top of render() and only redoes work when S.enst changes. Everything that shows English letters (verse card, guided sheet, full chant, Read in chips) follows automatically. Dash lines are unchanged.
+- Shown only in the Open/Compact page (stnItems), not in Old page.
+- Patch: tools/patches/p502.py. Tests: node --check; tools/smoke.py 13 screens no errors; verse 32 shows "kāmahā kāmakṛtkāntaḥ kāmaḥ kāmapradaḥ prabhuḥ"; switching back to Simple restores the old English line.
