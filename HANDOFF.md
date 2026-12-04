@@ -959,3 +959,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Removed the "Phala-śruti and the ending prayers are still to be recorded" line on the done screen; times say 41 min; 'The full chant' parts page says "In the app: blessings and ending" (en/te/hi).
 - To check by ear: r25 (Śrī Vāsudeva namo'stuta) and p28 may be cut at the very end (sound still going when the recording stopped). Short line pauses: p15, p23, p29.
 - Patch: tools/patches/p503.py. Tests: node --check, smoke.py 13 screens no errors, phala page shows 39 ▶, single play r25, whole chant from phala 32 → end:2 → finish (bell, parayanam counted).
+
+## Guru Test build 495 (5 Dec 2026) — Phala-śruti + ending audio only
+- Owner said "move to Guru Test" and chose only the new audio (not Dev builds 494–501). p503.py applied to index-proto.html: Guru Test 495 = 494 + phala/ending audio + whole chant on full2.m4a. Guru Dev stays 503.
+- Tests: node --check; smoke.py 13 screens no errors; phala page 39 ▶; whole chant from phala 32 through end:3 → finish.
