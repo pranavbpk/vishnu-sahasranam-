@@ -951,3 +951,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Owner asked to move only the IAST option to Guru Test (not Dev builds 494–501). p502.py applied to index-proto.html with APPV 493→494. Guru Test is now 494 = 493 + IAST; Guru Dev stays 502.
 - Next full "dev test" promotion will bring 494–501 as well (Dev already has IAST, so nothing is lost). Test numbers jump from 494 to the Dev number then.
 - Tests: node --check; smoke.py 13 screens no errors; IAST on/off on verse 32.
+
+## Build 503 (5 Dec 2026) — Guru Dev only. Phala-śruti and Ending audio (owner's voice)
+- 42 files: audio/phala/p1–p33.m4a, response lines audio/phala/r22, r24, r25, r27, r28 (… Om nama iti after verses 22, 24, 25, 27, 28) and r33 (Śrīmannārāyaṇāyeti samarpayāmi), audio/end/e1, e2 (Yadakṣara…, Visarga…) and e3 (Śrī Kṛṣṇārpaṇamastu). Processed like the verse audio: trim 0.25 s before / 0.5 s after speech, highpass 70 Hz, loudnorm −18 LUFS, AAC 96k mono 44.1 kHz.
+- Keys: 'phala:N', 'phala:rN' (response after verse N), 'end:1–3'. FC items without a number get x.k at load ('r'+previous number in phala, next number in end); key code uses x.k||x.n||'om'. fcAu maps the new keys; FCORD now runs to phala and end; FCSECS phala 447 s, end 24 s; TCUT has the line pauses (p15 and p24 set by hand).
+- Whole chant in Dev plays audio/full2.m4a + full2.json (= full.m4a unchanged + 1 s + 42 pieces, 0.35 s gaps, 1 s between parts; 41.2 min, 20 MB). Live and Guru Test still use full.m4a, so they are unchanged until promotion. The 'finished' check uses end:3. sw-proto.js lets full2.* bypass the cache too.
+- Removed the "Phala-śruti and the ending prayers are still to be recorded" line on the done screen; times say 41 min; 'The full chant' parts page says "In the app: blessings and ending" (en/te/hi).
+- To check by ear: r25 (Śrī Vāsudeva namo'stuta) and p28 may be cut at the very end (sound still going when the recording stopped). Short line pauses: p15, p23, p29.
+- Patch: tools/patches/p503.py. Tests: node --check, smoke.py 13 screens no errors, phala page shows 39 ▶, single play r25, whole chant from phala 32 → end:2 → finish (bell, parayanam counted).
