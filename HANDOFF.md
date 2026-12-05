@@ -974,3 +974,13 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Guru Test build 496 (5 Dec 2026) — repeated verses only
 - Owner asked to move only the repeats change. p504.py applied to index-proto.html: Guru Test 496 = 495 + repeated verses (107/108 ×2, phala 27 ×3 with response each time, phala 32 ×2; ⚙ Repeated verses). Guru Dev stays 504.
 - Tests: node --check; smoke.py 13 screens no errors; playback log from phala 26 correct.
+
+## Build 505 (5 Dec 2026) — Guru Dev only. Satsang look C · Weekly (default in Dev)
+- Owner's voice-call design (preview: preview-satsang-weekly.html). Owner switch on Satsang is now A · Picture / B · Calendar / C · Weekly (S.uiSat, default 'c').
+- Repeating satsangs: satsang.json "weekly" (Live/Test ignore it) + default SATW in code: Vishnu Sahasranama Parayanam every Friday 7:30 pm Melbourne, from 11 Dec 2026. Fields: sk kind, sty style, rep w/m, nth (monthly week, 5 = last), start = first one. satOcc() expands the next 6 weeks; satEv() now includes them (so Today's satsang lines and banner see Fridays too).
+- Kinds SKIND: par Parayanam, dis Guru's discourse, bha Bhajan evening, mea Meaning circle, dha Dharma sandehalu, fes Festival / special day; each with a running order. Parayanam style SSTY: vai (Śrīśaileśa, Lakshmi Ashtottaram) / gen (Ganesha, Guru). Orders are drafts for the guru.
+- User view (hsSatC): hero with countdown, I'm coming (opens the details sheet = satCard3 + What happens) and Add weekly (.ics with RRULE); Coming up list with kind filter chips (a repeating one shows twice at most); order for the next one (live: done / now marks by elapsed minutes); Verse of the week (cycles 1–108 by week); My week (S.days, 👥 on group days); Special days; Reminders switches S.satRem d/h/q (alarms in the .ics only; no push); Invite someone; Organise a satsang; Group updates; Coming later.
+- Organiser view (satOrgView, SO state, soGrab keeps typed values across re-renders): My satsangs (own invites with Edit / ✕; satsang.json ones listed read-only for the owner), kind, name, chant + style (parayanam), one-line about, weekly / monthly / one-off, day, time, length, place, call link, bring, organiser name + WhatsApp, running order editor (↑ ↓ ✕, + Bhajan / Guru's talk / …, main sloka can't be removed), Make the invite → WhatsApp share / copy link.
+- Invite links carry new short keys k sk, y sty, r rep, n nth, a about, o ord (order only when changed). Old links still work.
+- satCard3: prep card and "Start the parayanam" only for chanting kinds (par, mea, fes).
+- Patch: tools/patches/p505.py. Tests: node --check; smoke.py 13 screens no errors; organiser one-off discourse → link → guest page gets kind + order; weekly .ics has RRULE:FREQ=WEEKLY and 3 alarms; dark theme looked at.

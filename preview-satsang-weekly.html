@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Satsang preview · Weekly Friday parayanam</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Tiro+Devanagari+Sanskrit&display=swap">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#1b2340;--mute:#4a5378;--line:#d9deea;--teal:#0f6b6b;--teal2:#0b5555;--sf:#e8890c;--gold:#c9a227;--gold-bg:#fff3d1;--soft:#e4e8f2;--ok:#1f8a4c}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe3ec;color:var(--ink);font:16px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif}
+.wrap{max-width:420px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:84px;position:relative}
+.pv{background:#1b2340;color:#fff;font-size:.8rem;padding:8px 14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pv b{margin-right:4px}
+.pv button{border:0;border-radius:99px;padding:5px 11px;font:inherit;background:#33406a;color:#fff;cursor:pointer}
+.pv button.on{background:var(--sf);color:#1b2340;font-weight:700}
+main{padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:1.4rem;margin:0}
+.top .pill{font-size:.78rem;background:var(--gold-bg);color:#7a5a00;border-radius:99px;padding:4px 10px;font-weight:700}
+.mute{color:var(--mute);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.card h2{font-size:1.05rem;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.hh{font-size:.75rem;letter-spacing:.08em;color:var(--mute);font-weight:700;margin:14px 4px 2px;line-height:1.2}
+
+/* hero */
+.hero{border-radius:22px;padding:18px;color:#fff;background:linear-gradient(160deg,var(--teal) 0%,var(--teal2) 70%);position:relative;overflow:hidden;border:2px solid rgba(201,162,39,.55)}
+.hero:before{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,120,.35),transparent 65%)}
+.hero .lamp{font-size:2rem;position:absolute;right:16px;top:14px}
+.hero .k{font-size:.78rem;letter-spacing:.1em;opacity:.85;font-weight:700}
+.hero .t{font-size:1.35rem;font-weight:700;margin:4px 0 2px;max-width:85%}
+.hero .w{font-size:1.02rem}
+.hero .rep{display:inline-block;margin-top:8px;background:rgba(255,255,255,.16);border-radius:99px;padding:3px 10px;font-size:.8rem}
+.count{display:flex;gap:8px;margin:14px 0 4px}
+.count div{flex:1;background:rgba(255,255,255,.14);border-radius:12px;text-align:center;padding:6px 0}
+.count b{display:block;font-size:1.35rem}
+.count span{font-size:.72rem;opacity:.85}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.b{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;flex:1;white-space:nowrap}
+.b.sf{background:var(--sf);color:#1b2340}
+.b.gh{background:rgba(255,255,255,.16);color:#fff}
+.b.tl{background:var(--teal);color:#fff}
+.b.ln{background:var(--soft);color:var(--ink)}
+.b.dis{opacity:.55}
+.live{display:inline-flex;align-items:center;gap:6px;background:#c0392b;border-radius:99px;padding:3px 10px;font-size:.78rem;font-weight:700}
+.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.25}}
+
+/* order */
+.ord{list-style:none;margin:0;padding:0;position:relative}
+.ord:before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.ord li{display:flex;gap:12px;align-items:flex-start;padding:7px 0;position:relative}
+.ord .n{width:32px;height:32px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex:none;z-index:1;border:2px solid var(--bg)}
+.ord .x{flex:1}
+.ord .x b{display:block}
+.ord .x small{color:var(--mute)}
+.ord .m{font-size:.78rem;color:var(--mute);white-space:nowrap;padding-top:6px}
+.ord li.now .n{background:var(--sf);color:#1b2340;box-shadow:0 0 0 4px rgba(232,137,12,.25)}
+.ord li.now b{color:#a35c00}
+.ord li.done .n{background:var(--ok);color:#fff}
+.ord li.done .x{opacity:.6}
+.prac{font-size:.78rem;color:var(--teal);font-weight:700;border:1px solid var(--teal);border-radius:99px;padding:2px 8px;margin-top:4px;display:inline-block;background:none;cursor:pointer}
+.note{font-size:.78rem;color:var(--mute);margin-top:6px;font-style:italic}
+
+/* rsvp */
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font:inherit;font-weight:700;cursor:pointer}
+.seg button.on{border-color:var(--teal);background:#e3f2f1;color:var(--teal)}
+.plus{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.stp{display:flex;align-items:center;gap:12px}
+.stp button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;cursor:pointer}
+
+/* name of week */
+.name{background:var(--gold-bg);border:1px solid #f0dc9c}
+.name .sk{font-family:'Tiro Devanagari Sanskrit',serif;font-size:1.5rem;color:#7a3b00}
+.name .tr{font-weight:700}
+
+/* week strip */
+.wk{display:flex;justify-content:space-between;margin:6px 0 10px}
+.wk div{text-align:center;font-size:.72rem;color:var(--mute)}
+.wk span{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--soft);font-size:.95rem;margin-bottom:3px;color:var(--ink)}
+.wk .y span{background:var(--ok);color:#fff}
+.wk .t span{border:2px solid var(--sf);background:#fff}
+.wk .g span{background:var(--teal);color:#fff}
+
+/* special days */
+.sd{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.sd:first-of-type{border-top:0}
+.dt{width:48px;text-align:center;border-radius:12px;background:var(--gold-bg);padding:4px 0;flex:none}
+.dt b{display:block;font-size:1.2rem;line-height:1.1}
+.dt small{font-size:.68rem;font-weight:700;color:#7a5a00}
+.sd .x{flex:1}
+.sd .x b{display:block;font-size:.95rem}
+.sd .x small{color:var(--mute)}
+.mini{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+
+/* reminders */
+.rm{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.rm:first-of-type{border-top:0}
+.sw{width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--teal)}
+.sw.on:after{left:21px}
+
+.later{opacity:.75;border-style:dashed}
+.tag{font-size:.68rem;font-weight:700;background:var(--soft);border-radius:99px;padding:2px 8px;color:var(--mute)}
+
+/* done */
+.donec{text-align:center;background:linear-gradient(160deg,#fff7e3,#fff);border:2px solid #f0dc9c}
+.donec .big{font-size:2.4rem}
+.donec h3{margin:4px 0}
+
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 0 10px}
+.tabs div{flex:1;text-align:center;font-size:.7rem;color:var(--mute)}
+.tabs div span{display:block;font-size:1.25rem}
+.tabs .on{color:var(--teal);font-weight:700}
+
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kd{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px;text-align:left;font:inherit;cursor:pointer}
+.kd b{display:block;font-size:.9rem}.kd small{color:var(--mute);font-size:.75rem;line-height:1.3;display:block;margin-top:2px}
+.kd.on{border-color:var(--teal);background:#e3f2f1}.kd.on b{color:var(--teal)}
+.lb{display:block;font-weight:700;font-size:.88rem;margin:14px 0 6px}
+.in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink)}
+.in.sm{width:auto;padding:7px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ch{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.ch.on{border-color:var(--teal);background:#e3f2f1;color:var(--teal);font-weight:700}
+.ch.soon{opacity:.5;border-style:dashed;cursor:default}
+#addp{margin-top:10px}
+#addp .ch{color:var(--teal);font-weight:700}
+.row2{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
+.days{display:flex;gap:5px}
+.days button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.days button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.ed{list-style:none;margin:10px 0 0;padding:0}
+.ed li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.ed li:first-child{border-top:0}
+.ed .x{flex:1}.ed .x b{display:block;font-size:.95rem}.ed .x small{color:var(--mute)}
+.ed .mn{font-size:.75rem;color:var(--mute);white-space:nowrap}
+.ed button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.85rem}
+.ed button:disabled{opacity:.3}
+
+.fil{display:flex;gap:6px;overflow-x:auto;margin-bottom:6px;padding-bottom:2px}
+.fil button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font:inherit;font-size:.8rem;white-space:nowrap;cursor:pointer}
+.fil button.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.ev{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.ev:first-of-type{border-top:0}
+.ev .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex:none}
+.ev .x{flex:1;min-width:0}.ev .x b{display:block;font-size:.95rem}.ev .x small{color:var(--mute);font-size:.8rem;display:block}
+.ev .kb{font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.ev .go{color:var(--mute);font-size:1.2rem}
+.ev .st{font-size:.72rem;font-weight:700;color:var(--ok)}
+.k-par{background:#e3f2f1;color:var(--teal)}.k-dis{background:#ece6fb;color:#5b3fa8}.k-bha{background:#fde8ef;color:#a8325b}
+.k-mea{background:#e6eefc;color:#2f57a8}.k-dha{background:#fff0dc;color:#a35c00}.k-fes{background:var(--gold-bg);color:#7a5a00}
+.sh{position:fixed;inset:0;background:rgba(20,25,50,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.shb{background:var(--bg);width:100%;max-width:420px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:10px 16px 24px}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.shh{border-radius:18px;padding:16px;margin-bottom:12px}
+.shh .kb{font-size:.72rem;font-weight:700;letter-spacing:.06em}
+.shh h3{margin:4px 0;font-size:1.25rem;color:var(--ink)}
+.shb .card{margin-bottom:12px}
+.org .ev .x small b{display:inline;font-size:.8rem}
+.cnts{display:flex;gap:6px;margin-top:4px}
+.cnts span{font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--soft)}
+.cnts .y{background:#e1f3e8;color:var(--ok)}
+.edt{border:1px solid var(--teal);color:var(--teal);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.stats{display:flex;gap:8px;margin:4px 0 2px}
+.stats div{flex:1;background:var(--soft);border-radius:12px;text-align:center;padding:8px 0}
+.stats b{display:block;font-size:1.3rem}.stats span{font-size:.72rem;color:var(--mute)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="pv"><b>👤 User:</b>
+  <button data-s="week" class="on">During the week</button>
+  <button data-s="fri">Friday, 7:15 pm</button>
+  <button data-s="live">Live now</button>
+  <button data-s="after">After</button>
+  <b style="margin-left:6px">🧑‍💼</b><button data-s="plan">Organiser</button>
+ </div>
+ <main>
+  <div class="top"><h1>👥 Satsang</h1><span class="pill" id="tp">🪔 Weekly · Fridays</span></div>
+
+  <div id="normal">
+  <!-- HERO -->
+  <section class="hero">
+   <div class="lamp">🪔</div>
+   <div class="k" id="hk">NEXT PARAYANAM</div>
+   <div class="t" id="ht">Vishnu Sahasranama Parayanam</div>
+   <div class="w" id="hw">Friday 11 Dec · 7:30 pm</div>
+   <div class="mute" style="color:#fff;opacity:.85">💻 Online · WhatsApp video call · about 60 min</div>
+   <span class="rep" id="hr">🔁 Every Friday at 7:30 pm</span>
+   <div class="count" id="cnt"><div><b>5</b><span>days</span></div><div><b>23</b><span>hours</span></div><div><b>34</b><span>min</span></div></div>
+   <div id="liveTag" class="hide" style="margin-top:12px"><span class="live"><i></i>LIVE · Lakshmi Ashtottaram now</span></div>
+   <div class="btns" id="hb">
+    <button class="b sf">✋ I'm coming</button>
+    <button class="b gh">📅 Add weekly</button>
+   </div>
+  </section>
+
+  <!-- DONE -->
+  <section class="card donec hide" id="done">
+   <div class="big">🙏</div>
+   <h3 id="doneT">Well done! You chanted together tonight.</h3>
+   <div class="mute" id="doneS">Vishnu Sahasranama Parayanam</div>
+   <div class="btns"><button class="b tl">🙏 Mark as chanted</button><button class="b ln">🍚 Prasadam photo</button></div>
+   <div class="mute" style="margin-top:10px">Next Friday: 18 Dec · 7:30 pm</div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="card" id="rsvp">
+   <h2 id="rq">✋ Are you coming on Friday?</h2>
+   <div class="seg"><button class="on">Yes</button><button>Maybe</button><button>No</button></div>
+   <div class="plus"><span class="mute">Others with you</span><div class="stp"><button>−</button><b>2</b><button>＋</button></div></div>
+   <div class="btns"><button class="b tl">💬 Send reply on WhatsApp</button></div>
+  </section>
+
+  <div class="hh">COMING UP</div>
+  <section class="card" id="up">
+   <div class="fil" id="fil"></div>
+   <div id="evs"></div>
+  </section>
+
+  <div class="hh" id="ordh">THIS FRIDAY'S ORDER</div>
+  <section class="card" id="ord">
+   <ol class="ord" id="ol"></ol>
+   <div class="note" id="stylenote">Vaishnava style · draft order, guru to confirm.</div>
+  </section>
+
+  <div class="hh">GET READY</div>
+  <section class="card name">
+   <h2>🪷 Name of the week</h2>
+   <div class="sk">केशवः</div>
+   <div class="tr">Keśavaḥ</div>
+   <div class="mute">The one with beautiful hair, who removes our troubles. Think of this name as you chant.</div>
+  </section>
+
+  <section class="card" id="mine">
+   <h2>📿 My daily chanting</h2>
+   <div class="wk">
+    <div class="y"><span>✓</span>Sat</div>
+    <div class="t"><span>·</span>Sun</div>
+    <div><span></span>Mon</div>
+    <div><span></span>Tue</div>
+    <div><span></span>Wed</div>
+    <div><span></span>Thu</div>
+    <div class="g"><span>👥</span>Fri</div>
+   </div>
+   <div class="mute">Chant on your own each day. Friday we chant together.</div>
+   <div class="btns"><button class="b tl">▶ Start today's parayanam</button></div>
+  </section>
+
+  <div class="hh">SPECIAL DAYS</div>
+  <section class="card">
+   <div class="sd"><div class="dt"><b>20</b><small>DEC</small></div><div class="x"><b>Vaikunta Ekadashi · Gita Jayanti</b><small>Special parayanam · time to be shared</small></div><button class="mini">🔔</button></div>
+   <div class="sd"><div class="dt"><b>3</b><small>JAN</small></div><div class="x"><b>Saphala Ekadashi</b><small>Fits in the weekly Friday rhythm</small></div><button class="mini">🔔</button></div>
+   <div class="note">Dates follow the Indian calendar; the temple may differ by a day.</div>
+  </section>
+
+  <div class="hh">REMINDERS</div>
+  <section class="card">
+   <div class="rm"><div><b>Day before</b><div class="mute">Thursday 7:30 pm</div></div><div class="sw on"></div></div>
+   <div class="rm"><div><b>1 hour before</b><div class="mute">Friday 6:30 pm</div></div><div class="sw on"></div></div>
+   <div class="rm"><div><b>15 minutes before</b><div class="mute">With the Join button</div></div><div class="sw on"></div></div>
+   <div class="rm"><div><b>My daily chanting</b><div class="mute">Every day at 6:30 am</div></div><div class="sw"></div></div>
+  </section>
+
+  <section class="card">
+   <h2>💬 Invite someone</h2>
+   <div class="mute">Share the weekly invite. They open the link and Friday is added to their app.</div>
+   <div class="btns"><button class="b ln">💬 Share on WhatsApp</button><button class="b ln">🔗 Copy link</button></div>
+  </section>
+
+  <section class="card later">
+   <h2>🌱 Coming later <span class="tag">when more people join</span></h2>
+   <div class="mute">• How many are coming, live<br>• "Together we chanted 108 names × 12"<br>• More groups (by area, online) with their own organiser</div>
+  </section>
+  </div>
+  <!-- PLAN -->
+  <div id="plan" class="hide">
+   <section class="card org" id="orgdash">
+    <h2>🧑‍💼 My satsangs <span class="tag">Organiser only</span></h2>
+    <div class="stats"><div><b>6</b><span>coming up</span></div><div><b>14</b><span>replied Yes</span></div><div><b>3</b><span>new this week</span></div></div>
+    <div id="oevs"></div>
+    <div class="btns"><button class="b tl" id="newS">＋ New satsang</button></div>
+   </section>
+   <div class="hh" id="seth">SET UP</div>
+   <section class="card">
+    <h2>⚙️ Set up a satsang</h2>
+    <div class="mute">One screen for every kind of satsang: weekly, monthly or one-off.</div>
+    <label class="lb">Kind of satsang</label>
+    <div class="kinds" id="pKind"></div>
+    <label class="lb">Name</label>
+    <input class="in" id="pName" value="Vishnu Sahasranama Parayanam">
+    <div id="chantOpts"><label class="lb">What we chant</label>
+    <div class="chips" id="pSlk">
+     <button class="ch on" data-v="vsn">🪷 Vishnu Sahasranamam</button>
+     <button class="ch soon" disabled>Lalitha Sahasranamam · later</button>
+     <button class="ch soon" disabled>＋ More slokas later</button>
+    </div>
+    <label class="lb">Style</label>
+    <div class="seg" id="pSty"><button class="on" data-v="vai">Vaishnava</button><button data-v="gen">General</button></div>
+    <div class="mute" id="styHelp" style="margin-top:6px"></div></div>
+    <label class="lb">How often</label>
+    <div class="seg" id="pRep"><button class="on" data-v="w">Weekly</button><button data-v="m">Monthly</button><button data-v="o">One-off</button></div>
+    <div id="repW" class="row2"><span class="mute">Day</span><div class="days" id="pDay">
+     <button>M</button><button>T</button><button>W</button><button>T</button><button class="on">F</button><button>S</button><button>S</button></div></div>
+    <div id="repM" class="row2 hide"><span class="mute">Which</span><select class="in sm"><option>2nd Friday of the month</option><option>Last Friday</option><option>Ekadashi each month</option></select></div>
+    <div id="repO" class="row2 hide"><span class="mute">Date</span><input class="in sm" type="date" value="2026-12-20"></div>
+    <div class="row2"><span class="mute">Starts</span><input class="in sm" type="time" value="19:30"></div>
+    <label class="lb">Where</label>
+    <div class="seg" id="pWhere"><button class="on">💻 Online</button><button>🏠 At a home</button></div>
+   </section>
+   <section class="card">
+    <h2>📋 Running order</h2>
+    <div class="mute">Change it for this day: move, remove or add parts.</div>
+    <ul class="ed" id="ed"></ul>
+    <div class="chips" id="addp">
+     <button class="ch" data-a="Bhajan|Nama sankirtanam|10">＋ Bhajan</button>
+     <button class="ch" data-a="Guru's talk|A few words from the guru|10">＋ Guru's talk</button>
+     <button class="ch" data-a="Meaning of a few names|Name of the week|5">＋ Meanings</button>
+     <button class="ch" data-a="Hanuman Chalisa|Closing chant|8">＋ Other sloka</button>
+    </div>
+   </section>
+   <div class="btns"><button class="b tl" id="pSave">✓ Save and show it</button><button class="b ln" id="pReset">↺ Reset to style</button></div>
+  </div>
+ </main>
+ <nav class="tabs"><div><span>🏠</span>Today</div><div><span>🔁</span>Revise</div><div class="on"><span>👥</span>Satsang</div><div><span>📚</span>Learn</div><div><span>🙂</span>You</div></nav>
+</div>
+<div class="sh hide" id="sh"><div class="shb" id="shb"></div></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var STY={vai:{help:'Opens with Śrīśaileśa dayāpātram and Lakshmi Ashtottaram.',order:[
+ ['Guru vandanam','Śrīśaileśa dayāpātram · Gurubhyo namaḥ',3],['Sankalpam','Why we chant today',2],['Lakshmi Ashtottaram','108 names of Mother Lakshmi',10],
+ ['Vishnu Sahasranamam','Opening verses · Nyāsam · Dhyānam · 108 verses · Phalaśruti',35,1],['Mangalam & arati','Closing prayer',5],['Name of the week & sharing','A short talk, doubts, then prasadam',10]]},
+ gen:{help:'Opens with prayers to Ganesha and the Guru.',order:[
+ ['Ganesha prayer','Śuklāmbaradharam viṣṇum',2],['Guru vandanam','Gurur Brahmā Gurur Viṣṇuḥ',2],['Sankalpam','Why we chant today',2],
+ ['Vishnu Sahasranamam','Opening verses · Nyāsam · Dhyānam · 108 verses · Phalaśruti',35,1],['Shanti mantra & arati','Om sarve bhavantu sukhinaḥ',5],['Sharing & prasadam','Name of the week, doubts, prasadam',10]]}};
+var P={kind:'par',sty:'vai',rep:'w',name:'Vishnu Sahasranama Parayanam'},ORD=STY.vai.order.slice(),LIVE=-1;
+
+var KIND={
+ par:{ic:'📿',l:'Parayanam',d:'Group chanting of a sloka',n:'Vishnu Sahasranama Parayanam',now:'CHANTING TOGETHER',done:'You chanted together tonight.'},
+ dis:{ic:'🎙️',l:"Guru's discourse",d:'A talk or class from the guru',n:"Guru's discourse",now:'LISTENING TOGETHER',done:'You joined the discourse tonight.',order:[
+  ['Guru vandanam','Gurur Brahmā Gurur Viṣṇuḥ',3],['Opening chant','A short sloka together',5],['Discourse','Topic shared by the guru',40],['Questions & answers','Ask the guru',10],['Mangalam & prasadam','Closing prayer',5]]},
+ bha:{ic:'🎶',l:'Bhajan evening',d:'Devotional singing, nama sankirtanam',n:'Bhajan & Nama Sankirtanam',now:'SINGING TOGETHER',done:'You sang together tonight.',order:[
+  ['Ganesha & Guru prayer','To begin well',3],['Bhajans','Lead singers take turns',40],['Nama sankirtanam','Hari nāma together',10],['Arati','With lamp',5],['Prasadam','Sharing',10]]},
+ mea:{ic:'📖',l:'Meaning circle',d:'Learn the meaning of verses together',n:'Meaning circle · verses 61–70',now:'LEARNING TOGETHER',done:'You learned 10 verses together tonight.',order:[
+  ['Opening prayer','Śuklāmbaradharam viṣṇum',2],['Chant the verses','Verses 61–70 together',8,1],['Meanings, name by name','One person leads, others share',30],['What it means for us','Short sharing',10],['Closing prayer','Sarve bhavantu sukhinaḥ',2]]},
+ dha:{ic:'❓',l:'Dharma sandehalu',d:'Questions and answers, good for kids',n:'Dharma sandehalu',now:'ASKING TOGETHER',done:'You joined the Q&A tonight.',order:[
+  ['Opening prayer','Short and simple',2],['Question of the week','e.g. Why do we light a lamp?',10],['Open questions','Kids and young people ask',25],['A short story','From the Puranas',10],['Closing prayer & prasadam','',5]]},
+ fes:{ic:'🪔',l:'Festival / special day',d:'Puja, chanting, talk, prasadam',n:'Vaikunta Ekadashi satsang',now:'CELEBRATING TOGETHER',done:'You celebrated together today.',order:[
+  ['Puja & deepam','Lighting the lamp',15],['Vishnu Sahasranamam','Parayanam of the 108 verses',35,1],['Talk on the day','Why we celebrate it',15],['Bhajan','Together',10],['Arati & prasadam','',15]]}};
+function kOrd(){return P.kind==='par'?STY[P.sty].order.slice():KIND[P.kind].order.slice()}
+function drawKinds(){var h='';for(var k in KIND){var o=KIND[k];h+='<button class="kd'+(P.kind===k?' on':'')+'" data-k="'+k+'"><b>'+o.ic+' '+o.l+'</b><small>'+o.d+'</small></button>'}$('pKind').innerHTML=h;$('chantOpts').classList.toggle('hide',P.kind!=='par')}
+$('pKind').onclick=function(e){var b=e.target.closest('.kd');if(!b)return;P.kind=b.dataset.k;$('pName').value=KIND[P.kind].n;ORD=kOrd();drawKinds();drawEd()};
+
+var EVS=[
+ {k:'par',d:'Fri 11 Dec',t:'7:30 pm',n:'Vishnu Sahasranama Parayanam',w:'💻 Online',a:'Weekly parayanam · Vaishnava style',r:'🔁 Weekly',me:'✓ You\'re coming',y:8,m:2},
+ {k:'dis',d:'Sun 13 Dec',t:'6:00 pm',n:"Guru's discourse: verses 61–70",w:'💻 Online',a:'The guru explains the names in verses 61–70 and answers questions.',r:'📌 One-off',y:12,m:3},
+ {k:'par',d:'Fri 18 Dec',t:'7:30 pm',n:'Vishnu Sahasranama Parayanam',w:'💻 Online',a:'Weekly parayanam · Vaishnava style',r:'🔁 Weekly',y:5,m:1},
+ {k:'fes',d:'Sun 20 Dec',t:'10:00 am',n:'Vaikunta Ekadashi · Gita Jayanti',w:'🏠 At a home · directions shared',a:'Puja, full parayanam, a short talk on the day, bhajan and prasadam.',r:'📌 Special day',bring:'A fruit or flowers for the puja',y:15,m:4},
+ {k:'bha',d:'Sat 26 Dec',t:'6:30 pm',n:'Bhajan & Nama Sankirtanam',w:'🏠 At a home',a:'An evening of bhajans. Anyone can lead one.',r:'📌 One-off',bring:'Your favourite bhajan to lead',y:6,m:2},
+ {k:'dha',d:'Sun 3 Jan',t:'4:00 pm',n:'Dharma sandehalu for kids',w:'💻 Online',a:'Question of the week: why do we light a lamp? Kids bring their own questions too.',r:'🔁 Monthly',y:9,m:0}];
+var FIL='all';
+function drawUp(){var f=[['all','All'],['par','📿 Parayanam'],['dis','🎙️ Discourse'],['bha','🎶 Bhajan'],['fes','🪔 Special days'],['dha','❓ Q&A']];
+ $('fil').innerHTML=f.map(function(x){return '<button class="'+(FIL===x[0]?'on':'')+'" data-f="'+x[0]+'">'+x[1]+'</button>'}).join('');
+ $('evs').innerHTML=EVS.map(function(e,i){if(FIL!=='all'&&FIL!==e.k)return '';var K=KIND[e.k];
+  return '<div class="ev" data-i="'+i+'"><div class="ic k-'+e.k+'">'+K.ic+'</div><div class="x"><span class="kb k-'+e.k+'" style="background:none">'+K.l+'</span><b>'+e.n+'</b><small>'+e.d+' · '+e.t+' · '+e.w+'</small>'+(e.me?'<span class="st">'+e.me+'</span>':'')+'</div><div class="go">›</div></div>'}).join('')}
+$('fil').onclick=function(e){var b=e.target.closest('button');if(!b)return;FIL=b.dataset.f;drawUp()};
+function openEv(i){var e=EVS[i],K=KIND[e.k],o=e.k==='par'?STY.vai.order:K.order,t=0;
+ var ord='<ol class="ord">'+o.map(function(x,j){var r='<li><div class="n">'+(j+1)+'</div><div class="x"><b>'+x[0]+'</b><small>'+x[1]+'</small>'+(x[3]?'<br><button class="prac">▶ Practise now</button>':'')+'</div></li>';return r}).join('')+'</ol>';
+ $('shb').innerHTML='<div class="grab"></div><div class="shh k-'+e.k+'"><div class="kb">'+K.ic+' '+K.l.toUpperCase()+' · '+e.r+'</div><h3>'+e.n+'</h3><div style="color:var(--ink)"><b>'+e.d+' · '+e.t+'</b><br>'+e.w+'</div></div>'
+ +'<section class="card"><h2>ℹ️ About</h2><div>'+e.a+'</div>'+(e.bring?'<div style="margin-top:8px"><b>🧺 Please bring:</b> '+e.bring+'</div>':'')+'</section>'
+ +'<section class="card"><h2>✋ Are you coming?</h2><div class="seg"><button class="'+(e.me?'on':'')+'">Yes</button><button>Maybe</button><button>No</button></div><div class="btns"><button class="b tl">💬 Send reply</button><button class="b ln">📅 Calendar</button></div><div class="btns"><button class="b ln">'+(e.w.indexOf('Online')>=0?'▶ Join link (opens on the day)':'🧭 Directions')+'</button></div></section>'
+ +'<section class="card"><h2>📋 What happens</h2>'+ord+'<div class="note">Draft order, guru to confirm.</div></section>'
+ +'<button class="b ln" style="width:100%" id="shx">Close</button>';
+ $('sh').classList.remove('hide');$('shx').onclick=function(){$('sh').classList.add('hide')}}
+$('evs').onclick=function(e){var r=e.target.closest('.ev');if(r)openEv(+r.dataset.i)};
+$('sh').onclick=function(e){if(e.target.id==='sh')$('sh').classList.add('hide')};
+function drawOrg(){$('oevs').innerHTML=EVS.map(function(e,i){var K=KIND[e.k];
+ return '<div class="ev"><div class="ic k-'+e.k+'">'+K.ic+'</div><div class="x"><b>'+e.n+'</b><small>'+e.d+' · '+e.t+' · '+e.r+'</small><div class="cnts"><span class="y">✋ '+e.y+' Yes</span><span>'+e.m+' Maybe</span></div></div><button class="edt" data-i="'+i+'">Edit</button></div>'}).join('')}
+$('oevs').onclick=function(e){var b=e.target.closest('.edt');if(!b)return;var ev=EVS[+b.dataset.i];P.kind=ev.k;var rv=ev.r.indexOf('Weekly')>=0?'w':ev.r.indexOf('Monthly')>=0?'m':'o';document.querySelector('#pRep [data-v='+rv+']').click();$('pName').value=ev.n;ORD=kOrd();drawKinds();drawEd();$('seth').scrollIntoView({behavior:'smooth'})};
+$('newS').onclick=function(){$('seth').scrollIntoView({behavior:'smooth'})};
+function tm(m){var h=19,mm=30+m;h+=Math.floor(mm/60);mm%=60;return (h>12?h-12:h)+':'+(mm<10?'0':'')+mm}
+function drawOrd(){var t=0,h='';ORD.forEach(function(o,i){var c=LIVE<0?'':i<LIVE?'done':i===LIVE?'now':'';
+ h+='<li class="'+c+'"><div class="n">'+(i+1)+'</div><div class="x"><b>'+o[0]+'</b><small>'+o[1]+'</small>'+(o[3]?'<br><button class="prac">▶ Practise '+(P.kind==='mea'?'these verses':'verses 61–70')+'</button>':'')+'</div><div class="m">'+tm(t)+'</div></li>';t+=o[2]});
+ $('ol').innerHTML=h;$('stylenote').textContent=(P.kind==='par'?(P.sty==='vai'?'Vaishnava':'General')+' style':KIND[P.kind].l)+' · draft order, guru to confirm.'}
+function drawEd(){var h='';ORD.forEach(function(o,i){h+='<li><div class="x"><b>'+o[0]+'</b><small>'+o[1]+'</small></div><span class="mn">'+o[2]+' min</span><button data-m="u" data-i="'+i+'" '+(i?'':'disabled')+'>↑</button><button data-m="d" data-i="'+i+'" '+(i<ORD.length-1?'':'disabled')+'>↓</button><button data-m="x" data-i="'+i+'" '+(o[3]?'disabled title="Main sloka stays"':'')+'>✕</button></li>'});$('ed').innerHTML=h;$('styHelp').textContent=STY[P.sty].help}
+$('ed').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var i=+b.dataset.i,m=b.dataset.m;
+ if(m==='u'){var x=ORD[i];ORD[i]=ORD[i-1];ORD[i-1]=x}if(m==='d'){var y=ORD[i];ORD[i]=ORD[i+1];ORD[i+1]=y}if(m==='x')ORD.splice(i,1);drawEd()};
+$('addp').onclick=function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.a.split('|');var k=ORD.length-1;ORD.splice(k,0,[a[0],a[1],+a[2]]);drawEd()};
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');cb&&cb(b.dataset.v)}})}
+seg('pSty',function(v){P.sty=v;ORD=STY[v].order.slice();drawEd()});
+seg('pRep',function(v){P.rep=v;$('repW').classList.toggle('hide',v!=='w');$('repM').classList.toggle('hide',v!=='m');$('repO').classList.toggle('hide',v!=='o')});
+seg('pWhere');
+document.querySelectorAll('#pDay button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#pDay button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});
+$('pReset').onclick=function(){ORD=kOrd();drawEd()};
+$('pSave').onclick=function(){P.name=$('pName').value||P.name;$('ht').textContent=P.name;
+ var r={w:['🔁 Every Friday at 7:30 pm','🪔 Weekly · Fridays'],m:['🔁 Monthly · 2nd Friday at 7:30 pm','🪔 Monthly'],o:['📌 One-off · Sun 20 Dec · 7:30 pm','🪔 Special day']}[P.rep];
+ $('hr').textContent=r[0];$('tp').textContent=KIND[P.kind].ic+' '+r[1].replace('🪔 ','');$('doneT').textContent='Well done! '+KIND[P.kind].done;$('doneS').textContent=P.name;if(P.rep==='o')$('hw').textContent='Sunday 20 Dec · 7:30 pm';setS('week',1)};
+
+function setS(s,keep){
+ document.querySelectorAll('.pv button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s)});
+ $('normal').classList.toggle('hide',s==='plan');$('plan').classList.toggle('hide',s!=='plan');window.scrollTo(0,0);
+ if(s==='plan'){drawOrg();drawKinds();drawEd();return}
+ LIVE=s==='live'?2:-1;drawOrd();
+ $('done').classList.toggle('hide',s!=='after');
+ $('rsvp').classList.toggle('hide',s==='live'||s==='after');
+ $('liveTag').classList.toggle('hide',s!=='live');
+ $('cnt').classList.toggle('hide',s==='live'||s==='after');
+ document.querySelector('.hero').classList.toggle('hide',s==='after');
+ var one=P.rep==='o',dl=one?'Sunday':'Friday';$('ordh').textContent=s==='live'?'WHERE WE ARE NOW':(one?'THIS SATSANG\'S ORDER':'THIS FRIDAY\'S ORDER');$('rq').textContent='✋ Are you coming on '+dl+'?';
+ if(s==='week'){$('hk').textContent='NEXT '+KIND[P.kind].l.toUpperCase().replace(' / SPECIAL DAY','');if(!keep||P.rep!=='o')$('hw').textContent=P.rep==='m'?'Friday 11 Dec · 7:30 pm':'Friday 11 Dec · 7:30 pm';
+  $('cnt').innerHTML=one?'<div><b>14</b><span>days</span></div><div><b>23</b><span>hours</span></div><div><b>34</b><span>min</span></div>':'<div><b>5</b><span>days</span></div><div><b>23</b><span>hours</span></div><div><b>34</b><span>min</span></div>';
+  $('hb').innerHTML='<button class="b sf">✋ I\'m coming</button><button class="b gh">📅 '+(one?'Add to calendar':P.rep==='m'?'Add monthly':'Add weekly')+'</button>'}
+ if(s==='fri'){$('hk').textContent="IT'S TODAY 🙏";$('hw').textContent='Tonight · 7:30 pm · starts in 15 min';
+  $('cnt').innerHTML='<div><b>0</b><span>hours</span></div><div><b>15</b><span>min</span></div><div><b>✓</b><span>you\'re coming</span></div>';
+  $('hb').innerHTML='<button class="b sf">▶ Join the call</button><button class="b gh">🪔 Open the text</button>'}
+ if(s==='live'){$('hk').textContent=KIND[P.kind].now;$('hw').textContent='Started 7:30 pm · 12 min in';
+  $('hb').innerHTML='<button class="b sf">▶ Rejoin the call</button><button class="b gh">🪔 Follow along</button>';
+  var lt=document.querySelector('#liveTag .live');lt.innerHTML='<i></i>LIVE · '+ORD[2][0]+' now'}
+}
+document.querySelectorAll('.pv button').forEach(function(b){b.onclick=function(){setS(b.dataset.s)}});drawOrd();drawUp();
+document.querySelectorAll('#rsvp .seg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#rsvp .seg button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});
+document.querySelectorAll('.sw').forEach(function(b){b.onclick=function(){b.classList.toggle('on')}});
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "note": "Edit this file to add parayanam dates. Times use your own time zone offset (+11:00 is Melbourne summer time). Leave a link empty if you do not have it yet. 'days' = special days shown in Satsang (date YYYY-MM-DD, name, what).",
+  "note": "Edit this file to add parayanam dates. Times use your own time zone offset (+11:00 is Melbourne summer time). Leave a link empty if you do not have it yet. 'days' = special days shown in Satsang (date YYYY-MM-DD, name, what). 'weekly' = repeating satsangs (Guru Dev): sk = kind (par, dis, bha, mea, dha, fes), sty = vai or gen, rep = w (weekly) or m (monthly, nth = which week), start = the first one.",
   "whatsapp": "https://chat.whatsapp.com/LT4IWLSy4M15vYb7hbFAFV",
   "events": [
     {
@@ -38,6 +38,20 @@
       "date": "2027-01-03",
       "name": "Saphala Ekadashi",
       "what": "Ekadashi"
+    }
+  ],
+  "weekly": [
+    {
+      "id": "w-fri",
+      "sk": "par",
+      "sty": "vai",
+      "rep": "w",
+      "title": "Vishnu Sahasranama Parayanam",
+      "start": "2026-12-11T19:30:00+11:00",
+      "minutes": 60,
+      "where": "Online · WhatsApp video call",
+      "join": "",
+      "chant": "Vishnu Sahasranamam · all 108 verses"
     }
   ]
 }
