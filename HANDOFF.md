@@ -1023,3 +1023,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Verse sheet (B and C): learned not due → 🙏 Practise with the guru (rvFree: LST [{i,r:1,rt:'free'}], single, full whole-verse rounds, no revision-plan change; rvShort skips rt 'free'); not learned → ▶ Listen, ✨ Learn it now with the guru (rvFree learn: a normal new-verse practice, marks learned at the end), I already know it.
 - B now has the same Practise any verse header; A's grid title is "All 108 verses".
 - Patch tools/patches/p509.py. Tests: node --check; smoke 13 screens clean; name search "govinda" → verses 20, 58 → sheet; No. 75 + Enter → not-learned sheet → Learn it now starts verse 75 (tip, line steps); verse 20 Practise with the guru → full rounds, S.rev unchanged.
+
+## Build 510 (5 Dec 2026) — Guru Dev only. Revise look D · Simple
+- Owner found C cluttered (108 grid + colour key repeating the 3 boxes + 3 find controls). D (preview https://claude.ai/artifact/HpLhyQi5gizmHdxEmL5ZR5) built; switch Old · A · B · C · D, default D in Dev.
+- D: Revise today card + chips → three folders (closed) → dCard "🎧 Practise any verse": one search box #rvdq (number → that verse; text → meanHits names), results live in #rvdres; Recent (S.rvrec, last 5 opened/played/practised from this page, filled up with the latest learned); "Browse all 108 verses ›" → full page .mvbrw (RVM.br) with mvCard (filters, ranges, grid, Change several verses at once) and ✕. Verse sheet as in C (mvTray). Leaving Revise closes the browse page.
+- Patch tools/patches/p510.py. Tests: node --check; smoke 13 screens clean; search "govinda" → 20, 58; "95" → verse 95 (not learned) → sheet, Recent updated; browse → grid → sheet; mark two verses from browse.
