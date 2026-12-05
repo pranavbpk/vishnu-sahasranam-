@@ -4119,6 +4119,10 @@ html[data-vbg]:has(.rpsheet.g2d) body::after,html[data-vbg]:has(.rpsheet.g2d) bo
 .mvtoast{position:fixed;left:14px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:61;max-width:520px;margin:0 auto;background:#2a2018;color:#fff;border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center}.mvtoast span{flex:1}.mvtoast button{background:none;border:0;color:#f6c76b;font-weight:700}
 .rvbch{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px;padding:0 4px}.rvbch button{border:0;border-radius:10px;padding:6px 11px;font-weight:800;background:#f7dfb8;color:#8a4b05}
 .rvln{margin-top:14px;padding-top:12px;border-top:1px solid #eadfca}.rvln b{display:block;margin-bottom:6px}.rvlnb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rvlnb button{border:1.5px solid #e3d0a6;background:#fff;border-radius:12px;padding:9px;font-weight:700}.rvlnb button[aria-pressed=true]{background:#0f6b62;border-color:#0f6b62;color:#fff}.rvln small{display:block;margin-top:6px;color:#6f6152;font-size:.8rem}
+.mvprog{height:8px;border-radius:99px;background:#ece3d2;overflow:hidden}.mvprog i{display:block;height:100%;background:#3d8a52;border-radius:99px}
+.mvfind{display:flex;gap:6px;margin:8px 0 10px}.mvfind input{width:72px;flex:none;border:1.5px solid #e3d0a6;border-radius:12px;padding:9px 10px;font-size:16px;background:#fff}.mvgo{white-space:nowrap;border:0;background:#0f6b62;color:#fff;border-radius:12px;padding:0 12px;font-weight:700}.mvnmb{flex:1;white-space:nowrap;font-size:.85rem;padding:0 6px;border:1.5px solid #cfe3dc;background:#f2f8f6;color:#0f6b62;border-radius:12px;font-weight:700}
+.mvnm{background:#f2f8f6;border-radius:12px;padding:8px 10px;margin-bottom:10px}.mvnm input{width:100%;border:1.5px solid #cfe3dc;border-radius:10px;padding:9px 10px;font-size:16px;margin-bottom:6px}.mvhit{display:flex;justify-content:space-between;width:100%;text-align:left;border:0;border-top:1px solid #dcebe6;background:none;padding:8px 2px;color:#2a2018}.mvhit span{color:#0f6b62;font-weight:700;font-size:.85rem}
+.mvmkl{display:block;margin:12px auto 0}.mvrn.mvgr{border-color:#bcdcd3;background:#f2f8f6;color:#0f6b62}
 </style>
 <style id="b491">
 /* 1 Today checklist */
@@ -7236,8 +7240,8 @@ function vsTop(due,soon,nO,row){var nD=due.length,nS=soon.length,o=VSO===null?(n
  if(o==='ok'&&rvNew()){var okL=S.learned.slice().sort(function(a,b){return a-b}).filter(function(n){return vIdx(n)>=0&&!S.rev[n]});h+='<div class="vslist vl-ok"><div class="vlh">Learned by heart · tap to play</div><div class="vlok">'+okL.map(function(n){return '<button data-act="vsplay" data-v="'+n+'">'+n+'</button>'}).join('')+'</div></div>'}
  return h}
 var RVM={mode:'',sel:[],ask:'',rng:-1,flt:'',undo:null,toast:'',sheet:0,tt:0};
-function rvSty(){return NEWORG()&&TRK==='vsn'?(S.rvsty||'a'):'old'}
-function rvNew(){var x=rvSty();return x==='a'||x==='b'}
+function rvSty(){return NEWORG()&&TRK==='vsn'?(S.rvsty||'c'):'old'}
+function rvNew(){var x=rvSty();return x==='a'||x==='b'||x==='c'}
 function chantOk(){if(S.learned.length<V.length)return false;for(var k in (S.rev||{}))if(S.learned.indexOf(+k)>=0)return false;return true}
 function rvK(n){if(S.learned.indexOf(n)<0)return 'new';var c=vsState(n).c;return c==='vs-due'?'due':c==='vs-soon'?'soon':'ok'}
 function rvW(n,k){if(k==='due')return 'today';if(k==='new')return 'new';if(k==='ok')return '✓';var r=S.rev[n],d=r?Math.round((dnum2(r.due)-dnum2(tdy()))/864e5):1;return d+(d>1?' days':' day')}
@@ -7254,11 +7258,11 @@ function mvCard(){var m=RVM.mode==='mark',st={},cnt={due:0,soon:0,ok:0,new:0};V.
  var R=[[1,20],[21,40],[41,60],[61,80],[81,100],[101,108]];if(RVM.rng<0){var lst=S.learned.length?Math.max.apply(null,S.learned):1;RVM.rng=Math.min(5,Math.floor((lst-1)/20))}
  var K=[['due','🔔','Revise today'],['soon','⏳','Coming back'],['ok','🌿','Kaṇṭhastham'],['new','＋','Not learned yet']],a=R[RVM.rng][0],b=R[RVM.rng][1],ns=[];for(var n=a;n<=b;n++)if(vIdx(n)>=0&&(!RVM.flt||st[n]===RVM.flt))ns.push(n);
  var sel=rvSty()==='a'&&!m?String(jDef()):'';
- var h='<div class="card mvc" id="mvc">'+(m?'<div class="mvstep"><span><b>Step 1 · Tap the verses to change</b>'+(RVM.sel.length?RVM.sel.length+' chosen':'Tap one or more numbers')+'</span><button data-act="mvcancel">Cancel</button></div>':'<h3 class="mh" style="margin-top:0">My verses</h3><div class="mvsub">'+S.learned.length+' learned · tap a number '+(rvSty()==='a'?'to practise it':'to open it')+'</div>')
+ var h='<div class="card mvc" id="mvc">'+(m?'<div class="mvstep"><span><b>Step 1 · Tap the verses to change</b>'+(RVM.sel.length?RVM.sel.length+' chosen':'Tap one or more numbers')+'</span><button data-act="mvcancel">Cancel</button></div>':(rvSty()==='a'?'<h3 class="mh" style="margin-top:0">All 108 verses</h3><div class="mvsub">'+S.learned.length+' learned · tap a number to practise it</div>':mvHead()))
  +'<div class="mvkey">'+K.map(function(x){return '<button class="mk-'+x[0]+'" data-act="mvflt" data-v="'+x[0]+'" aria-pressed="'+(RVM.flt===x[0])+'">'+x[1]+' '+x[2]+'<em>'+cnt[x[0]]+'</em></button>'}).join('')+'</div>'
  +'<div class="mvrng">'+R.map(function(r,i){return '<button data-act="mvrng" data-v="'+i+'" aria-pressed="'+(i===RVM.rng)+'">'+r[0]+'–'+r[1]+'</button>'}).join('')+'</div>'
  +'<div class="mvg">'+(ns.length?ns.map(function(n){var k=st[n];return '<button class="mv-'+k+(RVM.sel.indexOf(n)>=0?' sel':'')+(sel===String(n)?' cur':'')+'" data-act="'+(rvSty()==='a'&&!m&&k!=='new'?'jpick':'mvpick')+'" data-v="'+n+'">'+n+'<small>'+rvW(n,k)+'</small></button>'}).join(''):'<div class="mvnone">None in '+a+'–'+b+'. Try another range.</div>')+'</div>'
- +(m?'':'<button class="mvmk" data-act="mvmark"><i>✎</i><span><b>Mark verses</b><small>Need more practice, know it well, or already know it</small></span></button>')+'</div>';
+ +(m?'':rvSty()==='c'?'<button class="lnkb mvmkl" data-act="mvmark">✎ Change several verses at once</button>':'<button class="mvmk" data-act="mvmark"><i>✎</i><span><b>Mark verses</b><small>Need more practice, know it well, or already know it</small></span></button>')+'</div>';
  return h+mvTray()}
 function mvTray(){var h='';
  if(RVM.mode==='mark'){var L=RVM.sel;
@@ -7266,15 +7270,25 @@ function mvTray(){var h='';
   else h='<div class="mvtray"><h3>Step 2 · What are they now?</h3>'+(L.length?'<div class="mvsub">'+L.length+' chosen</div>'+['work','ok','again','know'].filter(function(k){return rvFits(k,L)}).map(function(k){var o=RVO[k];return '<button class="mvopt" data-act="mvask" data-v="'+k+'"><i style="background:'+o[1]+'">'+o[0]+'</i><span><b>'+o[2]+'</b><small>'+o[3]+'</small></span></button>'}).join('')+(!['work','ok','again','know'].some(function(k){return rvFits(k,L)})?'<div class="mvsub">Learned and not-learned verses need different choices. Pick one kind at a time.</div>':''):'<div class="mvsub">Choose numbers above first</div>')+'</div>'}
  else if(RVM.sheet){var n=RVM.sheet,k=rvK(n),v=V[vIdx(n)],fm=S.main||'sa',ln=v&&v[fm]?v[fm][0]:'';
   h='<div class="dmsh-bg" data-act="mvclose"></div><div class="mvtray mvsh"><div class="mvsh-h"><span class="vsn">'+n+'</span><span class="mvsh-t"><b>Verse '+n+'</b> <span class="vsb '+(k==='due'?'vs-due':k==='soon'?'vs-soon':'vs-ok')+'">'+(k==='new'?'Not learned yet':k==='due'?'Revise today':k==='soon'?'Back in '+rvW(n,k):'Kaṇṭhastham ✓')+'</span><span class="'+(fm==='te'?'te':fm==='en'?'enb':'sa')+' vsl">'+ln+'</span></span><button class="chip" data-act="mvclose">✕</button></div>'
-  +(k==='new'?'<button class="mvopt" data-act="mvone" data-v="know"><i style="background:#e3f1ee">✅</i><span><b>I already know it</b><small>Counts as learned</small></span></button>'
-  :'<div class="mvtm"><span>How many times</span>'+[1,3,5].map(function(t){return '<button data-act="jrep" data-v="'+t+'" aria-pressed="'+((S.jrep||1)===t)+'">'+t+'×</button>'}).join('')+'</div><button class="mvplay" data-act="mvplay" data-v="'+n+'">▶ Play '+n+'</button>'+(k==='due'?'<button class="mvrn" data-act="rev1" data-v="'+n+'"><b>🔁 Revise verse '+n+' now</b><small>About 1 minute · this marks it done</small></button>':'')
+  +(k==='new'?'<button class="mvplay" data-act="mvplay" data-v="'+n+'">▶ Listen to verse '+n+'</button><div class="mvsub" style="margin:10px 0 6px">Not learned yet</div><button class="mvopt" data-act="mvlearn" data-v="'+n+'"><i style="background:#e3f1ee">✨</i><span><b>Learn it now with the guru</b><small>Line by line, about 8 minutes</small></span></button><button class="mvopt" data-act="mvone" data-v="know"><i style="background:#e3f1ee">✅</i><span><b>I already know it</b><small>Counts as learned</small></span></button>'
+  :'<div class="mvtm"><span>How many times</span>'+[1,3,5].map(function(t){return '<button data-act="jrep" data-v="'+t+'" aria-pressed="'+((S.jrep||1)===t)+'">'+t+'×</button>'}).join('')+'</div><button class="mvplay" data-act="mvplay" data-v="'+n+'">▶ Play '+n+'</button>'+(k==='due'?'<button class="mvrn" data-act="rev1" data-v="'+n+'"><b>🔁 Revise verse '+n+' now</b><small>About 1 minute · this marks it done</small></button>':'<button class="mvrn mvgr" data-act="mvfree" data-v="'+n+'"><b>🙏 Practise with the guru</b><small>Listen and repeat · your revision plan stays the same</small></button>')
   +'<button class="lnkb mvmean" data-act="mvopen" data-v="'+n+'">🪷 Meaning ›</button><div class="mvsub" style="margin-top:8px">Change this verse</div>'+['work','ok','again'].filter(function(x){return !(x==='work'&&k==='due')&&!(x==='ok'&&k==='ok')}).map(function(x){var o=RVO[x];return '<button class="mvopt" data-act="mvone" data-v="'+x+'"><i style="background:'+o[1]+'">'+o[0]+'</i><span><b>'+o[2]+'</b><small>'+o[3]+'</small></span></button>'}).join(''))+'</div>'}
  if(RVM.toast)h+='<div class="mvtoast"><span>'+RVM.toast+'</span>'+(RVM.undo?'<button data-act="mvundo">Undo</button>':'')+'</div>';
  return h}
+function cTabs(){if(!S.learned.length)return '';var h=vsCard(''),k=h.indexOf('<div class="card vsc vsnew">');return k>0?h.slice(0,k):''}
+function mvHead(){var L=S.learned.length,p=Math.round(L/V.length*100);return '<h3 class="mh" style="margin-top:0">🎧 Practise any verse</h3><div class="mvsub" style="margin-bottom:6px">Any of the 108 verses · learned or not</div><div class="mvprog"><i style="width:'+p+'%"></i></div><div class="mvsub">'+L+' of '+V.length+' learned</div>'
+ +'<div class="mvfind"><input id="rvno" type="number" inputmode="numeric" min="1" max="108" placeholder="No." aria-label="Verse number"><button class="mvgo" data-act="mvno">▶ Open</button><button class="mvnmb" data-act="mvname" aria-expanded="'+!!RVM.nm+'">🔍 Find a name</button></div>'+(RVM.msg?'<div class="mvsub" style="color:#a33">'+RVM.msg+'</div>':'')
+ +(RVM.nm?'<div class="mvnm"><input id="rvq" type="search" placeholder="Type a name, e.g. Govinda" autocomplete="off" value="'+String(RVM.q||'').replace(/"/g,'&quot;')+'"><div id="rvqres">'+rvqRes()+'</div></div>':'')}
+function rvqRes(){var sv0=MQ;MQ=RVM.q||'';var h=null;try{h=meanHits()}catch(e){}MQ=sv0;if(!h)return '<div class="mvsub">Type 2 letters or more.</div>';if(!h.length)return '<div class="mvsub">No name found. Try another spelling, like “govinda” or “keshava”.</div>';
+ return h.slice(0,20).map(function(x){return '<button class="mvhit" data-act="mvpick" data-v="'+x[0]+'"><b>'+x[1][0]+'</b><span>verse '+x[0]+' ›</span></button>'}).join('')}
+function rvFree(n,learn){var i=vIdx(n);if(i<0)return;try{if(gA)gA.pause();rpA.pause();if(PL&&PL.on){PL.on=false;plA.pause()}}catch(e){}GRES=null;GPAUSED=false;PR=false;advSess={};RVNY={};LST=[learn?{i:i}:{i:i,r:1,rt:'free'}];LST.single=true;preCuts();tickReset(LST);vi=0;tab='say';selW=0;view='verse';GS={on:true};skipN=true;render(1);rpStart()}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='rvq'){RVM.q=e.target.value;var r=$('rvqres');if(r)r.innerHTML=rvqRes()}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='rvno'){var b=document.querySelector('[data-act=mvno]');if(b)b.click()}});
 function rvBToday(){var L=S.learned.slice().sort(function(a,b){return a-b}).filter(function(n){return vIdx(n)>=0&&rvK(n)==='due'});var c=revCard();if(!L.length)return c;
  return c.replace(/(<button class="revc"[^>]*>[\s\S]*?<\/button>)/,'$1<div class="rvbch">'+L.map(function(n){return '<button data-act="mvpick" data-v="'+n+'">'+n+'</button>'}).join('')+'</div>')}
-function rvSw(){return '<div class="rvsw"><span>Revise look (test)</span>'+[['old','Old'],['a','A'],['b','B']].map(function(x){return '<button data-act="rvsty" data-v="'+x[0]+'" aria-pressed="'+(rvSty()===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function rvSw(){return '<div class="rvsw"><span>Revise look (test)</span>'+[['old','Old'],['a','A'],['b','B'],['c','C']].map(function(x){return '<button data-act="rvsty" data-v="'+x[0]+'" aria-pressed="'+(rvSty()===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
 function revBody(P){if(rvNew()){var y=rvSty(),ch=chantOk()?'<button class="rvfc" data-act="paray"><span class="rvfi">📜</span><span class="rvft"><b>Chant along · the full chant</b><small>All 108 are Kaṇṭhastham, so the whole parayanam is your revision now</small></span><span class="rvfg">›</span></button>':'';
+ if(y==='c'){if(VSO===null)VSO='';return '<div class="revtab rvn rvc">'+(RVM.mode==='mark'?'':rvBToday()+cTabs())+mvCard()+(RVM.mode==='mark'?'':ch)+rvSw()+'</div>'}
  if(y==='b')return '<div class="revtab rvn rvb">'+(RVM.mode==='mark'?'':rvBToday())+mvCard()+(RVM.mode==='mark'?'':ch)+rvSw()+'</div>';}
  return revBodyOld(P)}
 function revBodyOld(P){var m=P.MORE.replace('<h3>More practice</h3>',''),a=allBtn(),nk=mkNote(),jr='';m=m.replace('<h3 class="mh">All 108 verses</h3>'+a,'');if(nk)m=m.replace(nk,'');if(S.learned.length){var q=/<!--J2R-->([\s\S]*?)<!--\/J2R-->/.exec(m);if(q)jr=q[1];m=m.replace(/<!--J2-->[\s\S]*?<!--\/J2-->/,'').replace(/<!--LV-->[\s\S]*?<!--\/LV-->/,'').replace(/<div class="morec">\s*<\/div>/,'')}if(rvNew())return '<div class="revtab rvn rva">'+(RVM.mode==='mark'?'':revCard()+vsCard(jr))+mvCard()+(RVM.mode==='mark'?'':m+(chantOk()?'<button class="rvfc" data-act="paray"><span class="rvfi">📜</span><span class="rvft"><b>Chant along · the full chant</b><small>All 108 are Kaṇṭhastham, so the whole parayanam is your revision now</small></span><span class="rvfg">›</span></button>':''))+rvSw()+'</div>';return '<div class="revtab">'+revCard()+vsCard(jr)+m+(NEWORG()?rvSw()+'<button class="rvfc" data-act="paray"><span class="rvfi">📜</span><span class="rvft"><b>Chant along</b><small>The full chant, or any part: Dhyānam, Nyāsam, the 108 verses…</small></span><span class="rvfg">›</span></button>':TRK==='vsn'?'<div class="morec"><h3 class="mh">All 108 verses</h3>'+a+'</div>':'')+nk+'</div>'}
@@ -8115,7 +8129,7 @@ var RVNY={};
 function revResult(n){if(RVNY[n]){var r=S.rev[n];S.rev[n]={stage:r?r.stage:0,due:addDays(1)}}else advanceRev(n)}
 function revDueToday(n){var r=S.rev&&S.rev[n];return !!r&&dnum2(r.due)<=dnum2(tdy())}
 function rvNext(n){var r=S.rev[n];if(!r)return 1;var st=[1,3,7];return r.stage>=st.length-1?0:st[r.stage+1]}
-function rvShort(it){return !!(it&&it.r&&it.rt!=='recap'&&S.rvln!=='full')}
+function rvShort(it){return !!(it&&it.r&&it.rt!=='recap'&&it.rt!=='free'&&S.rvln!=='full')}
 function rvlnRow(){var f=S.rvln==='full';return '<div class="rvln"><b>Revision</b><div class="rvlnb"><button data-act="rvln" data-v="short" aria-pressed="'+!f+'">Short</button><button data-act="rvln" data-v="full" aria-pressed="'+f+'">Full</button></div><small>'+(f?'Whole verse 3 times, then chant together.':'First revision 2 times, later ones once, from memory. Not yet gives one more go.')+'</small></div>'}
 function rvAsk(n){var it=LST[vi];if(!it||it.rt!=='due')return '';if(RVNY[n]&&RP&&RP.extra)return '<div class="rvask"><b>🔁 One more time, done</b><div class="rvaskb"><button class="rvg" data-act="revgo">Next ›</button></div><small>This verse comes back tomorrow.</small></div>';var nd=rvNext(n);
  return '<div class="rvask"><b>How did it go?</b><div class="rvaskb"><button class="rvg" data-act="revgo">👍 Good</button><button class="rvn" data-act="revny">🔁 Not yet</button></div><small>Good: '+(nd?'back in '+nd+' day'+(nd>1?'s':''):'Kaṇṭhastham 🌿')+' · Not yet: back tomorrow</small></div>'}
@@ -8200,7 +8214,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
  if(a==='unmode'&&rvNew()&&view==='home'){e.stopImmediatePropagation();e.preventDefault();RVM.mode='mark';RVM.sel=[];RVM.ask='';RVM.sheet=0;render();var c0=$('mvc');if(c0)c0.scrollIntoView({block:'start'});return}
  if(a==='vspk'&&rvNew()){e.stopImmediatePropagation();e.preventDefault();var c=$('mvc');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(a==='jpick'&&rvSty()==='a'&&view==='home'){setTimeout(function(){var p=document.querySelector('.vsnew');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})},60);return}
- if(!/^(mv(flt|rng|pick|mark|cancel|ask|back|yes|undo|close|one|play)|rvsty)$/.test(a))return;e.stopImmediatePropagation();e.preventDefault();
+ if(!/^(mv(flt|rng|pick|mark|cancel|ask|back|yes|undo|close|one|play|no|name|free|learn)|rvsty)$/.test(a))return;e.stopImmediatePropagation();e.preventDefault();
  if(a!=='mvundo'&&a!=='mvflt'&&a!=='mvrng'){RVM.toast=RVM.toast&&RVM.undo?RVM.toast:''}
  if(a==='rvsty'){S.rvsty=v;sv();RVM.mode='';RVM.sheet=0}
  else if(a==='mvflt'){RVM.flt=RVM.flt===v?'':v;if(RVM.flt){var has=function(i){for(var n=i*20+1;n<=Math.min(108,i*20+20);n++)if(rvK(n)===RVM.flt)return true;return false};if(!has(RVM.rng)){for(var i=0;i<6;i++)if(has(i)){RVM.rng=i;break}}}}
@@ -8214,6 +8228,10 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
  else if(a==='mvback')RVM.ask='';
  else if(a==='mvyes'){rvApply(RVM.sel.slice(),RVM.ask);RVM.mode='';RVM.sel=[];RVM.ask=''}
  else if(a==='mvundo')rvUndo();
+ else if(a==='mvno'){var x=parseInt(($('rvno')||{}).value,10);if(x>=1&&x<=108&&vIdx(x)>=0){RVM.msg='';RVM.sheet=x}else RVM.msg='Type a verse number from 1 to 108.'}
+ else if(a==='mvname'){RVM.nm=!RVM.nm;render();if(RVM.nm)setTimeout(function(){var q=$('rvq');if(q)q.focus()},60);return}
+ else if(a==='mvfree'){RVM.sheet=0;rvFree(+v,false);return}
+ else if(a==='mvlearn'){RVM.sheet=0;rvFree(+v,true);return}
  else if(a==='mvplay'){RVM.sheet=0;JVV=v;JSR=false;render();jumpPlay();return}
  render()},true);
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-act=rvln]'):null;if(!t)return;e.stopImmediatePropagation();e.preventDefault();S.rvln=t.dataset.v==='full'?'full':'short';sv();render()},true);
@@ -8293,7 +8311,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=508,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=509,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});

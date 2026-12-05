@@ -1016,3 +1016,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Guru Test build 497 (5 Dec 2026) — crash fix + cut points only
 - Owner said OK to move these two. p506.py (sound safety) + p507a.py (only the audio cut-point part of 507: cuts2/pada2/segends2, segB guard, timed stop) applied to index-proto.html. Not moved: Revise looks A/B, chant along rule, short revision, satsang C, Dev 494–501.
 - Tests: node --check; smoke 13 screens clean; Next during revision → sound stops; phone pause → Tap to continue; v39 small pieces stop/start at the new points.
+
+## Build 509 (5 Dec 2026) — Guru Dev only. Revise look C
+- Owner wants to try C. Switch at the bottom of Revise: Old · A · B · C; default C in Dev (S.rvsty).
+- C = Revise today card + due verse chips (rvBToday) → the three folders (cTabs = vsTop part of vsCard; closed by default, VSO='') → "🎧 Practise any verse" card (mvHead: "Any of the 108 verses · learned or not", progress bar, No. ▶ Open box (Enter works), 🔍 Find a name → inline search using meanHits with RVM.q, results open the verse sheet) → 108 grid → small "✎ Change several verses at once" link → chant along rule → switch.
+- Verse sheet (B and C): learned not due → 🙏 Practise with the guru (rvFree: LST [{i,r:1,rt:'free'}], single, full whole-verse rounds, no revision-plan change; rvShort skips rt 'free'); not learned → ▶ Listen, ✨ Learn it now with the guru (rvFree learn: a normal new-verse practice, marks learned at the end), I already know it.
+- B now has the same Practise any verse header; A's grid title is "All 108 verses".
+- Patch tools/patches/p509.py. Tests: node --check; smoke 13 screens clean; name search "govinda" → verses 20, 58 → sheet; No. 75 + Enter → not-learned sheet → Learn it now starts verse 75 (tip, line steps); verse 20 Practise with the guru → full rounds, S.rev unchanged.
