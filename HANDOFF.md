@@ -1028,3 +1028,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Owner found C cluttered (108 grid + colour key repeating the 3 boxes + 3 find controls). D (preview https://claude.ai/artifact/HpLhyQi5gizmHdxEmL5ZR5) built; switch Old · A · B · C · D, default D in Dev.
 - D: Revise today card + chips → three folders (closed) → dCard "🎧 Practise any verse": one search box #rvdq (number → that verse; text → meanHits names), results live in #rvdres; Recent (S.rvrec, last 5 opened/played/practised from this page, filled up with the latest learned); "Browse all 108 verses ›" → full page .mvbrw (RVM.br) with mvCard (filters, ranges, grid, Change several verses at once) and ✕. Verse sheet as in C (mvTray). Leaving Revise closes the browse page.
 - Patch tools/patches/p510.py. Tests: node --check; smoke 13 screens clean; search "govinda" → 20, 58; "95" → verse 95 (not learned) → sheet, Recent updated; browse → grid → sheet; mark two verses from browse.
+
+## Build 511 (5 Dec 2026) — Guru Dev only. Revise look D default, switch moved to settings
+- Owner: "D is good, make it default; keep the others in settings". rvSw() now returns '' (no switch on Revise). You › Language & display › Look & more › "Revise page look": Simple (D) · C · B · A · Old (act rvsty, S.rvsty, default 'd').
+- Patch tools/patches/p511.py. Tests: node --check; smoke 13 clean; stnSub('1') shows the chips; tapping C sets S.rvsty='c'.
