@@ -1006,3 +1006,13 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
   - Mark verses (both): Step 1 tap numbers, Step 2 Practise more / I know it well / Learn again / I already know it (only fitting ones), confirm, toast with Undo (8 s, snapshot of learned/rev/known/pos). "Already know some verses?" link hidden in A/B. Actions are handled in a capture click listener (mv*, rvsty; vso ok / vspk / unmode / jpick tweaks in A/B).
 - Chant along card on Revise (A/B): only when all 108 are learned and none is still in revision (chantOk).
 - Patch tools/patches/p507.py. Tests: node --check; smoke.py 13 screens no errors; screenshots A/B/marking/sheet; logic run (know well + undo, learn again, already know, practise more, chant rule); playback logs v62 line, v39 pada, v4 line: pauses at the new stop points, next parts start at the new starts.
+
+## Build 508 (5 Dec 2026) — Guru Dev only. Shorter revision
+- Owner said yes to lighter revision. rvShort(it) (revision item, not recap, S.rvln≠'full'): stage 0 (first revision) RP.steps=[2,2], later stages [2]; no chant-together (RP.short). New verses, line/pada modes and Weekly recap unchanged.
+- Not yet (short mode): one more whole-verse round straight away (RP.extra), then "🔁 One more time, done · Next ›", and RVNY → back tomorrow. Good: next stage as before (1, 3, 7 days).
+- Setting: Practice level sheet (lvlSheet wraps lvlSheet0) › Revision Short (default) / Full (3 rounds + chant together, old behaviour). Capture listener act 'rvln'.
+- Patch tools/patches/p508.py. Tests: node --check; smoke 13 screens clean; run: v38 stage 0 → steps [2,2] → Not yet → extra round → Next → due tomorrow; v39 stage 1 → [2] → Good → stage 2, back in 7 days; setting toggles.
+
+## Guru Test build 497 (5 Dec 2026) — crash fix + cut points only
+- Owner said OK to move these two. p506.py (sound safety) + p507a.py (only the audio cut-point part of 507: cuts2/pada2/segends2, segB guard, timed stop) applied to index-proto.html. Not moved: Revise looks A/B, chant along rule, short revision, satsang C, Dev 494–501.
+- Tests: node --check; smoke 13 screens clean; Next during revision → sound stops; phone pause → Tap to continue; v39 small pieces stop/start at the new points.
