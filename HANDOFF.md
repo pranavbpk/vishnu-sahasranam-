@@ -970,3 +970,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Parayanam ⚙: "Repeat the last verse (SN 108)" replaced by "Repeated verses": As usual (default) · Once each (S.fcrpt '0'). Old S.fcrep left unused.
 - Times now say 42 min.
 - Patch: tools/patches/p504.py. Tests: node --check; smoke.py 13 screens no errors; playback log from phala 26: 26 > 27 > r27 > 27 > r27 > 27 > r27 > 28 … 32 > 32 > 33; from 106: 106 > 107 > 107 > 108 > 108 > phala 1.
+
+## Guru Test build 496 (5 Dec 2026) — repeated verses only
+- Owner asked to move only the repeats change. p504.py applied to index-proto.html: Guru Test 496 = 495 + repeated verses (107/108 ×2, phala 27 ×3 with response each time, phala 32 ×2; ⚙ Repeated verses). Guru Dev stays 504.
+- Tests: node --check; smoke.py 13 screens no errors; playback log from phala 26 correct.
