@@ -984,3 +984,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Invite links carry new short keys k sk, y sty, r rep, n nth, a about, o ord (order only when changed). Old links still work.
 - satCard3: prep card and "Start the parayanam" only for chanting kinds (par, mea, fes).
 - Patch: tools/patches/p505.py. Tests: node --check; smoke.py 13 screens no errors; organiser one-off discourse → link → guest page gets kind + order; weekly .ics has RRULE:FREQ=WEEKLY and 3 alarms; dark theme looked at.
+
+## Build 506 (5 Dec 2026) — Guru Dev only. Practice sound safety
+- Owner: when a new verse came, the guide was cut off, the practice screen went away and the voice kept going.
+- Reproduced in a browser: during a revision, Next verse / I'm done (act 'next' → goNext) opened the "Now let us learn something new" screen (transMsg) while the old verse's guide, its turns and class chanting kept running behind it (RP.on stayed true, rpA never paused). Same when moving to a new verse that starts with the spoken tip: old guide sound ran on under the tip.
+- rpHalt(): rpKill + clsStop + timers + rpA.pause + wake lock release, RP.on=false. Called first in goNext().
+- rpStart(): pauses rpA and class chanting before anything else.
+- Watchdog (1 s): guide sound playing while RP is off, view isn't 'verse' or the transition screen shows → rpHalt(). In listen, if the phone paused the sound (call, Siri, other app) for 3 s while the app is visible → RP.blocked → "Tap to continue" banner (was stuck looking like it played).
+- Guide load error: retries the same .m4a once (no .mp3 files exist), then "The guide’s sound did not load… ↻ Try again" (act rperr). Was "Guide audio for this verse is coming soon."
+- Patch: tools/patches/p506.py. Tests: node --check; smoke.py 13 screens no errors; scenario runs (Next during revision, Next during new verse, external pause, load error, hide/show, full revision → revdone, 2 new verses with tips) — no sound without its screen.
