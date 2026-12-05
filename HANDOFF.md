@@ -963,3 +963,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Guru Test build 495 (5 Dec 2026) — Phala-śruti + ending audio only
 - Owner said "move to Guru Test" and chose only the new audio (not Dev builds 494–501). p503.py applied to index-proto.html: Guru Test 495 = 494 + phala/ending audio + whole chant on full2.m4a. Guru Dev stays 503.
 - Tests: node --check; smoke.py 13 screens no errors; phala page 39 ▶; whole chant from phala 32 through end:3 → finish.
+
+## Build 504 (5 Dec 2026) — Guru Dev only. Repeated verses in the full chant (general style)
+- Owner noticed nothing repeated in the parayanam. Now, by default: verses 107 and 108 twice; Phala-śruti 27 (Śrī Rāma Rāma Rāmeti) 3 times, with its response line (Śrī Rāmanāma varānana Om nama iti) after each time (owner's choice); Phala-śruti 32 (Ārtāḥ viṣaṇṇāḥ) twice. Same recording replayed; no new audio.
+- FCRPT table + fcRptN(k). fcOneTick replaces the old 108-only repeat: the repeat unit is the verse plus its response line when one follows (phala:N + phala:rN); FCA.rb/FCA.rp count per unit.
+- Parayanam ⚙: "Repeat the last verse (SN 108)" replaced by "Repeated verses": As usual (default) · Once each (S.fcrpt '0'). Old S.fcrep left unused.
+- Times now say 42 min.
+- Patch: tools/patches/p504.py. Tests: node --check; smoke.py 13 screens no errors; playback log from phala 26: 26 > 27 > r27 > 27 > r27 > 27 > r27 > 28 … 32 > 32 > 33; from 106: 106 > 107 > 107 > 108 > 108 > phala 1.
