@@ -4243,6 +4243,25 @@ html[data-vbg]:has(.rpsheet.g2d) body::after,html[data-vbg]:has(.rpsheet.g2d) bo
 .fnd.ly-s .fnd-orn{margin:14px auto 10px}
 .fnd.ly-s .fc2d{background:var(--box);border:1.5px solid var(--boxb);border-radius:18px;padding:8px 10px;font-weight:400}
 .fnd.ly-s .fc2dl+.fc2dl{margin-top:6px}
+
+/* Dev 514: Revise D = three separate blocks */
+.revtab.rvd{background:none;border:0;color:inherit;padding:0}
+.rvd .rvx,.rvd .dcard{background:#fff;border:1px solid #ecdfc6;border-left:5px solid var(--rc);border-radius:18px;padding:12px 14px 14px;box-shadow:0 2px 10px rgba(90,60,20,.07);margin-bottom:14px!important}
+.rvx1{--rc:#c8660f}.rvx2{--rc:#3d8a52}.rvd .dcard{--rc:#2f5596}
+.rvxh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rvxh>b{font-size:1.12rem;font-weight:800;color:var(--rc);flex:1;line-height:1.2}
+.rvxi{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.15rem;background:color-mix(in srgb,var(--rc) 14%,#fff);flex:none}
+.rvxp{background:color-mix(in srgb,var(--rc) 14%,#fff);color:var(--rc);font-weight:800;font-size:.85rem;padding:4px 10px;border-radius:999px}
+.rvxr{display:flex;align-items:center;gap:10px}
+.rvxc{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.rvxc button{min-width:52px;height:44px;border:0;border-radius:12px;background:#fbe6c8;color:#8a4b05;font-weight:800;font-size:1.08rem}
+.rvxgo{border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:800;font-size:1.05rem;padding:11px 22px;flex:none}
+.rvxs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.95rem;color:#5a4a36}.rvxs .rnx{margin-left:auto}
+.rvxn{font-size:.8rem;color:#7a6a58;margin-top:8px;line-height:1.35}
+.rvx1 .vstop{margin-top:12px;padding-top:12px;border-top:1px dashed #ecdfc6}
+.rvx2 .rvxh{margin-bottom:2px}.rvx2 .rvxh>b{flex:1}.rvx2 .rvxn{margin-top:4px}
+.rvd .dcard h3.mh{color:var(--rc)!important;font-weight:800;font-size:1.12rem;display:flex;align-items:center;gap:10px}
+.rvd .dcard .mvsub{font-size:.85rem;margin-top:0}
 </style>
 <style id="b491">
 /* 1 Today checklist */
@@ -7416,9 +7435,16 @@ function dCard(){var R=dRec();return '<div class="card dcard"><h3 class="mh" sty
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='rvdq'){RVM.dq=e.target.value;var r=$('rvdres');if(r)r.innerHTML=dRes()}});
 function rvBToday(){var L=S.learned.slice().sort(function(a,b){return a-b}).filter(function(n){return vIdx(n)>=0&&rvK(n)==='due'});var c=revCard();if(!L.length)return c;
  return c.replace(/(<button class="revc"[^>]*>[\s\S]*?<\/button>)/,'$1<div class="rvbch">'+L.map(function(n){return '<button data-act="mvpick" data-v="'+n+'">'+n+'</button>'}).join('')+'</div>')}
+function rvD1(){if(!S.learned.length)return '';var L=S.learned.slice().sort(function(a,b){return a-b}).filter(function(n){return vIdx(n)>=0&&rvK(n)==='due'}),r=mkList().filter(function(x){return x.r}).length,dn=S.doneDay===tdy(),c=dn?0:(r||L.length);
+ var h='<div class="rvx rvx1"><div class="rvxh"><span class="rvxi">📅</span><b>Today’s revision</b>'+(c?'<span class="rvxp">'+c+' verse'+(c>1?'s':'')+'</span>':'')+'</div>';
+ if(dn)h+='<div class="rvxs ok">✅ <b>Revision done for today</b>'+revNext()+'</div>';
+ else if(!c)h+='<div class="rvxs">🌿 <b>No revision due today</b></div>';
+ else h+='<div class="rvxr"><div class="rvxc">'+L.map(function(n){return '<button data-act="mvpick" data-v="'+n+'">'+n+'</button>'}).join('')+'</div><button class="rvxgo" data-act="revgo">Go ›</button></div>';
+ return h+'<div class="rvxn">🔁 Each new verse comes back after 1, 3 and 7 days</div>'+cTabs()+'</div>'}
+function rvD2(){if(!S.learned.length)return '';var x=lvlInfo()[lvl()]||lvlInfo().n;return '<div class="rvx rvx2"><div class="rvxh"><span class="rvxi">🎚️</span><b>Practice level</b>'+lvlChip()+'</div><div class="rvxn">'+x[2]+'</div></div>'}
 function rvSw(){if(HT!=='prac')RVM.br=0;return '';return '<div class="rvsw"><span>Revise look (test)</span>'+[['old','Old'],['a','A'],['b','B'],['c','C'],['d','D']].map(function(x){return '<button data-act="rvsty" data-v="'+x[0]+'" aria-pressed="'+(rvSty()===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
 function revBody(P){if(rvNew()){var y=rvSty(),ch=chantOk()?'<button class="rvfc" data-act="paray"><span class="rvfi">📜</span><span class="rvft"><b>Chant along · the full chant</b><small>All 108 are Kaṇṭhastham, so the whole parayanam is your revision now</small></span><span class="rvfg">›</span></button>':'';
- if(y==='d'){if(VSO===null)VSO='';return '<div class="revtab rvn rvd">'+rvBToday()+cTabs()+dCard()+ch+rvSw()+'</div>'+(RVM.br?'<div class="mvbrw"><div class="mvbrh"><b>All 108 verses</b><button data-act="mvbrowse" aria-label="Close">✕</button></div><div class="mvbrb">'+mvCard()+'</div></div>':(RVM.sheet||RVM.toast?mvTray():''))}
+ if(y==='d'){if(VSO===null)VSO='';return '<div class="revtab rvn rvd">'+rvD1()+rvD2()+dCard().replace('<h3 class="mh" style="margin-top:0">🎧 ','<h3 class="mh" style="margin-top:0;margin-bottom:2px"><span class="rvxi">🎧</span>')+ch+rvSw()+'</div>'+(RVM.br?'<div class="mvbrw"><div class="mvbrh"><b>All 108 verses</b><button data-act="mvbrowse" aria-label="Close">✕</button></div><div class="mvbrb">'+mvCard()+'</div></div>':(RVM.sheet||RVM.toast?mvTray():''))}
  if(y==='c'){if(VSO===null)VSO='';return '<div class="revtab rvn rvc">'+(RVM.mode==='mark'?'':rvBToday()+cTabs())+mvCard()+(RVM.mode==='mark'?'':ch)+rvSw()+'</div>'}
  if(y==='b')return '<div class="revtab rvn rvb">'+(RVM.mode==='mark'?'':rvBToday())+mvCard()+(RVM.mode==='mark'?'':ch)+rvSw()+'</div>';}
  return revBodyOld(P)}
@@ -8465,7 +8491,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=513,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=514,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
