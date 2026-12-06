@@ -4479,6 +4479,12 @@ html[data-vbg]:has(.rpsheet.g2d) body::after,html[data-vbg]:has(.rpsheet.g2d) bo
 @media(max-width:380px){.fnd-ct{gap:5px}.fnd-ct .fnd-pt2,.fnd-ct .fcst-b{width:44px;height:52px}.fnd-ct .fnd-s:not(.fnd-pt2):not(.fcst-b){width:44px;height:44px}}
 .fco .fnd-li:not(.cur),.fco .fnd-bv:not(.cur){display:none}
 .fco-nx{margin-top:10px;opacity:.85}
+
+/* b532: draggable lotus bar */
+.sty-pg{touch-action:none;cursor:pointer}
+.sty-pg::before{content:'';position:absolute;left:-14px;right:-14px;top:-14px;bottom:-14px}
+.sty-pg.drg img{transform:scale(1.25)}
+.sty-pgl{position:absolute;bottom:26px;transform:translateX(-50%);white-space:nowrap;background:var(--acc,#1E3A8A);color:#fff;font:700 .78rem/1.2 system-ui,sans-serif;padding:5px 9px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;z-index:3}
 </style>
 <style id="b491">
 /* 1 Today checklist */
@@ -8448,8 +8454,8 @@ function fcStyNm(k){var A='art/sty/',sy=(k==='tir'||k==='nil')?['<img src="'+A+'
  if(m==='n4')return '<span class="gt dv">श्रीविष्णुसहस्रनाम</span><small>'+t+'</small>';
  return sy[0]+'<span>'+t+'</span>'+sy[1]}
 function fcStyMd(k){var y=fcSymK(k);return y==='non'?'':'<div class="sty-md'+(y==='emb'?' w':'')+'">'+fcSymH(y)+'</div>'}
-function fcStyDock(PP,dv,P,pg){var A='art/sty/';return fcLangC()+'<div class="sty-dk'+(pg?'':' sty-fd')+'"><div class="sty-ct"><button class="fnd-s fcst-b" data-act="fcstart" aria-label="Go back to the start"><i>↺</i><small>Start</small></button><button class="fnd-s" data-act="fcprev" aria-label="Previous verse">⏮</button>'+PP+'<button class="fnd-s" data-act="fcnext" aria-label="Next verse">⏭</button></div>'
- +(pg?'<div class="sty-pg"><i></i><s style="width:'+P+'%"></s><img src="'+A+'lotus-bead.webp" alt="" style="left:'+P+'%"></div>':'')
+function fcStyDock(PP,dv,P,pg){var A='art/sty/';if(FCDRG)P=FCDRG.p;return fcLangC()+'<div class="sty-dk'+(pg?'':' sty-fd')+'"><div class="sty-ct"><button class="fnd-s fcst-b" data-act="fcstart" aria-label="Go back to the start"><i>↺</i><small>Start</small></button><button class="fnd-s" data-act="fcprev" aria-label="Previous verse">⏮</button>'+PP+'<button class="fnd-s" data-act="fcnext" aria-label="Next verse">⏭</button></div>'
+ +(pg?'<div class="sty-pg'+(FCDRG?' drg':'')+'" role="slider" aria-label="Move through the chant" aria-valuenow="'+Math.round(P)+'"><i></i>'+(FCDRG?'<b class="sty-pgl" style="left:'+Math.min(82,Math.max(18,P))+'%">'+FCDRG.l+'</b>':'')+'<s style="width:'+P+'%"></s><img src="'+A+'lotus-bead.webp" alt="" style="left:'+P+'%"></div>':'')
  +'<div class="sty-vw">'+[['one','One verse'],['list','All verses'],['book','Book']].map(function(x){return '<button data-act="fcdv" data-v="'+x[0]+'" aria-pressed="'+(dv===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div>'}
 function fcStyChip(I,pz,nm){var n=I.pk&&I.pk.length&&I.pi>=0?' · '+(I.pi+1)+' of '+I.pk.length:'';return '<button class="sty-chip" data-act="fcds" data-v="map" aria-label="Choose a part">'+pz+'<b>'+nm+'</b>'+n+' <span>· <i id="fndln">'+fcLeftA().n+'</i> min ▾</span></button>'}
 function fcStyCard(k,st,nb){var md=nb&&fcBandK()?'<div class="sty-md lordm"><img src="art/sty/lord/'+fcBandK()+'-m.webp" alt="Sriman Narayana"></div>':nb||!fcBandK()?fcStyMd(k):'';/* b522: full screen shows the Lord as a round picture when the Lord is chosen for the top */return '<div class="sty-cw'+(md?' md':'')+'">'+fcCorn()+md+st+'</div>'}
@@ -8475,6 +8481,20 @@ function fcClean(I,PP,body,segs,BARH,dv,TH,fz){var c=S.fcclean,N=FCSECK.length,n
  else{var fs=+S.fcfs||0,m=S.fcgm||'chant';h='<div class="cln-g1"><button class="fnd-ib" data-act="fcmin" aria-label="Make small">⌄</button><button class="cln-gp" data-act="fcds" data-v="map" aria-label="Choose a part"><b>'+pz+'<em>'+I.pn+'/'+N+'</em>'+nm+'</b>⌄</button><span class="cln-az"><button data-act="fcgfs" data-v="-1"'+(fs<=-1?' disabled':'')+' aria-label="Smaller text">A−</button><button data-act="fcgfs" data-v="1"'+(fs>=1?' disabled':'')+' aria-label="Bigger text">A+</button></span><button class="fnd-ib" data-act="fcnight" aria-label="Night">'+(S.fcnight==='1'?'☀️':'🌙')+'</button><button class="fnd-ib" data-act="fcds" data-v="set" aria-label="Settings">⚙︎</button></div><div class="fnd-seg5 cln-gseg">'+[['chant','Chant'],['scr','Sanskrit'],['line','Line by line']].map(function(z){return '<button data-act="fcgm" data-v="'+z[0]+'" aria-pressed="'+(m===z[0])+'">'+z[1]+'</button>'}).join('')+'</div>'+st+BARH}
  return '<div class="fnp fnd th-'+TH+' v-'+dv+fcLkC()+(c==='s'?fcStyCls(fcStyK()):'')+'" style="--fz:'+fz+'" role="dialog" aria-label="Parayanam">'+fcQkH()+h+fcDSheet(I)+'</div>'}
 var FCSTT=0;
+
+/* b532: drag or tap the lotus bar to move through the whole chant */
+var FCDRG=null;
+function fcPgKey(p){var w=[1,1,1,1,6,1.4,1.4],t=0;w.forEach(function(x){t+=x});var x=Math.max(0,Math.min(99.99,p))/100*t,ci=0;while(ci<w.length-1&&x>=w[ci]){x-=w[ci];ci++}
+ var sec=FCSECK[ci],ok=FCA.whole&&FCA.keys&&FCA.keys.length?FCA.keys:null,ks=Object.keys(FULL||{}).filter(function(k){return k.split(':')[0]===sec&&k.indexOf(':r')<0&&(!ok||ok.indexOf(k)>=0)});
+ if(!ks.length){for(var d=1;d<w.length&&!ks.length;d++){var s2=FCSECK[ci+d]||FCSECK[ci-d];if(!s2)continue;sec=s2;ks=Object.keys(FULL||{}).filter(function(k){return k.split(':')[0]===s2&&k.indexOf(':r')<0&&(!ok||ok.indexOf(k)>=0)})}if(!ks.length)return null}
+ var i=Math.min(ks.length-1,Math.floor(x/w[ci]*ks.length)),k=ks[i],ci2=FCSECK.indexOf(sec),n=k.split(':')[1];
+ return {k:k,l:FCSECN[ci2]+(ks.length>1&&n?' · verse '+n:'')}}
+function fcPgAt(ev,el){var r=el.getBoundingClientRect();return Math.max(0,Math.min(100,100*((ev.touches?ev.touches[0].clientX:ev.clientX)-r.left)/r.width))}
+function fcPgSet(p){var q=fcPgKey(p);if(!q)return;FCDRG={p:p,k:q.k,l:q.l};var el=document.querySelector('.sty-pg');if(!el)return;el.classList.add('drg');var s=el.querySelector('s'),im=el.querySelector('img'),lb=el.querySelector('.sty-pgl');if(s)s.style.width=p+'%';if(im)im.style.left=p+'%';if(!lb){lb=document.createElement('b');lb.className='sty-pgl';el.appendChild(lb)}lb.style.left=Math.min(82,Math.max(18,p))+'%';lb.textContent=q.l}
+document.addEventListener('pointerdown',function(ev){var el=ev.target.closest&&ev.target.closest('.sty-pg');if(!el||!(FCA.one&&FULL&&FCA.k))return;ev.preventDefault();ev.stopPropagation();
+ fcPgSet(fcPgAt(ev,el));
+ var mv=function(e){var g=document.querySelector('.sty-pg');if(g)fcPgSet(fcPgAt(e,g))},up=function(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);var d=FCDRG;FCDRG=null;if(d&&d.k){FCA.rb='';FCA.rp=0;FCA.hold=false;if(S.fcsc==='p')FCA.part=d.k.split(':')[0];fcOnePlay(d.k)}render()};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)},true);
 function fcD(I,PP){FCI=I;var dv=S.fcdv||'one',left=fcLeft(),pk=I.pk;setTimeout(fcFitD,30);
  var segs='<div class="fnd-sg">'+FCSECK.map(function(id,j){var ci=FCSECK.indexOf(I.sec),c=j<ci?'d':j===ci?'c':'',na=!fcHasAud(id);return '<i class="'+c+(na?' na':'')+'" style="flex:'+(j===4?6:j<4?1:1.4)+'">'+(j===ci?'<u style="width:'+(pk.length?Math.round(100*(I.pi+1)/pk.length):0)+'%"></u>':'')+'</i>'}).join('')+'</div><div class="fnd-gr"><span style="flex:4"'+(I.pn<5?' class="on"':'')+'>Pūrvāṅgam</span><span style="flex:6"'+(I.pn===5?' class="on"':'')+'>Sahasranāma</span><span style="flex:2.8"'+(I.pn>5?' class="on"':'')+'>Uttarāṅgam</span></div>';
  FCSEGS=segs;var where='<button class="fnd-wh" data-act="fcds" data-v="map"><span><b>Part '+I.pn+' · '+I.pnm+'</b><small>'+(FCA.pz?'⏸ Paused · ':'')+I.T+' · tap to choose a part</small></span><em id="fndl">⏱ '+left+'</em></button>';
@@ -8807,7 +8827,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=531,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=532,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});

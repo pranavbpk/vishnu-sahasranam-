@@ -1046,3 +1046,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Repeats (fcOneTick): the base verse now repeats itself (hasR = on the r-key); phala:27 plays 27, 27, 27, then r27 (Om nama iti) once. Setting text updated.
 - Small phones (≤380 px): plain bar buttons 44 px, gap 5 px.
 - Patch tools/patches/p531.py. Tests: node --check; smoke clean; list/book 1 verse while playing, 108 when paused; Start 2 taps → open:1; sequence 26 → 27×3 → r27 → 28; 393 and 320 px screenshots.
+
+## Build 532 (7 Dec 2026) — Guru Dev only. Draggable lotus bar
+- Styled Parayanam screen (fcStyDock, pg=1): the lotus progress bar (.sty-pg) can be dragged or tapped. Capture pointerdown on document; fcPgAt → percent; fcPgKey(p) inverts fcPos weights [1,1,1,1,6,1.4,1.4] to a section and a key (no :r keys; only FCA.keys in whole mode); label .sty-pgl "1000 names · verse 44" (clamped 18–82%); FCDRG keeps the drag position across re-renders; on release fcOnePlay(key) (resets rb/rp, part in part mode).
+- Patch tools/patches/p532.py. Tests: node --check; smoke clean; drag 0→50% shows "1000 names · verse 44", release at 86% → phala:24 playing; tap at 40% → v108:21.
+- Text size check (no change, owner asked only for advice): with script + read aloud both on, 393 px phone: read aloud ~19–20 px, script ~15–16 px (0.8×), held by Steady size cap max(17, width/16.5); ~100+ px free in the card on most verses.
