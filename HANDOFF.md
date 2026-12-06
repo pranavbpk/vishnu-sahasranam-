@@ -1039,3 +1039,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - View switch under search: ▦ Numbers (old grid) / ☰ One line each (MLV, list of 108 rows, green number = learned).
 - Verse meaning page: "In one line" card under the verse with ▶ Hear the meaning (same player, rng 'one'); old card renamed "Full meaning".
 - Patch tools/patches/p530.py. Tests: node --check; smoke clean; run: learned list → verse → meaning → next verse, pause, leaving stops, Hear the meaning starts verse 3. Not yet tested on iPhone (sound).
+
+## Build 531 (7 Dec 2026) — Guru Dev only. Parayanam: Start button, current verse only, Rama Rameti repeat
+- ↺ Start button (fcst-b, act fcstart) in the styled dock (left edge), the plain bar (after Parts) and the full-screen bar. Two taps within 3.5 s (FCSTT; first tap shows a toast) → whole chant: first of FCA.keys (open:1); one part (S.fcsc 'p'): first key of that part. Resets FCA.rb/rp.
+- All verses / Book: while playing (FCA.k && !FCA.pz) the container gets .fco → only .cur verse shows, plus a Next › line (FNX). Paused → whole part shows to scroll and read.
+- Repeats (fcOneTick): the base verse now repeats itself (hasR = on the r-key); phala:27 plays 27, 27, 27, then r27 (Om nama iti) once. Setting text updated.
+- Small phones (≤380 px): plain bar buttons 44 px, gap 5 px.
+- Patch tools/patches/p531.py. Tests: node --check; smoke clean; list/book 1 verse while playing, 108 when paused; Start 2 taps → open:1; sequence 26 → 27×3 → r27 → 28; 393 and 320 px screenshots.
