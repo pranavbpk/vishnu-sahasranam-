@@ -1032,3 +1032,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Build 511 (5 Dec 2026) — Guru Dev only. Revise look D default, switch moved to settings
 - Owner: "D is good, make it default; keep the others in settings". rvSw() now returns '' (no switch on Revise). You › Language & display › Look & more › "Revise page look": Simple (D) · C · B · A · Old (act rvsty, S.rvsty, default 'd').
 - Patch tools/patches/p511.py. Tests: node --check; smoke 13 clean; stnSub('1') shows the chips; tapping C sets S.rvsty='c'.
+
+## Build 530 (7 Dec 2026) — Guru Dev only. One-line meanings + Listen to the meanings
+- content/oneline.json: one plain line per verse for all 108, [en, te, hi] (Claude drafts, condensed from the full meanings; guru review). Embedded as var OL.
+- Learn › Verse meanings: teal "🎧 Listen to the meanings" card (Today · N / Learned (n) / All 108, ▶/❚❚, ■ stop, Next ›). Plays audio/vNNN.m4a (olA, plain <audio>, no Web Audio), then reads OL[n] with speechSynthesis in mL() (pickVoice; toast once if no te/hi voice), 0.8 s gap, next. Wake lock while playing; pauses when the screen locks (iOS stops speech anyway). Any other tap (except ol*, clang, mlv) stops it.
+- View switch under search: ▦ Numbers (old grid) / ☰ One line each (MLV, list of 108 rows, green number = learned).
+- Verse meaning page: "In one line" card under the verse with ▶ Hear the meaning (same player, rng 'one'); old card renamed "Full meaning".
+- Patch tools/patches/p530.py. Tests: node --check; smoke clean; run: learned list → verse → meaning → next verse, pause, leaving stops, Hear the meaning starts verse 3. Not yet tested on iPhone (sound).
