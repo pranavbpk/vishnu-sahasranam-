@@ -1154,3 +1154,6 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Start today's practice (.tcard .btn.hgo): style colour (--as-deep) with gold text and a gold ▶ circle, 50 px (was a big yellow bar).
 - Checklist: soft gold borders, gold tick rings. Swamy's class row ([data-act=ownp]) in the style colour with an Om badge (only while not started/done) and a faint feather.
 - Look A/B switch smaller, right aligned. CSS only. Patch tools/patches/p549.py. Smoke clean.
+
+## Build 550 (8 Dec 2026) — Guru Dev. Checklist chips capped
+- tckChips(): more than 5 chips in a row → first 4 + dashed "+N" chip (i.tck-more). Owner's screenshot had 6 revise chips on two lines. Patch tools/patches/p550.py. Smoke clean.

@@ -4781,6 +4781,7 @@ html body #app .tcard .tck-r[data-act=ownp] .tck-k:not(.ok):not(.pt){background:
 html body #app .tcard .tck-r[data-act=ownp] .tck-i{filter:brightness(1.6)}
 html body #app .ab-sw{font-size:.78rem;gap:4px;justify-content:flex-end;opacity:.85}
 html body #app .ab-sw .chip{min-height:0;padding:3px 9px;font-size:.74rem}
+/* b550 */ html body #app .tck i.tck-more{background:#fff6dc!important;color:#8a5a0a!important;border:1.5px dashed #d9a62e!important;font-weight:800}
 </style>
 <style id="b491">
 /* 1 Today checklist */
@@ -5634,7 +5635,7 @@ function b492(a,v){
    who(): show only for some people (e.g. Swamy's class). Max TCKMAX rows; the rest fold under "+N more". */
 var TODAY_SRC=[],TCKMAX=4,TCKMORE=false;
 function todaySrc(o){TODAY_SRC=TODAY_SRC.filter(function(x){return x.id!==o.id});TODAY_SRC.push(o)}
-function tckChips(L){return L.map(function(c){var d=c.d||c.n;return c.ok?'<i class="ok">✓ '+d+(c.rec?' 🎙':'')+'</i>':c.act?'<i role="button" class="due" data-act="'+c.act+'" data-v="'+c.n+'" aria-label="Revise '+d+' now">'+d+'</i>':'<i class="nw">'+d+'</i>'}).join('')}
+function tckChips(L){var more=L.length>5?L.length-4:0;if(more)L=L.slice(0,4);return L.map(function(c){var d=c.d||c.n;return c.ok?'<i class="ok">✓ '+d+(c.rec?' 🎙':'')+'</i>':c.act?'<i role="button" class="due" data-act="'+c.act+'" data-v="'+c.n+'" aria-label="Revise '+d+' now">'+d+'</i>':'<i class="nw">'+d+'</i>'}).join('')+(more?'<i class="tck-more">+'+more+'</i>':'')}
 function tckState(L){var d=L.filter(function(c){return c.ok}).length;return {k:!L.length?0:d===L.length?2:d?1:0,p:L.length?d/L.length:0}}
 todaySrc({id:'vsn',kind:'learn',name:'Vishnu Sahasranamam',ic:'🪷',img:function(){return IMG},zoom:'190%',
  rev:function(c){var dl=dvT('l'),dr=dvT('r').filter(function(n){return dl.indexOf(n)<0});return dr.map(function(n){return {n:n,ok:1}}).concat(c.rvL.map(function(x){return {n:V[x.i].n,act:'rev1'}}))},
@@ -9147,7 +9148,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=549,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=550,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
