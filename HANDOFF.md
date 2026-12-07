@@ -1141,3 +1141,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - "Home picture" chips Off · 🦚 Parayanam scene at the top (S.apsc='1'; turning it on sets S.apst='par' if the finish was off). astApply sets html[data-asc] = 'd' (dark style, ASTDK) / 'l' (light) / '' and --as-bg url(art/sty/bg/<key>.webp).
 - Scene CSS: .dh gets the style picture (cover, top) with a soft white veil, rounded bottom; Sloka Guru title, ring labels and Learning now card sit on ivory plates with text = --as-deep darkened (color-mix with black), so every style reads (checked kri, pea, kum, nil, lot, tem, sap, kes, pit, ora). Vishnu circle untouched.
 - Patch tools/patches/p547.py. Smoke clean.
+
+## Build 548 (7 Dec 2026) — Guru Dev. Krishna touches on Today (owner picked the v2 mock-ups)
+- Progress tile '🦚 Peacock feather' (RIBST 'fea', first in the list): 66 px ivory tile, gold border; feather image (art/sty/sym/fea.webp) fills with colour from the bottom by % learned (clip-path), then %, N of 108, "N a day". One-time move (S.feaMv): users on Glass ('gl') switch to 'fea'.
+- My progress window (.sdrw.dts): 214 px, header in --as-deep with feather + gold border, icons flute (Learned) / conch (Verses a day) / chakra (Parayanam), learned bar like a bamboo flute filling gold with a feather at the tip.
+- Week (.wkrs): bamboo flute with 7 holes, done days gold, today white ring, feather at the end. Applies in every look.
+- Swadhyayam on Today (.dt-sw): card in --as-deep with Om badge, gold border, faint feather.
+- Sloka Guru title (Home picture on): flute on the left and peacock feather on the right of the ivory pill.
+- Patch tools/patches/p548.py. Smoke clean.
