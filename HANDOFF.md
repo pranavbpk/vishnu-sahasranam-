@@ -1092,3 +1092,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Dark Today header: "Part n of 6 · …", "learned", "a day" light again (b537-3 had made them dark on red).
 - Satsang: green "● Online" pill (sOnl) in list rows and the big card; rows have a date tile (.sc-dt, style colour top); kind label in style colour; "You're coming" green pill; order numbers in gold circles.
 - Patch tools/patches/p538.py. Smoke clean; before/after screenshots Today + Satsang.
+
+## Build 539 (7 Dec 2026) — Guru Dev only (owner, voice)
+- Practice done card: done line (one line, time right) → Normal chip → Learned/Revised → week (week no longer jumps to the top with a stray dashed line). CSS order on .tcard.tdone.
+- Satsang details sheet: sticky top bar .sc-top (kind + repeat + ✕ close); old .sc-shh header and bottom Close removed; title + small lines light on the dark card; Online green pill; What happens tighter (sub-lines one line).
+- Learn › Chant along (.lpar-go) gold in every style.
+- Patch tools/patches/p539.py. Smoke clean.

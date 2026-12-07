@@ -4570,6 +4570,32 @@ html[data-ast]:not([data-ast=""]) #app .tck-pl{background:var(--as-gold)!importa
 #app .sc-ev .sc-kb{color:var(--acc,#0f6b6b)}
 #app .sc-ml{font-size:.9rem!important;font-weight:600}
 #app .dh-top{padding-bottom:10px}
+
+/* b539-1: practice done card order + tidy */
+#app .tcard.tdone>.tdD{order:1}#app .tcard.tdone>.wkrs{order:2;margin-top:12px}#app .tcard.tdone>*{order:3}
+#app .tdD3-h b{white-space:nowrap;font-size:1.15rem}
+#app .tdD3-h small{font-size:.85rem}
+#app .tdD3-lv{margin:-4px 0 2px 38px}
+#app .tdD3-lv .thl{margin:0}
+#app .tdD3-l{width:96px}
+/* b539-2: Satsang details sheet */
+.sc-top{position:sticky;top:-10px;z-index:3;margin:-10px -16px 0;padding:12px 16px 10px;display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid #ecdcb6}
+.sc-topk{flex:1;min-width:0;font-weight:800;font-size:.95rem;color:var(--acc,#0f6b6b)}
+.sc-topk small{display:block;font-weight:600;font-size:.78rem;color:#6d5330}
+.sc-x{flex:none;border:1.5px solid #DDB75E;background:#fff;color:#5a4420;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.sc-grab{display:none}
+html .sev h2{color:#fff6dc!important;margin-top:8px}
+html #app .sev .sev-rows small,html .sc-sh .sev .sev-rows small{color:rgba(255,246,220,.8)!important;display:block;font-size:.8rem!important}
+.sc-shb .sev-prep .mute{font-size:.85rem}
+html .sev .sev-rows a{color:#ffe7a8}
+.sev .sc-onl{background:rgba(64,200,120,.2);border-color:rgba(120,230,160,.55);color:#c9f7d8}
+.sev .sc-onl i{background:#5ce08f}
+.sc-shb .sc-ord li{padding:4px 0}
+.sc-shb .sc-ox b{font-size:.98rem}
+.sc-shb .sc-ox small{display:block;font-size:.82rem!important;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+.sc-shb .card h3{font-size:1.05rem}
+/* b539-3: Chant along gold */
+#app .lpar-go{background:linear-gradient(180deg,#d9a531,#a8730f)!important;color:#fff!important;box-shadow:0 3px 10px rgba(150,100,20,.25)!important}
 </style>
 <style id="b491">
 /* 1 Today checklist */
@@ -5639,7 +5665,7 @@ function b491(a,v){
 function dvT(k,ds){var dv=(S.dayv||{})[ds||tdy()]||{};return (dv[k]||[]).filter(function(x){return +x&&S.learned.indexOf(+x)>=0})}
 function tdDone(){var l=dvT('l'),r=dvT('r').filter(function(x){return l.indexOf(x)<0}),sk=streak(),t=S.doneAt&&new Date(S.doneAt).toDateString()===new Date().toDateString()?new Date(S.doneAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'',ch=function(a,c){return '<div class="dvc">'+a.map(function(n){return '<button class="dvn'+c+'" data-act="mvopen" data-v="'+n+'">'+n+'</button>'}).join('')+'</div>'};
  var row=function(lb,a,c,k){if(!a.length)return '';var sh=a.length>3?a.slice(0,3):a;return '<div class="tdD3-r"><span class="tdD3-l">'+lb+'</span>'+sh.map(function(n){return '<button class="tdD3-c'+c+'" data-act="mvopen" data-v="'+n+'">'+n+'</button>'}).join('')+(a.length>3?'<button class="tdD3-c more" data-act="tdmore" data-v="'+k+'">+'+(a.length-3)+' ›</button>':'')+'</div>'};
- var h='<div class="tdD tdD3"><div class="tdD3-h"><span class="tdD3-i">✅</span><b>Practice done today</b>'+(t?'<small>🙏 '+t+'</small>':'')+lvlChip('thl tdl3')+'</div>'+row('📗 Learned',l,'','l')+row('🔁 Revised',r,' rv','r')+'</div>';
+ var h='<div class="tdD tdD3"><div class="tdD3-h"><span class="tdD3-i">✅</span><b>Practice done today</b>'+(t?'<small>🙏 '+t+'</small>':'')+'</div><div class="tdD3-lv">'+lvlChip('thl tdl3')+'</div>'+row('📗 Learned',l,'','l')+row('🔁 Revised',r,' rv','r')+'</div>';
  if(TDM){var L2=TDM==='l'?l:r;h+=bhSheet('tdmore',TDM==='l'?'📗 Learned today':'🔁 Revised today','<div class="dvc">'+L2.map(function(n){return '<button class="dvn'+(TDM==='r'?' rv':'')+'" data-act="mvopen" data-v="'+n+'">'+n+'</button>'}).join('')+'</div>')}
  return h}
 function swHomeD(c,nm,pl,m,g,ok){var h=c?(c.heard||0):0,tg=swTg(),seg='';for(var i=0;i<tg;i++)seg+='<i class="'+(i<h?'on':'')+'"></i>';var nx=swSun().replace('class','Next class');
@@ -7335,7 +7361,7 @@ function satCard3(x){var e=x.e,today=parDays(x)<=0,rp=(S.rsvp||{})[e.id],map=sat
  var when=d.toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'})+' · '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' – '+en.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
  h+='<div class="card sev'+(today?' today':'')+'"><span class="sev-tag">'+(x.live?'● LIVE NOW':today?'TODAY':'UPCOMING SATSANG')+'</span>'+(e.sample?'<span class="sev-tag sm">Sample date</span>':'')+'<h2>'+oEsc(e.title)+'</h2><div class="sev-cd">'+satCd(x)+'</div><div class="sev-rows">'
   +'<div><i>📅</i><span>'+when+'<small>Shown in your own time zone</small></span></div>'
-  +(e.where||map?'<div><i>📍</i><span>'+(map?'<a href="'+satMapUrl(map)+'" target="_blank" rel="noopener">'+oEsc(e.where||map)+'</a><small>Tap for directions</small>':oEsc(e.where))+'</span></div>':'')
+  +(e.where||map?'<div><i>'+(sOnline(e)&&!map?'💻':'📍')+'</i><span>'+(sOnline(e)&&!map?sOnl()+' '+oEsc((e.where||'').replace(/^\s*online\s*[·:-]?\s*/i,'')):map?'<a href="'+satMapUrl(map)+'" target="_blank" rel="noopener">'+oEsc(e.where||map)+'</a><small>Tap for directions</small>':oEsc(e.where))+'</span></div>':'')
   +(e.host?'<div><i>🙏</i><span>Organised by '+oEsc(e.host)+'</span></div>':'')+'</div>'
   +(e.inv?'<button class="sev-x" data-act="satinvx" data-v="'+e.id+'">Remove</button>':'')+'</div>';
  if(today){h+='<div class="card sev-day"><h3>🪔 It’s today</h3><div class="mute">When everyone is ready, start together. Your phone shows the big read-aloud lines, verse by verse.</div>'+(e.join?'<a class="btn sev-join" href="'+oEsc(e.join)+'" target="_blank" rel="noopener">▶ Join the call</a>':'')+(sKind(e).ch?'<button class="btn sev-start" data-act="paray">🪔 Start the parayanam</button>':'')+((S.sat||{})[e.id]?'<div class="satok">🙏 You chanted today. Jai Sriman Narayana!</div>':'<button class="btn ghost sev-ghost" data-act="satdone" data-v="'+e.id+'">🙏 I chanted today</button>')+'</div>'}
@@ -7434,10 +7460,10 @@ function satOrdList(e,st,live){var o=sOrd(e),t=0,el=live?Math.floor((Date.now()-
 function satRow(x){var e=x.e,K=sKind(e),d=new Date(x.st),k=e.sk||'par',rp=(S.rsvp||{})[e.id];
  return '<button class="sc-ev" data-act="satopen" data-v="'+e.id+'"><span class="sc-dt"><small>'+d.toLocaleDateString([],{weekday:'short'}).toUpperCase()+'</small><b>'+d.getDate()+'</b><em>'+d.toLocaleDateString([],{month:'short'}).toUpperCase()+'</em></span><span class="sc-ex"><span class="sc-kb sk-'+k+'">'+K.ic+' '+K.l+'</span><b>'+oEsc(e.title)+'</b><small class="sc-ml">'+(x.live?'● Live now':'<span>'+sTm(d)+'</span>')+(e.where?(sOnline(e)?sOnl():'<span>📍 '+oEsc(e.where)+'</span>'):'')+'</small>'+(rp&&rp.r!=='no'?'<span class="sc-st">✓ '+(rp.r==='yes'?'You’re coming':'Maybe')+'</span>':'')+'</span><span class="sc-go">›</span></button>'}
 function satSheet(){var x=satEv().filter(function(q){return q.e.id===SOPEN})[0];if(!x){SOPEN='';return ''}var e=x.e,K=sKind(e),k=e.sk||'par',d=new Date(x.st);
- return '<div class="sc-sh"><div class="sc-bd" data-act="satclose"></div><div class="sc-shb"><div class="sc-grab"></div><div class="sc-shh sk-'+k+'"><div class="sc-kb sk-'+k+'">'+K.ic+' '+K.l+' · '+sRepTx(e,d)+'</div><h3>'+oEsc(e.title)+'</h3><b>'+d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'short'})+' · '+sTm(d)+'</b><div>'+oEsc(e.where||'')+'</div></div>'
+ return '<div class="sc-sh"><div class="sc-bd" data-act="satclose"></div><div class="sc-shb"><div class="sc-grab"></div><div class="sc-top"><span class="sc-topk">'+K.ic+' '+K.l+'<small>'+sRepTx(e,d)+'</small></span><button class="sc-x" data-act="satclose" aria-label="Close">✕ Close</button></div>'
   +(e.about?'<div class="card"><h3 style="margin:0 0 6px">ℹ️ About</h3><div>'+oEsc(e.about)+'</div></div>':'')
   +satCard3(x)+'<div class="card"><h3 style="margin:0 0 8px">📋 What happens</h3>'+satOrdList(e,x.st,x.live)+'<div class="sc-note">'+(k==='par'?(SSTY[e.sty||'vai']||SSTY.vai).l+' style · ':'')+'Draft order, guru to confirm.</div></div>'
-  +'<button class="btn ghost" data-act="satclose">Close</button></div></div>'}
+  +'</div></div>'}
 function hsSatC(){var L=satEv().filter(function(x){return !x.past}),nx=L[0],D=satDays(),h=satAB3();
  if(SORG)return h+satOrgView();
  h+=nx?satHero(nx):'<div class="card"><b>No satsang planned yet</b><div class="mute">Got an invite link? Open it and it shows here.</div></div>';
@@ -8913,7 +8939,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=538,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=539,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
