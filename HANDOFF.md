@@ -1107,3 +1107,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Build 541 (7 Dec 2026) — Guru Dev. Satsang page in parts
 - Hero on top; Coming up lists the ones after it. Switch .sc-seg (SSEG, act satseg): Order · Get ready (verse of the week + my week) · Reminders · Holy days; only one part shows.
 - MORE card: Invite someone · Group updates · Organise a satsang (.sc-mr rows). "Coming later" card removed.
+
+## Build 543 (7 Dec 2026) — Guru Dev. Parayanam always ends on "Parayanam complete" (owner, voice)
+- Bug: a parayanam started from the full chant text (FCRD true, e.g. Today's 📜 Full icon → Play) ended on Part 7 of the full chant, because fcWholeBtn went to fcRdTop and never showed fcDoneScr.
+- fcWholeBtn now returns fcDoneScr() first whenever FCDONE is set. FCFROM remembers the tab before 'paray' / 'fcread2'; Close (fcdonex) clears the full chant (FCRD, LP, FCPDN…) and returns to that tab (default Today).
+- Patch tools/patches/p543.py. Tests: before/after Playwright (Today → full chant → end: before = Part 7, after = complete screen, Close → Today); smoke clean.

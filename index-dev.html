@@ -8392,7 +8392,7 @@ var FCRD=false;
 /* b437: the full chant and Parayanam share one chant player. When it was started in The full chant, Parayanam shows a banner (Stop / Follow here) and its own start screen, instead of taking over (owner). */
 function fcPmBan(){var I=fcInfo(),sec=FCA.k.split(':')[0],pk=fcPartKeys(sec),vn=sec==='v108'?FCA.k.split(':')[1]:(pk.indexOf(FCA.k)+1);
  return '<div class="pmban"><button class="pmban-pp" data-act="fcwhole" data-v="" aria-label="'+(FCA.pz?'Play':'Pause')+'">'+(FCA.pz?'▶':'❚❚')+'</button><span><b>The full chant is '+(FCA.pz?'paused':'playing')+' · verse '+vn+'</b><small>'+I.pnm+' · started from The full chant · <span id="fndl">⏱ '+fcLeft()+'</span></small></span></div><div class="pmban2"><button data-act="fcwstop">■ Stop</button><button class="p" data-act="fcfollow">Follow here ›</button></div>'}
-function fcWholeBtn(cur){if(NEWORG()&&!FCRD){if(FCORIG==='rd'&&FCA.whole&&FCA.one&&FCA.k){var sv0=FCA,ov=FCOV,pd=FCPDN;FCA={k:'',all:false,keys:[],pz:false};var hh='';try{hh=fcNew(cur)}catch(e){}FCA=sv0;FCOV=ov;FCPDN=pd;return fcPmBan()+hh}return fcNew(cur)}if(NEWORG()&&FCRD)return fcRdTop(cur);var on=FCA.whole&&!!FCA.k,i=on?FCA.keys.indexOf(FCA.k):-1,sec=on?FCA.k.split(':')[0]:'',pn=0,pnm='';FCORD.forEach(function(x,j){if(x[0]===sec){pn=j+1;pnm=x[1]}});var vn=on?FCA.k.split(':')[1]:'';
+function fcWholeBtn(cur){if(NEWORG()&&FCDONE)return fcDoneScr();if(NEWORG()&&!FCRD){if(FCORIG==='rd'&&FCA.whole&&FCA.one&&FCA.k){var sv0=FCA,ov=FCOV,pd=FCPDN;FCA={k:'',all:false,keys:[],pz:false};var hh='';try{hh=fcNew(cur)}catch(e){}FCA=sv0;FCOV=ov;FCPDN=pd;return fcPmBan()+hh}return fcNew(cur)}if(NEWORG()&&FCRD)return fcRdTop(cur);var on=FCA.whole&&!!FCA.k,i=on?FCA.keys.indexOf(FCA.k):-1,sec=on?FCA.k.split(':')[0]:'',pn=0,pnm='';FCORD.forEach(function(x,j){if(x[0]===sec){pn=j+1;pnm=x[1]}});var vn=on?FCA.k.split(':')[1]:'';
  var inner='';var hero=on?'':fcHero();
  var fr=!on&&cur&&cur!=='open'&&FCORD.some(function(x){return x[0]===cur})?'<button class="lnkb fcwf" data-act="fcwhole" data-v="'+cur+'">▶ Play all from this part</button>':'';
  if(!on)return hero+fr;
@@ -8766,7 +8766,7 @@ document.addEventListener('touchend',function(){if(wkWant()&&!wkLive(FCWL)){WKFA
 document.addEventListener('click',function(){if(wkWant()&&!wkLive(FCWL)){WKFAIL=0;fcWake()}},true);
 function fcKeyAt(t){if(!FULL)return '';var best='',bs=-1;for(var k in FULL){var st=FULL[k][0];if(st<=t+0.05&&st>bs){bs=st;best=k}}return best}
 /* b437: remember where the chant was started (read and listen = 'rd', Parayanam = 'pm'). */
-var FCORIG='';
+var FCORIG='',FCFROM='';
 function fcOnePlay(k,at){FCORIG=FCRD?'rd':'pm';fullLoad(function(){if(!FULL||!FULL[k]){fcPlay2(k);return}FCA.one=true;if(S.fcsc==='p')FCA.part=k.split(':')[0];FCA.k=k;FCA.pz=false;FCA.gw=0;FCA.gd='';var t=at!=null?at:FULL[k][0];
  if(!/audio\/full\.m4a/.test(fcEl.src||'')){fcEl.src='audio/full2.m4a#t='+t.toFixed(2)}else{try{fcEl.currentTime=t}catch(e){}}
  fcApply();var q=fcEl.play();if(q&&q.catch)q.catch(function(){});try{if(navigator.mediaSession&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:'Vishnu Sahasranamam',artist:APP.short+' · full chant'})}catch(e){}
@@ -9000,7 +9000,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=542,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=543,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -9360,8 +9360,8 @@ if(a==='rev1'){revOne(+v);return}
  else if(a==='fcds'){FCDS=v;render()}
  else if(a==='fclong'){S.fclong=v;FCLG={};sv();render()}
  else if(a==='fcsteady'){S.fcsteady=v;FCLG={};sv();render()}
- else if(a==='fcread2'){FCRD=true;FCDS='';FCMENU=false;FCSK=false;FCDONE=false;view='home';HT='lib';LP='fc';LPBACK='';FT=false;render(1);scrollTo(0,0);fcSeekRes()}
- else if(a==='paray'){FCRD=false;S.fcpn='nd';sv();view='home';HT='lib';LP='fc';LPBACK='';FT=false;FCOV=true;FCMENU=false;FCDS='';FCDONE=false;if(FCA.one&&FCA.k){render(1);return}S.fcsc='w';FCPDN=null;if(S.fcsk!=='0'){FCSK=true;render(1);return}fcBell();var pr=S.fcres&&S.fcres.k?S.fcres:null;FCA={k:'',all:true,whole:true,keys:fcWholeKeys(''),pz:false,c0:pr?!!pr.c0:false};render(1);if(!fcEl)fcPlay2((pr?pr.k:'open:1'),'init');fcOnePlay(pr?pr.k:'open:1',pr?Math.max(0,(pr.t||0)-1):null)}
+ else if(a==='fcread2'){if(HT!=='lib'||LP!=='fc')FCFROM=HT;FCRD=true;FCDS='';FCMENU=false;FCSK=false;FCDONE=false;view='home';HT='lib';LP='fc';LPBACK='';FT=false;render(1);scrollTo(0,0);fcSeekRes()}
+ else if(a==='paray'){if(HT!=='lib'||LP!=='fc')FCFROM=HT;FCRD=false;S.fcpn='nd';sv();view='home';HT='lib';LP='fc';LPBACK='';FT=false;FCOV=true;FCMENU=false;FCDS='';FCDONE=false;if(FCA.one&&FCA.k){render(1);return}S.fcsc='w';FCPDN=null;if(S.fcsk!=='0'){FCSK=true;render(1);return}fcBell();var pr=S.fcres&&S.fcres.k?S.fcres:null;FCA={k:'',all:true,whole:true,keys:fcWholeKeys(''),pz:false,c0:pr?!!pr.c0:false};render(1);if(!fcEl)fcPlay2((pr?pr.k:'open:1'),'init');fcOnePlay(pr?pr.k:'open:1',pr?Math.max(0,(pr.t||0)-1):null)}
  else if(a==='fcfrom'){FCDS='';FCPDN=null;if(FCSK){FCSK=false;fcBell()}S.fcsc='w';sv();FCOV=true;var fk3=FULL?Object.keys(FULL).filter(function(k){return k.split(':')[0]===v}):[];if(!fk3.length)return;FCA={k:'',all:true,whole:true,keys:fcWholeKeys(''),pz:false,part:''};if(!fcEl)fcPlay2(fk3[0],'init');fcOnePlay(fk3[0])}
  else if(a==='fcat'){var ps=document.getElementById('fcatp'),pn=document.getElementById('fcatn'),sec2=ps?ps.value:'',num=pn?String(+pn.value||''):'';var pks2=FULL?Object.keys(FULL).filter(function(k){return k.split(':')[0]===sec2}):[];if(!pks2.length)return;var tk2=pks2.filter(function(k){return k.split(':')[1]===num})[0];if(!tk2){var ns=pks2.map(function(k){return k.split(':')[1]}).filter(function(z){return z!=='om'});FCATM='⚠ '+FCFULLN[sec2]+' has verse '+ns[0]+' to '+ns[ns.length-1]+'. Type a number in that range.';render();return}FCATM='';FCDS='';if(FCSK){FCSK=false;fcBell()}S.fcsc='w';sv();FCOV=true;FCA={k:'',all:true,whole:true,keys:fcWholeKeys(''),pz:false,part:''};if(!fcEl)fcPlay2(tk2,'init');fcOnePlay(tk2)}
  else if(a==='fcbgs'){S.fcbg=v;sv();render()}
@@ -9391,7 +9391,7 @@ if(a==='rev1'){revOne(+v);return}
  else if(a==='fcsksend'){var tx='🙏 Vishnu Sahasranamam parayanam together\n'+fcSkSplit().map(function(x){return x[0]+': verses '+x[1]}).join('\n');try{if(navigator.share){navigator.share({text:tx}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank')}}catch(e){}}
  else if(a==='fcskx'){FCSK=false;FCLIT=false;FCSKT=false;FCSKP=false;FCTAN=false;FCDS='';LP='';render(1)}
  else if(a==='fcskmap'){var ni2=document.getElementById('fcskn');if(ni2)S.fcskn=ni2.value;sv();FCDS='map';render()}
- else if(a==='fcdonex'){FCDONE=false;FCNC=false;render()}
+ else if(a==='fcdonex'){FCDONE=false;FCNC=false;FCRD=false;FCMENU=false;FCDS='';FCPDN=null;LP='';LPBACK='';view='home';HT=FCFROM||'today';FCFROM='';render(1);scrollTo(0,0)}
  else if(a==='fcbegin'){var ni3=document.getElementById('fcskn');if(ni3)S.fcskn=ni3.value;S.fcskl={f:fcLampOn()?'':(S.fcskf||'family'),n:S.fcskn||'',d:tdy(),tr:fcTr(),oc:fcLampOn()?(S.fcskoc||'nitya'):'',w:fcLampOn()?(S.fcskw||'a'):''};S.fcsc='w';sv();FCSK=false;FCDS='';if(!(fcLampOn()&&FCLIT))fcBell();FCLIT=false;FCSKT=false;FCSKP=false;FCTAN=false;var pr2=v==='res'&&S.fcres&&S.fcres.k?S.fcres:null;if(v!=='res')S.fcres=null;FCA={k:'',all:true,whole:true,keys:fcWholeKeys(''),pz:false,c0:pr2?!!pr2.c0:false};render(1);if(!fcEl)fcPlay2((pr2?pr2.k:'open:1'),'init');fcOnePlay(pr2?pr2.k:'open:1',pr2?Math.max(0,(pr2.t||0)-1):null)}
  else if(a==='fcth'){S.fcth=v;sv();render()}
  else if(a==='fcfull'){S.fcfull=S.fcfull?0:1;sv();render()}
