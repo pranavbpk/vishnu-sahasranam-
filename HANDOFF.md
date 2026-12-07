@@ -1128,3 +1128,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Quiet time tip: light ivory card with gold border and moon badge, slides up from the bottom (transform transition), shorter text, "🙏 Got it" + "Don’t show again" link. Still once per session, 15 s.
 - Śrī Rāma Rāma Rāmeti: phala:27 audio starts with "Īśvara uvāca" (speech 0.7–2.7 s, Śrī Rāma from ~3.17 s). Repeats now jump to segment start + FCRSK['phala:27']=3.05, so Īśvara uvāca is said once; word highlight on repeats starts there too.
 - Patch tools/patches/p545.py (+ #qttip.on !important colours). Smoke clean; screenshots 430×932 Nīla one/list/book + tip.
+
+## Build 546 (7 Dec 2026) — Guru Dev. Saṅkalpa tidy (owner)
+- ✕ / ⚙ corners: dark navy glass circles (44 px) with gold border and white icon, clearly visible on any style.
+- "Parayanams completed: N" is an ivory pill with dark brown text and red number (was faint light text on the light bottom).
+- I chant for: even 2-column grid (wide For the Lord / For everyone span 2), white boxes with soft gold borders; the chosen one is pale gold with a green ✓ badge in its corner (the ' ✓' text in the label was removed). Name box matches.
+- Patch tools/patches/p546.py. Smoke clean; screenshot Krishna blue.
+- Mock-ups only (not built): Home in the Parayanam scene (A full page scene in Krishna blue / Peacock / Kumkum, B scene in the header only) — scratchpad CSS injected over Today; Learn › Parayanam card options A slim / B whole card / C three tiles.
