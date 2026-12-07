@@ -1086,3 +1086,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Today's practice card: flex column, Start today's practice (order 1) right under the heading, then the list, Look switch (kept, owner), week. Vishnu circle 136 px.
 - With a finish on: Listen/Chant/Meaning pills white + gold border + style colour, Change pill style colour, round play gold.
 - Patch tools/patches/p537.py. Tests: smoke 13 clean; before/after screenshots Today + Learn (Peacock and Off).
+
+## Build 538 (7 Dec 2026) — Guru Dev only. Home tidy + Satsang list (owner)
+- Removed the words under the round icons on Today (b537-1 gone); small gap under icons.
+- Dark Today header: "Part n of 6 · …", "learned", "a day" light again (b537-3 had made them dark on red).
+- Satsang: green "● Online" pill (sOnl) in list rows and the big card; rows have a date tile (.sc-dt, style colour top); kind label in style colour; "You're coming" green pill; order numbers in gold circles.
+- Patch tools/patches/p538.py. Smoke clean; before/after screenshots Today + Satsang.

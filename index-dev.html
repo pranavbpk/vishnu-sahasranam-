@@ -4532,19 +4532,8 @@ html[data-ast]:not([data-ast=""]) .htabs button[aria-pressed="true"] span{backgr
 html[data-ast]:not([data-ast=""]) .chip[aria-pressed="true"]{background:var(--as-deep)!important;border-color:var(--as-deep)!important;color:#fff!important}
 html[data-ast]:not([data-ast=""]) button.xb{border-color:#DDB75E!important;color:var(--as-deep)!important}
 
-/* b537-1: words under the round icons on Today */
-#app .dh-top{padding-bottom:14px}
-#app .dh-tr{gap:8px}
-#app .dh-ic{overflow:visible}
-#app .dh-ic::after{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:700;line-height:1;color:#5a4a30;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #fff,0 0 4px #fff}
-#app .dh-ic[data-act=rdopen]::after{content:"Read"}
-#app .dh-ic[data-act=meopen]::after{content:"Settings"}
-#app .dh-ic[data-act=fsgo]::after{content:"Full"}
-#app .dh-ic[data-act=msopen]::after{content:"Messages"}
-html[data-ul=te] #app .dh-ic[data-act=rdopen]::after{content:"చదవండి"}html[data-ul=te] #app .dh-ic[data-act=meopen]::after{content:"సెట్టింగ్స్"}html[data-ul=te] #app .dh-ic[data-act=fsgo]::after{content:"పెద్దది"}html[data-ul=te] #app .dh-ic[data-act=msopen]::after{content:"సందేశాలు"}
-html[data-ul=hi] #app .dh-ic[data-act=rdopen]::after{content:"पढ़ें"}html[data-ul=hi] #app .dh-ic[data-act=meopen]::after{content:"सेटिंग्स"}html[data-ul=hi] #app .dh-ic[data-act=fsgo]::after{content:"बड़ा"}html[data-ul=hi] #app .dh-ic[data-act=msopen]::after{content:"संदेश"}
 /* b537-3: second lines bigger and darker */
-#app .tck-t small,#app .rlt small,#app .rli small,#app .slk3-t em,#app .card small,#app .tcard small,#app .ltoday small,#app .lpar-s,#app .pth-row small,#app .hv1t small,#app .scb small{font-size:max(13.5px,.84rem)!important;color:#4a4236!important;opacity:1!important}
+#app .tck-t small,#app .rlt small,#app .rli small,#app .card small,#app .tcard small,#app .ltoday small,#app .lpar-s,#app .pth-row small,#app .hv1t small,#app .scb small{font-size:max(13.5px,.84rem)!important;color:#4a4236!important;opacity:1!important}
 #app .mute,#app .plain{color:#4a4236}
 /* b537-4: Start button right under the heading, smaller circle */
 #app .tcard{display:flex;flex-direction:column}
@@ -4555,6 +4544,32 @@ html[data-ul=hi] #app .dh-ic[data-act=rdopen]::after{content:"पढ़ें"}h
 html[data-ast]:not([data-ast=""]) #app .dh-ess span{background:#fff!important;border:1.5px solid #DDB75E!important;color:var(--as-deep)!important;font-size:.84rem;padding:6px 12px}
 html[data-ast]:not([data-ast=""]) #app .slk3-c{background:var(--as-deep)!important;color:#fff!important}
 html[data-ast]:not([data-ast=""]) #app .tck-pl{background:var(--as-gold)!important;color:var(--as-goldfg)!important}
+
+/* b538-2: light second lines on the dark Today header */
+#app .slk3-t em{font-size:max(13px,.82rem)}
+#app .dh.dv2 .slk3-t em,#app .dh.dv4 .slk3-t em,#app .dh.dv6 .slk3-t em{color:#f6dfb4!important;opacity:1!important}
+#app .dh.dv2 .scb small,#app .dh.dv4 .scb small,#app .dh.dv6 .scb small,#app .dh.dv2 .scb b,#app .dh.dv4 .scb b,#app .dh.dv6 .scb b{color:#fbe7b0!important}
+/* b538-3: Satsang list */
+.sc-onl{display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 7px;border-radius:999px;background:#e3f5e8;color:#17703c;font-weight:700;font-size:.78rem;line-height:1.5;border:1px solid #b6e2c3;vertical-align:middle}
+.sc-onl i{width:7px;height:7px;border-radius:50%;background:#22a55a;box-shadow:0 0 0 3px rgba(34,165,90,.2)}
+.sc-hero .sc-onl{background:rgba(64,200,120,.2);border-color:rgba(120,230,160,.55);color:#c9f7d8}
+.sc-hero .sc-onl i{background:#5ce08f;box-shadow:0 0 0 3px rgba(92,224,143,.25)}
+.sc-dt{width:52px;flex:none;border-radius:12px;overflow:hidden;text-align:center;background:#fff;border:1.5px solid #DDB75E;box-shadow:0 2px 6px rgba(120,80,20,.1);line-height:1.1}
+.sc-dt small{display:block;background:var(--acc,#0f6b6b);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.06em;padding:3px 0}
+.sc-dt b{display:block;font-size:1.35rem;font-weight:800;color:#3a2e1a;padding:3px 0 0}
+.sc-dt em{display:block;font-style:normal;font-size:.66rem;font-weight:700;color:#8a6a2e;letter-spacing:.06em;padding:0 0 4px}
+.sc-ev{padding:12px 0}
+.sc-ex b{font-size:1rem;line-height:1.3;margin:1px 0 3px}
+.sc-ex small.sc-ml{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px;color:#4a4236!important}
+.sc-st{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:#1f8a4c;color:#fff;font-size:.74rem}
+.sc-go{color:#c9a24a}
+.sc-ord .sc-n{background:#fff8e6!important;border:1.5px solid #DDB75E;color:#8a5a10!important;font-weight:800}
+.sc-ord li.now .sc-n{background:var(--acc,#0f6b6b)!important;color:#fff!important}
+.sc-otm{color:#8a6a2e;font-weight:600}
+#app .sc-dt small{color:#fff!important;font-size:.66rem!important;background:var(--acc,#0f6b6b)}
+#app .sc-ev .sc-kb{color:var(--acc,#0f6b6b)}
+#app .sc-ml{font-size:.9rem!important;font-weight:600}
+#app .dh-top{padding-bottom:10px}
 </style>
 <style id="b491">
 /* 1 Today checklist */
@@ -7397,6 +7412,7 @@ function sTm(d){return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}
 function sDay(d){return d.toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'})}
 function sWd(d){return d.toLocaleDateString([],{weekday:'long'})}
 function sRepTx(e,d){return e.rep==='w'?'🔁 Every '+sWd(d)+' at '+sTm(d):e.rep==='m'?'🔁 Monthly · '+['','1st','2nd','3rd','4th','last'][Math.min(5,e.nth||Math.ceil(d.getDate()/7))]+' '+sWd(d)+' at '+sTm(d):'📌 One-off · '+sDay(d)}
+function sOnl(){return '<span class="sc-onl"><i></i>Online</span>'}
 function sOnline(e){return !!e.join||/online|whatsapp|zoom|teams|video/i.test(e.where||'')}
 function satAB3(){if(!OWN)return '';var v=S.uiSat||'c';return '<div class="ab-sw"><span>Look</span>'+[['a','A · Picture'],['b','B · Calendar'],['c','C · Weekly']].map(function(o){return '<button class="chip" data-act="uiab" data-v="uiSat:'+o[0]+'" aria-pressed="'+(v===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'}
 function satLink(e){var st=new Date(e.start),sk={i:String(e.id).replace(/^inv-/,'').slice(-6),t:e.title,s:Math.round(st.getTime()/60000),m:e.minutes||60};if(e.where)sk.w=e.where;if(e.join)sk.j=e.join;if(e.chant)sk.c=e.chant;if(e.bring)sk.b=e.bring;if(e.host)sk.h=e.host;if(e.wa)sk.p=String(e.wa).replace(/[^0-9+]/g,'');
@@ -7406,7 +7422,7 @@ function satInvTxt(e,link){var d=new Date(e.start);return sKind(e).ic+' '+e.titl
 function satHero(x){var e=x.e,K=sKind(e),d=new Date(x.st),today=parDays(x)<=0,ms=x.st-Date.now(),rp=(S.rsvp||{})[e.id],h;
  var lb=x.live?K.now.toUpperCase():today?'IT’S TODAY 🙏':'NEXT '+K.l.toUpperCase().replace(' / SPECIAL DAY','');
  h='<div class="sc-hero"><span class="sc-lamp">'+K.ic+'</span><div class="sc-k">'+lb+'</div><div class="sc-t">'+oEsc(e.title)+'</div><div class="sc-w">'+(today?'Today':d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'short'}))+' · '+sTm(d)+'</div>'
-  +'<div class="sc-m">'+(sOnline(e)?'💻 ':'📍 ')+oEsc(e.where||'')+' · about '+(e.minutes||60)+' min</div><span class="sc-rep">'+sRepTx(e,d)+'</span>';
+  +'<div class="sc-m">'+(sOnline(e)?sOnl()+' '+oEsc((e.where||'').replace(/^\s*online\s*[·:-]?\s*/i,'')):'📍 '+oEsc(e.where||''))+' · about '+(e.minutes||60)+' min</div><span class="sc-rep">'+sRepTx(e,d)+'</span>';
  if(x.live){var el=Math.floor((Date.now()-x.st)/6e4),o=sOrd(e),t=0,cur='';for(var i=0;i<o.length;i++){if(el<t+o[i][2]){cur=o[i][0];break}t+=o[i][2]}h+='<div><span class="sc-live"><i></i>LIVE'+(cur?' · '+oEsc(cur)+' now':'')+'</span></div>'}
  else if(ms>0){var dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);h+='<div class="sc-cnt">'+(dd?'<div><b>'+dd+'</b><span>day'+(dd>1?'s':'')+'</span></div>':'')+'<div><b>'+hh+'</b><span>hours</span></div><div><b>'+mm+'</b><span>min</span></div>'+(rp&&rp.r==='yes'?'<div><b>✓</b><span>you’re coming</span></div>':'')+'</div>'}
  h+='<div class="sc-bt">';
@@ -7416,7 +7432,7 @@ function satHero(x){var e=x.e,K=sKind(e),d=new Date(x.st),today=parDays(x)<=0,ms
 function satOrdList(e,st,live){var o=sOrd(e),t=0,el=live?Math.floor((Date.now()-st)/6e4):-1;return '<ol class="sc-ord">'+o.map(function(x,i){var c=el<0?'':el>=t+x[2]?'done':el>=t?'now':'',d=new Date(st+t*6e4);t+=x[2];
   return '<li class="'+c+'"><div class="sc-n">'+(i+1)+'</div><div class="sc-ox"><b>'+oEsc(x[0])+'</b><small>'+oEsc(x[1]||'')+'</small>'+(x[3]?'<br><button class="sc-pr" data-act="ht" data-v="prac">▶ Practise now</button>':'')+'</div><div class="sc-otm">'+sTm(d)+'</div></li>'}).join('')+'</ol>'}
 function satRow(x){var e=x.e,K=sKind(e),d=new Date(x.st),k=e.sk||'par',rp=(S.rsvp||{})[e.id];
- return '<button class="sc-ev" data-act="satopen" data-v="'+e.id+'"><span class="sc-ic sk-'+k+'">'+K.ic+'</span><span class="sc-ex"><span class="sc-kb sk-'+k+'">'+K.l+'</span><b>'+oEsc(e.title)+'</b><small>'+(x.live?'● Live now':sDay(d)+' · '+sTm(d))+(e.where?' · '+(sOnline(e)?'💻 Online':'📍 '+oEsc(e.where)):'')+'</small>'+(rp&&rp.r!=='no'?'<span class="sc-st">✓ '+(rp.r==='yes'?'You’re coming':'Maybe')+'</span>':'')+'</span><span class="sc-go">›</span></button>'}
+ return '<button class="sc-ev" data-act="satopen" data-v="'+e.id+'"><span class="sc-dt"><small>'+d.toLocaleDateString([],{weekday:'short'}).toUpperCase()+'</small><b>'+d.getDate()+'</b><em>'+d.toLocaleDateString([],{month:'short'}).toUpperCase()+'</em></span><span class="sc-ex"><span class="sc-kb sk-'+k+'">'+K.ic+' '+K.l+'</span><b>'+oEsc(e.title)+'</b><small class="sc-ml">'+(x.live?'● Live now':'<span>'+sTm(d)+'</span>')+(e.where?(sOnline(e)?sOnl():'<span>📍 '+oEsc(e.where)+'</span>'):'')+'</small>'+(rp&&rp.r!=='no'?'<span class="sc-st">✓ '+(rp.r==='yes'?'You’re coming':'Maybe')+'</span>':'')+'</span><span class="sc-go">›</span></button>'}
 function satSheet(){var x=satEv().filter(function(q){return q.e.id===SOPEN})[0];if(!x){SOPEN='';return ''}var e=x.e,K=sKind(e),k=e.sk||'par',d=new Date(x.st);
  return '<div class="sc-sh"><div class="sc-bd" data-act="satclose"></div><div class="sc-shb"><div class="sc-grab"></div><div class="sc-shh sk-'+k+'"><div class="sc-kb sk-'+k+'">'+K.ic+' '+K.l+' · '+sRepTx(e,d)+'</div><h3>'+oEsc(e.title)+'</h3><b>'+d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'short'})+' · '+sTm(d)+'</b><div>'+oEsc(e.where||'')+'</div></div>'
   +(e.about?'<div class="card"><h3 style="margin:0 0 6px">ℹ️ About</h3><div>'+oEsc(e.about)+'</div></div>':'')
@@ -8897,7 +8913,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=537,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=538,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
