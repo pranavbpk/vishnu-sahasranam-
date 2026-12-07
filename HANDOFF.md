@@ -1135,3 +1135,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - I chant for: even 2-column grid (wide For the Lord / For everyone span 2), white boxes with soft gold borders; the chosen one is pale gold with a green ✓ badge in its corner (the ' ✓' text in the label was removed). Name box matches.
 - Patch tools/patches/p546.py. Smoke clean; screenshot Krishna blue.
 - Mock-ups only (not built): Home in the Parayanam scene (A full page scene in Krishna blue / Peacock / Kumkum, B scene in the header only) — scratchpad CSS injected over Today; Learn › Parayanam card options A slim / B whole card / C three tiles.
+
+## Build 547 (7 Dec 2026) — Guru Dev. Chant along card choice + Home picture (owner, voice)
+- You › Language & display › Look: "Chant along card (Learn)" chips Now · A Slim · B Whole card · C Three tiles (S.lpst, default 'b'; 'n' = the old gold bar). lrnPar() renders .lpx-a/.lpx-b/.lpx-c; B uses picImg('dhyanam') in a round frame and a round gold ▶; Read the book / PDF as a link row (.lpx-l).
+- "Home picture" chips Off · 🦚 Parayanam scene at the top (S.apsc='1'; turning it on sets S.apst='par' if the finish was off). astApply sets html[data-asc] = 'd' (dark style, ASTDK) / 'l' (light) / '' and --as-bg url(art/sty/bg/<key>.webp).
+- Scene CSS: .dh gets the style picture (cover, top) with a soft white veil, rounded bottom; Sloka Guru title, ring labels and Learning now card sit on ivory plates with text = --as-deep darkened (color-mix with black), so every style reads (checked kri, pea, kum, nil, lot, tem, sap, kes, pit, ora). Vishnu circle untouched.
+- Patch tools/patches/p547.py. Smoke clean.
