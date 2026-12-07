@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview · whole app in Parayanam style</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:#efe7d8;color:#2a1a0a}
+header{padding:16px 16px 6px;text-align:center}header h1{font-size:1.25rem;margin:0}header p{margin:4px 0 10px;font-size:.88rem;color:#6a5030}
+.pick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 10px 10px}
+.pick button{border:1.5px solid #cdb07a;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;display:flex;gap:7px;align-items:center}
+.pick button i{width:16px;height:16px;border-radius:50%;display:block}
+.pick button[aria-pressed=true]{background:#3a2206;color:#fff;border-color:#3a2206}
+.row{display:flex;gap:18px;overflow-x:auto;padding:8px 16px 28px;scroll-snap-type:x mandatory}
+.cap{font-size:.8rem;font-weight:700;text-align:center;margin:0 0 6px;color:#6a5030;letter-spacing:.04em}
+.ph{flex:none;width:330px;scroll-snap-align:center}
+.scr{position:relative;height:690px;border-radius:34px;overflow:hidden;box-shadow:0 10px 30px rgba(60,30,0,.25);border:7px solid #1b1208;background:var(--bg);color:var(--ink)}
+.bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:var(--po)}
+.scrim{position:absolute;inset:0;background:linear-gradient(var(--scrim),transparent 40%)}
+.in{position:relative;z-index:1;height:100%;padding:14px 14px 70px;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ib{width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--cink)}
+.nm{text-align:center;flex:1}.nm small{display:block;font-size:.66rem;letter-spacing:.22em;color:var(--acc);font-weight:800}
+.nm b{display:inline-block;font-family:Georgia,serif;font-size:1rem;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orn{display:flex;align-items:center;gap:8px;margin:2px 0 10px}.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--acc),transparent)}.orn s{width:8px;height:8px;background:var(--acc);transform:rotate(45deg)}
+.card{background:var(--card);color:var(--cink);border:1.5px solid var(--line);border-radius:20px;padding:12px;margin-bottom:10px;position:relative;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.card h3{margin:0 0 2px;font-size:1rem;font-family:Georgia,serif;color:var(--hd)}.card p{margin:0;font-size:.8rem;color:var(--cmut)}
+.cn{position:absolute;width:14px;height:14px;border:2px solid var(--acc);opacity:.7}.cn.a{top:5px;left:5px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}.cn.b{top:5px;right:5px;border-left:0;border-bottom:0;border-radius:0 6px 0 0}.cn.c{bottom:5px;left:5px;border-right:0;border-top:0;border-radius:0 0 0 6px}.cn.d{bottom:5px;right:5px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.go{display:block;width:100%;border:0;border-radius:16px;padding:11px;margin-top:10px;background:var(--gold);color:var(--goldfg);font:inherit;font-weight:800;font-size:1rem;box-shadow:0 5px 14px rgba(0,0,0,.2)}
+.go small{display:block;font-weight:500;font-size:.75rem;opacity:.85}
+.stats{display:flex;gap:6px;margin-top:8px}.stats div{flex:1;text-align:center;background:var(--soft);border-radius:12px;padding:6px 2px}.stats b{display:block;font-size:1.1rem;color:var(--hd)}.stats span{font-size:.66rem;color:var(--cmut)}
+.lamp{font-size:2.1rem;text-align:center;filter:drop-shadow(0 0 12px rgba(255,190,80,.8))}
+.hi{text-align:center;margin:0 0 10px}.hi b{display:block;font-family:Georgia,serif;font-size:1.25rem;color:var(--acc)}.hi span{font-size:.8rem;opacity:.85}
+.li{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line)}.li:first-of-type{border-top:0}.li .e{width:34px;height:34px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center}.li b{font-size:.88rem;display:block}.li small{font-size:.72rem;color:var(--cmut)}.li i{margin-left:auto;font-style:normal;color:var(--acc)}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:700;background:var(--soft);color:var(--hd);margin:2px 3px 0 0}.pill.on{background:var(--gold);color:var(--goldfg)}
+.vs{font-size:1.02rem;line-height:1.7;color:var(--cink);text-align:center}.ra{font-size:.86rem;color:var(--dash);text-align:center;margin-top:6px;line-height:1.6}
+.ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--goldfg);font-size:.7rem;font-weight:800;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.dock{display:flex;justify-content:center;gap:14px;align-items:center;margin-top:12px}.dock span{width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--card) 85%,transparent);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--cink)}.dock span.pp{width:60px;height:60px;background:var(--gold);color:var(--goldfg);font-size:1.3rem;border:0}
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-around;padding:8px 4px 12px;background:var(--tabbg);border-top:1px solid var(--line)}
+.tabs div{font-size:.64rem;text-align:center;color:var(--tabfg);padding:4px 6px;border-radius:12px}.tabs div em{display:block;font-style:normal;font-size:1.05rem}.tabs div.on{background:var(--gold);color:var(--goldfg);font-weight:800}
+.note{max-width:720px;margin:0 auto 30px;padding:0 16px;font-size:.88rem;color:#5a4020;line-height:1.5}
+/* styles: taken from the Parayanam style colours */
+.st-pea{--bg:#0D4747;--po:.55;--scrim:rgba(8,47,51,.75);--ink:#E8F3E9;--card:#FBF8EC;--cink:#102A2A;--cmut:#3E6E66;--hd:#0F5E5A;--line:rgba(217,166,46,.55);--acc:#D9A62E;--soft:#E6F0E8;--dash:#1F7FA0;--gold:linear-gradient(180deg,#FFF0B8,#F0C040 50%,#C98A12);--goldfg:#3A2206;--tabbg:#072A2C;--tabfg:#9FC9BE}
+.st-tem{--bg:#FCEFC7;--po:.9;--scrim:rgba(252,239,199,.65);--ink:#3a1a0a;--card:#FFFBF0;--cink:#3a1a0a;--cmut:#8A5A2A;--hd:#B3261E;--line:rgba(179,38,30,.3);--acc:#B3261E;--soft:#FBEBD0;--dash:#8A1C1C;--gold:linear-gradient(180deg,#D49A28,#A86E10 55%,#7A4A08);--goldfg:#FFF6DC;--tabbg:#FFF6E0;--tabfg:#8A5A2A}
+.st-nil{--bg:#13295E;--po:.6;--scrim:rgba(13,31,72,.7);--ink:#EEF2FF;--card:#FBF9F2;--cink:#14204A;--cmut:#5A6A9A;--hd:#1D3A9A;--line:rgba(232,184,74,.5);--acc:#E8B84A;--soft:#E9EEFA;--dash:#1D3A9A;--gold:linear-gradient(180deg,#FFF0B8,#F0C040 50%,#C98A12);--goldfg:#3A2206;--tabbg:#0D1F48;--tabfg:#A9B8E0}
+.st-pal{--bg:#EBDAB4;--po:.9;--scrim:rgba(235,218,180,.6);--ink:#3a1a06;--card:#FBF3E0;--cink:#3a1a06;--cmut:#7a5a2a;--hd:#6A2A10;--line:rgba(106,42,16,.28);--acc:#6A2A10;--soft:#F1E3C2;--dash:#6A2A10;--gold:linear-gradient(180deg,#9A4A20,#6A2A10);--goldfg:#FFF3DC;--tabbg:#F3E6C6;--tabfg:#7a5a2a}
+.st-jet{--bg:#FFFDF8;--po:.8;--scrim:rgba(255,253,248,.5);--ink:#3a1a06;--card:#fff;--cink:#3a1a06;--cmut:#8a5a3a;--hd:#C2410C;--line:rgba(194,65,12,.25);--acc:#C2410C;--soft:#FFF1E6;--dash:#9A3412;--gold:linear-gradient(180deg,#EA6A2A,#C2410C);--goldfg:#fff;--tabbg:#FFF8F0;--tabfg:#8a5a3a}
+</style></head><body>
+<header><h1>Whole app in Parayanam style · preview</h1><p>Static picture only, nothing works. Pick a style, swipe sideways for Today · Revise · Learn · Practise · Saṅkalpa.</p></header>
+<div class="pick" id="pk"></div>
+<div class="row" id="row"></div>
+<div class="note"><b>How it would work:</b> one setting, “App style”, under You › Look. <b>Plain</b> keeps today’s cream look. Choosing a style uses the same colours, picture and gold as your Parayanam screen everywhere: home tabs, practice, Learn, sheets. Text stays on cream cards so it is always easy to read; only the background, gold buttons, headings and the bottom bar change. Pictures are the existing AI drafts in art/sty/bg.</div>
+<script>
+var ST=[['pea','Peacock','#0D4747'],['tem','Temple','#FCEFC7'],['nil','Nīla megha','#13295E'],['pal','Palm-leaf','#EBDAB4'],['jet','Śrī Vaiṣṇava','#FFFDF8']],cur='pea';
+var X='<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>',G='<span class="ib">⚙︎</span>',B='<svg viewBox="0 0 24 24" width="16" height="16"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function cn(){return '<i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>'}
+function hdr(l,r){return '<div class="top">'+(l||'<span style="width:36px"></span>')+'<div class="nm"><small>ŚRĪ</small><b>Vishnu Sahasranamam</b></div>'+(r||G)+'</div><div class="orn"><i></i><s></s><i></i></div>'}
+function tabs(on){return '<div class="tabs">'+[['🪔','Today'],['🔁','Revise'],['👥','Satsang'],['📖','Learn'],['🙂','You']].map(function(t,i){return '<div class="'+(i===on?'on':'')+'"><em>'+t[0]+'</em>'+t[1]+'</div>'}).join('')+'</div>'}
+var SCR=[
+['Today',function(){return hdr()+'<div class="lamp">🪔</div><div class="hi"><b>Namaste, Pranav</b><span>Monday · your practice today</span></div><div class="card">'+cn()+'<h3>Today’s practice</h3><p>Revise 3 verses · new verse 77 · about 12 min</p><div class="stats"><div><b>12</b><span>day streak</span></div><div><b>76</b><span>of 108</span></div><div><b>5</b><span>this week</span></div></div><button class="go">🙏 Start today’s practice<small>Revise 73 · 74 · 75, then verse 77</small></button></div><div class="card">'+cn()+'<h3>🪔 Parayanam</h3><p>Carry on · 1000 names · verse 101</p></div>'+tabs(0)}],
+['Revise',function(){return hdr()+'<div class="hi"><b>Revise</b><span>Keep the verses you learned fresh</span></div><div class="card">'+cn()+'<h3>Due today</h3><p>3 verses · about 5 min</p><div style="margin-top:6px"><span class="pill on">73</span><span class="pill on">74</span><span class="pill on">75</span><span class="pill">70 · recap</span></div><button class="go">▶ Revise now</button></div><div class="card">'+cn()+'<h3>🎧 Practise any verse</h3><div class="li"><span class="e">61</span><span><b>Verse 61</b><small>Sudhanvā khaṇḍaparaśur…</small></span><i>›</i></div><div class="li"><span class="e">58</span><span><b>Verse 58</b><small>Mahāvarāho govindaḥ…</small></span><i>›</i></div><div class="li"><span class="e">20</span><span><b>Verse 20</b><small>Maheṣvāso mahībhartā…</small></span><i>›</i></div></div>'+tabs(1)}],
+['Learn',function(){return hdr()+'<div class="hi"><b>Learn</b><span>Meanings, stories, the full chant</span></div><div class="card">'+cn()+'<h3>🪔 Parayanam</h3><p>Chant along with the guru, or just read</p><button class="go">▶ Chant along<small>1000 names · verse 101</small></button></div><div class="card">'+cn()+'<div class="li"><span class="e">📜</span><span><b>The full chant</b><small>Read the text · listen part by part</small></span><i>›</i></div><div class="li"><span class="e">📖</span><span><b>Meanings</b><small>All 108 verses, search a name</small></span><i>›</i></div><div class="li"><span class="e">📚</span><span><b>Stories of the Lord</b><small>Vamana, Sudama, Govardhana</small></span><i>›</i></div></div>'+tabs(3)}],
+['Practise',function(){return hdr('<span class="ib">'+X+'</span>')+'<div class="card" style="margin-top:18px;padding-top:20px">'+cn()+'<span class="ribbon">VERSE 77 OF 108</span><div class="vs">चतुर्मूर्तिश्चतुर्बाहुश्चतुर्व्यूहश्चतुर्गतिः ।<br>चतुरात्मा चतुर्भावश्चतुर्वेदविदेकपात् ॥</div><div class="ra">Cha-tur-moor-tish Cha-tur-baa-hush<br>Cha-tur-vyoo-hash Cha-tur-ga-tih</div></div><div class="card"><p style="text-align:center">🎧 Listen · the guru chants line 1 · <b>time 1 of 2</b></p></div><div class="dock"><span>⏮</span><span class="pp">❚❚</span><span>⏭</span></div>'}],
+['Saṅkalpa',function(){return hdr('<span class="ib">'+X+'</span>')+'<div class="lamp">🪔</div><div class="hi"><b>Saṅkalpa</b><span>Light the lamp, fold your hands</span></div><div class="card">'+cn()+'<p style="font-weight:800;letter-spacing:.1em;font-size:.68rem">I CHANT FOR</p><div style="margin-top:6px"><span class="pill">🪷 For the Lord</span><span class="pill on">🌏 For everyone</span><span class="pill">🙂 Myself</span><span class="pill">👨‍👩‍👧 My family</span><span class="pill">🌿 Good health</span></div><button class="go">🙏 Carry on<small>Part 5 · 1000 names · verse 101</small></button></div>'}]
+];
+function draw(){document.getElementById('pk').innerHTML=ST.map(function(s){return '<button data-k="'+s[0]+'" aria-pressed="'+(s[0]===cur)+'"><i style="background:'+s[2]+';border:1px solid #0003"></i>'+s[1]+'</button>'}).join('');
+ document.getElementById('row').innerHTML=SCR.map(function(x){return '<div class="ph"><div class="cap">'+x[0].toUpperCase()+'</div><div class="scr st-'+cur+'"><img class="bgp" src="art/sty/bg/'+cur+'.webp" alt=""><div class="scrim"></div><div class="in">'+x[1]()+'</div></div></div>'}).join('')}
+document.getElementById('pk').onclick=function(e){var b=e.target.closest('button');if(b){cur=b.dataset.k;draw()}};draw();
+</script></body></html>

@@ -1059,3 +1059,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 
 ## Guru Test build 533 (7 Dec 2026)
 - Owner said "move": python3 tools/promote.py dev test → Guru Test = Dev 533 (includes Dev 516–533). Live not touched. Smoke on index-proto.html: 13 screens clean.
+
+## Build 534 (7 Dec 2026) — Guru Dev only. Chips slide into view, one close/back look, Saṅkalpa follows the style
+- uiStrips() (after jStripPos in render): any sideways-scrolling strip in #app with a selected child (.on / aria-pressed / aria-selected) slides it into view when the strip first appears or the selection changes (WeakMap STRK per strip; skips .jstrip, .fc2nav which have their own).
+- The full chant: fcSeekRes() on fcsec and fcread2 scrolls to the paused verse (FCA.k + FCA.pz) or Parayanam's carry-on verse (S.fcres.k) when it is in the open part (not the first verse); fcHere() marks it .fc2here "📍 You stopped here".
+- uiNorm() (in render, before trRun): header close chips ("Close", "✕ Close", "Close ✕", "✕") become one round ✕ (button.xb + SVG XSVG); "‹ Back"/"‹" chips a round ‹; "‹ Today" etc. a pill (xb xbl) with the word. Skips big buttons (btn, fnd-sk2…), delete/remove actions, mini players get the SVG only. Parayanam fnd-ib/skl-ib keep their look, SVG glyph.
+- Classic Saṅkalpa: two wide choices first: 🪷 For the Lord (Bhagavat prīti, 'lord') and 🌏 For everyone (Lokāḥ samastāḥ sukhino bhavantu, 'loka'). Done screen names them.
+- Saṅkalpa / Parayanam complete / part complete: when a screen style is on (S.fcclean='s') the root gets fcStyCls + .sk-sty and fcStyDeco (picture, colours, gold buttons, scrim for text). Haldi only when styles are off.
+- preview-app-styles.html: static preview of the whole app in 5 Parayanam styles (Today, Revise, Learn, Practise, Saṅkalpa). Not built yet; owner to choose.
+- Patch tools/patches/p534.py. Tests: node --check; smoke 13 clean; screenshots: part 5 opens at verse 101 with the marker, Saṅkalpa in Haldi/Peacock/Temple/Palm-leaf/Nīla/Śrī Vaiṣṇava, Learn and journey headers.
