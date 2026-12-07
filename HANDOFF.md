@@ -1056,3 +1056,6 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - fcFitD steady cap max(17, w/16.5) → max(18, w/15); styled-screen script ratio 0.8 → 0.82; read-aloud line-height on styled screens 1.72 (was ~2.05; the loose spacing was what kept the text small).
 - Verse 45 at 393 px: read aloud 20.3 → 22.9 px, script 16.2 → 18.7 px (more lines, names kept whole). Verse 5 (long words) only ~3% bigger. Long verses still shrink to fit.
 - Patch tools/patches/p533.py. Tests: node --check; smoke clean; before/after screenshots.
+
+## Guru Test build 533 (7 Dec 2026)
+- Owner said "move": python3 tools/promote.py dev test → Guru Test = Dev 533 (includes Dev 516–533). Live not touched. Smoke on index-proto.html: 13 screens clean.
