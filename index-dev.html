@@ -4485,6 +4485,9 @@ html[data-vbg]:has(.rpsheet.g2d) body::after,html[data-vbg]:has(.rpsheet.g2d) bo
 .sty-pg::before{content:'';position:absolute;left:-14px;right:-14px;top:-14px;bottom:-14px}
 .sty-pg.drg img{transform:scale(1.25)}
 .sty-pgl{position:absolute;bottom:26px;transform:translateX(-50%);white-space:nowrap;background:var(--acc,#1E3A8A);color:#fff;font:700 .78rem/1.2 system-ui,sans-serif;padding:5px 9px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;z-index:3}
+
+/* b533: tighter read-aloud lines on styled screens so the text can be bigger */
+.fnd.sty .fnd-c.big .fc2dl{line-height:1.72}
 </style>
 <style id="b491">
 /* 1 Today checklist */
@@ -8390,7 +8393,7 @@ function fcPicU(k){var p=k.split(':'),sec=p[0],n=+p[1];/* b524: Dhyanam uses the
 function fcPicD(k){if(S.fcbg==='0')return '';var u=fcPicU(k),lo=0;if(!u&&S.fcclean==='s'&&FCLORD[S.fclord]){u='art/sty/lord/'+S.fclord+'.webp';lo=1}/* b519: Lord's picture inside the card when the verse has no picture of its own */return '<div class="fnd-bgp'+(u?'':' dflt')+(lo?' lord':'')+'"'+(u?' style="background-image:url('+u+')"':'')+' aria-hidden="true"></div>'}
 (function(){try{var st=document.createElement('style');st.textContent='.fnd-bgp.dflt{background-image:url('+IMG+')}';document.head.appendChild(st)}catch(e){}})();
 function fcOrn(){return '<div class="fnd-orn" aria-hidden="true"><i></i><b>❁</b><span>read aloud</span><b>❁</b><i></i></div>'}
-function fcFitD(){var c=document.querySelector('.fnd-c.big'),f=c&&c.querySelector('.fnd-fit');if(!c||!f)return;var ly=fcLy(),R=ly==='1'||ly==='2'||ly==='4'?1:ly==='3'?1.05:ly==='c'?(S.fcclean==='s'?0.8:0.68):ly==='s'?1.45:0.8,cs=getComputedStyle(c),AV=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)+4-(S.fcclean==='s'&&c.querySelector('.fnd-ic')?c.querySelector('.fnd-ic').offsetHeight+14:0)-(S.fcclean==='s'&&c.querySelector('.fnd-no')&&getComputedStyle(c.querySelector('.fnd-no')).position!=='absolute'?c.querySelector('.fnd-no').offsetHeight+12:0),sc=f.querySelector('.fc2t:not(.fnd-help)'),da=f.querySelector('.fc2d:not(.fnd-hide):not(.fnd-help)'),sh=S.fcclean==='g'?'both':(S.fcshow||'both'),lo=12,hi=sh==='both'?(ly==='s'?30:40):(ly==='5'?46:30),best=lo;/* b527 steady size: short verses don't grow much bigger than the usual size */var CAP=Math.max(17,c.clientWidth/16.5);if(S.fcsteady!=='0')hi=Math.min(hi,CAP*(sh==='both'?1:1.25)),k=S.fcfs==1?1.18:S.fcfs==-1?0.85:1;
+function fcFitD(){var c=document.querySelector('.fnd-c.big'),f=c&&c.querySelector('.fnd-fit');if(!c||!f)return;var ly=fcLy(),R=ly==='1'||ly==='2'||ly==='4'?1:ly==='3'?1.05:ly==='c'?(S.fcclean==='s'?0.82:0.68):ly==='s'?1.45:0.8,cs=getComputedStyle(c),AV=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)+4-(S.fcclean==='s'&&c.querySelector('.fnd-ic')?c.querySelector('.fnd-ic').offsetHeight+14:0)-(S.fcclean==='s'&&c.querySelector('.fnd-no')&&getComputedStyle(c.querySelector('.fnd-no')).position!=='absolute'?c.querySelector('.fnd-no').offsetHeight+12:0),sc=f.querySelector('.fc2t:not(.fnd-help)'),da=f.querySelector('.fc2d:not(.fnd-hide):not(.fnd-help)'),sh=S.fcclean==='g'?'both':(S.fcshow||'both'),lo=12,hi=sh==='both'?(ly==='s'?30:40):(ly==='5'?46:30),best=lo;/* b527 steady size: short verses don't grow much bigger than the usual size */var CAP=Math.max(18,c.clientWidth/15);/* b533: ~10% bigger */if(S.fcsteady!=='0')hi=Math.min(hi,CAP*(sh==='both'?1:1.25)),k=S.fcfs==1?1.18:S.fcfs==-1?0.85:1;
  for(var it=0;it<11;it++){var mid=(lo+hi)/2;if(sc)sc.style.fontSize=(mid*(da?R:1))+'px';if(da)da.style.fontSize=mid+'px';var ok=f.scrollHeight<=AV&&f.scrollWidth<=f.clientWidth+2;if(ok){best=mid;lo=mid}else hi=mid}
  var ck=c.getAttribute('data-fck');if(c.classList.contains('hlc')&&!c.classList.contains('hlf')&&best<CAP*0.86&&ck&&!FCLG[ck]){FCLG[ck]=1;c.classList.add('hlf');return fcFitD()}
  best=best*k;if(sc)sc.style.fontSize=(best*(da?R:1))+'px';if(da)da.style.fontSize=best+'px';
@@ -8827,7 +8830,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=532,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=533,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});

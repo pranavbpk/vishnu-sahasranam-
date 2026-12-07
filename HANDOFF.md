@@ -1051,3 +1051,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Styled Parayanam screen (fcStyDock, pg=1): the lotus progress bar (.sty-pg) can be dragged or tapped. Capture pointerdown on document; fcPgAt → percent; fcPgKey(p) inverts fcPos weights [1,1,1,1,6,1.4,1.4] to a section and a key (no :r keys; only FCA.keys in whole mode); label .sty-pgl "1000 names · verse 44" (clamped 18–82%); FCDRG keeps the drag position across re-renders; on release fcOnePlay(key) (resets rb/rp, part in part mode).
 - Patch tools/patches/p532.py. Tests: node --check; smoke clean; drag 0→50% shows "1000 names · verse 44", release at 86% → phala:24 playing; tap at 40% → v108:21.
 - Text size check (no change, owner asked only for advice): with script + read aloud both on, 393 px phone: read aloud ~19–20 px, script ~15–16 px (0.8×), held by Steady size cap max(17, width/16.5); ~100+ px free in the card on most verses.
+
+## Build 533 (7 Dec 2026) — Guru Dev only. Bigger Parayanam text (owner: go ahead)
+- fcFitD steady cap max(17, w/16.5) → max(18, w/15); styled-screen script ratio 0.8 → 0.82; read-aloud line-height on styled screens 1.72 (was ~2.05; the loose spacing was what kept the text small).
+- Verse 45 at 393 px: read aloud 20.3 → 22.9 px, script 16.2 → 18.7 px (more lines, names kept whole). Verse 5 (long words) only ~3% bigger. Long verses still shrink to fit.
+- Patch tools/patches/p533.py. Tests: node --check; smoke clean; before/after screenshots.
