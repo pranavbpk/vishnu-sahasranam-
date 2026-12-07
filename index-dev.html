@@ -4596,6 +4596,54 @@ html .sev .sev-rows a{color:#ffe7a8}
 .sc-shb .card h3{font-size:1.05rem}
 /* b539-3: Chant along gold */
 #app .lpar-go{background:linear-gradient(180deg,#d9a531,#a8730f)!important;color:#fff!important;box-shadow:0 3px 10px rgba(150,100,20,.25)!important}
+
+/* b540-1: done card on fewer lines */
+#app .tdD3-h{flex-wrap:nowrap;gap:6px}
+#app .tdD3-h b{font-size:1.02rem;white-space:nowrap}
+#app .tdD3-i{width:26px;height:26px;font-size:.9rem}
+#app .tdD3-h small{margin-left:auto;font-size:.78rem}
+#app .tdD3-h .lvch{flex:none;margin:0;padding:4px 8px;font-size:.8rem;white-space:nowrap}
+#app .tdD3-rr{display:flex;flex-wrap:wrap;gap:6px 16px;padding-left:2px}
+#app .tdD3-rr .tdD3-r{gap:5px}
+#app .tdD3-rr .tdD3-l{width:auto;margin-right:2px}
+#app .tdD3-rr .tdD3-c{min-width:36px;height:30px;font-size:.95rem}
+#app .tcard.tdone>.wkrs{margin-top:8px}
+#app .tdD3-rr>.tdD3-r{flex:none;width:auto}
+#app .tdD3-rr{gap:6px 12px;justify-content:space-between}
+#app .tdD3-rr .tdD3-l{font-size:.8rem}
+#app .tdD3-rr .tdD3-c{min-width:33px;height:28px;padding:0 6px;font-size:.9rem;border-radius:8px}
+#app .tdD3-h{min-width:0}
+#app .tdD3-h .tdD3-i{background:none;width:auto;height:auto;font-size:1.05rem}
+#app .tdD3-h b{font-size:.98rem;letter-spacing:-.01em}
+#app .tdD3-h small{font-size:.76rem}
+#app .tdD3-h .lvch{padding:3px 7px;font-size:.76rem}
+#app .tdD3-h .lvch i{margin-left:1px}
+/* b540-2: smaller gap under the header */
+#app .dh{margin-bottom:0}
+#app .dh-panel{padding-top:0}
+#app .dh-panel>.tcard:first-child,#app .tcard{margin-top:2px}
+/* b540-3: level chip in Today's revision heading */
+#app .rvxh .rvlv{margin-left:auto;flex:none;padding:4px 9px;font-size:.8rem}
+
+/* b541: Satsang page in parts */
+.sc-seg{display:flex;gap:6px;overflow-x:auto;margin:16px 0 10px;padding:4px;border-radius:16px;background:#fff;border:1.5px solid #ecdcb6;scrollbar-width:none}
+.sc-seg::-webkit-scrollbar{display:none}
+.sc-seg button{flex:1 0 auto;border:0;background:none;font:inherit;font-weight:700;font-size:.86rem;color:#6d5330;padding:9px 10px;border-radius:12px;white-space:nowrap;cursor:pointer}
+.sc-seg button[aria-pressed="true"]{background:var(--acc,#0f6b6b);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.sc-segb>.sc-hh:first-child{display:none}
+.sc-segb .sc-hh{margin-top:12px}
+.sc-more{padding:4px 14px!important}
+.sc-mr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border:0;border-top:1px solid #f0e4c8;background:none;font:inherit;color:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.sc-mr:first-child{border-top:0}
+.sc-mr b{display:block;font-size:.98rem}
+.sc-mr small{display:block;font-size:.82rem;color:#6d5330}
+.sc-mr>span:nth-child(2){flex:1;min-width:0}
+.sc-mr i{font-style:normal;color:#c9a24a;font-size:1.3rem}
+#app .sc-seg{gap:2px;padding:3px}
+#app .sc-seg button{flex:1 1 auto;padding:9px 4px;font-size:.8rem;letter-spacing:-.01em}
+#app .sc-seg button[aria-pressed="true"]{background:var(--acc,#0f6b6b)!important;color:#fff!important;border:0!important}
+#app .sc-seg button[aria-pressed="false"]{background:none!important;color:#6d5330!important;border:0!important}
+.sc-mi{width:38px;height:38px;flex:none;border-radius:12px;background:#fff8e6;border:1px solid #ecdcb6;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
 </style>
 <style id="b491">
 /* 1 Today checklist */
@@ -5665,7 +5713,7 @@ function b491(a,v){
 function dvT(k,ds){var dv=(S.dayv||{})[ds||tdy()]||{};return (dv[k]||[]).filter(function(x){return +x&&S.learned.indexOf(+x)>=0})}
 function tdDone(){var l=dvT('l'),r=dvT('r').filter(function(x){return l.indexOf(x)<0}),sk=streak(),t=S.doneAt&&new Date(S.doneAt).toDateString()===new Date().toDateString()?new Date(S.doneAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'',ch=function(a,c){return '<div class="dvc">'+a.map(function(n){return '<button class="dvn'+c+'" data-act="mvopen" data-v="'+n+'">'+n+'</button>'}).join('')+'</div>'};
  var row=function(lb,a,c,k){if(!a.length)return '';var sh=a.length>3?a.slice(0,3):a;return '<div class="tdD3-r"><span class="tdD3-l">'+lb+'</span>'+sh.map(function(n){return '<button class="tdD3-c'+c+'" data-act="mvopen" data-v="'+n+'">'+n+'</button>'}).join('')+(a.length>3?'<button class="tdD3-c more" data-act="tdmore" data-v="'+k+'">+'+(a.length-3)+' ›</button>':'')+'</div>'};
- var h='<div class="tdD tdD3"><div class="tdD3-h"><span class="tdD3-i">✅</span><b>Practice done today</b>'+(t?'<small>🙏 '+t+'</small>':'')+'</div><div class="tdD3-lv">'+lvlChip('thl tdl3')+'</div>'+row('📗 Learned',l,'','l')+row('🔁 Revised',r,' rv','r')+'</div>';
+ var h='<div class="tdD tdD3"><div class="tdD3-h"><span class="tdD3-i">✅</span><b>Practice done today</b>'+(t?'<small>'+t+'</small>':'')+lvlChip('thl tdl3')+'</div><div class="tdD3-rr">'+row('📗 Learned',l,'','l')+row('🔁 Revised',r,' rv','r')+'</div></div>';
  if(TDM){var L2=TDM==='l'?l:r;h+=bhSheet('tdmore',TDM==='l'?'📗 Learned today':'🔁 Revised today','<div class="dvc">'+L2.map(function(n){return '<button class="dvn'+(TDM==='r'?' rv':'')+'" data-act="mvopen" data-v="'+n+'">'+n+'</button>'}).join('')+'</div>')}
  return h}
 function swHomeD(c,nm,pl,m,g,ok){var h=c?(c.heard||0):0,tg=swTg(),seg='';for(var i=0;i<tg;i++)seg+='<i class="'+(i<h?'on':'')+'"></i>';var nx=swSun().replace('class','Next class');
@@ -7417,7 +7465,7 @@ var SSTY={vai:{l:'Vaishnava',h:'Opens with Śrīśaileśa dayāpātram and Laksh
  gen:{l:'General',h:'Opens with prayers to Ganesha and the Guru.',o:[['Ganesha prayer','Śuklāmbaradharam viṣṇum',2],['Guru vandanam','Gurur Brahmā Gurur Viṣṇuḥ',2],['Sankalpam','Why we chant today',2],['Vishnu Sahasranamam','Opening verses · Nyāsam · Dhyānam · 108 verses · Phalaśruti',35,1],['Shanti mantra & arati','Om sarve bhavantu sukhinaḥ',5],['Sharing & prasadam','Doubts, then prasadam',10]]}};
 var SADD=[['Bhajan','Nama sankirtanam',10],["Guru's talk",'A few words from the guru',10],['Meaning of a few names','Name by name',5],['Hanuman Chalisa','Closing chant',8],['Arati','With the lamp',5]];
 var SATW=[{id:'w-fri',sk:'par',sty:'vai',rep:'w',title:'Vishnu Sahasranama Parayanam',start:'2026-12-11T19:30:00+11:00',minutes:60,where:'Online · WhatsApp video call',join:'',chant:'Vishnu Sahasranamam · all 108 verses'}];
-var SFIL='all',SOPEN='',SORG=false,SO=null,SOOUT=null,SOMSG='';
+var SSEG='ord',SFIL='all',SOPEN='',SORG=false,SO=null,SOOUT=null,SOMSG='';
 function sKind(e){return SKIND[e&&e.sk]||SKIND.par}
 function sOrd(e){if(e&&e.ord&&e.ord.length)return e.ord;var k=(e&&e.sk)||'par';return k==='par'?(SSTY[(e&&e.sty)||'vai']||SSTY.vai).o:SKIND[k].o}
 function sYmd(d){return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
@@ -7469,24 +7517,33 @@ function hsSatC(){var L=satEv().filter(function(x){return !x.past}),nx=L[0],D=sa
  h+=nx?satHero(nx):'<div class="card"><b>No satsang planned yet</b><div class="mute">Got an invite link? Open it and it shows here.</div></div>';
  if(L.length>1){/* repeating satsangs show twice at most (next one + the one after) */var ks={};L.forEach(function(x){ks[x.e.sk||'par']=1});var kl=Object.keys(ks);if(SFIL!=='all'&&!ks[SFIL])SFIL='all';
   h+='<div class="sc-hh">COMING UP</div><div class="card">'+(kl.length>1?'<div class="sc-fil"><button data-act="satfil" data-v="all" aria-pressed="'+(SFIL==='all')+'">All</button>'+kl.map(function(k){return '<button data-act="satfil" data-v="'+k+'" aria-pressed="'+(SFIL===k)+'">'+SKIND[k].ic+' '+SKIND[k].l+'</button>'}).join('')+'</div>':'')
-   +'<div>'+L.filter(function(x,i){if(SFIL!=='all'&&(x.e.sk||'par')!==SFIL)return false;if(!x.e.ser)return true;var c=0;for(var j=0;j<i;j++)if(L[j].e.ser===x.e.ser)c++;return c<2}).slice(0,8).map(satRow).join('')+'</div></div>'}
+   +'<div>'+L.filter(function(x,i){if(x===nx)return false;if(SFIL!=='all'&&(x.e.sk||'par')!==SFIL)return false;if(!x.e.ser)return true;var c=0;for(var j=0;j<i;j++)if(L[j].e.ser===x.e.ser)c++;return c<2}).slice(0,8).map(satRow).join('')+'</div></div>'}
+ var H0=h;h='';
  if(nx){var nd=new Date(nx.st);h+='<div class="sc-hh">'+(nx.live?'WHERE WE ARE NOW':parDays(nx)<=0?'TODAY’S ORDER':'ORDER FOR '+sWd(nd).toUpperCase())+'</div><div class="card">'+satOrdList(nx.e,nx.st,nx.live)+'<div class="sc-note">'+((nx.e.sk||'par')==='par'?(SSTY[nx.e.sty||'vai']||SSTY.vai).l+' style · ':'')+'Draft order, guru to confirm.</div></div>'}
+ var SgO=h;h='';
  var wn=Math.floor((Date.now()-new Date(2026,0,5).getTime())/(7*864e5)),vn=((wn%108)+108)%108+1,vv=V[vIdx(vn)];
  h+='<div class="sc-hh">GET READY</div>';
  if(vv)h+='<div class="card sc-vw"><h3 style="margin:0">🪷 Verse of the week · Verse '+vn+'</h3><div class="sc-vl">'+oEsc((vv.en||[]).join(' / '))+'</div><div class="mute">Read it slowly each day this week. The meaning is in Learn.</div><div class="sc-bt"><button class="btn" data-act="ht" data-v="prac" style="flex:1">▶ Practise now</button></div></div>';
  var t0=new Date();t0.setHours(0,0,0,0);var mon=new Date(t0);mon.setDate(t0.getDate()-((t0.getDay()+6)%7));var gd={};L.forEach(function(x){gd[new Date(x.st).toDateString()]=1});
  var wk='';for(var i=0;i<7;i++){var x=new Date(mon);x.setDate(mon.getDate()+i);var done=S.days.indexOf(dstr(x))>=0,g=gd[x.toDateString()],cl=(done?'y ':'')+(x.getTime()===t0.getTime()?'t ':'')+(g&&!done?'g':'');wk+='<div class="'+cl+'"><span>'+(done?'✓':g?'👥':'')+'</span>'+x.toLocaleDateString([],{weekday:'short'})+'</div>'}
  h+='<div class="card"><h3 style="margin:0">📿 My week</h3><div class="sc-wk">'+wk+'</div><div class="mute">Chant on your own each day. 👥 = a day we chant together.</div>'+(S.doneDay===tdy()?'':'<div class="sc-bt"><button class="btn" data-act="start" style="flex:1">▶ Start today’s practice</button></div>')+'</div>';
+ var SgG=h;h='';
  if(D.length){h+='<div class="sc-hh">SPECIAL DAYS</div><div class="card">'+D.slice(0,3).map(function(x){var w=x.n===0?'Today':x.n===1?'Tomorrow':x.dt.toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'});return '<div class="sx-ev"><div class="sx-dt"><b>'+x.dt.getDate()+'</b><small>'+x.dt.toLocaleDateString([],{month:'short'})+'</small></div><div class="sx-tx"><b>'+oEsc(x.d.name)+'</b><small>'+w+(x.d.what&&x.d.what!=='Ekadashi'?' · '+oEsc(x.d.what):'')+'</small></div><a class="chip" download="'+x.d.id+'.ics" href="'+satDayIcs(x)+'">🔔 Remind</a></div>'}).join('')
   +'<div class="mute" style="font-size:.8rem;margin-top:6px">Dates follow the Indian calendar. Your temple may keep a day earlier or later.</div><details class="sx-cal"><summary>See the calendar</summary>'+sdCal()+'</details></div>'}
+ var SgD=h;h='';
  var R=S.satRem||{d:1,h:1,q:1},sw=function(k,t,s2){return '<div class="sc-rm"><div><b>'+t+'</b><div class="mute">'+s2+'</div></div><button class="sc-sw" data-act="satrem" data-v="'+k+'" aria-pressed="'+!!R[k]+'" aria-label="'+t+'"></button></div>'};
  h+='<div class="sc-hh">REMINDERS</div><div class="card">'+sw('d','The day before','Same time, one day earlier')+sw('h','1 hour before','')+sw('q','15 minutes before','Time to open the call')
   +(nx?'<div class="sc-bt"><a class="btn ghost" style="flex:1;text-align:center" download="satsang.ics" href="'+satIcs2(nx)+'">📅 Add to my calendar with these reminders</a></div>':'')
   +'<div class="mute" style="font-size:.8rem;margin-top:8px">Your phone’s calendar gives the reminders. After changing a switch, add it to the calendar again. Daily practice reminder: '+remList().map(hm12).join(', ')+' (change it in You).</div></div>';
- if(nx)h+='<div class="card"><h3 style="margin:0 0 4px">💬 Invite someone</h3><div class="mute">They open the link and it shows in their app, with a reply button.</div><div class="sc-bt"><a class="btn ghost" style="flex:1;text-align:center" href="https://wa.me/?text='+encodeURIComponent(satInvTxt(nx.e.ser?(satRec().filter(function(w){return w.id===nx.e.ser})[0]||nx.e):nx.e,satLink(nx.e.ser?(satRec().filter(function(w){return w.id===nx.e.ser})[0]||nx.e):nx.e)))+'" target="_blank" rel="noopener">💬 Share on WhatsApp</a></div></div>';
- h+='<button class="btn ghost" data-act="sorg" style="width:100%">🧑‍💼 Organise a satsang</button>';
- h+='<a class="sx-row"'+(SAT.whatsapp?' href="'+SAT.whatsapp+'" target="_blank" rel="noopener"':'')+'><span class="sx-ic">💬</span><span><b>Group updates</b><small>'+(SAT.whatsapp?'Join the WhatsApp group':'WhatsApp group link coming soon')+'</small></span><span class="sx-ar">›</span></a>';
- h+='<div class="card sc-later"><h3 style="margin:0 0 4px">🌱 Coming later <span class="sc-tag">when more people join</span></h3><div class="mute">• How many are coming, live<br>• “Together we chanted the 108 names × 12”<br>• App notifications and more groups (by area, online), each with its own organiser</div></div>';
+ var SgR=h;h=H0;
+ var SG=[['ord',nx&&nx.live?'📋 Now':'📋 Order',SgO],['get','🪷 Get ready',SgG],['rem','🔔 Reminders',SgR],['day','🌼 Holy days',SgD]].filter(function(q){return q[2]});
+ if(!SG.some(function(q){return q[0]===SSEG}))SSEG=SG.length?SG[0][0]:'ord';
+ if(SG.length)h+='<div class="sc-seg" role="tablist">'+SG.map(function(q){return '<button data-act="satseg" data-v="'+q[0]+'" aria-pressed="'+(SSEG===q[0])+'">'+q[1]+'</button>'}).join('')+'</div><div class="sc-segb">'+SG.filter(function(q){return q[0]===SSEG})[0][2]+'</div>';
+ var inv=nx?(nx.e.ser?(satRec().filter(function(w){return w.id===nx.e.ser})[0]||nx.e):nx.e):null;
+ h+='<div class="sc-hh">MORE</div><div class="card sc-more">'
+  +(inv?'<a class="sc-mr" href="https://wa.me/?text='+encodeURIComponent(satInvTxt(inv,satLink(inv)))+'" target="_blank" rel="noopener"><span class="sc-mi">💬</span><span><b>Invite someone</b><small>Send the link on WhatsApp</small></span><i>›</i></a>':'')
+  +'<a class="sc-mr"'+(SAT.whatsapp?' href="'+SAT.whatsapp+'" target="_blank" rel="noopener"':'')+'><span class="sc-mi">👥</span><span><b>Group updates</b><small>'+(SAT.whatsapp?'Join the WhatsApp group':'WhatsApp group link coming soon')+'</small></span><i>›</i></a>'
+  +'<button class="sc-mr" data-act="sorg"><span class="sc-mi">🧑‍💼</span><span><b>Organise a satsang</b><small>Set a date, time and order</small></span><i>›</i></button></div>';
  if(SOPEN)h+=satSheet();
  return h}
 function soNew(){var o=S.satOrg||{};return {id:'',k:'par',sty:'vai',rep:'w',dow:5,nth:2,date:'',time:'19:30',min:60,title:SKIND.par.l==='Parayanam'?'Vishnu Sahasranama Parayanam':'',where:'Online · WhatsApp video call',join:'',bring:'',about:'',host:o.h||'',wa:o.w||'',ord:null}}
@@ -7518,6 +7575,7 @@ function satActC(a,v){if(SO)soGrab();
  if(a==='satopen'){SOPEN=v;SRSV=null;SRCHG='';render();return}
  if(a==='satclose'){SOPEN='';SRSV=null;render();return}
  if(a==='satfil'){SFIL=v;render();return}
+ if(a==='satseg'){SSEG=v;render();return}
  if(a==='satrem'){S.satRem=S.satRem||{d:1,h:1,q:1};S.satRem[v]=S.satRem[v]?0:1;sv();render();return}
  if(a==='sorg'){SORG=true;SOOUT=null;SOMSG='';if(!SO)SO=soNew();render();scrollTo(0,0);return}
  if(a==='sorgx'){SORG=false;SOMSG='';render();scrollTo(0,0);return}
@@ -7812,7 +7870,7 @@ document.addEventListener('input',function(e){if(e.target&&e.target.id==='rvdq')
 function rvBToday(){var L=S.learned.slice().sort(function(a,b){return a-b}).filter(function(n){return vIdx(n)>=0&&rvK(n)==='due'});var c=revCard();if(!L.length)return c;
  return c.replace(/(<button class="revc"[^>]*>[\s\S]*?<\/button>)/,'$1<div class="rvbch">'+L.map(function(n){return '<button data-act="mvpick" data-v="'+n+'">'+n+'</button>'}).join('')+'</div>')}
 function rvD1(){if(!S.learned.length)return '';var L=S.learned.slice().sort(function(a,b){return a-b}).filter(function(n){return vIdx(n)>=0&&rvK(n)==='due'}),r=mkList().filter(function(x){return x.r}).length,dn=S.doneDay===tdy(),c=dn?0:(r||L.length);
- var h='<div class="rvx rvx1"><div class="rvxh"><span class="rvxi">📅</span><b>Today’s revision</b>'+(c?'<span class="rvxp">'+c+' verse'+(c>1?'s':'')+'</span>':'')+'</div>';
+ var h='<div class="rvx rvx1"><div class="rvxh"><span class="rvxi">📅</span><b>Today’s revision</b>'+(c?'<span class="rvxp">'+c+' verse'+(c>1?'s':'')+'</span>':'')+(S.learned.length?lvlChip('rvlv'):'')+'</div>';
  if(dn)h+='<div class="rvxs ok">✅ <b>Revision done for today</b>'+revNext()+'</div>';
  else if(!c)h+='<div class="rvxs">🌿 <b>No revision due today</b></div>';
  else h+='<div class="rvxr"><div class="rvxc">'+L.map(function(n){return '<button data-act="mvpick" data-v="'+n+'">'+n+'</button>'}).join('')+'</div><button class="rvxgo" data-act="revgo">Go ›</button></div>';
@@ -7820,7 +7878,7 @@ function rvD1(){if(!S.learned.length)return '';var L=S.learned.slice().sort(func
 function rvD2(){if(!S.learned.length)return '';var x=lvlInfo()[lvl()]||lvlInfo().n;return '<div class="rvx rvx2"><div class="rvxh"><span class="rvxi">🎚️</span><b>Practice level</b>'+lvlChip()+'</div><div class="rvxn">'+x[2]+'</div></div>'}
 function rvSw(){if(HT!=='prac')RVM.br=0;return '';return '<div class="rvsw"><span>Revise look (test)</span>'+[['old','Old'],['a','A'],['b','B'],['c','C'],['d','D']].map(function(x){return '<button data-act="rvsty" data-v="'+x[0]+'" aria-pressed="'+(rvSty()===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
 function revBody(P){if(rvNew()){var y=rvSty(),ch=chantOk()?'<button class="rvfc" data-act="paray"><span class="rvfi">📜</span><span class="rvft"><b>Chant along · the full chant</b><small>All 108 are Kaṇṭhastham, so the whole parayanam is your revision now</small></span><span class="rvfg">›</span></button>':'';
- if(y==='d'){if(VSO===null)VSO='';return '<div class="revtab rvn rvd">'+rvD1()+rvD2()+dCard().replace('<h3 class="mh" style="margin-top:0">🎧 ','<h3 class="mh" style="margin-top:0;margin-bottom:2px"><span class="rvxi">🎧</span>')+ch+rvSw()+'</div>'+(RVM.br?'<div class="mvbrw"><div class="mvbrh"><b>All 108 verses</b><button data-act="mvbrowse" aria-label="Close">✕</button></div><div class="mvbrb">'+mvCard()+'</div></div>':(RVM.sheet||RVM.toast?mvTray():''))}
+ if(y==='d'){if(VSO===null)VSO='';return '<div class="revtab rvn rvd">'+rvD1()+dCard().replace('<h3 class="mh" style="margin-top:0">🎧 ','<h3 class="mh" style="margin-top:0;margin-bottom:2px"><span class="rvxi">🎧</span>')+ch+rvSw()+'</div>'+(RVM.br?'<div class="mvbrw"><div class="mvbrh"><b>All 108 verses</b><button data-act="mvbrowse" aria-label="Close">✕</button></div><div class="mvbrb">'+mvCard()+'</div></div>':(RVM.sheet||RVM.toast?mvTray():''))}
  if(y==='c'){if(VSO===null)VSO='';return '<div class="revtab rvn rvc">'+(RVM.mode==='mark'?'':rvBToday()+cTabs())+mvCard()+(RVM.mode==='mark'?'':ch)+rvSw()+'</div>'}
  if(y==='b')return '<div class="revtab rvn rvb">'+(RVM.mode==='mark'?'':rvBToday())+mvCard()+(RVM.mode==='mark'?'':ch)+rvSw()+'</div>';}
  return revBodyOld(P)}
@@ -8939,7 +8997,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=539,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=541,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});

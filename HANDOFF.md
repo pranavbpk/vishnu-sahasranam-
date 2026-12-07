@@ -1098,3 +1098,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Satsang details sheet: sticky top bar .sc-top (kind + repeat + ✕ close); old .sc-shh header and bottom Close removed; title + small lines light on the dark card; Online green pill; What happens tighter (sub-lines one line).
 - Learn › Chant along (.lpar-go) gold in every style.
 - Patch tools/patches/p539.py. Smoke clean.
+
+## Build 540 (7 Dec 2026) — Guru Dev. Done card on fewer lines; gap; Revise level chip
+- Done card: "✅ Practice done today · time · Normal ⌄" one line; Learned + Revised side by side (.tdD3-rr); then week.
+- Gap under the Today header 32 → 16 px (.dh mb 0, .dh-panel pt 0).
+- Revise: separate Practice level box (rvD2) removed; lvlChip('rvlv') in the Today's revision heading.
+
+## Build 541 (7 Dec 2026) — Guru Dev. Satsang page in parts
+- Hero on top; Coming up lists the ones after it. Switch .sc-seg (SSEG, act satseg): Order · Get ready (verse of the week + my week) · Reminders · Holy days; only one part shows.
+- MORE card: Invite someone · Group updates · Organise a satsang (.sc-mr rows). "Coming later" card removed.
