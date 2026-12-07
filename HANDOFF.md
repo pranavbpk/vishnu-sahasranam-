@@ -1112,3 +1112,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Bug: a parayanam started from the full chant text (FCRD true, e.g. Today's 📜 Full icon → Play) ended on Part 7 of the full chant, because fcWholeBtn went to fcRdTop and never showed fcDoneScr.
 - fcWholeBtn now returns fcDoneScr() first whenever FCDONE is set. FCFROM remembers the tab before 'paray' / 'fcread2'; Close (fcdonex) clears the full chant (FCRD, LP, FCPDN…) and returns to that tab (default Today).
 - Patch tools/patches/p543.py. Tests: before/after Playwright (Today → full chant → end: before = Part 7, after = complete screen, Close → Today); smoke clean.
+
+## Build 544 (7 Dec 2026) — Guru Dev. Parayanam screen (owner, voice)
+- All verses / Book: fcFitCur now also grows the current verse (--fzc up to 1.7, steps of 0.06) into the empty space under Next, but only when it is the only verse showing (no other visible .fnd-li/.fnd-bv); the Next line's height is kept free.
+- Next verse in its own colour: calm blue #2f5d8a, italic (.sty-nxv, .sty-nxt badge blue; non-style screens wrap the ↓ line in span.fnd-nxv).
+- Start button (.fcst-b) stands out: bold, tinted pill with a border in the theme colour.
+- Verse only (S.fcshow='scr'): fcSW() splits each script line (.fc2t>div) into .fsw word spans (dandas/numbers left plain) and lights the word being chanted (.fswon, same colours as .fwon) instead of the whole line. Each script line takes the time of its matching dash lines (from fcHL's W list); words share it by letter count (marks/virama not counted). fcFollowWord follows .fswon first.
+- Patch tools/patches/p544.py. Tests: before/after screenshots 393×852 and 430×932 (style S list/book/one-verse-only, plain list); smoke clean.
