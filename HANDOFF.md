@@ -1079,3 +1079,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Build 536 (7 Dec 2026) — Guru Dev only. Finish fix + home ideas
 - Satsang invite lost its colour under the finish (corners replaced its gradient). astCorn() now adds .asc (gold corners, 14 px) only to finish cards with no background-image; coloured cards keep their look with the gold border. Patch tools/patches/p536.py.
 - preview-home-new.html: 3 home ideas (A Calm & simple, B Step by step, C Temple welcome) + Now, Peacock finish, Vishnu photo kept (preview-assets/home-vishnu.png). Owner to choose.
+
+## Build 537 (7 Dec 2026) — Guru Dev only. Today easier for kids and elders (CSS only)
+- Words under the 4 round icons on Today (::after by data-act: Read · Settings · Full · Messages; te/hi too).
+- Second lines in cards/lists ≥13.5 px and darker (#4a4236); .mute darker.
+- Today's practice card: flex column, Start today's practice (order 1) right under the heading, then the list, Look switch (kept, owner), week. Vishnu circle 136 px.
+- With a finish on: Listen/Chant/Meaning pills white + gold border + style colour, Change pill style colour, round play gold.
+- Patch tools/patches/p537.py. Tests: smoke 13 clean; before/after screenshots Today + Learn (Peacock and Off).
