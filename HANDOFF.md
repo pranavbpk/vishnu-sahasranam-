@@ -1119,3 +1119,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Start button (.fcst-b) stands out: bold, tinted pill with a border in the theme colour.
 - Verse only (S.fcshow='scr'): fcSW() splits each script line (.fc2t>div) into .fsw word spans (dandas/numbers left plain) and lights the word being chanted (.fswon, same colours as .fwon) instead of the whole line. Each script line takes the time of its matching dash lines (from fcHL's W list); words share it by letter count (marks/virama not counted). fcFollowWord follows .fswon first.
 - Patch tools/patches/p544.py. Tests: before/after screenshots 393×852 and 430×932 (style S list/book/one-verse-only, plain list); smoke clean.
+
+## Build 545 (7 Dec 2026) — Guru Dev. Parayanam fixes from owner's iPhone screenshots
+- Next row (FNX) now sits outside the scrolling box in All verses and Book, so the style's bottom fade/mask never cuts it. One-verse: last .fnd-pk gets 10 px bottom padding (cleared the frame corner).
+- Next verse text bright saffron #e8590c, bold, no italics; Next badge back to the style ribbon colours (--rb/--rbfg).
+- Start button: solid style ribbon colour (--rb, gold text/border in Nīla/Peacock); --acc + white on non-style screens.
+- Book: Sound on / Save PDF row (.fnd-bkt) hidden while chanting (.fco).
+- Quiet time tip: light ivory card with gold border and moon badge, slides up from the bottom (transform transition), shorter text, "🙏 Got it" + "Don’t show again" link. Still once per session, 15 s.
+- Śrī Rāma Rāma Rāmeti: phala:27 audio starts with "Īśvara uvāca" (speech 0.7–2.7 s, Śrī Rāma from ~3.17 s). Repeats now jump to segment start + FCRSK['phala:27']=3.05, so Īśvara uvāca is said once; word highlight on repeats starts there too.
+- Patch tools/patches/p545.py (+ #qttip.on !important colours). Smoke clean; screenshots 430×932 Nīla one/list/book + tip.
