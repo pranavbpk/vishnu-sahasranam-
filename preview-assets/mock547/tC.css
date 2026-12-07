@@ -1,0 +1,4 @@
+html[data-asc][data-ast] body #app .dh-t{display:inline-block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0 6px!important;font-weight:800!important;font-size:2.35rem!important;white-space:nowrap}
+html[data-asc][data-ast] body #app .dh-t span.sh{background:linear-gradient(100deg,#fff4c0 0%,#f5c842 25%,#fffbe6 42%,#c8860e 58%,#f5c842 80%,#fff0b0 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shn 3.5s linear infinite;-webkit-text-stroke:1px rgba(90,45,0,.55);filter:drop-shadow(0 2px 0 #5a2d00) drop-shadow(0 0 10px rgba(255,220,120,.85))}
+@keyframes shn{to{background-position:-150% 0}}
+html[data-asc][data-ast] body #app .dh-t::before,html[data-asc][data-ast] body #app .dh-t::after{content:"✦";display:inline-block;color:#f5c842;font-size:1rem;vertical-align:middle;margin:0 8px;text-shadow:0 0 6px #fff3b0,0 1px 1px #5a2d00;-webkit-text-stroke:0}

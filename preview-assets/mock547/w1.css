@@ -1,0 +1,6 @@
+html body #app .wkr .rg{width:40px!important;height:48px!important;border:0!important;border-radius:50% 50% 50% 50%/58% 58% 42% 42%!important;box-shadow:0 2px 5px rgba(0,0,0,.2)!important;
+background:radial-gradient(ellipse 42% 38% at 50% 56%,#1e3a8a 0 40%,#0e7490 41% 62%,#3f8f3a 63% 82%,#d9a62e 83% 92%,#f3e2ad 93%)!important;opacity:.32;filter:saturate(.6)}
+html body #app .wkr .rg i{color:#fff!important;font-weight:800;text-shadow:0 1px 2px #000}
+html body #app .wkr .rg:not(.k-n){opacity:1;filter:none}
+html body #app .wkr.td .rg{opacity:1;filter:none;box-shadow:0 0 0 3px #f2c230,0 0 14px rgba(242,194,48,.8)!important}
+html body #app .wkr .rg::before,html body #app .wkr .rg::after{display:none!important}

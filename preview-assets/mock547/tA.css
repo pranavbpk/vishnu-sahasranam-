@@ -1,0 +1,6 @@
+html[data-asc][data-ast] body #app .dh-t{position:relative;display:inline-block!important;padding:6px 34px 8px!important;border-radius:6px!important;border:0!important;
+background:linear-gradient(180deg,#e9cf94 0%,#d9b46a 18%,#e7c987 35%,#c99b4c 50%,#e3c27e 68%,#cfa45a 85%,#b98a3e 100%)!important;
+box-shadow:0 4px 12px rgba(60,30,0,.35),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(90,50,0,.25)!important;
+color:#4a1e06!important;font-weight:700!important;letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,235,190,.8),0 -1px 0 rgba(60,25,0,.35)!important}
+html[data-asc][data-ast] body #app .dh-t::before,html[data-asc][data-ast] body #app .dh-t::after{content:'';position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#5a3410;box-shadow:inset 0 1px 2px #000,0 0 0 2px #e9cf94}
+html[data-asc][data-ast] body #app .dh-t::before{left:11px}html[data-asc][data-ast] body #app .dh-t::after{right:11px}

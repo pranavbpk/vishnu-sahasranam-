@@ -1,0 +1,11 @@
+html[data-asc][data-ast] body #app .dh-t{position:relative;display:inline-block!important;padding:4px 30px 8px!important;border:0!important;border-radius:4px!important;
+background:linear-gradient(180deg,#b3261e,#8a1414)!important;box-shadow:0 5px 14px rgba(0,0,0,.35),inset 0 0 0 2px #f2c230,inset 0 0 0 4px #8a1414,inset 0 0 0 5px rgba(242,194,48,.6)!important;
+font-weight:800!important;text-shadow:0 2px 3px rgba(0,0,0,.5)!important;
+background-clip:padding-box!important}
+html[data-asc][data-ast] body #app .dh-t>*,html[data-asc][data-ast] body #app .dh-t{color:transparent!important}
+html[data-asc][data-ast] body #app .dh-t{background-image:linear-gradient(180deg,#b3261e,#8a1414)!important}
+html[data-asc][data-ast] body #app .dh-t span.sh{background:linear-gradient(100deg,#fff6c8 0%,#f2c230 30%,#fff9d8 45%,#d99a1a 60%,#f2c230 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shn 3.5s linear infinite;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}
+@keyframes shn{to{background-position:-150% 0}}
+html[data-asc][data-ast] body #app .dh-t::before,html[data-asc][data-ast] body #app .dh-t::after{content:'';position:absolute;bottom:-9px;width:26px;height:30px;background:#6e0f0f;z-index:-1}
+html[data-asc][data-ast] body #app .dh-t::before{left:-16px;clip-path:polygon(0 15%,100% 15%,100% 100%,0 100%,30% 57%)}
+html[data-asc][data-ast] body #app .dh-t::after{right:-16px;clip-path:polygon(0 15%,100% 15%,70% 57%,100% 100%,0 100%)}

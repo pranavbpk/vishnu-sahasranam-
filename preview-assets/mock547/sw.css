@@ -1,0 +1,7 @@
+html body #app .dt-sw{position:relative;background:linear-gradient(120deg,#0D4747,#1a6b68)!important;border:2px solid #d9a62e!important;border-radius:20px!important;box-shadow:0 6px 16px rgba(0,0,0,.25)!important;overflow:hidden}
+html body #app .dt-sw::before{content:'';position:absolute;right:-14px;top:-12px;width:90px;height:110px;background:url(art/sty/sym/fea.webp) center/contain no-repeat;opacity:.35;transform:rotate(20deg)}
+html body #app .dt-sw .dt-b{padding-left:66px!important;position:relative}
+html body #app .dt-sw .dt-b::before{content:'';position:absolute;left:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#fffaf0 url(art/sty/sym/om.webp) center/70% no-repeat;border:2px solid #d9a62e}
+html body #app .dt-sw small{color:#f2d27a!important;font-weight:800;letter-spacing:.03em}
+html body #app .dt-sw b{color:#fff!important;font-size:1.1rem}
+html body #app .dt-sw em{color:#d9efe9!important}
