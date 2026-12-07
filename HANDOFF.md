@@ -1068,3 +1068,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Saṅkalpa / Parayanam complete / part complete: when a screen style is on (S.fcclean='s') the root gets fcStyCls + .sk-sty and fcStyDeco (picture, colours, gold buttons, scrim for text). Haldi only when styles are off.
 - preview-app-styles.html: static preview of the whole app in 5 Parayanam styles (Today, Revise, Learn, Practise, Saṅkalpa). Not built yet; owner to choose.
 - Patch tools/patches/p534.py. Tests: node --check; smoke 13 clean; screenshots: part 5 opens at verse 101 with the marker, Saṅkalpa in Haldi/Peacock/Temple/Palm-leaf/Nīla/Śrī Vaiṣṇava, Learn and journey headers.
+
+## Build 535 (7 Dec 2026) — Guru Dev only. "Parayanam finish" for the whole app
+- Owner: keep every screen, the Vishnu photo and the layout; only borrow the Parayanam style's colours, gold borders, corners, gold buttons, bottom bar.
+- S.apst: '' Off (default) · 'par' same as my Parayanam style · any FCSTY key. Setting under You › Colours ("Parayanam finish", astSet). astApply() runs inside applyTheme (light mode only): html[data-ast]=key, overrides --acc/--soft/--sf, sets --as-deep/--as-deep2/--as-tint/--as-gold/--as-goldfg (bright gold for dark styles ASTDK, brown gold for light ones).
+- CSS html[data-ast]: gold border + 4 gold corner ornaments on .card .tcard .rvx .ltoday .lpar .rlist .sc-hero .sdc .dh-slk3 .mesum; gold .hgo .btn.sf .rvxgo .lpar-go .ska-go; section labels .hh in deep colour with a gold line; bottom bar .htabs deep gradient with gold active pill; selected chips deep.
+- Not yet themed: a few hard-coded teal/green bits (Listen/Chant pills on Today, practice level greens, practice-screen buttons).
+- Patch tools/patches/p535.py. Tests: smoke 13 clean; screenshots Off / Peacock / Temple on Today, Revise, Learn, You, practice.
