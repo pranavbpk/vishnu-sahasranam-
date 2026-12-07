@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview · new Home screen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:#ece4d4;color:#2a1a0a}
+header{padding:16px 16px 4px;text-align:center}header h1{font-size:1.2rem;margin:0}header p{margin:4px auto 8px;font-size:.88rem;color:#6a5030;max-width:640px}
+.row{display:flex;gap:18px;overflow-x:auto;padding:8px 16px 24px;scroll-snap-type:x mandatory}
+.ph{flex:none;width:340px;scroll-snap-align:center}.cap{text-align:center;margin:0 0 8px}.cap b{display:block;font-size:.95rem}.cap small{color:#6a5030;font-size:.78rem}
+.scr{position:relative;height:740px;border-radius:36px;overflow:hidden;border:7px solid #1b1208;box-shadow:0 10px 30px rgba(60,30,0,.25);background:#FBF6EA;color:#1f2a2a;
+ --deep:#0D4747;--deep2:#082F33;--gold:linear-gradient(180deg,#FFF0B8,#F0C040 50%,#C98A12);--goldfg:#3A2206;--line:#DDB75E;--soft:#E4F0EC}
+.in{height:100%;overflow-y:auto;padding:12px 14px 92px;scrollbar-width:none}.in::-webkit-scrollbar{display:none}
+.tabs{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:8px 2px 14px;background:linear-gradient(var(--deep),var(--deep2));border-top:2px solid #D9A62E}
+.tabs div{font-size:.7rem;color:rgba(255,255,255,.85);text-align:center;font-weight:700}.tabs em{display:block;font-style:normal;font-size:1.2rem;width:54px;height:32px;line-height:32px;margin:0 auto 2px;border-radius:99px}
+.tabs .on{color:#F6D77A}.tabs .on em{background:var(--gold)}
+.card{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(120,80,20,.08)}
+.card::before,.card::after{content:"";position:absolute;width:12px;height:12px;border:1.6px solid #C9962F;opacity:.75}
+.card::before{top:5px;left:5px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}.card::after{bottom:5px;right:5px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.lbl{font-size:.74rem;font-weight:800;letter-spacing:.12em;color:var(--deep);display:flex;align-items:center;gap:8px;margin:14px 2px 8px}.lbl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#D9A62E,transparent)}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:18px;background:var(--gold);color:var(--goldfg);font:inherit;font-weight:800;font-size:1.15rem;padding:15px;box-shadow:0 6px 16px rgba(150,100,10,.3)}
+.go small{display:block;font-weight:600;font-size:.78rem;opacity:.85}
+.vish{border-radius:50%;background:url(preview-assets/home-vishnu.png) center/cover;box-shadow:0 0 0 4px #fff,0 0 0 6px #D9A62E,0 8px 24px rgba(150,100,20,.3)}
+h2{margin:0;font-family:Georgia,serif;color:#7a1a12;font-weight:700}
+.mut{color:#5f6b68;font-size:.86rem}
+.big{font-size:1.02rem}
+/* A */
+.a-top{text-align:center;padding:4px 0 6px}.a-top .vish{width:150px;height:150px;margin:6px auto 10px}
+.a-top .gr{font-size:1.05rem;color:#3a2a18}.a-top .st{display:inline-flex;gap:8px;margin-top:6px}.chipx{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.88rem;font-weight:700}
+.chk{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px dashed #eadcb6;font-size:1rem}.chk:first-of-type{border-top:0}.chk i{width:26px;height:26px;border-radius:50%;border:2px solid #C9962F;flex:none}.chk i.d{background:#2E7D5B;border-color:#2E7D5B;position:relative}.chk i.d::after{content:"✓";color:#fff;position:absolute;inset:0;text-align:center;line-height:22px;font-style:normal;font-weight:900}
+.chk span small{display:block;font-size:.8rem;color:#6a6a5a}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px;text-align:center;min-height:120px}
+.tile .ic{font-size:1.9rem}.tile b{display:block;font-size:.95rem;margin-top:4px}.tile small{font-size:.78rem;color:#6a6a5a}
+.ring{width:52px;height:52px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:var(--deep)}
+.sat{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FCE4EC,#FFF3E0);border:1.5px solid #F0B8C8;border-radius:18px;padding:12px}.sat .ic{font-size:1.8rem}.sat b{display:block}.sat button{margin-left:auto;border:0;border-radius:12px;background:#B3264E;color:#fff;font:inherit;font-weight:700;padding:9px 12px}
+/* B */
+.b-top{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.b-top .vish{width:78px;height:78px;flex:none}.b-top h2{font-size:1.3rem}
+.step{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.step .n.d{background:#2E7D5B}.step b{display:block;font-size:1.02rem}.step small{color:#6a6a5a;font-size:.82rem}
+.step .pl{margin-left:auto;width:46px;height:46px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex:none;color:var(--goldfg)}
+.shelf{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.shelf::-webkit-scrollbar{display:none}
+.sl{flex:none;width:132px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px;text-align:center}.sl .im{width:64px;height:64px;border-radius:50%;margin:0 auto 6px;background-size:cover;background-position:center}
+.sl b{display:block;font-size:.88rem}.sl small{font-size:.75rem;color:#6a6a5a}.bar{height:6px;border-radius:9px;background:#efe6cc;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#D9A62E,#C98A12)}
+.sl.add{border-style:dashed;display:flex;flex-direction:column;justify-content:center;color:var(--deep);font-weight:800}
+.week{display:flex;justify-content:space-between}.week div{text-align:center;font-size:.72rem;color:#6a6a5a}.week i{display:block;width:32px;height:32px;border-radius:50%;border:2px solid #e3d3a6;margin:3px auto 0;font-style:normal;line-height:28px;font-weight:800;color:#fff}.week i.d{background:#2E7D5B;border-color:#2E7D5B}.week i.t{border-color:#C98A12;color:#7a4a08}
+/* C */
+.c-hero{position:relative;margin:-12px -14px 0;padding:18px 16px 54px;background:linear-gradient(160deg,#13605C,#0D4747 60%,#082F33);color:#fff;text-align:center;border-bottom:2px solid #D9A62E}
+.c-hero .vish{width:120px;height:120px;margin:4px auto 8px}.c-hero h2{color:#F6D77A;font-size:1.3rem}.c-hero p{margin:4px 0 0;font-size:.9rem;opacity:.9}
+.c-cont{margin-top:-40px}
+.qk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.qk div{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 2px;text-align:center;font-size:.78rem;font-weight:700}.qk em{display:block;font-style:normal;font-size:1.5rem}
+.now{border:2px solid #C9962F;background:#FFFCF2}
+.note{max-width:760px;margin:0 auto 30px;padding:0 16px;font-size:.9rem;line-height:1.5;color:#4a3418}.note h3{margin:14px 0 4px;font-size:1rem}.note li{margin:3px 0}
+</style></head><body>
+<header><h1>New Home screen · 3 ideas</h1><p>All keep Vishnu’s photo and the Peacock finish. Swipe sideways. Pictures only, nothing works yet. Text is bigger, every button has a word, and nothing important is hidden below a long scroll.</p></header>
+<div class="row">
+
+<!-- A -->
+<div class="ph"><div class="cap"><b>A · Calm & simple</b><small>One big button. Best for kids and elders.</small></div><div class="scr"><div class="in">
+ <div class="a-top"><div class="vish"></div><div class="gr">🙏 Namaste, Pranav</div><div class="st"><span class="chipx">🔥 12 days</span><span class="chipx">📿 76 / 108</span></div></div>
+ <div class="card"><h2 style="font-size:1.2rem">Today’s practice</h2><div class="mut" style="margin:2px 0 6px">About 12 minutes</div>
+  <div class="chk"><i class="d"></i><span>Revise 4 verses<small>73 · 74 · 75 · 76</small></span></div>
+  <div class="chk"><i></i><span>New verse 77<small>listen, chant, record</small></span></div>
+  <div class="chk"><i></i><span>Swamy’s class<small>0 of 60 min</small></span></div>
+  <button class="go" style="margin-top:10px">▶ Start</button></div>
+ <div class="lbl">MY PRACTICES</div>
+ <div class="tiles">
+  <div class="tile"><div class="ring" style="background:conic-gradient(#D9A62E 70%,#efe6cc 0)"><span style="background:#fff;width:40px;height:40px;border-radius:50%;line-height:40px">70%</span></div><b>Vishnu Sahasranamam</b><small>76 of 108</small></div>
+  <div class="tile"><div class="ic">📚</div><b>Swadhyayam</b><small>Swamy’s classes</small></div>
+  <div class="tile"><div class="ic">🪔</div><b>Parayanam</b><small>Carry on · verse 101</small></div>
+  <div class="tile"><div class="ic">🙏</div><b>Hanuman Chalisa</b><small>Not started</small></div>
+ </div>
+ <div class="lbl">NEXT SATSANG</div>
+ <div class="sat"><span class="ic">👥</span><span><b>Friday 7:30 pm</b><small class="mut">Sahasranama parayanam · 4 days</small></span><button>I’m coming</button></div>
+</div><div class="tabs"><div class="on"><em>🪔</em>Today</div><div><em>🔁</em>Revise</div><div><em>👥</em>Satsang</div><div><em>📖</em>Learn</div><div><em>🙂</em>You</div></div></div></div>
+
+<!-- B -->
+<div class="ph"><div class="cap"><b>B · Step by step</b><small>Today as 1-2-3. A shelf for every sloka.</small></div><div class="scr"><div class="in">
+ <div class="b-top"><div class="vish"></div><div><h2>Namaste, Pranav</h2><div class="mut">🔥 12 days in a row · Monday</div></div></div>
+ <div class="lbl">TODAY · 3 STEPS · 12 MIN</div>
+ <div class="step"><span class="n d">✓</span><span><b>Revise</b><small>4 verses · done</small></span><span class="pl" style="background:#E4F0EC;color:#2E7D5B">✓</span></div>
+ <div class="step"><span class="n">2</span><span><b>New verse 77</b><small>Listen · chant · record</small></span><span class="pl">▶</span></div>
+ <div class="step"><span class="n">3</span><span><b>Swamy’s class</b><small>60 min · Week 6</small></span><span class="pl">▶</span></div>
+ <div class="lbl">MY SLOKAS</div>
+ <div class="shelf">
+  <div class="sl"><div class="im" style="background-image:url(preview-assets/home-vishnu.png)"></div><b>Vishnu Sahasranamam</b><small>76 / 108</small><div class="bar"><i style="width:70%"></i></div></div>
+  <div class="sl"><div class="im" style="background-image:url(img/deity/hanuman.jpg)"></div><b>Hanuman Chalisa</b><small>Not started</small><div class="bar"><i style="width:0"></i></div></div>
+  <div class="sl add">＋<br>Add a sloka</div>
+ </div>
+ <div class="lbl">THIS WEEK</div>
+ <div class="card"><div class="week"><div>M<i class="t">7</i></div><div>T<i>8</i></div><div>W<i>9</i></div><div>T<i>10</i></div><div>F<i>11</i></div><div>S<i>12</i></div><div>S<i>13</i></div></div></div>
+ <div class="sat"><span class="ic">👥</span><span><b>Satsang · Friday 7:30 pm</b><small class="mut">in 4 days</small></span><button>Open</button></div>
+</div><div class="tabs"><div class="on"><em>🪔</em>Today</div><div><em>🔁</em>Revise</div><div><em>👥</em>Satsang</div><div><em>📖</em>Learn</div><div><em>🙂</em>You</div></div></div></div>
+
+<!-- C -->
+<div class="ph"><div class="cap"><b>C · Temple welcome</b><small>Big Vishnu on top, ready for more slokas later.</small></div><div class="scr"><div class="in">
+ <div class="c-hero"><div class="vish"></div><h2>Śrī Viṣṇu Sahasranāmam</h2><p>Monday · 🔥 12 days · 76 of 108 learned</p></div>
+ <div class="card now c-cont"><div class="mut" style="font-weight:800;font-size:.72rem;letter-spacing:.12em;color:#0D4747">CONTINUE</div><h2 style="font-size:1.15rem;margin-top:2px">Verse 77 · Caturmūrtiś</h2><div class="mut">Then revise 4 verses · 12 min in all</div><button class="go" style="margin-top:10px">▶ Start today’s practice</button></div>
+ <div class="qk"><div><em>🎧</em>Listen</div><div><em>🗣</em>Chant</div><div><em>📖</em>Meaning</div><div><em>🪔</em>Parayanam</div></div>
+ <div class="lbl">MY SLOKAS</div>
+ <div class="shelf">
+  <div class="sl"><div class="im" style="background-image:url(preview-assets/home-vishnu.png)"></div><b>Vishnu Sahasranamam</b><small>76 / 108</small><div class="bar"><i style="width:70%"></i></div></div>
+  <div class="sl"><div class="im" style="background-image:url(img/deity/hanuman.jpg)"></div><b>Hanuman Chalisa</b><small>Not started</small><div class="bar"><i style="width:0"></i></div></div>
+  <div class="sl"><div class="im" style="background:#E4F0EC;display:flex;align-items:center;justify-content:center;font-size:1.8rem">📚</div><b>Swadhyayam</b><small>0 of 60 min</small><div class="bar"><i style="width:0"></i></div></div>
+ </div>
+ <div class="lbl">NEXT SATSANG</div>
+ <div class="sat"><span class="ic">👥</span><span><b>Friday 7:30 pm</b><small class="mut">in 4 days</small></span><button>I’m coming</button></div>
+</div><div class="tabs"><div class="on"><em>🪔</em>Today</div><div><em>🔁</em>Revise</div><div><em>👥</em>Satsang</div><div><em>📖</em>Learn</div><div><em>🙂</em>You</div></div></div></div>
+
+<!-- Now -->
+<div class="ph"><div class="cap"><b>Now (for comparison)</b><small>Today’s Home in Guru Dev</small></div><div class="scr" style="background:#fff"><img src="img/preview/home-now-dev536.png" alt="" style="width:100%;display:block"></div></div>
+</div>
+<div class="note">
+<h3>What changes in all three</h3>
+<ul><li>One clear “Start” button for today, with the 3 steps listed in plain words.</li>
+<li>Bigger text (at least 16 px), and every button says what it does. No small icons without words.</li>
+<li>Your slokas (Vishnu Sahasranamam, Hanuman Chalisa, Swadhyayam, later more) sit side by side, so the home screen is ready for more than one sloka.</li>
+<li>The next satsang shows as one bright card with “I’m coming”.</li>
+<li>The “Look A / B” switches move to You › Settings, so normal users don’t see them.</li></ul>
+</div>
+</body></html>

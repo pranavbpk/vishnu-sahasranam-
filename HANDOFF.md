@@ -1075,3 +1075,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - CSS html[data-ast]: gold border + 4 gold corner ornaments on .card .tcard .rvx .ltoday .lpar .rlist .sc-hero .sdc .dh-slk3 .mesum; gold .hgo .btn.sf .rvxgo .lpar-go .ska-go; section labels .hh in deep colour with a gold line; bottom bar .htabs deep gradient with gold active pill; selected chips deep.
 - Not yet themed: a few hard-coded teal/green bits (Listen/Chant pills on Today, practice level greens, practice-screen buttons).
 - Patch tools/patches/p535.py. Tests: smoke 13 clean; screenshots Off / Peacock / Temple on Today, Revise, Learn, You, practice.
+
+## Build 536 (7 Dec 2026) — Guru Dev only. Finish fix + home ideas
+- Satsang invite lost its colour under the finish (corners replaced its gradient). astCorn() now adds .asc (gold corners, 14 px) only to finish cards with no background-image; coloured cards keep their look with the gold border. Patch tools/patches/p536.py.
+- preview-home-new.html: 3 home ideas (A Calm & simple, B Step by step, C Temple welcome) + Now, Peacock finish, Vishnu photo kept (preview-assets/home-vishnu.png). Owner to choose.
