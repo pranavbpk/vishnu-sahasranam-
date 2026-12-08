@@ -1226,3 +1226,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Build 564 (8 Dec 2026) — Guru Dev. अ on every verse screen (owner)
 - lgiFix() runs after every render (render is wrapped, not in the preview copy): adds the अ button (act pl1lang) to the old-style practice header (.gtop), Listen to all (.plsh .row) and the verse page (.o2h). Script tab rows hidden there too. New practice screen, weekly recap, done screen and the verse player already had it (563).
 - Read this aloud badge forced to a compact pill everywhere (display:table).
+
+## Build 565 (8 Dec 2026) — Guru Dev. Words cut off in a new verse + Read this aloud colours + bigger verse label (owner, voice)
+- Owner heard words cut on verse 80 (listen and chanting). Guide cut points were tight (line 2 started 0.08 s before the voice, half-line 6 0.06 s), and the your-turn window ended before the class chanting finished its second time (~0.2–1 s short), cutting the last word.
+- tools/fix-margins.py: reads cuts2/pada2/segends2 (Guru Test), writes Guru Dev's own audio/cuts3.json, pada3.json, segends3.json. Starts move earlier to 0.18 s before the next sound (soft sounds at -40 dB count), never into the previous sound; stops move later to 0.25 s after the sound, never within 0.2 s of the next sound. Only widens. 90 of 108 verses changed. Points inside joined-up sound (6, 19, 21, 36, 78, 92) unchanged. Verse 80: line 2 7.48→7.39, halves 3.40→3.29 / 10.91→10.88, stops 6.57→6.73, 3.07→3.27, 10.62→10.78.
+- clsPlay: class voices start 0.1 s after the guide start (they lag the guide); RP.end/RP.dur extended so your turn lasts until the class has finished all repeats (+0.7 s).
+- "Read this aloud" badge: soft gold (#fff7e0→#f6dea0), deep maroon text, maroon speaking-person SVG icon with saffron sound waves (was saffron + blue 🗣 emoji). Telugu/Hindi labels kept.
+- "Vishnu Sahasranāmam · Verse N of 108" ribbon on practice/verse screens .74→.95rem, more padding; card gap 30 px.
+- Week strip: preview only (slim dots under the Today's practice heading with "N of 7 days this week"), not built; waiting for owner.
