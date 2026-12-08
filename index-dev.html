@@ -4781,6 +4781,7 @@ html body #app .tcard .tck-r[data-act=ownp] .tck-k:not(.ok):not(.pt){background:
 html body #app .tcard .tck-r[data-act=ownp] .tck-i{filter:brightness(1.6)}
 html body #app .ab-sw{font-size:.78rem;gap:4px;justify-content:flex-end;opacity:.85}
 html body #app .ab-sw .chip{min-height:0;padding:3px 9px;font-size:.74rem}
+/* b561 */ html.pvw body{pointer-events:none!important}html.pvw #qttip,html.pvw .topmsg,html.pvw #tmsg,html.pvw .spk,html.pvw #fcsl,html.pvw #npbar,html.pvw #swfl{display:none!important}#pvbox{position:fixed;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:70}#pvbox .pv-pill{border:2px solid #e0b64a;background:#fffaf0;color:#1f2b5e;font:inherit;font-weight:800;font-size:.88rem;border-radius:999px;padding:9px 14px;box-shadow:0 6px 16px rgba(0,0,0,.22)}#pvbox.on{width:196px;background:#fffaf0;border:2px solid #e0b64a;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.3);overflow:hidden}#pvbox .pv-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:5px 6px;background:#1f2b5e;color:#fff}#pvbox .pv-h b{font-size:.78rem;flex:1}#pvbox .pv-x{border:0;background:none;color:#fff;font-size:.9rem;padding:0 4px}#pvbox .pv-t{display:flex;gap:3px;width:100%;order:3}#pvbox .pv-t button{flex:1;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:8px;font:inherit;font-size:.64rem;padding:3px 0}#pvbox .pv-t button[aria-pressed=true]{background:#e0b64a;color:#1f2b5e;font-weight:800;border-color:#e0b64a}#pvbox .pv-f{position:relative;width:196px;height:370px;overflow:hidden;background:#fbf6ec}#pvbox iframe{position:absolute;left:0;top:0;width:393px;height:760px;border:0;transform:scale(.4987);transform-origin:0 0;pointer-events:none}#pvbox .pv-ld{position:absolute;inset:auto 0 0 0;text-align:center;font-style:normal;font-size:.7rem;background:rgba(31,43,94,.85);color:#fff;padding:3px;opacity:0;transition:opacity .2s}#pvbox.ld .pv-ld{opacity:1}html body .spk{left:12px!important;transform:none!important}
 /* b560 */ html body .rpsheet.pl1 .g7-lbl{font-size:.96rem!important;padding:6px 14px!important;top:-19px!important;white-space:nowrap;max-width:94%}html body .rpsheet.pl1 .rpverse{padding-top:28px!important;margin-top:26px!important}html body .rpsheet.pl1 .rdsel{margin-top:10px!important}.pl1m{display:flex;justify-content:center;margin:4px 0 8px}.pl1m button{border:1.5px solid #d9776a;background:linear-gradient(180deg,#ffe3dc,#ffc9bd);color:#7a1410;font:inherit;font-weight:900;font-size:.92rem;border-radius:999px;padding:7px 20px;box-shadow:0 2px 6px rgba(160,40,30,.2)}html body .rpsheet.pl1 .g7-lbl b{font-weight:900}html body .rpsheet.pl1 .g7-lbl .g7-lo{font-size:1.05rem}html body .rpsheet.pl1 .vacts{opacity:1!important}html body .rpsheet.pl1 .vact.vm{background:linear-gradient(180deg,#ffe3dc,#ffc9bd)!important;border:1.5px solid #d9776a!important;color:#7a1410!important;font-weight:900;opacity:1!important;box-shadow:0 2px 6px rgba(160,40,30,.2)}.pl1sh{display:flex;align-items:center;justify-content:center;gap:4px;margin:6px 0 4px;font-size:.8rem}.pl1sh span{color:#7a6548;font-weight:700;margin-right:4px}.pl1sh button{border:1.5px solid #e3cf9f;background:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:.8rem;color:#3a2a18}.pl1sh button[aria-pressed=true]{background:#0f6b6b;border-color:#0f6b6b;color:#fff;font-weight:800}
 /* b559 */ .rdlc{margin:-2px 0 8px}.rdlc .chips{justify-content:center}.rdlc .mlnote{display:none}.spk{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;border:2px solid #e0b64a;background:#1f2b5e;color:#fff;font:inherit;font-weight:800;font-size:.92rem;border-radius:999px;padding:10px 18px;box-shadow:0 6px 18px rgba(0,0,0,.28);white-space:nowrap}.spk.spr{display:flex;align-items:center;gap:2px;padding:4px 6px 4px 4px}.spk.spr button{border:0;background:none;color:#fff;font:inherit;font-weight:800;padding:7px 12px}.spk.spr .x{opacity:.75;padding:7px 8px}
 /* b558 */ .rpsheet.pl1 .g2-st{margin-bottom:8px}.rpsheet.pl1 .rpverse{margin-top:0}
@@ -5082,6 +5083,9 @@ html body #app .ab-sw .chip{min-height:0;padding:3px 9px;font-size:.74rem}
    tools/promote.py sets it. Dev and Test keep their own storage (prefix dev_ / test_), so they never touch the live app's data.
    On the first open, Dev/Test copy the live app's data once (read only), so you test with your real progress. */
 var ENV='dev';
+/* b561: preview copy inside settings (iframe): never saves, never plays */
+var PVW=(function(){try{return window!==window.top&&/[#&]pv=/.test(location.hash)}catch(e){return false}})();
+if(PVW){try{HTMLMediaElement.prototype.play=function(){return Promise.resolve()};document.documentElement.classList.add('pvw')}catch(e){}}
 /* b494: the app's name lives ONLY here. APP.name = full name, APP.short = the Today header. (Page title/manifest per copy: tools/promote.py) */
 var APP={name:'Sahasranama Guru',short:'Sloka Guru'},APP0={name:APP.name,short:APP.short};
 (function(){var P=ENV==='prod'?'':ENV+'_';try{var G00=Storage.prototype.getItem,IO00=IDBFactory.prototype.open;window.LSRAW=function(k){try{return G00.call(window.localStorage,k)}catch(e){return null}};window.IDBRAW=function(n){return IO00.call(indexedDB,n)}}catch(e){}window.ENVP=P;try{document.documentElement.setAttribute('data-env',ENV)}catch(e){}if(!P)return;
@@ -5395,7 +5399,7 @@ M[62].v=["He is the one the three Sama chants praise. He is peace and freedom fr
 M[63].v=["He is beautiful and gives peace. He created everything and looks after cows and all living beings. His kind eyes grant what is good for us, and he loves dharma, the right way to live.","ఆయన సుందరుడు, శాంతిని ఇచ్చేవాడు. అన్నింటినీ సృష్టించి, గోవులను, సమస్త జీవులను కాపాడతాడు. ఆయన కరుణ చూపు మనకు మేలు కలిగిస్తుంది, ధర్మమంటే ఆయనకు ప్రేమ.","वे सुंदर हैं और शांति देते हैं। उन्होंने सब कुछ रचा और वे गायों तथा सब प्राणियों की रक्षा करते हैं। उनकी करुणा भरी दृष्टि हमें मंगल देती है और उन्हें धर्म प्रिय है।"];
 var STEPS=[["Settle and pray","2 min. Sit calmly facing east, fold your hands and say Om Namo Narayanaya"],["Listen","3 min. Hear today's verses once, slowly"],["Chant along","3 min. Say each verse 3 times with the text"],["Record and compare","1 min. Record yourself, then listen back"],["Know the meaning","1 min. Read the plain meaning and one word"]];
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function sv(){try{localStorage.setItem('sp2',JSON.stringify(S))}catch(e){}}
+function sv(){if(PVW)return;try{localStorage.setItem('sp2',JSON.stringify(S))}catch(e){}}
 var S=ld('sp2',{pace:1,pos:0,days:ld('sp_days',[]),sc:{sa:1,pr:1,en:0,te:0},hide:0});
 if(S.appNm){APP.name=S.appNm.name||APP.name;APP.short=S.appNm.short||APP.short}
 S.lang=S.lang||'en';S.main=S.main||'sa';if(S.rd)S.main=S.rd==='te'?'te':S.rd==='en'?'en':'sa';S.learned=S.learned||[];S.steps=S.steps||{};S.sc=S.sc||{};
@@ -5654,7 +5658,7 @@ function pshOn(){var p=pshP();if(!pshApi()){PSH.msg='Reminders work in the Azure
  .catch(function(e){PSH.busy=false;PSH.msg=String(e&&e.message||e);render()})}
 function pshOff(){var p=pshP();p.on=0;sv();PSH.msg='Reminders are off on this phone.';var s0=PSH.sub;render();if(s0)pshPost('off').catch(function(){});
  navigator.serviceWorker&&navigator.serviceWorker.ready.then(function(g){return g.pushManager.getSubscription()}).then(function(x){if(x)x.unsubscribe()}).catch(function(){});PSH.sub=null}
-function pshSync(force){var p=pshP();if(!p.on||!PSH.sub||!pshApi())return;var j=JSON.stringify(pshState())+JSON.stringify(p);if(!force&&j===PSH.last&&Date.now()-PSH.lastT<6*36e5)return;PSH.last=j;PSH.lastT=Date.now();pshPost('save').catch(function(){PSH.last=''})}
+function pshSync(force){if(PVW)return;var p=pshP();if(!p.on||!PSH.sub||!pshApi())return;var j=JSON.stringify(pshState())+JSON.stringify(p);if(!force&&j===PSH.last&&Date.now()-PSH.lastT<6*36e5)return;PSH.last=j;PSH.lastT=Date.now();pshPost('save').catch(function(){PSH.last=''})}
 function pshTgl(k,lab,sub){var p=pshP(),on=p[k]!==0;return '<button class="psh-r" data-act="pshk" data-v="'+k+'" aria-pressed="'+on+'"><span><b>'+lab+'</b><small>'+sub+'</small></span><i class="psh-sw'+(on?' on':'')+'"></i></button>'}
 function pshCard(){pshCheck();var p=pshP(),on=p.on&&PSH.sub,sw=OWN||(S.swinv&&S.swok);
  var h='<div class="card psh"><div class="psh-h"><span>📲</span><span><b>Phone notifications</b><small>Gentle reminders, even when the app is closed</small></span></div>';
@@ -5677,6 +5681,23 @@ setInterval(function(){pshSync()},60000);
 function pshNav(h){h=h||'';if(h.indexOf('#sat')===0){view='home';HT='sat';HMS='';OWNP=null;render(1)}else if(h.indexOf('#sw')===0&&(OWN||(S.swinv&&S.swok))){view='home';HT='me';OWNP='sw';render(1)}}
 try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.sgnav)pshNav('#'+(e.data.sgnav.split('#')[1]||''))})}catch(e){}
 setTimeout(function(){try{pshNav(location.hash);if(pshP().on){PSH.chk=false;pshCheck();setTimeout(function(){pshSync(1)},3000)}}catch(e){}},1500);
+
+/* b561: live preview window in Language & display */
+var PVO=(function(){try{return localStorage.getItem('sg_pvo')!=='0'}catch(e){return true}})(),PVT='today',PVK='',PVI=null;
+function pvOn(){return !PVW&&view==='home'&&HT==='me'&&HMS==='set'&&!OWNP}
+function pvSrc(){return location.pathname+'?pv='+Date.now()+'#pv='+PVT}
+function pvTick(){var on=pvOn(),box=document.getElementById('pvbox');
+ if(!on){if(box)box.parentNode.removeChild(box);PVK='';return}
+ if(!box){box=document.createElement('div');box.id='pvbox';document.body.appendChild(box);PVK=''}
+ box.className=PVO?'on':'';
+ if(!PVO){if(!box.querySelector('.pv-pill'))box.innerHTML='<button class="pv-pill" data-pv="open">👁 Preview</button>';return}
+ if(!box.querySelector('iframe')){box.innerHTML='<div class="pv-h"><b>👁 Preview</b><span class="pv-t">'+[['today','Today'],['verse','Verse'],['prac','Revise'],['lib','Learn']].map(function(x){return '<button data-pv="'+x[0]+'" aria-pressed="'+(PVT===x[0])+'">'+x[1]+'</button>'}).join('')+'</span><button class="pv-x" data-pv="close" aria-label="Hide preview">✕</button></div><div class="pv-f"><iframe title="Preview" tabindex="-1"></iframe><i class="pv-ld">Updating…</i></div>';PVK=''}
+ var k=JSON.stringify(S)+PVT;if(k!==PVK){PVK=k;clearTimeout(PVI);PVI=setTimeout(function(){var f=box.querySelector('iframe');if(!f)return;box.classList.add('ld');f.onload=function(){setTimeout(function(){box.classList.remove('ld')},700)};f.src=pvSrc()},350)}}
+if(!PVW){setInterval(pvTick,600);document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#pvbox [data-pv]');if(!b)return;var v=b.getAttribute('data-pv');
+ if(v==='open'||v==='close'){PVO=v==='open';try{localStorage.setItem('sg_pvo',PVO?'1':'0')}catch(x){}var bx=document.getElementById('pvbox');if(bx)bx.innerHTML='';PVK='';pvTick();return}
+ PVT=v;[].forEach.call(document.querySelectorAll('#pvbox .pv-t button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-pv')===v)});pvTick()})}
+if(PVW)window.addEventListener('load',function(){setTimeout(function(){try{var t=(location.hash.match(/pv=(\w+)/)||[])[1]||'today';OWNP=null;HMS='';panel='';RDOPEN=false;
+ if(t==='verse'){var n=(S.learned||[]).slice(-1)[0]||1,i=vIdx(n);if(i<0)i=0;LST=[{i:i}];vi=0;tab='say';view='verse'}else{view='home';HT=t==='lib'||t==='prac'?t:'today'}render(1);scrollTo(0,0)}catch(e){}},400)});
 function b492(a,v){
  if(a==='setlk'){S.setlk=v;SETSUB='';SETB='';sv();render();return true}
  if(a==='setsub'){SETSUB=v;SETB='';render(1);scrollTo(0,0);return true}
@@ -9216,7 +9237,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=560,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=561,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});

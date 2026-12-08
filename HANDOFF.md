@@ -1207,3 +1207,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 
 ## Build 560 (8 Dec 2026) — Guru Dev. Single-verse player tidy (owner, voice)
 - pl1: bright Meaning pill (.pl1m, own row; was the faded practice "quiet" chip), bigger "Vishnu Sahasranāmam · Verse N of 108" label (.96rem, more room above the script tabs), and one "Show: Verse · Read aloud · Both" row (plShow1, act prshow → S.prshow/S.fcshow, shared with practice and parayanam). No other settings on this screen. Patch p560.py.
+
+## Build 561 (8 Dec 2026) — Guru Dev. Live preview in Language & display (owner, voice)
+- While You › Language & display is open (pvOn), a floating 👁 Preview window (#pvbox, outside #app, managed by pvTick every 600 ms) shows the app itself in an iframe (same page, #pv=today|verse|prac|lib), scaled to ~196 px wide, with Today / Verse / Revise / Learn tabs. When S changes (any setting) the iframe reloads after 350 ms. ✕ folds it to a "👁 Preview" pill (remembered in localStorage sg_pvo).
+- Preview copy (PVW = inside an iframe with #pv=): sv() does nothing, pshSync does nothing, media play() is a no-op, pointer-events off, pop-ups hidden. It opens the chosen screen ~0.4 s after load.
+- "See it on Today" pill moved to the left so both fit.
