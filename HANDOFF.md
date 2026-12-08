@@ -1157,3 +1157,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 
 ## Build 550 (8 Dec 2026) — Guru Dev. Checklist chips capped
 - tckChips(): more than 5 chips in a row → first 4 + dashed "+N" chip (i.tck-more). Owner's screenshot had 6 revise chips on two lines. Patch tools/patches/p550.py. Smoke clean.
+
+## Build 551 (8 Dec 2026) — Guru Dev. Progress badge options A/B/C in Settings (owner by voice)
+- You › Language & display › Progress badge on Home now also has: '🦚 Small box' (RIBST 'fsm': feather tile without the feather picture, ivory, short), '⭕ Ring round Krishna + line' ('krl': gold ring round the Krishna circle filling to % learned + tappable line "N of 108 learnt · % · N a day" under Sloka Guru), '⭕ Ring round Krishna + badge' ('krb': same ring + tappable "N / 108" gold badge at the circle's lower right). Line/badge open My progress (data-act sdo).
+- krSt()/krPc()/krX() helpers; ring = .dh-c.kr::after conic-gradient with --krp; only on the circle Home (dhS()==='circle', currently always), otherwise falls back to the small box. Default unchanged ('fea').
+- Patch tools/patches/p551.py. Smoke clean. Screenshots checked at 390 px.
