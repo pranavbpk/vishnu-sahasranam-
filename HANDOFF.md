@@ -1204,3 +1204,6 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Build 559 (8 Dec 2026) — Guru Dev. How to read languages + easier settings navigation (owner, voice)
 - 📖 How to read sheet (rdSheet) follows cL() = S.ml (meaning language) || S.lang. After picking Telugu once in a meaning page it stayed Telugu with no switch. Now English / తెలుగు / हिन्दी chips at the top (clang → S.ml). rdTable also uses cL().
 - Settings: on You › Language & display a floating "👀 See it on Today" pill (setpeek) saves HMS/SETSUB/SETB/panel/scroll in SETRET and opens Today; any home tab then shows "⚙ Back to settings ✕" (setret restores the same page and scroll; ✕ = setretx). Back inside a settings sub-page (SETSUB) now returns to the settings list instead of You. setPeekH() is drawn next to plSheet in render.
+
+## Build 560 (8 Dec 2026) — Guru Dev. Single-verse player tidy (owner, voice)
+- pl1: bright Meaning pill (.pl1m, own row; was the faded practice "quiet" chip), bigger "Vishnu Sahasranāmam · Verse N of 108" label (.96rem, more room above the script tabs), and one "Show: Verse · Read aloud · Both" row (plShow1, act prshow → S.prshow/S.fcshow, shared with practice and parayanam). No other settings on this screen. Patch p560.py.
