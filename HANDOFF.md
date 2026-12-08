@@ -1234,3 +1234,6 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - "Read this aloud" badge: soft gold (#fff7e0→#f6dea0), deep maroon text, maroon speaking-person SVG icon with saffron sound waves (was saffron + blue 🗣 emoji). Telugu/Hindi labels kept.
 - "Vishnu Sahasranāmam · Verse N of 108" ribbon on practice/verse screens .74→.95rem, more padding; card gap 30 px.
 - Week strip: preview only (slim dots under the Today's practice heading with "N of 7 days this week"), not built; waiting for owner.
+
+## Build 566 (8 Dec 2026) — Guru Dev. Slim week strip (owner said yes, voice)
+- wkRings(): adds "N of 7 days this week" (days with dayKind f or p) and class wk6. CSS: strip sits right under the Today's practice heading (order 0; after the done block when finished), slim cream box, 22 px dots: gold = practised, light gold = part done, teal ring = today, dates hidden. Bamboo flute + feather off. Patch p566.py.
