@@ -1162,3 +1162,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - You › Language & display › Progress badge on Home now also has: '🦚 Small box' (RIBST 'fsm': feather tile without the feather picture, ivory, short), '⭕ Ring round Krishna + line' ('krl': gold ring round the Krishna circle filling to % learned + tappable line "N of 108 learnt · % · N a day" under Sloka Guru), '⭕ Ring round Krishna + badge' ('krb': same ring + tappable "N / 108" gold badge at the circle's lower right). Line/badge open My progress (data-act sdo).
 - krSt()/krPc()/krX() helpers; ring = .dh-c.kr::after conic-gradient with --krp; only on the circle Home (dhS()==='circle', currently always), otherwise falls back to the small box. Default unchanged ('fea').
 - Patch tools/patches/p551.py. Smoke clean. Screenshots checked at 390 px.
+
+## Build 552 (8 Dec 2026) — Guru Dev. Parayanam screen tidy (owner's iPhone screenshots, voice)
+- Title "Vishnu Sahasranamam" (.sty-nm .gt) bigger (1.22rem) and bolder (900, darker drop shadow) for contrast on picture styles. Full screen (fcStyFull) now also shows it as a slim line under the top row (.sty-fnm, 1.05rem).
+- Verse label (.fnd-no, e.g. "Sahasranāma · verse 61") bigger: ribbon styles 1.04rem with more padding, plain 1rem.
+- Start: the oval g4Toast is gone here. First tap slides up a bar from the bottom (#fcsl, fcSlide/fcSlideX, outside #app): "Go back to the start? · Of this part / Of the whole chant" + "Start again" button + ✕; hides after 5 s. "Start again" (or a 2nd tap of Start within 5 s) runs fcStartGo(), then a small green "✓ Starting from the beginning" bar.
+- Speaker lines (Yudhiṣṭhira / Bhīṣma / Arjuna / Pārvatī / Brahmā / Śrī Bhagavān uvāca…): .fnv-sp and .fc2sp are now a centred saffron pill, 🗣, bold 1.06rem. Book view now shows them too.
+- Patch tools/patches/p552.py. node --check OK; smoke clean; screenshots 393×852 (Peacock: one verse, full screen, book, Start bar, speaker pills).
