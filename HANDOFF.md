@@ -1200,3 +1200,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 
 ## Build 558 (8 Dec 2026, owner said go ahead) — single-verse player in the practice-screen style
 - Branch preview-558-kanthastham, not on main until the owner says yes. plSheet with PL.one: plHead1 (✕, "Verse N · Listen and revise", guru banner), plLbl1 label, Meaning button (plmean → MSH.n, mSheet now accepts MSH.n). Patch tools/patches/p558.py.
+
+## Build 559 (8 Dec 2026) — Guru Dev. How to read languages + easier settings navigation (owner, voice)
+- 📖 How to read sheet (rdSheet) follows cL() = S.ml (meaning language) || S.lang. After picking Telugu once in a meaning page it stayed Telugu with no switch. Now English / తెలుగు / हिन्दी chips at the top (clang → S.ml). rdTable also uses cL().
+- Settings: on You › Language & display a floating "👀 See it on Today" pill (setpeek) saves HMS/SETSUB/SETB/panel/scroll in SETRET and opens Today; any home tab then shows "⚙ Back to settings ✕" (setret restores the same page and scroll; ✕ = setretx). Back inside a settings sub-page (SETSUB) now returns to the settings list instead of You. setPeekH() is drawn next to plSheet in render.
