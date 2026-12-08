@@ -1189,3 +1189,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Portability (AWS later): plain Web Push + JSON; store.js is the only Azure-specific file (swap for DynamoDB); send.js can run as Lambda + EventBridge.
 - Note: GitHub pauses scheduled workflows after 60 days with no commits to the repo.
 - Email (weekly summary, parayanam invites) not built: step 2, needs Azure Communication Services Email + users' addresses.
+
+## Build 556 (8 Dec 2026) — Guru Dev. Krishna look on Satsang, Learn, Revise, You (owner, voice)
+- render() sets html[data-kt] = sat / lib / prac / me on those main pages (not sub-pages, Learn pages or owner pages).
+- CSS only (p556.py): faint feather (top right) + flute (bottom left) fixed behind the page (#app::before, z-index -1), soft theme glow at the top; page title in the deep theme colour (--kd = --as-deep or --acc), bigger, with a small feather and a gold line under the header; section heads (.hh, .sc-hh, .swst-gh) bold deep colour with a gold ❖ and gold line; cards/lists ivory with soft gold borders; Satsang hero gold border + feather, Coming up card gold left edge + faint flute, part switch in a gold-edged box; Revise card and You summary with a faint feather.
