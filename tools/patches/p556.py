@@ -11,7 +11,7 @@ def rep(old, new, n=1):
     if c != n: sys.exit('expected %d, found %d: %r' % (n, c, old[:80]))
     s = s.replace(old, new)
 rep("document.documentElement.dataset.ht=(view==='home'&&HT==='me'&&!OWNP)?'me':'';",
-    "document.documentElement.dataset.ht=(view==='home'&&HT==='me'&&!OWNP)?'me':'';document.documentElement.dataset.kt=(view==='home'&&!OWNP&&!HMS&&!(typeof LP!=='undefined'&&LP)&&['sat','lib','prac','me'].indexOf(HT)>=0)?HT:'';")
+    "document.documentElement.dataset.ht=(view==='home'&&HT==='me'&&!OWNP)?'me':'';document.documentElement.dataset.kt=(view==='home'&&!OWNP&&!HMS&&!(typeof LP!=='undefined'&&LP)&&!(typeof PL!=='undefined'&&PL.on)&&!(typeof RP!=='undefined'&&RP&&RP.on)&&!END&&['sat','lib','prac','me'].indexOf(HT)>=0)?HT:'';")
 K = "html[data-kt]:not([data-kt=''])"
 A = K + " #app"
 css = ("/* b556 Krishna look */ "

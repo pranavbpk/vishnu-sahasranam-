@@ -1193,3 +1193,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Build 556 (8 Dec 2026) — Guru Dev. Krishna look on Satsang, Learn, Revise, You (owner, voice)
 - render() sets html[data-kt] = sat / lib / prac / me on those main pages (not sub-pages, Learn pages or owner pages).
 - CSS only (p556.py): faint feather (top right) + flute (bottom left) fixed behind the page (#app::before, z-index -1), soft theme glow at the top; page title in the deep theme colour (--kd = --as-deep or --acc), bigger, with a small feather and a gold line under the header; section heads (.hh, .sc-hh, .swst-gh) bold deep colour with a gold ❖ and gold line; cards/lists ivory with soft gold borders; Satsang hero gold border + feather, Coming up card gold left edge + faint flute, part switch in a gold-edged box; Revise card and You summary with a faint feather.
+
+## Build 557 (8 Dec 2026) — Guru Dev. Fix: blank page when playing a verse from Revise (owner)
+- Cause: build 556 put #app in its own layer (position:relative; z-index:0) for the Krishna background, so the verse player sheet (opened from Kaṇṭhastham / Recent / Practise any verse) sat under the fixed Vishnu picture layer (data-vbg). Only the picture showed.
+- Fix: data-kt (Krishna look) is now off while the verse player (PL.on), guided practice (RP.on) or the end screen (END) is showing. Tested: Kaṇṭhastham › verse 40 opens the player with picture styles 1 and 2.
