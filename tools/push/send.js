@@ -1,0 +1,101 @@
+// Sends due phone reminders. Run every 15 min by .github/workflows/push-reminders.yml.
+// Env: PUSH_TABLE_CONN, VAPID_PUBLIC, VAPID_PRIVATE, VAPID_SUBJECT. Dry run: node tools/push/send.js --dry
+const path = require('path');
+const fs = require('fs');
+const DRY = process.argv.includes('--dry');
+
+// ---- time helpers ----
+function local(now, tz) {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now);
+  const g = (t) => p.find((x) => x.type === t).value;
+  return { d: g('year') + '-' + g('month') + '-' + g('day'), m: +g('hour') * 60 + +g('minute') };
+}
+const hm = (s, def) => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : def; };
+const pad = (s) => { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s || ''); return m ? m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0') : ''; };
+const prevDay = (d) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - 1); return t.toISOString().slice(0, 10); };
+
+// ---- satsang / parayanam occurrences (next 2 days) ----
+function satsangs(J, now) {
+  const out = [], lim = now.getTime() + 2 * 864e5;
+  (J.events || []).forEach((e) => { const t = Date.parse(e.start); if (t > now - 36e5 && t < lim) out.push({ id: e.id, t, title: e.title || 'Parayanam', where: e.where || '' }); });
+  (J.weekly || []).forEach((w) => {
+    const s0 = Date.parse(w.start); if (!s0) return;
+    if (w.rep === 'm') {
+      const st = new Date(s0);
+      for (let k = 0; k < 14; k++) {
+        const d = new Date(st); d.setUTCDate(1); d.setUTCMonth(st.getUTCMonth() + k);
+        const wd = st.getUTCDay(); while (d.getUTCDay() !== wd) d.setUTCDate(d.getUTCDate() + 1);
+        d.setUTCDate(d.getUTCDate() + 7 * ((w.nth || Math.ceil(st.getUTCDate() / 7)) - 1));
+        d.setUTCHours(st.getUTCHours(), st.getUTCMinutes());
+        const t = d.getTime(); if (t >= s0 && t > now - 36e5 && t < lim) out.push({ id: w.id + ':' + d.toISOString().slice(0, 10), t, title: w.title, where: w.where || '' });
+      }
+    } else {
+      const step = 7 * 864e5; let t = s0;
+      if (t < now - 36e5) t += Math.ceil((now - 36e5 - t) / step) * step;
+      if (t < lim) out.push({ id: w.id + ':' + new Date(t).toISOString().slice(0, 10), t, title: w.title, where: w.where || '' });
+    }
+  });
+  return out;
+}
+
+// ---- what to send one phone now (pure, tested in tools/push/test.js) ----
+function decide(e, now, SAT) {
+  let P = {}, st = {}, sent = {};
+  try { P = JSON.parse(e.prefs || '{}'); } catch (x) { }
+  try { st = JSON.parse(e.st || '{}'); } catch (x) { }
+  try { sent = JSON.parse(e.sent || '{}'); } catch (x) { }
+  if (!P.on) return { msgs: [], sent };
+  const L = local(now, e.tz || 'Australia/Melbourne'), d = L.d, M = L.m, W = 180;
+  const t = hm(P.t, 420), ev = hm(P.ev, 1170), inW = (a) => M >= a && M < a + W;
+  const last = pad(st.last), doneToday = last === d, msgs = [];
+  const due = (st.due || []).map(pad).filter((x) => x && x <= d).length;
+  const u = e.u || '/';
+  const add = (k, title, body, url) => { msgs.push({ k, t: title, b: body, u: url || u, tag: k.split(':')[0] }); sent[k] = d; };
+  // 1 morning: today's practice (with revisions)
+  if (!doneToday && inW(t) && sent.day !== d && (P.day !== 0 || (P.rev !== 0 && due))) {
+    const bits = [];
+    if (P.rev !== 0 && due) bits.push(due + ' verse' + (due > 1 ? 's' : '') + ' to revise');
+    if (P.day !== 0 && st.nv) bits.push('new verse ' + st.nv);
+    add('day', '🪔 Time for today’s practice', (bits.length ? bits.join(' · ') + ' · ' : '') + 'about ' + (st.min || 10) + ' min');
+  }
+  // 2 evening: streak at risk
+  const alive = last && last === prevDay(d) && (st.stk || 0) >= 1;
+  if (P.stk !== 0 && !doneToday && alive && inW(ev) && sent.stk !== d) add('stk', '🔥 Keep your ' + st.stk + '-day streak', 'A few minutes today keeps it going. Even one verse is enough 🙏');
+  // 3 Swadhyayam goal (owner and students only), 30 min after the evening time
+  if (P.sw !== 0 && st.sw && st.sw.g && inW(ev + 30) && sent.sw !== d) {
+    const m = pad(st.sw.day) === d ? (st.sw.m || 0) : 0;
+    if (m < st.sw.g) add('sw', '📿 Swamy’s class today', m ? m + ' of ' + st.sw.g + ' min heard. Shall we continue?' : 'Your ' + st.sw.g + ' min of Swadhyayam is waiting.', u + '#sw');
+  }
+  // 4 parayanam / satsang: day before and 1 hour before
+  if (P.sat !== 0) (SAT || []).forEach((s) => {
+    const left = (s.t - now) / 6e4;
+    if (left > 22 * 60 && left <= 26 * 60 && !sent['s:' + s.id + ':d']) add('s:' + s.id + ':d', '📿 Tomorrow: ' + s.title, new Date(s.t).toLocaleString('en-AU', { timeZone: e.tz || 'Australia/Melbourne', weekday: 'short', hour: 'numeric', minute: '2-digit' }) + (s.where ? ' · ' + s.where : ''), u + '#sat');
+    if (left > 0 && left <= 75 && !sent['s:' + s.id + ':h']) add('s:' + s.id + ':h', '🙏 ' + s.title + ' starts soon', 'In about ' + Math.round(left / 5) * 5 + ' min' + (s.where ? ' · ' + s.where : ''), u + '#sat');
+  });
+  // keep the sent map small
+  const keep = {}; Object.keys(sent).forEach((k) => { if (sent[k] >= prevDay(prevDay(prevDay(d)))) keep[k] = sent[k]; });
+  return { msgs: msgs.slice(0, 2), sent: keep };
+}
+
+async function main() {
+  const store = require(path.join(__dirname, '../../api/src/store'));
+  const webpush = require(path.join(__dirname, '../../api/node_modules/web-push'));
+  webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:pranavazurelab@gmail.com', process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
+  const J = JSON.parse(fs.readFileSync(path.join(__dirname, '../../satsang.json'), 'utf8'));
+  const now = new Date(), SAT = satsangs(J, now), rows = await store.all();
+  let n = 0, gone = 0;
+  for (const e of rows) {
+    const r = decide(e, now, SAT);
+    if (!r.msgs.length) continue;
+    let sub; try { sub = JSON.parse(e.sub); } catch (x) { continue; }
+    for (const m of r.msgs) {
+      if (DRY) { console.log(e.rowKey.slice(0, 8), m.k, m.t, '|', m.b); continue; }
+      try { await webpush.sendNotification(sub, JSON.stringify(m), { TTL: 3 * 3600, urgency: 'normal' }); n++; }
+      catch (x) { if (x.statusCode === 404 || x.statusCode === 410) { await store.remove(sub.endpoint); gone++; break; } console.log('send failed', x.statusCode || '', String(x.message).slice(0, 120)); }
+    }
+    if (!DRY) await store.markSent(e, r.sent);
+  }
+  console.log('phones', rows.length, 'sent', n, 'removed', gone);
+}
+module.exports = { decide, satsangs, local };
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

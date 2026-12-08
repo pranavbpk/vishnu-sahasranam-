@@ -1,0 +1,45 @@
+name: Phone reminders
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Dry run (print, do not send)'
+        type: boolean
+        default: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check the reminder secrets are set
+        id: chk
+        env:
+          C: ${{ secrets.PUSH_TABLE_CONN }}
+          K: ${{ secrets.VAPID_PRIVATE }}
+        run: |
+          if [ -z "$C" ] || [ -z "$K" ]; then echo "::notice::Reminder secrets not set yet - skipping"; echo "ok=no" >> "$GITHUB_OUTPUT"; else echo "ok=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.ok == 'yes'
+        with:
+          sparse-checkout: |
+            api
+            tools/push
+            satsang.json
+      - uses: actions/setup-node@v4
+        if: steps.chk.outputs.ok == 'yes'
+        with:
+          node-version: 20
+      - name: Send due reminders
+        if: steps.chk.outputs.ok == 'yes'
+        env:
+          PUSH_TABLE_CONN: ${{ secrets.PUSH_TABLE_CONN }}
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          VAPID_SUBJECT: mailto:pranavazurelab@gmail.com
+        run: |
+          cd api && npm install --omit=dev --no-audit --no-fund --silent && cd ..
+          node tools/push/send.js ${{ inputs.dry && '--dry' || '' }}

@@ -1175,3 +1175,17 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Revise: Revise today / Coming back / Kaṇṭhastham boxes slimmer (padding 4 px, smaller text); "by heart" under Kaṇṭhastham (.kby, hidden in Telugu/Hindi UI). "Each new verse comes back after 1, 3 and 7 days" (.rvxn/.revn) dark and semi-bold.
 - Patch tools/patches/p553.py (CSS + one label). Smoke clean.
 - Waiting: owner's screenshots of the "Mark verses / change several at once" problem (selection across verse pages interrupted by a sheet sliding up).
+
+## Build 554 (8 Dec 2026) — Guru Dev. Revise lines styled (owner, voice)
+- "Each new verse comes back after 1, 3 and 7 days" (.rvxn/.revn) is a teal-lilac italic pill (distinct from "✅ Revision done for today"); Practise any verse subtitle (.mvsub) a blue-lilac italic pill. Patch p554.py.
+
+## Build 555 (8 Dec 2026) — Guru Dev. Phone reminders (Web Push) on Azure
+- App (p555.py): You › Reminders starts with a "📲 Phone notifications" card (pshCard). "Turn on reminders" asks permission inside the tap, subscribes via the service worker (VAPID key from /api/push/key), saves to /api/push/save, then sends a test. Then: two times (practice S.push.t, evening S.push.ev) and switches day / rev / stk / sat / sw (sw only for owner and students). Test + Turn off. State sent with the subscription (pshState): last practice day, streak, revision due dates, next new verse, Swadhyayam goal/minutes today. Re-sent when it changes (checked every minute and when the app is hidden, at least every 6 h). Only on the Azure address (pshApi() is empty on github.io). iPhone: Home Screen app only.
+- Notification tap opens the page that subscribed; #sat opens Satsang, #sw opens Swadhyayam (pshNav, also via postMessage from the worker).
+- sw-proto.js: push + notificationclick handlers (additive, live app unaffected).
+- Server: api/ = Static Web App managed Functions (Node 20, v4 model): GET push/key, POST push/save|off|test. api/src/store.js = Azure Table Storage table pushsubs (one row per phone, key = sha256(endpoint)). App settings: PUSH_TABLE_CONN, VAPID_PUBLIC, VAPID_PRIVATE, VAPID_SUBJECT.
+- Sender: .github/workflows/push-reminders.yml every 15 min runs tools/push/send.js (decide(): morning practice in [t, t+3h) if not practised today; evening streak nudge in [ev, ev+3h) if streak alive and not practised; Swadhyayam at ev+30 if minutes < goal; parayanam/satsang from satsang.json events + weekly/monthly, 22–26 h before and ≤75 min before; max 2 per run; sent map stops repeats; 404/410 removes the phone). Needs GitHub secrets PUSH_TABLE_CONN, VAPID_PUBLIC, VAPID_PRIVATE; skips until set. Manual run has a Dry run option. tools/push/test.js = unit tests (node tools/push/test.js).
+- One-time setup: azure/push-setup.sh in Cloud Shell (storage account + VAPID keys + SWA app settings), then 3 GitHub secrets.
+- Portability (AWS later): plain Web Push + JSON; store.js is the only Azure-specific file (swap for DynamoDB); send.js can run as Lambda + EventBridge.
+- Note: GitHub pauses scheduled workflows after 60 days with no commits to the repo.
+- Email (weekly summary, parayanam invites) not built: step 2, needs Azure Communication Services Email + users' addresses.

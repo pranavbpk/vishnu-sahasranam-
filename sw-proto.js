@@ -91,3 +91,9 @@ self.addEventListener('message',function(e){
     })},Promise.resolve());
   }));
 });
+
+/* b555: phone reminders (Web Push). The server sends {t: title, b: body, u: page to open, tag}. */
+self.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{}}catch(x){d={b:e.data?e.data.text():''}}
+ e.waitUntil(self.registration.showNotification(d.t||'Sloka Guru',{body:d.b||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||'sg',renotify:true,data:{u:d.u||'./'}}))});
+self.addEventListener('notificationclick',function(e){e.notification.close();var u=(e.notification.data&&e.notification.data.u)||'./',abs=new URL(u,self.registration.scope).href;
+ e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(L){for(var i=0;i<L.length;i++){var c=L[i];if(c.url.split('#')[0]===abs.split('#')[0]&&'focus' in c){try{c.postMessage({sgnav:abs})}catch(x){}return c.focus()}}return self.clients.openWindow?self.clients.openWindow(abs):null}))});
