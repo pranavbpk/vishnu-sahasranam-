@@ -1212,3 +1212,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - While You › Language & display is open (pvOn), a floating 👁 Preview window (#pvbox, outside #app, managed by pvTick every 600 ms) shows the app itself in an iframe (same page, #pv=today|verse|prac|lib), scaled to ~196 px wide, with Today / Verse / Revise / Learn tabs. When S changes (any setting) the iframe reloads after 350 ms. ✕ folds it to a "👁 Preview" pill (remembered in localStorage sg_pvo).
 - Preview copy (PVW = inside an iframe with #pv=): sv() does nothing, pshSync does nothing, media play() is a no-op, pointer-events off, pop-ups hidden. It opens the chosen screen ~0.4 s after load.
 - "See it on Today" pill moved to the left so both fit.
+
+## Build 562 (8 Dec 2026) — Guru Dev. Verse player uses the Parayanam-style language button (owner chose B)
+- pl1: script tabs and the Show row are gone from the card; one "🗣 सं · En ▾" pill (pl1Pill) next to Meaning opens a Language sheet (pl1LangSh, act pl1lang): Verse in (rdsel sa/te/hi/en), Read aloud in (English = prshow both / Off = prshow scr), Show (both / dash / scr). Same settings as practice (S.main/S.rd, S.prshow; S.fcshow follows).
+- Step 2 (not done, needs owner's OK after a screenshot): same button on the practice screen. Parayanam keeps its own script choice (FCSC) today; joining the two is part of step 2.
