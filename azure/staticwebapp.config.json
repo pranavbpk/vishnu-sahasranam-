@@ -1,0 +1,14 @@
+{
+  "routes": [
+    { "route": "/", "headers": { "Cache-Control": "no-cache" } },
+    { "route": "/*.html", "headers": { "Cache-Control": "no-cache" } },
+    { "route": "/*.json", "headers": { "Cache-Control": "no-cache" } },
+    { "route": "/*.webmanifest", "headers": { "Cache-Control": "no-cache" } },
+    { "route": "/sw-proto.js", "headers": { "Cache-Control": "no-cache" } }
+  ],
+  "mimeTypes": {
+    ".webmanifest": "application/manifest+json",
+    ".m4a": "audio/mp4",
+    ".json": "application/json"
+  }
+}
