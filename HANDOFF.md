@@ -1222,3 +1222,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Verse player: script lines wrapped in .ln l1/l2 (like practice), current line glows (plTick toggles lcur from PL.T), script text min(1.32rem,5.4vw), full opacity; Meaning centred.
 - "🗣 Read this aloud" badge saffron (#f08a24→#c2410c, gold edge) everywhere instead of teal.
 - Not done yet: Parayanam keeps its own script choice (FCSC) and its own अ sheet; joining them is the next step.
+
+## Build 564 (8 Dec 2026) — Guru Dev. अ on every verse screen (owner)
+- lgiFix() runs after every render (render is wrapped, not in the preview copy): adds the अ button (act pl1lang) to the old-style practice header (.gtop), Listen to all (.plsh .row) and the verse page (.o2h). Script tab rows hidden there too. New practice screen, weekly recap, done screen and the verse player already had it (563).
+- Read this aloud badge forced to a compact pill everywhere (display:table).

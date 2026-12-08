@@ -32,7 +32,7 @@ css = ("/* b563 */ .g4-ics{display:flex;align-items:center;gap:8px}.lgi{width:42
  "html body .rpsheet.pl1 .rpverse .prb .ln{border-radius:12px;padding:4px 8px;margin:3px 0}"
  "html body .rpsheet.pl1 .pl1m{margin:6px 0 4px!important}"
  # read aloud badge
- "html body .rpverse :is(.prb.big2,:is(.sa,.te,.enb)+.prb,.dfirst>.prb)::before,html body .rpsheet .rpverse :is(.prb.big2,:is(.sa,.te,.enb)+.prb,.dfirst>.prb)::before,html body .rpsheet.g3 .rpverse :is(.prb.big2,:is(.sa,.te,.enb)+.prb,.dfirst>.prb)::before{color:#fff!important;background:linear-gradient(180deg,#f08a24,#c2410c)!important;border:1.5px solid #f6c45a!important;box-shadow:0 2px 6px rgba(194,65,12,.3)!important}"
+ "html body .rpverse :is(.prb.big2,:is(.sa,.te,.enb)+.prb,.dfirst>.prb)::before,html body .rpsheet .rpverse :is(.prb.big2,:is(.sa,.te,.enb)+.prb,.dfirst>.prb)::before,html body .rpsheet.g3 .rpverse :is(.prb.big2,:is(.sa,.te,.enb)+.prb,.dfirst>.prb)::before{display:table!important;padding:4px 11px 4px 9px!important;border-radius:10px!important;color:#fff!important;background:linear-gradient(180deg,#f08a24,#c2410c)!important;border:1.5px solid #f6c45a!important;box-shadow:0 2px 6px rgba(194,65,12,.3)!important}"
  "\n/* b562 */")
 rep("/* b562 */", css)
 rep("var APPV=562,", "var APPV=563,")
