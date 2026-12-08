@@ -1216,3 +1216,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Build 562 (8 Dec 2026) — Guru Dev. Verse player uses the Parayanam-style language button (owner chose B)
 - pl1: script tabs and the Show row are gone from the card; one "🗣 सं · En ▾" pill (pl1Pill) next to Meaning opens a Language sheet (pl1LangSh, act pl1lang): Verse in (rdsel sa/te/hi/en), Read aloud in (English = prshow both / Off = prshow scr), Show (both / dash / scr). Same settings as practice (S.main/S.rd, S.prshow; S.fcshow follows).
 - Step 2 (not done, needs owner's OK after a screenshot): same button on the practice screen. Parayanam keeps its own script choice (FCSC) today; joining the two is part of step 2.
+
+## Build 563 (8 Dec 2026) — Guru Dev. अ language icon at the top; verse player matches practice (owner, voice)
+- Round अ icon (.lgi, act pl1lang) in the top bar: next to ⚙ on the new practice screen (g4-ics) and top right on the verse player. Opens the Language sheet (pl1LangSh, now drawn globally next to setPeekH). Script tab row hidden on .rpsheet.g2 and pl1; the player's pill removed.
+- Verse player: script lines wrapped in .ln l1/l2 (like practice), current line glows (plTick toggles lcur from PL.T), script text min(1.32rem,5.4vw), full opacity; Meaning centred.
+- "🗣 Read this aloud" badge saffron (#f08a24→#c2410c, gold edge) everywhere instead of teal.
+- Not done yet: Parayanam keeps its own script choice (FCSC) and its own अ sheet; joining them is the next step.
