@@ -1169,3 +1169,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Start: the oval g4Toast is gone here. First tap slides up a bar from the bottom (#fcsl, fcSlide/fcSlideX, outside #app): "Go back to the start? · Of this part / Of the whole chant" + "Start again" button + ✕; hides after 5 s. "Start again" (or a 2nd tap of Start within 5 s) runs fcStartGo(), then a small green "✓ Starting from the beginning" bar.
 - Speaker lines (Yudhiṣṭhira / Bhīṣma / Arjuna / Pārvatī / Brahmā / Śrī Bhagavān uvāca…): .fnv-sp and .fc2sp are now a centred saffron pill, 🗣, bold 1.06rem. Book view now shows them too.
 - Patch tools/patches/p552.py. node --check OK; smoke clean; screenshots 393×852 (Peacock: one verse, full screen, book, Start bar, speaker pills).
+
+## Build 553 (8 Dec 2026) — Guru Dev. Today's Swadhyayam card + Revise boxes (owner, voice)
+- Today's Swadhyayam card (.dt-sw, dhSw): "Swadhyayam · my study" label bigger (.88rem, bold gold, one line), class name smaller (.92rem, max 2 lines), feather moved to the bottom-left behind the Om (faint), ▶ button 46 px with a gold ring and above everything.
+- Revise: Revise today / Coming back / Kaṇṭhastham boxes slimmer (padding 4 px, smaller text); "by heart" under Kaṇṭhastham (.kby, hidden in Telugu/Hindi UI). "Each new verse comes back after 1, 3 and 7 days" (.rvxn/.revn) dark and semi-bold.
+- Patch tools/patches/p553.py (CSS + one label). Smoke clean.
+- Waiting: owner's screenshots of the "Mark verses / change several at once" problem (selection across verse pages interrupted by a sheet sliding up).
