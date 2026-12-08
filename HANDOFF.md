@@ -1197,3 +1197,6 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Build 557 (8 Dec 2026) — Guru Dev. Fix: blank page when playing a verse from Revise (owner)
 - Cause: build 556 put #app in its own layer (position:relative; z-index:0) for the Krishna background, so the verse player sheet (opened from Kaṇṭhastham / Recent / Practise any verse) sat under the fixed Vishnu picture layer (data-vbg). Only the picture showed.
 - Fix: data-kt (Krishna look) is now off while the verse player (PL.on), guided practice (RP.on) or the end screen (END) is showing. Tested: Kaṇṭhastham › verse 40 opens the player with picture styles 1 and 2.
+
+## Build 558 (preview branch only, 8 Dec 2026) — single-verse player in the practice-screen style
+- Branch preview-558-kanthastham, not on main until the owner says yes. plSheet with PL.one: plHead1 (✕, "Verse N · Listen and revise", guru banner), plLbl1 label, Meaning button (plmean → MSH.n, mSheet now accepts MSH.n). Patch tools/patches/p558.py.
