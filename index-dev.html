@@ -8058,7 +8058,7 @@ function learnBody(){var nv=todayV(),h='<button class="libq" data-act="libq">\ud
  return h+'<div class="rlist">'+t('lt-blue','lpopen','mean','\ud83d\udcd6','Meanings','All 108 verses, search a name')+t('lt-pink','lpopen','sto','\ud83d\udcdc','Stories','Vamana, Sudama and more')+t('lt-saff','lpopen','cc','\ud83d\ude4f','Chant correctly','Dhyanam, dash lines, full text')+t('lt-green','lpopen','why','\ud83d\udd49','Why we chant','Purpose and benefits')+t('lt-maroon','lpopen','needs','\ud83c\udf3c',(WX[S.lang||'en']||WX.en).needs[0],(WX[S.lang||'en']||WX.en).needs[1])+'</div><div class="hh">COMING LATER</div><div class="rlist">'+hsRow('','','🧒','Quiz for kids','Names and stories, a few questions a day',1)+hsRow('','','✍️','Write the verse','Learn by writing it out',1)+hsRow('','','🪷','More slokas','Lalita, Hanuman Chalisa, Narayana Kavacham and more',1)+'</div>'}
 var JALL=false;
 function NEWORG(){return ENV==='pre'||ENV==='dev'||ENV==='test'}
-function allBtn(){if(NEWORG()){var r=S.fcres&&S.fcres.k&&S.fcres.k.indexOf('v108:')===0;return '<button class="allb" data-act="fc108"><span class="alli">\ud83e\udeb7</span><span class="allt"><b>Chant all 108 with me</b><small>'+(r?'Carry on from verse '+S.fcres.k.split(':')[1]:'Verse 1 to 108 \u00b7 about 25 min')+' \u00b7 words light up</small></span><span class="allp">\u25b6</span></button><div class="alll"><a href="audio/all108.m4a" target="_blank" rel="noopener" download="Vishnu-Sahasranamam-1-108.m4a">\u2b07 Download (25 min)</a></div>'}var k=S.pl108||0,n=V[k]?V[k].n:1,mn=(S.plsp||1)>1?'20':'25';return '<button class="allb" data-act="pl108"><span class="alli">\ud83e\udeb7</span><span class="allt"><b>Chant all 108 with me</b><small>'+(k>0?'Continue from verse '+n+' \u00b7 '+mn+' min':'Verse 1 to 108 \u00b7 about '+mn+' min')+'</small></span><span class="allp">\u25b6</span></button><div class="alll">'+(k>0?'<button class="lnkb" data-act="pl108" data-v="0">\u21bb Start from verse 1</button>':'')+'<a href="audio/all108.m4a" target="_blank" rel="noopener" download="Vishnu-Sahasranamam-1-108.m4a">\u2b07 Download (25 min)</a></div>'}
+function allBtn(){if(NEWORG()){var r=S.fcres&&S.fcres.k&&S.fcres.k.indexOf('v108:')===0;return '<button class="allb" data-act="fc108"><span class="alli">\ud83e\udeb7</span><span class="allt"><b>Chant all 108 with me</b><small>'+(r?'Carry on from verse '+S.fcres.k.split(':')[1]:'Verse 1 to 108 \u00b7 about 25 min')+' \u00b7 words light up</small></span><span class="allp">\u25b6</span></button><div class="alll"><a href="audio/v2/all108.m4a" target="_blank" rel="noopener" download="Vishnu-Sahasranamam-1-108.m4a">\u2b07 Download (25 min)</a></div>'}var k=S.pl108||0,n=V[k]?V[k].n:1,mn=(S.plsp||1)>1?'20':'25';return '<button class="allb" data-act="pl108"><span class="alli">\ud83e\udeb7</span><span class="allt"><b>Chant all 108 with me</b><small>'+(k>0?'Continue from verse '+n+' \u00b7 '+mn+' min':'Verse 1 to 108 \u00b7 about '+mn+' min')+'</small></span><span class="allp">\u25b6</span></button><div class="alll">'+(k>0?'<button class="lnkb" data-act="pl108" data-v="0">\u21bb Start from verse 1</button>':'')+'<a href="audio/v2/all108.m4a" target="_blank" rel="noopener" download="Vishnu-Sahasranamam-1-108.m4a">\u2b07 Download (25 min)</a></div>'}
 function mkNote(){if(S.learned.length>=V.length||rvNew())return '';return (MKDONE?'<div class="msg mkdone">'+MKDONE+'</div>':'')+'<button class="mkn" data-act="mkopen">\u2705 Already know some verses? <u>Mark them \u203a</u></button>'+(MKS?mkSheet():'')}
 var MKDONE='',MKS=false,MKMSG='';
 function rngTxt(L){L=L.slice().sort(function(a,b){return a-b});var o=[],a=null,b=null;L.forEach(function(n){if(a===null){a=b=n}else if(n===b+1){b=n}else{o.push(a===b?a:a+'–'+b);a=b=n}});if(a!==null)o.push(a===b?a:a+'–'+b);return o.join(', ')}
@@ -8332,7 +8332,7 @@ function ownHTML(){var it=LST[vi],v=V[it.i],n=v.n,last=vi===LST.length-1;gSync(n
  return h}
 var gA=null,gN=0,gSt='idle',gTried=0,rpDone={},optsOpen=false,OS=null;
 function tickReset(L){(L||[]).forEach(function(x){var n=V[x.i]&&V[x.i].n;if(n){delete rpDone[n];delete listenCount[n]}});OS=null}
-function gSrc(n){return 'audio/v'+('00'+n).slice(-3)}
+function gSrc(n){return (+n<108?'audio/v2/v':'audio/v')+('00'+n).slice(-3)}
 function gFmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 function gPct(){return gA&&isFinite(gA.duration)&&gA.duration>0?Math.min(100,gA.currentTime/gA.duration*100):0}
 function gTime(){return gFmt(gA?gA.currentTime:0)+' / '+gFmt(gA&&isFinite(gA.duration)?gA.duration:0)+' \u00b7 listened '+Math.min(listenCount[gN]||0,3)+' of 3'}
@@ -8643,14 +8643,14 @@ function pl1LangSh(){if(!window.PL1LS)return '';var sh=S.prshow==='scr'||S.prsho
  return '<div class="dmsh-bg" data-act="pl1lang"></div><div class="l1sh"><div class="l1h"><b>Language</b><button data-act="pl1lang">Done</button></div><div class="l1l">📜 VERSE IN</div>'+seg([['sa','संस्कृत'],['te','తెలుగు'],['hi','हिन्दी'],['en','English']],'rdsel',cur)+'<div class="l1l"><i class="rai"></i>READ ALOUD IN</div>'+seg([['both','English'],['scr','Off']],'prshow',sh==='scr'?'scr':'both')+'<div class="l1n">Read aloud is in English letters, or Off (verse only, bigger).</div><div class="l1l">SHOW</div><div class="l1g">'+[['both','Verse + read-aloud'],['dash','Read-aloud only'],['scr','Verse only']].map(function(x){return '<button data-act="prshow" data-v="'+x[0]+'" aria-pressed="'+(sh===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div>'}
 function plLbl1(n){return '<div class="g7-lbl"><span class="g7-lo">🪷</span><b>Vishnu Sahasranāmam</b><i>·</i><span><em class="g7-vn">Verse '+n+' of 108</em></span></div>'+rptTag(n)}
 function plMeta(){try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Verse '+PL.list[PL.idx],artist:'Vishnu Sahasranamam',album:PL.all?'All 108 verses':'Learned verses'});navigator.mediaSession.setActionHandler('nexttrack',function(){plPlay(PL.idx+1)});navigator.mediaSession.setActionHandler('previoustrack',function(){plPlay(PL.idx-1)})}}catch(e){}}
-var TRIM=null,PLNX=null,M108=null;fetch('audio/all108.json').then(function(r){return r.json()}).then(function(j){M108=j}).catch(function(){});
+var TRIM=null,PLNX=null,M108=null;fetch('audio/v2/all108.json').then(function(r){return r.json()}).then(function(j){M108=j}).catch(function(){});
 var WL=null;function wlOn(){try{if(WL||!navigator.wakeLock)return;navigator.wakeLock.request('screen').then(function(l){WL=l;l.addEventListener('release',function(){WL=null})}).catch(function(){})}catch(e){}}
 function wlOff(){try{if(WL){WL.release();WL=null}}catch(e){}}
 function plPct(){try{var t=plA.currentTime||0,d;if(sm()){var m=smAt(PL.idx);t-=m[0];d=m[1]}else d=plA.duration;if(!isFinite(d)||d<=0)return 0;return Math.max(0,Math.min(100,t/d*100)).toFixed(1)}catch(e){return 0}}
 function sm(){return !!(PL.on&&PL.all&&M108&&!PL.nosm)}
 function smAt(i){return M108[PL.list[i]]}
-fetch('audio/trim.json').then(function(r){return r.json()}).then(function(j){TRIM=j}).catch(function(){});
-function smPlay(i){S.plOpen=Date.now();setTimeout(plCheck,0);i=Math.max(0,Math.min(PL.list.length-1,i));PL.idx=i;S.pl108=i>=PL.list.length-1?0:i;sv();clearTimeout(PL.gap);PL.err='';PL.paused=false;PL.done=false;PL.T=null;PL.cut=smAt(i)[2]||0;PL.st=Date.now();var t=smAt(i)[0]+0.02;if(!/all108\.m4a/.test(plA.src||'')){PL.seek=t;plA.src='audio/all108.m4a'}else{try{plA.currentTime=t}catch(e){PL.seek=t}}plRate();var p=plA.play();if(p&&p.catch)p.catch(function(){PL.paused=true;render()});plMeta();render()}
+fetch('audio/trim2.json').then(function(r){return r.json()}).then(function(j){TRIM=j}).catch(function(){});
+function smPlay(i){S.plOpen=Date.now();setTimeout(plCheck,0);i=Math.max(0,Math.min(PL.list.length-1,i));PL.idx=i;S.pl108=i>=PL.list.length-1?0:i;sv();clearTimeout(PL.gap);PL.err='';PL.paused=false;PL.done=false;PL.T=null;PL.cut=smAt(i)[2]||0;PL.st=Date.now();var t=smAt(i)[0]+0.02;if(!/all108\.m4a/.test(plA.src||'')){PL.seek=t;plA.src='audio/v2/all108.m4a'}else{try{plA.currentTime=t}catch(e){PL.seek=t}}plRate();var p=plA.play();if(p&&p.catch)p.catch(function(){PL.paused=true;render()});plMeta();render()}
 function plRate(){var r=PL.all?(S.plsp||1):1;try{plA.muted=!!(PL.all&&S.plmute);plA.preservesPitch=true;plA.webkitPreservesPitch=true;plA.defaultPlaybackRate=r;plA.playbackRate=r}catch(e){}}
 function plPlay(i){if(PL.all&&M108&&!PL.nosm)return smPlay(i);setTimeout(plCheck,0);if(PL.all){S.pl108=Math.max(0,Math.min(PL.list.length-1,i));if(S.pl108>=PL.list.length-1)S.pl108=0;sv()}clearTimeout(PL.gap);PL.k=1;PL.st=Date.now();PL.idx=Math.max(0,Math.min(PL.list.length-1,i));PL.tried=0;PL.err='';PL.paused=false;PL.done=false;PL.T=null;PL.cut=0;PL.adv=0;plA.src=rpUrl(PL.list[PL.idx],'.m4a');plRate();(function(n){getCut(n).then(function(c){if(PL.list&&PL.list[PL.idx]===n){PL.cut=c||0;PL.T=null}})})(PL.list[PL.idx]);var p=plA.play();if(p&&p.catch)p.catch(function(){PL.paused=true;render()});plMeta();render()}
 var JMSG='',JVV='',JSR=false;function jDef(){if(!JVV&&!JSR&&S.learned.length)JVV=String(S.learned[S.learned.length-1]);return JVV}
@@ -8709,7 +8709,7 @@ function fcPage(){var SEC=[['open','Opening prayers','1–6','Prayers before we 
  return h}
 /* b337: recorded audio for the parts before the 108 names (owner's voice). Files: audio/open/o1-6,om · audio/dial/d7-22 · audio/nyasa/n1-7 · audio/dhy/d1-8. Keys 'sec:n' ('open:om' for Om namo Visnave). */
 var FCA={k:'',all:false,keys:[],pz:false},fcEl=null,FCSECS={"dhy": 180, "dial": 194, "nyasa": 79, "open": 72, "phala": 447, "end": 24};
-function fcAu(k){var p=k.split(':'),sec=p[0],n=p[1];if(sec==='open')return n==='om'?'audio/open/om.m4a':'audio/open/o'+n+'.m4a';if(sec==='dial')return 'audio/dial/d'+n+'.m4a';if(sec==='nyasa')return 'audio/nyasa/n'+n+'.m4a';if(sec==='dhy')return 'audio/dhy/d'+n+'.m4a';if(sec==='v108')return 'audio/v'+('00'+n).slice(-3)+'.m4a';if(sec==='phala')return 'audio/phala/'+(n.charAt(0)==='r'?n:'p'+n)+'.m4a';if(sec==='end')return 'audio/end/e'+n+'.m4a';return ''}
+function fcAu(k){var p=k.split(':'),sec=p[0],n=p[1];if(sec==='open')return n==='om'?'audio/open/om.m4a':'audio/open/o'+n+'.m4a';if(sec==='dial')return 'audio/dial/d'+n+'.m4a';if(sec==='nyasa')return 'audio/nyasa/n'+n+'.m4a';if(sec==='dhy')return 'audio/dhy/d'+n+'.m4a';if(sec==='v108')return (+n<108?'audio/v2/v':'audio/v')+('00'+n).slice(-3)+'.m4a';if(sec==='phala')return (/^(1|6|12|15)$/.test(n)?'audio/v2/phala/':'audio/phala/')+(n.charAt(0)==='r'?n:'p'+n)+'.m4a';if(sec==='end')return 'audio/end/e'+n+'.m4a';return ''}
 function fcKeys(sec){if(sec==='dhy')return DHY.map(function(d,i){return 'dhy:'+(i+1)});if(sec==='v108')return [];return FC.filter(function(x){return x.s===sec}).map(function(x){return sec+':'+(x.k||x.n||'om')}).filter(fcAu)}
 var FCORD=[['open','Opening prayers'],['dial','The question'],['nyasa','Nyāsa'],['dhy','Dhyānam'],['v108','1000 names'],['phala','Blessings'],['end','Ending']];
 
@@ -9102,7 +9102,7 @@ function fcPlay2(k,all){var u=fcAu(k);if(!u)return;var ini=all==='init';if(ini)a
 var FCCUT=null,FCHT=null;
 /* b354: whole chant = one file audio/full.m4a + audio/full.json {key:[start,dur,cut]}; speed, pause between verses, sound on/off, carry on where you stopped */
 var FULL=null,FCWL=null,FCSV=0;
-function fullLoad(cb){if(FULL){cb&&cb();return}fetch('audio/full2.json').then(function(r){return r.ok?r.json():null}).then(function(j){FULL=j;cb&&cb()}).catch(function(){cb&&cb()})}
+function fullLoad(cb){if(FULL){cb&&cb();return}fetch('audio/full3.json').then(function(r){return r.ok?r.json():null}).then(function(j){FULL=j;cb&&cb()}).catch(function(){cb&&cb()})}
 fullLoad();
 function fcSp(){var v=+S.fcsp;return v>0?v:1}
 function fcGap(){return S.fcgap==='m'?0.6:S.fcgap==='l'?1.2:0}
@@ -9127,7 +9127,7 @@ function fcKeyAt(t){if(!FULL)return '';var best='',bs=-1;for(var k in FULL){var 
 /* b437: remember where the chant was started (read and listen = 'rd', Parayanam = 'pm'). */
 var FCORIG='',FCFROM='';
 function fcOnePlay(k,at){FCORIG=FCRD?'rd':'pm';fullLoad(function(){if(!FULL||!FULL[k]){fcPlay2(k);return}FCA.one=true;if(S.fcsc==='p')FCA.part=k.split(':')[0];FCA.k=k;FCA.pz=false;FCA.gw=0;FCA.gd='';var t=at!=null?at:FULL[k][0];
- if(!/audio\/full\.m4a/.test(fcEl.src||'')){fcEl.src='audio/full2.m4a#t='+t.toFixed(2)}else{try{fcEl.currentTime=t}catch(e){}}
+ if(!/audio\/full\.m4a/.test(fcEl.src||'')){fcEl.src='audio/full3.m4a#t='+t.toFixed(2)}else{try{fcEl.currentTime=t}catch(e){}}
  fcApply();var q=fcEl.play();if(q&&q.catch)q.catch(function(){});try{if(navigator.mediaSession&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:'Vishnu Sahasranamam',artist:APP.short+' · full chant'})}catch(e){}
  if(FCA.whole&&LP==='fc'&&!FCA.hold&&S.fcfol!=='0'){var sk=k.split(':')[0];if(sk!==FCSEC){FCSEC=sk;FCPDF=false}}render();fcHLrun();fcScroll(k)})}
 function fcScroll(k){if(S.fcfol==='0')return;setTimeout(function(){if(document.hidden||LP!=='fc')return;var el=document.querySelector('.fc2v[data-fck="'+k+'"]');fcSee(el,true)},250)}
@@ -9146,7 +9146,7 @@ function fcCtl(){var sp=fcSp(),g=S.fcgap||'s',spl=sp>=1.2?'Faster':sp>1?'Bit fas
  return h+(fcMu()?'<div class="fcmuh">🔇 Sound off: the words still light up, so you can read along by yourself.</div>':'')}
 function fc108(){return TRK==='vsn'?trkNow():(TRKD.vsn||trkNow())}
 function fcEarly(){if(FCA.one)return;var k=FCA.k;if(!FCA.all||!k||FCA.adv===k||k.indexOf('v108:')!==0||!TRIM)return;var tr=TRIM[k.split(':')[1]];if(!tr||!(fcEl.currentTime>=tr[1]+0.25))return;var i=FCA.keys.indexOf(k);if(i<0||i>=FCA.keys.length-1)return;FCA.adv=k;var nk=FCA.keys[i+1];clearTimeout(FCA.tg);FCA.tg=setTimeout(function(){if(FCA.all&&FCA.k===k)fcPlay(nk,true)},120)}
-function fcHLrun(){clearInterval(FCHT);if(FCCUT===null){FCCUT={};fetch('audio/cuts3.json').then(function(r){return r.ok?r.json():{}}).then(function(j){FCCUT=j||{}}).catch(function(){})}FCHT=setInterval(fcHL,110)}
+function fcHLrun(){clearInterval(FCHT);if(FCCUT===null){FCCUT={};fetch('audio/cuts4.json').then(function(r){return r.ok?r.json():{}}).then(function(j){FCCUT=j||{}}).catch(function(){})}FCHT=setInterval(fcHL,110)}
 function fcHL(){var k=FCA.k;document.querySelectorAll('.fc2d .fwon').forEach(function(x){if(!k||x.getAttribute('data-k')!==k)x.classList.remove('fwon')});if(!k){clearInterval(FCHT);return}if(!fcEl||FCA.pz)return;
  var el=document.querySelector('.fc2v[data-fck="'+k+'"]');if(!el)return;var Ls=el.querySelectorAll('.fc2dl');if(!Ls.length)return;var d=fcEl.duration;if(!(d>0))return;
  var p=k.split(':'),s0=0.2,s1=Math.max(0.5,d-0.45);if(p[0]==='v108'&&TRIM&&TRIM[p[1]]){s0=TRIM[p[1]][0];s1=TRIM[p[1]][1]}
@@ -9293,8 +9293,8 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-act=rvln]'):null;if(!t)return;e.stopImmediatePropagation();e.preventDefault();S.rvln=t.dataset.v==='full'?'full':'short';sv();render()},true);
 function rpCheck(){clearTimeout(RP.chk);RP.pl=false;RP.chk=setTimeout(function(){if(RP.on&&RP.phase==='listen'&&!RP.paused&&!RP.pl&&!RP.err){RP.blocked=true;render()}},4000)}
 /* b463: where each line / half-line should stop so the last syllable is never clipped (tools/make-segends.py) */
-var SEGE={};fetch('audio/segends3.json').then(function(r){return r.json()}).then(function(j){SEGE=j||{}}).catch(function(){});
-var PADA={};fetch('audio/pada3.json').then(function(r){return r.json()}).then(function(j){if(TRK==='vsn')PADA=j;else if(TRKD.vsn)TRKD.vsn.PADA=j}).catch(function(){});
+var SEGE={};fetch('audio/segends4.json').then(function(r){return r.json()}).then(function(j){SEGE=j||{}}).catch(function(){});
+var PADA={};fetch('audio/pada4.json').then(function(r){return r.json()}).then(function(j){if(TRK==='vsn')PADA=j;else if(TRKD.vsn)TRKD.vsn.PADA=j}).catch(function(){});
 function segL(sg){return sg===5||sg===6||sg===0?0:sg===7||sg===8||sg===1?1:2}
 function segB(sg){var c=RP.cut||0,p=PADA[RP.n],e=TRK==='vsn'&&SEGE[RP.n]||null,ce=c>0&&e&&e.c>=c-1&&e.c<c+0.5?e.c:c,pe=function(k){var x=p.t[k],y=e&&e.p&&e.p[k];return y&&y>=x-1&&y<x+0.5?y:x};if(sg===0)return [0,ce];if(sg===1)return [c,null];if(sg>=5&&p){if(sg===5)return [0,pe(0)];if(sg===6)return [p.t[0],ce];if(sg===7)return [c,pe(1)];return [p.t[1],null]}return [0,null]}
 function segN(sg){return {0:'Line 1',1:'Line 2',2:'Whole verse',5:'Line 1 · first half',6:'Line 1 · second half',7:'Line 2 · first half',8:'Line 2 · second half'}[sg]}
@@ -9307,7 +9307,7 @@ function getCut(n){return new Promise(function(res){if(CUTS[n]!==undefined){res(
    for(var k=1;k<vals.length-1;k++){var v=(vals[k-1][1]+vals[k][1]*2+vals[k+1][1])/4;if(v<bv){bv=v;best=vals[k][0]}}
    var dur=tot/sr;if(best<0){done(0);return}done(Math.round((best+w/2)/sr*100)/100)}).catch(function(){done(0)})}catch(e){done(0)}};
  if(S.cuts[n]>0){done(+S.cuts[n]);return}
- if(CUTJ===null){fetch('audio/cuts3.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(j){CUTJ=j||{};if(CUTJ[n]>0)done(+CUTJ[n]);else auto()})}
+ if(CUTJ===null){fetch('audio/cuts4.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(j){CUTJ=j||{};if(CUTJ[n]>0)done(+CUTJ[n]);else auto()})}
  else if(CUTJ[n]>0)done(+CUTJ[n]);else auto()})}
 function rpSeg(){var st=RP.steps[RP.round-1];return st}
 function hlBuild(dur){var v=V[vIdx(RP.n)],cut=RP.cut||(CUTS[RP.n]>0?CUTS[RP.n]:0),sg=RP.seg,L=[v.pr[0].split(' ').filter(Boolean),v.pr[1].split(' ').filter(Boolean)],T=[];
@@ -9367,7 +9367,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=571,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=572,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -9420,7 +9420,7 @@ function dvsSh(n){return DVS?'<div class="dmsh-bg" data-act="dvsclose"></div><di
 /* b466: test styles redone (owner 24 Nov): one aligned header row, all controls on one row (Japa mala: round mala), read aloud big + script small, transparent smaller player, big timer; new styles Japa mala, Picture behind, Guru beside verse */
 function g4Head(t,sub,lv,ca){var c=S.gsty||'old',lb=(STYS.filter(function(x){return x[0]===c})[0]||['','Old'])[1],ic=/^[A-Za-z]/.test(lb)?lb:lb.split(' ')[0];
  if(c==='lotus')return '<div class="g2-tb g4-tb g6-tb"><div class="g6-t"><b>'+t+(sub?' <i>·</i> '+sub:'')+'</b></div><button class="g6-ib" data-act="gset" aria-label="Settings">⚙️</button><button class="g6-cl" data-act="'+(ca||'rpclose')+'">Close</button></div>'+gsetSh();
- return '<div class="g2-tb g4-tb"><button class="g2-x" data-act="'+(ca||'rpclose')+'" aria-label="Close">✕</button><div class="g2-t g4-t"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div><span class="g4-ics">'+lvlChip('g4lv')+'<button class="g4-ib lgi" data-act="pl1lang" aria-label="Language">अ</button><button class="g4-ib g4-set" data-act="gset" aria-label="Settings">⚙️</button></span></div>'+gsetSh()}
+ return '<div class="g2-tb g4-tb"><button class="g2-x" data-act="'+(ca||'rpclose')+'" aria-label="Close">✕</button><div class="g2-t g4-t"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div><span class="g4-ics">'+'<button class="g4-ib lgi" data-act="pl1lang" aria-label="Language">अ</button><button class="g4-ib g4-set" data-act="gset" aria-label="Settings">⚙️</button></span></div>'+gsetSh()}
 /* b467: meaning icon in the header. New verses: the meaning opens after recording (owner's rule from b457), so the icon only says so. */
 function g4MOk(){var it=LST[vi];if(!it||!V[it.i])return false;var n=V[it.i].n;return !!M[n]&&(!!it.r||it.rt==='recap'||!!MSEEN[n]||(RP&&RP.on&&(RP.phase==='done'||RP.phase==='saved')))}
 function fcStartGo(){FCSTT=0;fcSlideX();if(!(FCA.one&&FULL&&FCA.k))return;var pm=S.fcsc==='p',pt=FCA.k.split(':')[0].replace(/^r/,''),aks=Object.keys(FULL),sk=pm?aks.filter(function(k){return k.split(':')[0]===pt})[0]:(FCA.whole&&FCA.keys&&FCA.keys.length?FCA.keys[0]:aks[0]);if(!sk)return;if(pm)FCA.part=pt;FCA.rb='';FCA.rp=0;FCA.hold=false;fcOnePlay(sk);fcSlide('✓','Starting from the beginning','','',null,1800)}
@@ -9525,7 +9525,7 @@ function rpSheet(){var ph=RP.phase;if(ph==="tip"||ph==="tipgap")return tipSheet(
    :(ph==='turn'?'':'<div class="rpbar'+(RP.steps&&RP.steps[0]!==2?' c'+segL(RP.seg):'')+'"><i id="rpbar"></i></div>')+'<div class="rpctl"><button class="chip" data-act="rppause">'+(RP.paused?'\u25b6 Resume':'\u23f8 Pause')+'</button><button class="chip" data-act="rpskip">'+(ph==='turn'?(rpMore()?'\u2713 I\'ve got it \u203a':'\u2713 I\'m done'):'\u23e9 Skip ahead')+'</button><button class="chip" data-act="rpagain">\ud83d\udd01 Hear again</button>'+(ph==='listen'&&rpMore()>0&&!RP.recap?'<button class="chip ogot" data-act="rpgot">\u2713 I\'ve got it</button>':'')+'</div>'+rpNav()+(ph==='turn'&&LST[vi]&&hideNow(LST[vi])?'<div class="hidw">'+sheetVerse()+hidOv()+'</div>':sheetVerse()))+
   mSheet()+'</div>'}
 function ovl(){if(view!=='verse'||transMsg)return '';if(RBOPEN)return rbSheet();if(recActive||RECPEND)return recSheet();if(RP.on)return rpSheet();if(GS.on&&GS.afterRec)return gcontSheet();return ''}
-function rpUrl(n,ext){if(TRK!=='vsn'){var v0=V[vIdx(+n)];return v0&&v0.au?v0.au:''}return 'audio/v'+('00'+n).slice(-3)+ext}
+function rpUrl(n,ext){if(TRK!=='vsn'){var v0=V[vIdx(+n)];return v0&&v0.au?v0.au:''}return (+n<108?'audio/v2/v':'audio/v')+('00'+n).slice(-3)+ext}
 /* b335: class chanting. In "Your turn" a soft group of voices (audio/cls/vNNN.m4a, made from the guide audio) chants the same part, so the learner chants along like a class after the guru. Same audio element as the guide (no Web Audio). */
 function clsOn(){return TRK==='vsn'&&S.cls!=='0'&&!(RP&&RP.on&&RP.qk)}
 /* b468: class chanting as an on/off switch, so people see they can turn it off */
@@ -9537,7 +9537,7 @@ function oFace(h,ph){var tg=togNow();return faceAv(ph,tg,RP.paused)+'<span class
 function togNow(){return !!(RP&&RP.on&&RP.togR&&RP.round===RP.togR)}
 function stCnt(){var s=RP.steps||[2,2,2];return RP.togR?s.slice(0,RP.togR-1):s}
 function clsStop(){try{clearInterval(RP.cm);clearTimeout(RP.cg);clearTimeout(RP.cs)}catch(e){}if(RP&&RP.cact){RP.cact=false;try{rpA.pause()}catch(e){}}}
-function clsPlay(){if(!clsOn()||!RP.on||RP.phase!=='turn')return;var n=RP.n,sb=segB(RP.seg),s0=sb[0]>0?sb[0]+0.1:0,e0=sb[1],reps=RP.x2?2:1,url='audio/cls/v'+('00'+n).slice(-3)+'.m4a',R0=RP,rd=RP.round;RP.cact=true;
+function clsPlay(){if(!clsOn()||!RP.on||RP.phase!=='turn')return;var n=RP.n,sb=segB(RP.seg),s0=sb[0]>0?sb[0]+0.1:0,e0=sb[1],reps=RP.x2?2:1,url=(+n<108?'audio/v2/cls/v':'audio/cls/v')+('00'+n).slice(-3)+'.m4a',R0=RP,rd=RP.round;RP.cact=true;
  var ok=function(){return RP===R0&&RP.on&&RP.phase==='turn'&&RP.round===rd&&RP.cact};
  rpA.onerror=function(){if(ok()){RP.cact=false;clearInterval(RP.cm)}};
  var go=function(){if(!ok())return;var e=e0===null||e0===undefined?(isFinite(rpA.duration)?rpA.duration-0.05:1e9):e0+0.2;try{rpA.currentTime=s0}catch(x){}var q=rpA.play();if(q&&q.catch)q.catch(function(){});var t0=Date.now();/* b565: keep your turn open until the class has finished (was cutting the last word) */try{var len=(isFinite(e)&&e<1e8?e:(isFinite(rpA.duration)?rpA.duration:12))-s0,need=t0+(len*reps/(rpA.playbackRate||1)+(reps-1)*0.45+0.7)*1000;if(RP.end&&RP.end<need){RP.dur=(RP.dur||0)+(need-RP.end);RP.end=need}}catch(x){}
