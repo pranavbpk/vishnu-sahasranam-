@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Previews · 9 Dec (not part of the app)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f6efe0;color:#2b1d14}
+.sw{display:flex;gap:6px;justify-content:center;padding:8px;flex-wrap:wrap;position:sticky;top:0;background:#f6efe0;z-index:5}
+.sw a{padding:5px 11px;border-radius:999px;border:1.5px solid #d9a62e;color:#0d4747;text-decoration:none;font-weight:700;font-size:.8rem;background:#fff}
+.sw a.on{background:#0d4747;color:#fff}
+.ph{max-width:420px;margin:0 auto;min-height:780px;position:relative;padding:14px 14px 90px}
+.pg{display:none}.pg.on{display:block}
+h1{font-size:1.35rem;margin:6px 0 12px;color:#0d4747}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:420px;display:flex;justify-content:space-around;background:#fffdf7;border-top:1px solid #eadfca;padding:8px 0 14px;font-size:.72rem;color:#7a6a55;font-weight:700}
+.tabs span{display:flex;flex-direction:column;align-items:center;gap:2px}.tabs .on{color:#0d4747}.tabs .on i{background:#0d4747;color:#fff;border-radius:999px;padding:2px 14px}
+.tabs i{font-style:normal;font-size:1.1rem}
+/* D peacock */
+.pea{background:linear-gradient(rgba(8,47,51,.55),rgba(8,47,51,.82)),url(art/sty/bg/pea.webp) center bottom/cover;margin:-14px -14px 0;padding:22px 16px 26px;color:#fff;border-radius:0 0 26px 26px;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.pea small{letter-spacing:.12em;font-weight:800;color:#f2d27a;font-size:.72rem}
+.pea h2{font-family:Georgia,serif;color:#f6d36b;font-size:1.55rem;margin:6px 0 2px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.pea .when{font-size:1.02rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.lamp{font-size:2.2rem;filter:drop-shadow(0 0 10px #ffcf5a)}
+.cd{display:flex;gap:8px;justify-content:center;margin:14px 0}.cd div{background:rgba(255,250,236,.95);color:#0d4747;border:1.5px solid #d9a62e;border-radius:14px;width:76px;padding:6px 0}.cd b{display:block;font-size:1.4rem}.cd span{font-size:.7rem;color:#6b5a3a;font-weight:700}
+.btns{display:flex;gap:8px;justify-content:center}.btns button{border:0;border-radius:14px;padding:11px 16px;font-weight:800;font-size:.95rem}.gold{background:linear-gradient(180deg,#ffe9a0,#e0a82e);color:#3a2206}.ghost{background:rgba(255,250,236,.95);color:#0d4747;border:1.5px solid #d9a62e!important}
+.who{margin-top:12px;font-size:.82rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.sec{margin:18px 2px 8px;font-weight:800;color:#0d4747;font-size:.8rem;letter-spacing:.08em}
+.ev{display:flex;gap:12px;align-items:center;background:#fffdf7;border:1.5px solid #e6d3a3;border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.dt{width:50px;text-align:center;border-radius:12px;background:#0d4747;color:#fff;padding:4px 0;font-weight:800;line-height:1.1}.dt small{display:block;font-size:.62rem;color:#f2d27a}.dt b{font-size:1.25rem}
+.ev .t b{display:block}.ev .t small{color:#6b5a3a}
+.pill{display:inline-block;background:#e9f6ef;color:#1f7a4d;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:800}
+/* E simple agenda */
+.ag-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.ag-h img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2.5px solid #d9a62e}
+.ag-h b{display:block;font-size:1.2rem;color:#0d4747}.ag-h small{color:#6b5a3a}
+.nxt{background:#fffdf7;border:2px solid #d9a62e;border-radius:18px;padding:14px;box-shadow:0 0 0 4px #fffdf7 inset,0 0 0 5.5px #ead39a inset}
+.nxt .k{font-size:.72rem;font-weight:800;color:#c2410c;letter-spacing:.08em}.nxt h3{margin:4px 0;color:#7a1f1f}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:.92rem}
+.day{margin:14px 0 4px;font-weight:800;color:#6b5a3a;font-size:.78rem}
+.li{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px dashed #e2cfa3}
+.li b{color:#2b1d14}.li small{display:block;color:#7a6a55}.li em{font-style:normal;color:#0d4747;font-weight:800;font-size:.85rem}
+/* Swadhyayam tab */
+.swh{background:linear-gradient(160deg,#0f6b6b,#0b4f50);color:#fff;border-radius:20px;padding:16px;position:relative;overflow:hidden;border:1.5px solid #d9a62e}
+.swh small{color:#f2d27a;font-weight:800;letter-spacing:.08em;font-size:.72rem}.swh h2{margin:4px 0;font-size:1.25rem}
+.swh .r{display:flex;gap:8px;margin-top:10px}.swh .r span{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;font-size:.8rem}
+.join{margin-top:12px;width:100%;border:0;border-radius:14px;padding:12px;font-weight:800;font-size:1rem;background:linear-gradient(180deg,#ffe9a0,#e0a82e);color:#3a2206}
+.seg{display:flex;background:#efe4cc;border-radius:14px;padding:4px;margin:14px 0 10px}.seg span{flex:1;text-align:center;padding:8px 0;border-radius:11px;font-weight:800;font-size:.86rem;color:#6b5a3a}.seg .on{background:#fff;color:#0d4747;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.cl{display:flex;gap:12px;align-items:center;background:#fffdf7;border:1.5px solid #e6d3a3;border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.cl .ic{width:44px;height:44px;border-radius:12px;background:#fff1d6;display:grid;place-items:center;font-size:1.3rem}
+.cl .t{flex:1}.cl b{display:block;font-size:.95rem}.cl small{color:#7a6a55;font-size:.78rem}
+.bar{height:5px;background:#efe4cc;border-radius:9px;margin-top:5px}.bar i{display:block;height:100%;border-radius:9px;background:#0f6b6b}
+.mine{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.mine div{background:#fffdf7;border:1.5px solid #e6d3a3;border-radius:14px;text-align:center;padding:10px 4px}.mine b{display:block;color:#7a1f1f;font-size:1.2rem}.mine small{font-size:.72rem;color:#6b5a3a;font-weight:700}
+.note{font-size:.75rem;color:#7a6a55;text-align:center;margin-top:14px}
+</style></head><body>
+<div class="sw"><a href="#d" data-p="d">Satsang D · Peacock</a><a href="#e" data-p="e">Satsang E · Simple list</a><a href="#s" data-p="s">Swadhyayam tab</a></div>
+<div class="ph">
+
+<div class="pg" id="d">
+ <div class="pea"><div class="lamp">🪔</div><small>NEXT PARAYANAM</small><h2>Vishnu Sahasranama Parayanam</h2><div class="when">Friday 11 Dec · 7:30 pm · Online</div>
+  <div class="cd"><div><b>2</b><span>days</span></div><div><b>2</b><span>hours</span></div><div><b>35</b><span>min</span></div></div>
+  <div class="btns"><button class="gold">🙏 I'm coming</button><button class="ghost">📅 Add weekly</button></div>
+  <div class="who">12 people are coming · every Friday</div></div>
+ <div class="sec">❖ COMING UP</div>
+ <div class="ev"><div class="dt"><small>FRI</small><b>18</b></div><div class="t"><b>Vishnu Sahasranama Parayanam</b><small>7:30 pm · </small><span class="pill">● Online</span></div></div>
+ <div class="ev"><div class="dt" style="background:#7a1f1f"><small>SUN</small><b>20</b></div><div class="t"><b>Vaikunta Ekadashi · Gita Jayanti</b><small>Special day · chant at home</small></div></div>
+ <div class="note">Same peacock look as the Parayanam screen.</div>
+</div>
+
+<div class="pg" id="e">
+ <div class="ag-h"><img src="art/sty/lord/vai.webp" alt=""><div><b>Satsang</b><small>Chant together · times in your time zone</small></div></div>
+ <div class="nxt"><div class="k">NEXT · IN 2 DAYS</div><h3>Vishnu Sahasranama Parayanam</h3>
+  <div class="row">📅 Fri 11 Dec · 7:30 – 8:30 pm</div><div class="row">💻 WhatsApp video call <span class="pill">● Online</span></div>
+  <div class="btns" style="justify-content:flex-start;margin-top:10px"><button class="gold">🙏 I'm coming</button><button class="ghost">📅 Remind me</button></div></div>
+ <div class="day">DECEMBER</div>
+ <div class="li"><div><b>Fri 18 · Parayanam</b><small>7:30 pm · online</small></div><em>Remind ›</em></div>
+ <div class="li"><div><b>Sun 20 · Vaikunta Ekadashi</b><small>Special day</small></div><em>Remind ›</em></div>
+ <div class="li"><div><b>Fri 25 · Parayanam</b><small>7:30 pm · online</small></div><em>Remind ›</em></div>
+ <div class="day">JANUARY</div>
+ <div class="li"><div><b>Fri 1 · Parayanam</b><small>7:30 pm · online</small></div><em>Remind ›</em></div>
+ <div class="note">Plain and quick: one card, then a list. Good for older people.</div>
+</div>
+
+<div class="pg" id="s">
+ <h1>🕉 Swadhyayam</h1>
+ <div class="swh"><small>THIS WEEK'S CLASS</small><h2>Bhagavad Gita · Chapter 2</h2><div>Sunday 13 Dec · 6:00 pm · with Swamy</div>
+  <div class="r"><span>💻 Zoom</span><span>⏱ 60 min</span><span>📄 Notes ready</span></div><button class="join">▶ Join the class</button></div>
+ <div class="seg"><span class="on">Class library</span><span>My notes</span><span>Doubts</span></div>
+ <div class="cl"><div class="ic">🎧</div><div class="t"><b>Class 14 · Karma yoga</b><small>6 Dec · 58 min · you heard 40 min</small><div class="bar"><i style="width:69%"></i></div></div></div>
+ <div class="cl"><div class="ic">🎧</div><div class="t"><b>Class 13 · Sthitaprajna</b><small>29 Nov · 61 min · heard ✓</small><div class="bar"><i style="width:100%"></i></div></div></div>
+ <div class="cl"><div class="ic">📄</div><div class="t"><b>Slides and quiz · Class 13</b><small>Opens on Swamy's website</small></div></div>
+ <div class="sec">MY PROGRESS</div>
+ <div class="mine"><div><b>9</b><small>classes heard</small></div><div><b>6 h</b><small>this month</small></div><div><b>4</b><small>doubts asked</small></div></div>
+ <div class="note">Only Swamy's students see this tab. Later the class list and links come from Swamy's website.</div>
+</div>
+
+</div>
+<div class="tabs"><span><i>🪔</i>Today</span><span><i>🔁</i>Revise</span><span class="sat"><i>👥</i>Satsang</span><span class="swt"><i>🕉</i>Swadhyayam</span><span><i>🙂</i>You</span></div>
+<script>
+function go(){var p=(location.hash||'#d').slice(1);document.querySelectorAll('.pg').forEach(function(x){x.classList.toggle('on',x.id===p)});document.querySelectorAll('.sw a').forEach(function(a){a.classList.toggle('on',a.dataset.p===p)});document.querySelector('.tabs .sat').classList.toggle('on',p!=='s');document.querySelector('.tabs .swt').classList.toggle('on',p==='s')}
+window.addEventListener('hashchange',go);go();
+</script>
+</body></html>

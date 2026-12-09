@@ -1256,3 +1256,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Peacock is the default Parayanam style (fcStyK default 'pea'; one-time S.fcstyV=1 sets fcsty 'pea', fcclean 's').
 - You › "Start again" renamed "Start point & restore"; page starts with a "Restore from a backup ›" row (opens Back up page).
 - My journey (and other You sub-pages jr/again/bk/recs/rem) get the Krishna look background (data-kt); top 3 counters are slim one-line pills.
+
+## Build 569 (9 Dec 2026) — Guru Dev
+- You (owner only): small card "App name for now: Avichchinna Sadhana" + other ideas (Nitya Sadhana, Abhyasa, Sadhana Deepa).
+- preview-dec9.html (not part of the app): Satsang D (Peacock), Satsang E (Simple list), Swadhyayam tab mock.
