@@ -1260,3 +1260,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Build 569 (9 Dec 2026) — Guru Dev
 - You (owner only): small card "App name for now: Avichchinna Sadhana" + other ideas (Nitya Sadhana, Abhyasa, Sadhana Deepa).
 - preview-dec9.html (not part of the app): Satsang D (Peacock), Satsang E (Simple list), Swadhyayam tab mock.
+
+## Build 570 (9 Dec 2026, evening) — Guru Dev. Owner's follow-ups to 567–569
+- Today's name is now a slim moving strip at the very top of Today (tdName → .tdnt marquee, 42 s loop, pauses while pressed, still for reduced-motion): name in Sanskrit + English dash line + English meaning ✦ Telugu name + Telugu meaning ✦ Sanskrit + Hindi meaning. Tap opens tdnSh() sheet (all 3, Open verse N ›, Names from: My verses / All 1000 names, Hide). Pool (tdnPool): S.tdnSrc 'my' (default) = names of learned verses, or the verse being learned if none; 'all' = every name. S.tdnOff hides; setting row tdnSet() in You › Language & display (after Home picture). Actions tdnsh, tdnsrc, tdnoff, tdnon. Old .tdnm card no longer used.
+- Parayanam pill (.satsl) one line, smaller, glows gently 3 times (no flashing); ✕ kept.
+- Today checklist chips: when every verse in a row is done and there are 3+, one chip "✓ 81–85 🎙" (or "✓ N verses" if not consecutive); otherwise up to 3 chips + "+N"; chips never wrap.
+- Verse box (practice/revision/single verse): double gold line removed, single 2 px gold border only.
+- preview-dec9b.html (not the app): Krishna look Soft / Rich for Revise, Satsang, Learn, You; My journey watermark A (symbols in each box) / B (soft Krishna sky); Swadhyayam Peacock / Simple list.
