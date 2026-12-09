@@ -1237,3 +1237,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 
 ## Build 566 (8 Dec 2026) — Guru Dev. Slim week strip (owner said yes, voice)
 - wkRings(): adds "N of 7 days this week" (days with dayKind f or p) and class wk6. CSS: strip sits right under the Today's practice heading (order 0; after the done block when finished), slim cream box, 22 px dots: gold = practised, light gold = part done, teal ring = today, dates hidden. Bamboo flute + feather off. Patch p566.py.
+
+## Build 567 (9 Dec 2026) — Guru Dev. Owner's list of 19 (batch 1)
+- First-time setup no longer shows the old home banner: homeOld() returns setupPage() (picture, "Welcome", the same setup questions in one card, sticky "Done, let's begin") while !S.setupDone.
+- Read-aloud icon: saffron disc with a white speaking head and gold waves (replaces the small maroon head everywhere the old SVG was used), text #7c2d12, pill shape. Same icon (i.rai) on "Read aloud in" labels and the 🗣 language buttons (Parayanam, single-verse player).
+- Repeat tags: RPTX/rptTxt/rptTag read FCRPT (v108:107 ×2, v108:108 ×2, phala:27 ×3, phala:32 ×2). Shown in Parayanam (big card + list) and under the verse ribbon in practice/revision/single-verse player for 107 and 108.
+- Tips/Meaning stay bright during listen/your turn (.vacw.q opacity 1).
+- Parayanam styled screens: top round icons are cream with a gold border on every style (were dark teal on the peacock picture). Part-done buttons get dark text (the "again" button was invisible on Peacock).
+- Revise: Revise today/Coming back/Kaṇṭhastham boxes slimmer; Recent chips 38x32; Browse all tiles 42 px high, smaller numbers.
