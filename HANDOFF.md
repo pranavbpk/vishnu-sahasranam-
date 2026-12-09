@@ -1245,3 +1245,14 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Tips/Meaning stay bright during listen/your turn (.vacw.q opacity 1).
 - Parayanam styled screens: top round icons are cream with a gold border on every style (were dark teal on the peacock picture). Part-done buttons get dark text (the "again" button was invisible on Peacock).
 - Revise: Revise today/Coming back/Kaṇṭhastham boxes slimmer; Recent chips 38x32; Browse all tiles 42 px high, smaller numbers.
+
+## Build 568 (9 Dec 2026) — Guru Dev. Owner said yes to 3, 4, 8, 10, 13 + fixes
+- 3: practice/revision/single-verse verse box in the Parayanam card look (double gold border, cream).
+- 4: practice header shows the level chip (lvlChip 'g4lv' → existing level sheet; level sets your-turn length and hiding). Parayanam styled header: speed chip (fcqsp cycles fcSp; label from fcSpL).
+- 8: satsl/satban parayanam bar goes to the top of Today when the parayanam is ≤2 days away (satSoon also uses parDays).
+- 10: tdName(): "Today's name" card on Today (one name a day, in order through M[n].w, from 1 Jan 2026; meaning in app language; Verse N › opens the verse card). Meanings listening track waits for recordings.
+- 13: vcard action opens the Revise verse sheet (mvTray, RVM.sheet) on any tab: Today's learned/revised chips and My journey › By verse "Show verse ›". No autoplay.
+- Satsang details sheet: .sev invite card was cream with white text (unreadable); now teal with gold border.
+- Peacock is the default Parayanam style (fcStyK default 'pea'; one-time S.fcstyV=1 sets fcsty 'pea', fcclean 's').
+- You › "Start again" renamed "Start point & restore"; page starts with a "Restore from a backup ›" row (opens Back up page).
+- My journey (and other You sub-pages jr/again/bk/recs/rem) get the Krishna look background (data-kt); top 3 counters are slim one-line pills.
