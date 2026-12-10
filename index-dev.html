@@ -5133,6 +5133,10 @@ html:not(#z1) body .rpsheet .rpverse :is(.prb.big2,:is(.sa,.te,.enb)+.prb,.dfirs
 .stn-shh b{flex:1;font-size:1.15rem;color:var(--acc)}
 .stn-done{border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;border-radius:12px;padding:8px 16px}
 </style>
+<style id="b575">
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .g3-card.g4-book{background:none!important;border:0!important;box-shadow:none!important;outline:0!important;padding:0!important;border-image:none!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .g3-card.g4-book::before,html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .g3-card.g4-book::after{display:none!important;content:none!important}
+</style>
 <style id="b574">
 .tdnA{position:relative;display:flex;align-items:center;gap:6px;margin:0 0 4px;padding:8px 6px 14px;border-radius:16px;background:linear-gradient(100deg,#0f5f5a 0%,#167168 45%,#b8862b 100%);border:1.5px solid #e7c06a;box-shadow:0 3px 10px rgba(15,70,64,.25);color:#fff}
 .tdnA-ar{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#ffe7a8;font-size:1.15rem;font-weight:800;line-height:1}
@@ -9436,7 +9440,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=574,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=575,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});

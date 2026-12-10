@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sloka Guru · Reminders, notifications and the database, in simple words</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3ece0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#2a2018}
+.w{max-width:430px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:1.3rem;color:#0f5f5a;margin:4px 0 4px}
+.sub{font-size:.88rem;color:#6b5a44}
+h2{font-size:1.1rem;color:#7a1a1a;margin:28px 0 6px}
+h3{font-size:.98rem;margin:18px 0 4px;color:#0f5f5a}
+p,li{font-size:.92rem;line-height:1.5}
+ul{padding-left:20px;margin:4px 0}
+.card{background:#fff;border:1px solid #ecdcb8;border-radius:14px;padding:10px 12px;margin:8px 0}
+.k{display:inline-block;font-size:.7rem;font-weight:800;border-radius:99px;padding:2px 8px;margin-right:4px}
+.k1{background:#e7f3f1;color:#0f5f5a}.k2{background:#fdecef;color:#8a2440}.k3{background:#fff3d6;color:#7a5410}
+/* lock screen mock */
+.lock{border-radius:28px;border:6px solid #1d1d1d;overflow:hidden;background:linear-gradient(180deg,#24435a,#3d6b7a 55%,#c9a46a);padding:18px 10px 22px;margin:10px auto;max-width:360px;color:#fff}
+.lock .tm{text-align:center;font-size:3rem;font-weight:300;line-height:1}
+.lock .dt{text-align:center;font-size:.85rem;opacity:.9;margin-bottom:14px}
+.nt{background:rgba(255,255,255,.88);color:#1d1d1d;border-radius:16px;padding:9px 11px;margin-top:8px;display:flex;gap:9px;backdrop-filter:blur(6px)}
+.nt .ic{flex:none;width:34px;height:34px;border-radius:8px;background:#0f6b66;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.nt .tx{flex:1;min-width:0}.nt .hd{display:flex;font-size:.75rem;color:#555}.nt .hd b{color:#1d1d1d}.nt .hd span{margin-left:auto}
+.nt .t1{font-weight:700;font-size:.9rem}.nt .t2{font-size:.84rem;line-height:1.35}
+.arrow{font-size:.82rem;color:#4a3a22;background:#fff8e6;border:1px dashed #e2c27a;border-radius:10px;padding:6px 9px;margin:6px 0}
+/* app screen mock */
+.ph{border-radius:24px;border:6px solid #1d1d1d;background:#f7f1e6;max-width:360px;margin:10px auto;overflow:hidden}
+.ph .bar{background:#0f6b66;color:#fff;font-weight:700;padding:10px 14px;font-size:.95rem}
+.ph .in{padding:10px 12px}
+.row{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #ecdcb8;border-radius:12px;padding:9px 11px;margin:6px 0;font-size:.88rem}
+.sw{width:40px;height:24px;border-radius:99px;background:#0f6b66;position:relative;flex:none}.sw:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw.off{background:#cfc6b6}.sw.off:after{right:auto;left:3px}
+.btn{display:block;text-align:center;background:#0f6b66;color:#fff;border-radius:12px;padding:10px;font-weight:700;margin-top:8px}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.84rem;margin:6px 0}
+.flow span{background:#fff;border:1px solid #ecdcb8;border-radius:10px;padding:6px 8px}
+.flow i{font-style:normal;color:#b8862b;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:.84rem;background:#fff;border-radius:10px;overflow:hidden}
+td,th{border-bottom:1px solid #f0e4cc;padding:6px 8px;text-align:left;vertical-align:top}th{background:#fbf3e2}
+</style></head><body><div class="w">
+<h1>Reminders, notifications and the database</h1>
+<div class="sub">In simple words, with examples from Sloka Guru. The pictures are mock-ups, not the app yet.</div>
+
+<h2>1. Three words, three jobs</h2>
+<div class="card"><span class="k k1">Reminder</span> <b>A nudge at a time you choose.</b> "Remind me at 7 am to practise." It is about <i>you</i> and <i>your</i> day.</div>
+<div class="card"><span class="k k2">Notification</span> <b>The message that pops up on the phone</b>, even when the app is closed. A reminder arrives as a notification. So does a message from Swamy.</div>
+<div class="card"><span class="k k3">Database</span> <b>The app's notebook in the cloud.</b> Today your progress lives only inside your phone. With a database it is also kept safely online, so nothing is lost and the app can send the right message to the right person.</div>
+
+<h2>2. What people will see on their phone</h2>
+<div class="lock"><div class="tm">7:00</div><div class="dt">Friday 11 December</div>
+ <div class="nt"><div class="ic">🪷</div><div class="tx"><div class="hd"><b>Sloka Guru</b><span>now</span></div><div class="t1">🙏 Your verse 89 is waiting</div><div class="t2">Plus 2 verses to revise · about 12 min</div></div></div>
+ <div class="nt"><div class="ic">🪷</div><div class="tx"><div class="hd"><b>Sloka Guru</b><span>yesterday 8:30 pm</span></div><div class="t1">🔥 5 days in a row</div><div class="t2">10 minutes tonight keeps your streak going</div></div></div>
+</div>
+<h3>Example A · Daily practice (everyone)</h3>
+<ul><li>Lakshmi chooses 7 am in You › Reminders.</li><li>At 7 am her phone shows "Your verse 89 is waiting".</li><li>She taps it and the app opens straight on today's practice.</li><li>If she already practised at 6 am, no message comes. The app never nags.</li></ul>
+<h3>Example B · Keep the streak (evening)</h3>
+<ul><li>Ravi practised 5 days in a row but not today.</li><li>At 8:30 pm: "5 days in a row, 10 minutes keeps it going".</li><li>If he practised today, nothing is sent.</li></ul>
+
+<div class="lock"><div class="tm">6:30</div><div class="dt">Sunday 13 December</div>
+ <div class="nt"><div class="ic">📿</div><div class="tx"><div class="hd"><b>Sloka Guru</b><span>now</span></div><div class="t1">Parayanam starts in 1 hour</div><div class="t2">Vishnu Sahasranamam, 7:30 pm · tap to join the call</div></div></div>
+ <div class="nt"><div class="ic">📢</div><div class="tx"><div class="hd"><b>Sloka Guru</b><span>2 h ago</span></div><div class="t1">Message from Swamy</div><div class="t2">Ekadashi parayanam this Sunday. Please chant verses 1–27 with us.</div></div></div>
+ <div class="nt"><div class="ic">🪔</div><div class="tx"><div class="hd"><b>Sloka Guru</b><span>yesterday</span></div><div class="t1">Swadhyayam: 18 of 30 min today</div><div class="t2">Today's class is ready to continue</div></div></div>
+</div>
+<h3>Example C · Parayanam / satsang (everyone who wants it)</h3>
+<ul><li>You add "Parayanam, Sunday 7:30 pm" once.</li><li>Everyone gets "tomorrow" the day before and "in 1 hour" on the day.</li><li>Tapping opens Satsang with the Join button.</li></ul>
+<h3>Example D · Message from Swamy or you</h3>
+<ul><li>You type one message: "Ekadashi parayanam this Sunday".</li><li>Choose who gets it: everyone, or students only.</li><li>It pops up on their phones and also stays in the 🔔 bell inside the app.</li></ul>
+<h3>Example E · Swadhyayam (Swamy's students only)</h3>
+<ul><li>Your wife's goal is 30 min a day; she has listened 18 min.</li><li>In the evening: "18 of 30 min today". Other users never see this.</li></ul>
+
+<h2>3. What the settings screen looks like</h2>
+<div class="ph"><div class="bar">You › Reminders</div><div class="in">
+ <div class="row"><span>🙏 Today's practice · <b>7:00 am</b></span><span class="sw"></span></div>
+ <div class="row"><span>🔥 Keep my streak · <b>8:30 pm</b></span><span class="sw"></span></div>
+ <div class="row"><span>🔁 Revisions due</span><span class="sw"></span></div>
+ <div class="row"><span>📿 Parayanam &amp; satsang</span><span class="sw"></span></div>
+ <div class="row"><span>🪷 Today's name (morning)</span><span class="sw off"></span></div>
+ <div class="row"><span>🪔 Swamy's class (students)</span><span class="sw"></span></div>
+ <div class="btn">Send me a test message</div>
+</div></div>
+<div class="arrow">Each switch can be turned off. No messages between 9 pm and 6 am. Never more than 2 a day unless the person turns more on.</div>
+
+<h2>4. The database, with examples</h2>
+<h3>Example F · New phone, nothing lost</h3>
+<div class="flow"><span>Old phone: 88 verses, 21-day streak</span><i>→</i><span>Sign in on new phone</span><i>→</i><span>88 verses + streak + recordings back</span></div>
+<p>Today this needs Back up → file → Restore. With the database it happens by itself.</p>
+<h3>Example G · Your parents in India</h3>
+<p>Each has their own sign-in, own progress and own language (Telugu). You can see "Amma practised today" only if she agrees to share with family (a later option).</p>
+<h3>Example H · Swamy reviews a recording (later)</h3>
+<div class="flow"><span>Student records verse 62</span><i>→</i><span>Saved in the cloud</span><i>→</i><span>Swamy listens, writes "say Vee-ro slower"</span><i>→</i><span>Student gets a notification</span></div>
+<h3>Example I · Satsang booking</h3>
+<p>People tap "Book my place". You see the count and names on your owner page (now this is a Google Form).</p>
+
+<h3>What gets saved where</h3>
+<table><tr><th>Thing</th><th>Today</th><th>With the database</th></tr>
+<tr><td>Verses learned, streak, revisions</td><td>Only this phone</td><td>Phone + cloud, synced</td></tr>
+<tr><td>My recordings</td><td>Only this phone (can be lost)</td><td>Phone + private cloud folder</td></tr>
+<tr><td>Reminder times and switches</td><td>Only this phone</td><td>Cloud, so messages come at the right time</td></tr>
+<tr><td>Parayanam / satsang dates</td><td>A file on GitHub</td><td>Database, added from your owner page</td></tr>
+<tr><td>Messages from Swamy</td><td>A file on GitHub</td><td>Database, sent as notifications</td></tr>
+<tr><td>Who is a student</td><td>A list in the app</td><td>Role on the person's sign-in</td></tr></table>
+
+<h2>5. Website now, store app later</h2>
+<table><tr><th></th><th>Website (now)</th><th>Play Store / App Store app</th></tr>
+<tr><td>Daily reminder</td><td>Works after setup; iPhone only from the Home Screen icon</td><td>Works offline, set on the phone itself</td></tr>
+<tr><td>Messages from Swamy</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Sound when the screen locks</td><td>Often stops on iPhone</td><td>Keeps playing, lock-screen controls</td></tr>
+<tr><td>Install</td><td>Add to Home Screen (people find it hard)</td><td>From the store</td></tr></table>
+
+<h2>6. First step (about 30 minutes)</h2>
+<ul><li>The reminder part is already built (Guru Dev 555) but switched off, because 3 keys were never added.</li>
+<li>You paste one script in Azure Cloud Shell, then add 3 keys in GitHub. I guide you click by click.</li>
+<li>Then on your iPhone: Guru Dev from the Home Screen › You › Reminders › Turn on. You get a test message within a minute.</li></ul>
+<div class="arrow">Full technical plan: the "database, reminders and notifications plan" doc in Claude.</div>
+</div></body></html>

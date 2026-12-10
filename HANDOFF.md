@@ -1299,3 +1299,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Read on my own › अ sheet: "READ ALOUD IN" = verse's own script (తెలుగు / हिन्दी / संस्कृत) | English | Hide. S.scrra='en' (own setting; Parayanam's S.rde untouched) via window.SCRDKO override in fcDK() while scrPage builds lines.
 - Today's name: style to try in You › Language & display (S.tdnSty): Calm card (default) | Teal strip (tdnA: ‹ › = TDNOFF days ±30, dots = S.tdnL language EN/TE/HI) | On the picture (tdnB, absolute badge placed by tdnBPos() at the hero title .dh-t; covers the "81% · 1 a day" label, as expected for Venu's design B).
 - Patch tools/patches/p574.py.
+
+## Build 575 (10 Dec 2026, 4:10 pm) — Guru Dev. No double gold borders (owner's screenshot, Lotus practice style)
+- The double frame was .g3-card.g4-book (Lotus style, S.gsty 'lotus'): 2 px gold border + inset pink line + gm-corner art + gm-vine ::before/::after, around the verse box's own border. <style id="b575"> removes all of it; only .rpverse's single 2 px gold border stays (other styles never had g4-book).
+- explain-notifications.html: plain-words explainer (reminder / notification / database, lock-screen mock-ups, examples A–I, settings mock, website vs store app, first step).
