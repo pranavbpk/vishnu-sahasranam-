@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview · 10 Dec · Today's name and Parayanam-style practice</title>
+<style>
+:root{--teal:#0f5f5a;--teal2:#167168;--gold:#d2a440;--ink:#2a2018;--cream:#fffaf0}
+*{box-sizing:border-box}
+body{margin:0;background:#f3ece0;font-family:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;color:var(--ink)}
+.wrap{max-width:420px;margin:0 auto;padding:16px 12px 60px}
+h1{font-size:1.25rem;margin:4px 0 2px;color:var(--teal)}
+.sub{font-size:.85rem;color:#6b5a44;margin-bottom:14px}
+h2{font-size:1.05rem;margin:26px 0 4px;color:#7a1a1a}
+.note{font-size:.84rem;line-height:1.45;color:#4a3a22;background:#fff;border:1px solid #ecdcb8;border-radius:12px;padding:9px 11px;margin:6px 0 10px}
+.note b{color:var(--teal)}
+.pick{display:inline-block;background:#e7f3f1;color:var(--teal);border:1px solid #b9dcd6;border-radius:99px;font-size:.72rem;font-weight:800;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.phone{width:100%;max-width:390px;margin:8px auto 4px;border-radius:26px;background:#f7f1e6;border:6px solid #1d1d1d;overflow:hidden;position:relative}
+.sb{height:26px;background:#0f6b66}
+.lab{font-size:.78rem;font-weight:800;color:#6b4a16;margin:14px 0 0;text-align:center}
+/* hero (shared) */
+.hero{margin:8px 10px;border-radius:20px;height:210px;position:relative;overflow:hidden;background:#173c4a url(art/sty/bg/pea.webp) center top/100% auto;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.hero .ring{position:absolute;left:50%;top:20px;transform:translateX(-50%);width:132px;height:132px;border-radius:50%;background:#fff8e6 url(art/sty/lord/vai.webp) center 20%/cover;border:4px solid #e7c06a}
+.hero .ttl{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#fffaf0;border:1.5px solid #e2c27a;border-radius:16px;padding:4px 22px;font:700 1.5rem/1.2 Georgia,serif;color:#16423f;white-space:nowrap}
+.hero .stk{position:absolute;left:10px;top:10px;background:#fffaf0;border-radius:99px;padding:4px 10px;font-weight:800;font-size:.8rem}
+.lrn{margin:0 10px 10px;background:#fffaf0;border:1.5px solid #e2c27a;border-radius:16px;padding:9px 12px;font-size:.8rem}
+.lrn b{display:block;font:600 1.15rem/1.2 Georgia,serif;color:#7a1a1a}
+/* Option A: Venu's strip, refined */
+.tnA{margin:8px 10px 0;border-radius:16px;padding:8px 8px 14px;display:flex;align-items:center;gap:8px;position:relative;
+ background:linear-gradient(100deg,#0f5f5a 0%,#167168 45%,#b8862b 100%);border:1.5px solid #e7c06a;box-shadow:0 3px 10px rgba(15,70,64,.25);color:#fff}
+.tnA .ar{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#ffe7a8;font-size:1rem;font-weight:800}
+.tnA .lo{flex:none;width:36px;height:36px;border-radius:50%;background:#fff8e6;display:grid;place-items:center;font-size:1.2rem}
+.tnA .tx{flex:1;min-width:0}
+.tnA .k{font-size:.62rem;letter-spacing:.1em;font-weight:800;color:#ffe2a0}
+.tnA .nm{font:700 1.2rem/1.2 "Tiro Devanagari Sanskrit",Georgia,serif;color:#fff}
+.tnA .nm small{font:800 .88rem system-ui;color:#ffe2a0;margin-left:5px}
+.tnA .mn{font-size:.8rem;color:#f4ecd8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnA .snd{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #ffe2a0;background:rgba(0,0,0,.12);color:#fff;font-size:.95rem}
+.tnA .dots{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#fff8e6;border:1px solid #e2c27a;border-radius:99px;padding:1px 8px;font-size:.62rem;font-weight:800;color:#6b4a16;display:flex;gap:4px;align-items:center}
+.tnA .dots i{width:5px;height:5px;border-radius:50%;background:#e2c27a;display:inline-block}.tnA .dots i.on{background:#0f5f5a;width:12px;border-radius:3px}
+/* Option B: badge on the hero */
+.tnB{position:absolute;right:8px;top:56px;width:92px;background:#fffaf0;border:1.5px solid #e2c27a;border-radius:14px;padding:6px 4px;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.tnB .k{font-size:.55rem;font-weight:800;letter-spacing:.08em;color:#a0782a}
+.tnB .nm{font:700 1.2rem/1.1 "Tiro Devanagari Sanskrit",Georgia,serif;color:#7a1a1a}
+.tnB .en{font-weight:800;font-size:.72rem;color:#0f5f5a}
+.tnB .mn{font-size:.62rem;color:#5a4a36}
+/* Option C: today (calm card) */
+.tnC{margin:8px 10px 0;background:#fffaf0;border:1.5px solid #e2c27a;border-radius:16px;padding:8px 12px;display:flex;gap:10px;align-items:center}
+.tnC .lo{width:38px;height:38px;border-radius:50%;border:1px solid #e2c27a;display:grid;place-items:center;font-size:1.2rem}
+.tnC .k{font-size:.62rem;letter-spacing:.1em;font-weight:800;color:#a0782a}
+.tnC .nm{font:700 1.15rem "Tiro Devanagari Sanskrit",Georgia,serif;color:#7a1a1a}.tnC .nm small{font:800 .85rem system-ui;color:#0f5f5a;margin-left:5px}
+.tnC .mn{font-size:.8rem;color:#5a4a36}
+/* Practice, Parayanam style */
+.pr{background:#f7f1e6;padding:8px 10px 0;min-height:640px;display:flex;flex-direction:column}
+.prh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rb{width:36px;height:36px;border-radius:50%;background:#fffaf0;border:1.5px solid #e2c27a;display:grid;place-items:center;font-weight:800;color:#5a3a12;font-size:.95rem;flex:none}
+.prh .t{flex:1;font-weight:800;font-size:1rem}.prh .t small{display:block;font-weight:600;font-size:.75rem;color:#7a6a58}
+.slim{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#167168,#0f5a53);color:#fff;border-radius:14px;padding:7px 10px;margin-bottom:12px}
+.slim .g{width:30px;height:30px;border-radius:50%;background:#fff8e6 url(art/guru-face.jpg) center/cover;border:2px solid #e7c06a;flex:none}
+.slim b{font-size:.92rem}.slim span{font-size:.75rem;opacity:.85;margin-left:auto}
+.pc{position:relative;background:#fffdf6;border:2px solid #d2a440;border-radius:20px;padding:26px 6px 12px;text-align:center;box-shadow:0 3px 10px rgba(120,80,20,.08)}
+.pc .rib{position:absolute;left:50%;top:-15px;transform:translateX(-50%);background:linear-gradient(180deg,#167168,#0f5a53);color:#ffd98a;border-radius:99px;padding:5px 16px;font-weight:800;font-size:.88rem;white-space:nowrap;box-shadow:0 2px 6px rgba(15,70,64,.25)}
+.pc .rib b{color:#fff}
+.pc .sa{font:500 1.22rem/1.75 "Tiro Devanagari Sanskrit",Georgia,serif;color:#16423f}
+.pc .dv{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}.pc .dv:before,.pc .dv:after{content:"";width:70px;height:1.5px;background:#a9cbc6}.pc .dv i{width:9px;height:9px;border-radius:50%;background:#0f5f5a}
+.pc .ra div{display:inline}
+.pc .ra{letter-spacing:-.01em;font:800 1.12rem/1.65 "Atkinson Hyperlegible",system-ui,sans-serif;color:#1d1a16}
+.pc .ra .cur{background:rgba(255,214,120,.45);border-radius:8px;padding:0 3px}
+.pc .ra em{font-style:normal;color:#b8862b}
+.chips{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.chips span{border-radius:99px;padding:6px 13px;font-weight:700;font-size:.82rem}
+.c1{background:#fdf0c4}.c2{background:#fbe0e6}.c3{background:#0f5f5a;color:#fff}
+.dock{margin-top:auto;padding:10px 4px 12px;display:flex;justify-content:space-around;align-items:center}
+.dock i{font-style:normal;width:44px;height:44px;border-radius:50%;border:1.5px solid #e2c27a;background:#fffaf0;display:grid;place-items:center;font-size:1rem}
+.dock i.big{width:62px;height:62px;background:#0f5f5a;color:#fff;font-size:1.4rem;border:3px solid #a9dcd4}
+.dock small{display:block;text-align:center;font-size:.66rem;color:#5a4a36;margin-top:3px}
+.fs .pc{margin-top:18px}.fs .pc .sa{font-size:1.4rem}.fs .pc .ra{font-size:1.2rem}
+.cmp{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:6px;background:#fff;border-radius:10px;overflow:hidden}
+.cmp td,.cmp th{border-bottom:1px solid #f0e4cc;padding:6px 8px;text-align:left;vertical-align:top}.cmp th{background:#fbf3e2}
+</style></head><body><div class="wrap">
+<h1>Preview · 10 Dec</h1>
+<div class="sub">Not in the app yet. Pick what you like and I'll build it into Guru Dev.</div>
+
+<h2>1. Today's name card</h2>
+<div class="note">Venu's 5th design (the teal-to-gold strip) is the strongest: one slim line, it looks like a festive banner, and the <b>‹ ›</b> arrows let you move between names. I made it calmer and added a <b>🔊</b> button to hear the name. <b>My pick: A.</b></div>
+
+<div class="lab">A · Venu's strip, refined <span class="pick">My pick</span></div>
+<div class="phone"><div class="sb"></div>
+ <div class="tnA"><button class="ar">‹</button><div class="lo">🪷</div><div class="tx"><div class="k">TODAY'S NAME</div><div class="nm">पद्मी<small>Pad-mee</small></div><div class="mn">Holds a lotus</div></div><button class="snd">🔊</button><button class="ar">›</button><div class="dots"><i class="on"></i><i></i><i></i> 1 of 3</div></div>
+ <div class="hero" style="margin-top:16px"><div class="stk">🔥 0 days</div><div class="ring"></div><div class="ttl">Sloka Guru</div></div>
+ <div class="lrn">LEARNING NOW<b>Vishnu Sahasranamam</b>Part 5 of 6 · 1000 names</div>
+</div>
+<div class="note">· <b>‹ ›</b> or swipe: yesterday's and tomorrow's name (only from verses you have learned).<br>· The dots switch language: Sanskrit + English, Telugu, Hindi (no auto-moving text).<br>· Tap the name: the sheet you have now (all 3 languages, Open verse, Hide).<br>· 🔊 plays the name from your own verse recording (cut from the verse, so no new recording needed).</div>
+
+<div class="lab">B · Venu's badge on the picture</div>
+<div class="phone"><div class="sb"></div>
+ <div class="hero"><div class="stk">🔥 0 days</div><div class="ring"></div><div class="ttl">Sloka Guru</div><div class="tnB"><div class="k">TODAY'S NAME</div><div class="nm">पद्मी</div><div class="en">Pad-mee</div><div class="mn">Holds a lotus</div></div></div>
+ <div class="lrn">LEARNING NOW<b>Vishnu Sahasranamam</b>Part 5 of 6 · 1000 names</div>
+</div>
+<div class="note">Nice and takes no extra space, but it sits on top of the peacock picture and covers your progress box (94 of 108). Too small for older eyes.</div>
+
+<div class="lab">C · What Guru Dev has now (calm card)</div>
+<div class="phone"><div class="sb"></div>
+ <div class="tnC"><div class="lo">🪷</div><div><div class="k">TODAY'S NAME</div><div class="nm">पद्मी<small>Pad-mee</small></div><div class="mn">Holds a lotus</div></div></div>
+ <div class="hero"><div class="stk">🔥 0 days</div><div class="ring"></div><div class="ttl">Sloka Guru</div></div>
+</div>
+<div class="note">Clean, but plain next to the peacock picture. Venu's designs 2 (orange bar over "Learning now") and 4 (lotus pill sliding in) cover other parts of the screen, so I left them out.</div>
+
+<h2>2. Practice and revision, Parayanam style</h2>
+<div class="note">Same look as Parayanam, without doubling anything: one gold border, teal ribbon, verse and Read aloud centred, no "VERSE" / "READ THIS ALOUD" labels (the dot divider separates them), Tip · Meaning · script chips at the bottom of the card like Parayanam. The big Listen banner becomes one slim teal line.</div>
+<div class="lab">P1 · Revision, Parayanam style</div>
+<div class="phone"><div class="sb"></div><div class="pr">
+ <div class="prh"><div class="rb">✕</div><div class="t">Verse 88<small>Revision 1 of 7</small></div><div class="rb">⛶</div><div class="rb">⚙</div></div>
+ <div class="slim"><div class="g"></div><b>🎧 Listen · whole verse</b><span>time 1 of 2</span></div>
+ <div class="pc"><div class="rib">Vishnu Sahasranāmam · <b>Verse 88</b></div>
+  <div class="sa">सुलभः सुव्रतः सिद्धः शत्रुजिच्छत्रुतापनः ।<br>न्यग्रोधोदुम्बरोऽश्वत्थश्चाणूरान्ध्रनिषूदनः ॥८८॥</div>
+  <div class="dv"><i></i></div>
+  <div class="ra"><div><span class="cur">Su-la-bhas Su-vra-tas</span> Sid-dhash</div><span> </span><div>Sha-tru-jich Chha-tru-taa-pa-na<em>h</em> |</div><br><div>Nyag-ro-dho Dum-ba-ro Shvat-thash</div> <div>Chaa-noo-raan-dhra-ni-shoo-da-na<em>h</em> ||</div></div>
+  <div class="chips"><span class="c1">💡 Tip</span><span class="c2">🪷 Meaning</span><span class="c3">सं · En ▾</span></div>
+ </div>
+ <div class="dock"><div><i>↺</i><small>Hear again</small></div><div><i>⏮</i><small>Last</small></div><div><i class="big">❚❚</i></div><div><i>⏭</i><small>Skip</small></div><div><i>→</i><small>Next verse</small></div></div>
+</div></div>
+
+<div class="lab">P2 · Same screen in full screen (⛶)</div>
+<div class="phone fs"><div class="sb"></div><div class="pr">
+ <div class="prh"><div class="rb">⌄</div><div class="t" style="text-align:center">🎧 Listen · time 1 of 2</div><div class="rb">⛶</div></div>
+ <div class="pc"><div class="rib">Verse 88 · Revision</div>
+  <div class="sa">सुलभः सुव्रतः सिद्धः शत्रुजिच्छत्रुतापनः ।<br>न्यग्रोधोदुम्बरोऽश्वत्थश्चाणूरान्ध्रनिषूदनः ॥८८॥</div>
+  <div class="dv"><i></i></div>
+  <div class="ra"><div><span class="cur">Su-la-bhas Su-vra-tas</span> Sid-dhash</div><span> </span><div>Sha-tru-jich Chha-tru-taa-pa-na<em>h</em> |</div><br><div>Nyag-ro-dho Dum-ba-ro Shvat-thash</div> <div>Chaa-noo-raan-dhra-ni-shoo-da-na<em>h</em> ||</div></div>
+ </div>
+ <div class="dock"><div><i>↺</i></div><div><i class="big">❚❚</i></div><div><i>→</i></div></div>
+</div></div>
+<div class="note"><b>Full screen: my suggestion is yes, but as a button, not the default.</b> Practice needs Hear again, Skip, your-turn timer and Record, so the normal screen stays. ⛶ hides the header, the guru banner and the bottom tabs, keeps 3 buttons, and makes the text bigger. Good for children, older eyes and chanting with the phone on a stand. It uses the same switch as Parayanam, so it feels familiar.</div>
+
+<table class="cmp"><tr><th>Now (Guru Dev 573)</th><th>Parayanam style (P1)</th></tr>
+<tr><td>Labels "VERSE" and "READ THIS ALOUD"</td><td>No labels; a dot divider</td></tr>
+<tr><td>Text left-aligned</td><td>Centred, like Parayanam</td></tr>
+<tr><td>Tips / Meaning at the top right</td><td>Tip · Meaning · script at the bottom of the card</td></tr>
+<tr><td>Big Listen banner (about 100 px)</td><td>One slim line (about 44 px), so more room for text</td></tr>
+</table>
+<div class="note">The extra room (slim banner, no labels) is what lets the Read aloud stay big <b>and</b> fit in about 4 lines. Very long verses like 88 still take 5.</div>
+</div></body></html>

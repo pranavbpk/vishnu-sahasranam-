@@ -1284,3 +1284,13 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Verse 108 NOT swapped: the new take has an extra ~4 s phrase before line 1 (sections 0.66–4.92 / 5.69–11.26 = line 1 / 11.79–17.84 = line 2). Old take + old points kept (n<108 rule in the paths) until the owner says what it is.
 - tools/audjoin.py NEWDIR: phala 1, 6, 12, 15 levelled to the other phala pieces → audio/v2/phala/pN.m4a; audio/v2/all108.m4a + .json (each verse trimmed, 0.6 s apart, {n:[start,dur,cut]}); audio/full3.m4a + .json = full2 with the new verse and phala takes swapped in (same gaps, each piece matched to the loudness of the piece it replaces; phala cut points carried by DTW). 39.7 min.
 - index-dev.html (p572.py): gSrc / rpUrl / fc path use audio/v2/ for verses 1–107; class chanting audio/v2/cls/; phala 1/6/12/15 from audio/v2/phala/; trim2, cuts4, segends4, pada4, v2/all108, full3. sw-proto.js: v2/all108 and full3 bypass the cache like all108/full2. Live (index.html) and Guru Test (index-proto.html) still use the old audio and files.
+
+## Build 573 (10 Dec 2026) — Guru Dev. Owner's list (screenshots)
+- Revise: Today's revision chips 40x34, Go smaller. Browse all 108: status tiles, range chips, number tiles (36 px) smaller.
+- Practice / revision / single-verse box (CSS block <style id="b573"> before </head>): single 2 px gold border, no halo ring; ribbon teal (like Parayanam) without rings; current line = soft colour only (no inset bar or outline); sheet side padding 10 px, box 8 px (wider text).
+- Read this aloud label: bright saffron pill, white text.
+- rowFit() (called from pdFit after raFit): resets the box zoom, then shrinks Read aloud 6% at a time until it takes ≤4 rows (≤2 for one line), never below max(18 px, 4.6 vw); verse script set to the same size (×1.12 for Devanagari/Telugu so they look equal) and kept ≤4 rows. Long verses (e.g. 62, 88) still take 5 rows at 18 px; vFit may then zoom the box ~0.92.
+- Read on my own: ✕ in the sticky bar; scrEx(k,n): 🔁 repeat tag for any piece in FCRPT, 💡 Tip (inline, SCRTP[n]) and 🪷 Meaning (mvopen; LPBACK='scr', ✕ on the meaning page returns to the same verse via SCRGO). Note: global SCRT already exists (a number), so the tip map is SCRTP.
+- preview-dec10.html (not the app): Today's name A (Venu's strip refined, my pick) / B (badge on picture) / C (current card); practice in Parayanam style P1 + full screen P2.
+- Verse 108: owner confirmed the extra ~4 s phrase belongs to verse 108; the raw take isn't in the repo or this session, so the swap waits for the file (or its location).
+- Patch tools/patches/p573.py.
