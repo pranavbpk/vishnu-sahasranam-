@@ -1294,3 +1294,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - preview-dec10.html (not the app): Today's name A (Venu's strip refined, my pick) / B (badge on picture) / C (current card); practice in Parayanam style P1 + full screen P2.
 - Verse 108: owner confirmed the extra ~4 s phrase belongs to verse 108; the raw take isn't in the repo or this session, so the swap waits for the file (or its location).
 - Patch tools/patches/p573.py.
+
+## Build 574 (10 Dec 2026, 4 pm) — Guru Dev. Practice/revision NOT touched (owner will pick a build to go back to: 567/570/571/572/573 screenshots sent)
+- Read on my own › अ sheet: "READ ALOUD IN" = verse's own script (తెలుగు / हिन्दी / संस्कृत) | English | Hide. S.scrra='en' (own setting; Parayanam's S.rde untouched) via window.SCRDKO override in fcDK() while scrPage builds lines.
+- Today's name: style to try in You › Language & display (S.tdnSty): Calm card (default) | Teal strip (tdnA: ‹ › = TDNOFF days ±30, dots = S.tdnL language EN/TE/HI) | On the picture (tdnB, absolute badge placed by tdnBPos() at the hero title .dh-t; covers the "81% · 1 a day" label, as expected for Venu's design B).
+- Patch tools/patches/p574.py.
