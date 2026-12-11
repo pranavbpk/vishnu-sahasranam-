@@ -1379,3 +1379,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Home progress circles (conch / chakra beside the picture): S.hcs n Large (before) / s Smaller (default, 62 px ring) / x Extra small (46 px), html[data-hcs]. Selectors need #app to beat the older #app .scb small rule.
 - Full chant 1–7 parts bar: S.fcj a Large (before) / b Smaller (default, 21 px numbers, no sub-lines) / c Slim line (18 px numbers on a line, uppercase group names), html[data-fcj].
 - Both rows in You › Language & display. Tests: node --check; smoke 13 clean; screenshots of the three sizes each.
+
+## Build 583 (12 Dec 2026) — Guru Dev. Dec 12 ideas behind one switch — tools/patches/p583.py + p583.js + p583.css
+- Safety: whole repo saved first as branch benchmark-3-build582 (commit 65725f0). Switch S.nf83 ('0' = off) in You › Language & display › ✨ New features (Dec 12). Off = build 582 behaviour exactly (old Verses a day sheet, no card, no arc, no lamp). Progress data is only read; writes are S.pace (as before), S.b83cel, S.nf83.
+- Picker: any [data-act=popen] (Today glance sheet SDO, tiles) opens #b83pk (outside #app): 1/2/3/5, tap or swipe, finish estimate, Done sets S.pace.
+- Today's circle: week strip (.wk6, layout D) header "Today: d of n steps · x of 7 days"; today's ring gets an orange arc (.b83arc) = done/total of tckRows (same count as the card's "d of n"). Full gold when S.doneDay is today (unchanged).
+- Streak lamp #b83st: once a day (S.b83cel) when S.doneDay is today and you're on Today (not during practice/player). "N days in a row", week ticks from S.days, milestone lines 7/21/48/108, closes after 3.5 s or tap. No "streak lost" message anywhere.
+- Day card #b83day: wraps home(), inserted after .tcard; b83Place() keeps it there after other cards move. Weekday Vishnu forms B83WD (DRAFT for Swamy: Sun Raṅganātha, Mon Rāma, Tue Lakṣmī Nṛsiṁha, Wed Kṛṣṇa, Thu Hayagrīva, Fri Mahālakṣmī/Tāyār, Sat Veṅkaṭeśa). Special days B83SK (Ekādaśī, Dvādaśī, Śravaṇam, Vaikuṇṭha Ekādaśī, Rāma Navamī, Śrī Jayantī, Nṛsiṁha Jayantī); dates list B83SP is EMPTY until Swamy gives his calendar. Owner preview chips (session only, B83PV). Button = 📿 Chant Sahasranāmam (lpopen fc).
+- Tradition labels (hidden): TRAD {sv, adv, mad}, MTRAD='sv', tradOf(x) default 'sv'. App is Śrī Vaiṣṇava (Rāmānuja) first; room for Śaṅkara etc. later.
+- Tests: node --check; smoke 13 screens clean; screenshots 393×852 on/off, picker, arc at 1 of 2, lamp, Ekādaśī preview, settings row.
