@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full chant part bar · three sizes</title>
+<style>
+body{margin:0;background:#efe6d2;font:15px/1.35 system-ui,-apple-system,sans-serif;color:#3a2a16;padding:18px}
+h1{font-size:1.2rem;margin:0 0 4px}p.s{margin:0 0 14px;color:#6a5a40;font-size:.9rem}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.col{width:393px}.col h2{font-size:.95rem;margin:0 0 6px;color:#14524f}.col p{font-size:.84rem;color:#6a5a40;margin:6px 2px 0}
+.ph{background:#fbf6ea;border-radius:26px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.card{background:#fffaf0;border:1.5px solid #eedcae;border-radius:20px;padding:12px}
+/* A now */
+.a{display:flex;gap:4px}.a .g{flex:1;text-align:center;border-radius:14px;padding:6px 2px 8px}.a .g.on{background:#fbe8c6}
+.a b{display:block;font-size:.95rem;color:#8a6a4a}.a .g.on b{color:#3a2a16}.a small{display:block;font-size:.75rem;color:#8a7a60;margin-bottom:6px}
+.a .d{display:flex;justify-content:center}.a i{width:27px;height:27px;border-radius:50%;border:1.5px solid #d9c08a;background:#fff;font:700 .85rem/27px system-ui;font-style:normal;margin:0 -1px;position:relative}
+.a i.c{background:#7a1f2b;color:#fff;border-color:#7a1f2b;box-shadow:0 0 0 3px rgba(122,31,43,.18)}
+/* B smaller */
+.b{display:flex;gap:6px;align-items:flex-end}.b .g{flex:1;text-align:center;border-radius:10px;padding:4px 2px 5px}.b .g.on{background:#fbe8c6}
+.b b{display:block;font-size:.74rem;color:#8a6a4a;font-weight:700}.b .g.on b{color:#3a2a16}
+.b .d{display:flex;justify-content:center;margin-top:3px}.b i{width:19px;height:19px;border-radius:50%;border:1.2px solid #d9c08a;background:#fff;font:700 .66rem/19px system-ui;font-style:normal;margin:0 1px}
+.b i.c{background:#7a1f2b;color:#fff;border-color:#7a1f2b}.b i.ok{background:#e3efe9;border-color:#9cc5b6;color:#2e6e46}
+/* C slim line */
+.c1{position:relative;height:30px;margin:2px 6px 0}.c1 .ln{position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:#eadfc4}.c1 .fl{position:absolute;left:0;top:9px;height:4px;border-radius:2px;background:#7a1f2b;width:4%}
+.c1 i{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:1.2px solid #d9c08a;font:700 .6rem/16px system-ui;font-style:normal;text-align:center;color:#6a5a40}
+.c1 i.c{background:#7a1f2b;color:#fff;border-color:#7a1f2b;width:20px;height:20px;line-height:20px;top:1px;margin-left:-10px}
+.c2{display:flex;justify-content:space-between;font-size:.66rem;font-weight:700;letter-spacing:.06em;color:#a0782a;text-transform:uppercase;margin:0 2px}
+.pt{display:flex;align-items:center;gap:8px;margin-top:10px;border-top:1px solid #f0e2bf;padding-top:9px}
+.pt span{flex:1}.pt small{color:#a0451a;font-weight:700;font-size:.78rem;display:block}.pt b{color:#7a1f2b;font-size:1.15rem}.pt em{display:block;font-style:normal;color:#6a5a40;font-size:.85rem}
+.pt button{border:1.5px solid #14524f;border-radius:14px;background:#fff;color:#14524f;font-weight:800;padding:6px 10px}
+.hgt{display:inline-block;background:#14524f;color:#fff;border-radius:99px;font-size:.72rem;padding:1px 8px;margin-left:6px;vertical-align:middle}
+</style></head><body>
+<h1>The full chant · the 1–7 parts bar</h1>
+<p class="s">Same card, three sizes. The pale gold box is the part you are in. Heights are of the bar only.</p>
+<div class="row">
+<div class="col"><h2>A · Now <span class="hgt">86 px</span></h2><div class="ph"><div class="card">
+ <div class="a"><div class="g on"><b>Pūrvāṅgam</b><small>Before the names</small><div class="d"><i class="c">1</i><i>2</i><i>3</i><i>4</i></div></div>
+ <div class="g"><b>Sahasranāma</b><small>The 1000 names</small><div class="d"><i>5</i></div></div>
+ <div class="g"><b>Uttarāṅgam</b><small>After the names</small><div class="d"><i>6</i><i>7</i></div></div></div>
+ <div class="pt"><span><small>Part 1 of 7 · verses 1–6</small><b>Opening prayers</b><em>Prayers before we begin</em></span><button>▶ Listen</button></div></div></div>
+ <p>Easy to read, but the bar is as tall as the part title below it.</p></div>
+<div class="col"><h2>B · Smaller (my pick) <span class="hgt">50 px</span></h2><div class="ph"><div class="card">
+ <div class="b"><div class="g on"><b>Pūrvāṅgam</b><div class="d"><i class="c">1</i><i>2</i><i>3</i><i>4</i></div></div>
+ <div class="g"><b>Sahasranāma</b><div class="d"><i>5</i></div></div>
+ <div class="g"><b>Uttarāṅgam</b><div class="d"><i>6</i><i>7</i></div></div></div>
+ <div class="pt"><span><small>Part 1 of 7 · verses 1–6</small><b>Opening prayers</b><em>Prayers before we begin</em></span><button>▶ Listen</button></div></div></div>
+ <p>Numbers 19 px (from 27), the grey “Before the names” lines go (the part title below already says it). Still easy to tap.</p></div>
+<div class="col"><h2>C · Slim line <span class="hgt">46 px</span></h2><div class="ph"><div class="card">
+ <div class="c2"><span>Before</span><span>1000 names</span><span>After</span></div>
+ <div class="c1"><div class="ln"></div><div class="fl"></div><i class="c" style="left:2%">1</i><i style="left:14%">2</i><i style="left:26%">3</i><i style="left:38%">4</i><i style="left:58%">5</i><i style="left:82%">6</i><i style="left:96%">7</i></div>
+ <div class="pt"><span><small>Part 1 of 7 · verses 1–6</small><b>Opening prayers</b><em>Prayers before we begin</em></span><button>▶ Listen</button></div></div></div>
+ <p>Smallest. Looks like a progress line, but the numbers are small (16 px) and harder to tap on a phone.</p></div>
+</div></body></html>
