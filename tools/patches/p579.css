@@ -1,0 +1,38 @@
+/* b579 */
+#npbar.on,#fcbar.on{touch-action:none;transition:box-shadow .2s}
+#npbar.on::before,#fcbar.on::before{content:"";position:absolute;left:50%;top:3px;width:34px;height:4px;margin-left:-17px;border-radius:3px;background:rgba(255,255,255,.35);pointer-events:none}
+#npbar.on.drag,#fcbar.on.drag{box-shadow:0 14px 34px rgba(0,0,0,.42)!important;opacity:.96}
+/* Today's name: one row in the chosen language (no moving strip) */
+.tdn2.one .tdn2-x{animation:none!important;opacity:1!important;transform:none!important}
+/* Sankalpa: selected wide choice readable in every style; top picture fades out (no hard edge) */
+html body .fnd.fnd-sk .ska-g .ska-w.ska-w[aria-pressed=true],html body .fnd.fnd-sk .ska-g .ska-w.ska-w[aria-pressed=true] small{color:#3a2206!important;text-shadow:none!important}
+html body .fnd.fnd-sk.sk-sty>.sty-deco::after{height:auto!important;inset:0!important;background:linear-gradient(color-mix(in srgb,var(--tab,#000) 62%,transparent),color-mix(in srgb,var(--tab,#000) 30%,transparent) 45%,transparent 80%)!important}
+html body .fnd-sk .fnd-ib{width:38px!important;height:38px!important;font-size:1rem!important}
+/* Practice, Parayanam style: less empty space above Verse / Tips / Meaning */
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) body .rpsheet.g3-par .rpverse.rpverse{padding-top:4px!important}
+/* full screen: sloka + verse under the title; buttons lifted off the bottom edge */
+.fsst{display:none}
+html[data-rpfs] .rpsheet .g4-t .fsst{display:block;font-style:normal;font-size:.74rem;font-weight:700;color:#8a5a12;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+html[data-rpfs]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8) body .rpsheet:not(.g2d):not(.g5rec):not(.plsh):not(.g2sv) .g2-dock{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+/* Language & display: small neat Back pill, no page-look switch inside a sub page; small floating pills */
+.stn-bk{display:inline-flex!important;align-items:center;gap:4px;font-size:.82rem!important;padding:5px 12px!important;margin:2px 0 8px!important;border:1.5px solid #e2cd9c!important;border-radius:999px!important;background:#fffaf0!important;color:var(--acc)!important;outline:0!important;box-shadow:none!important}
+.stn-sw:has(+ .stn-bk){display:none!important}
+.spk{font-size:.8rem!important;padding:7px 13px!important;border-width:1.5px!important;box-shadow:0 4px 12px rgba(0,0,0,.18)!important;background:var(--acc)!important}
+.pv-pill{font-size:.8rem!important;padding:7px 12px!important;border-width:1.5px!important;box-shadow:0 4px 12px rgba(0,0,0,.16)!important}
+/* one line under each tab title */
+.tsub{font-size:.82rem;color:var(--mute,#7a6a55);line-height:1.35;margin:-4px 2px 10px}
+/* Dhyanam / Phala-sruti one line at a time */
+.fnd-c.big.hlf[data-h="0"] [data-hf]:not([data-hf="0"]),.fnd-c.big.hlf[data-h="1"] [data-hf]:not([data-hf="1"]),.fnd-c.big.hlf[data-h="2"] [data-hf]:not([data-hf="2"]),.fnd-c.big.hlf[data-h="3"] [data-hf]:not([data-hf="3"]){display:none!important}
+/* owner: My vision */
+.visrow{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 4px;padding:10px 12px;border:1.5px dashed #d9b866;border-radius:14px;background:#fffaf0;font:inherit;text-align:left;color:#3a2a18}
+.visrow span{font-size:1.4rem}.visrow b{flex:1;font-size:.95rem}.visrow small{display:block;font-weight:500;font-size:.76rem;color:#8a7a62}.visrow i{font-style:normal;color:#b08a3a;font-size:1.2rem}
+.vis-card{background:#fffaf0;border:1.5px solid #ead8ad;border-radius:18px;padding:12px 10px 10px;margin:8px 0;text-align:center}
+.vis-jai{font-weight:800;color:#8a3b0a;letter-spacing:.04em;font-size:.85rem}
+.vis-int{margin:6px 6px 2px;font-size:.9rem;color:#3a2a18;line-height:1.4}
+.vis-svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+.vis-key{display:flex;gap:12px;justify-content:center;font-size:.74rem;color:#6a5a44;flex-wrap:wrap}.vis-key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.vis-list{display:flex;flex-direction:column;gap:6px}
+.vis-r{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #efe2c4;border-radius:12px;padding:8px 10px}
+.vis-i{font-size:1.3rem}.vis-t{flex:1;min-width:0}.vis-t b{display:block;font-size:.9rem;color:#3a2a18}.vis-t small{display:block;font-size:.76rem;color:#7a6a55}.vis-t em{display:block;font-style:normal;font-size:.74rem;color:#2f7d4f;margin-top:2px}
+.vis-s{font-size:.68rem;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.vis-now .vis-s{background:#e3f2e8;color:#2f7d4f}.vis-start .vis-s{background:#fbefd2;color:#9a6a0a}.vis-later .vis-s{background:#f1ede8;color:#7a6f66}

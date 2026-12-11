@@ -1328,3 +1328,23 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 
 ## Build 578 (10 Dec 2026, evening) — Guru Dev. Verse 108 opening phrase shown
 - Owner: add "Shree sarva praharanayudha om namah iti" to verse 108. v0Pre(n) draws a small dashed box above the verse script (script by S.main: श्री सर्वप्रहरणायुध ॐ नम इति / శ్రీ సర్వప్రహరణాయుధ ఓం నమ ఇతి / English; read-aloud line by S.lang) in practice/revision (sheetVerse) and the verse player; fcLinesK gives v108:108 an `sp`, so Read on my own and the full chant show it as the small line above. Below the Tips/Meaning chips (.vacw~.v0pre). Not highlighted word by word.
+
+## Build 579 (11 Dec 2026) — Guru Dev. Owner's 27-point list (tools/patches/p579.py + p579.js + p579.css)
+- Empty dark line above the tab bar = #npbar shown with no content: npSync cleared innerHTML on hide but kept dataset.k, so the same key skipped redrawing. Hide now clears dataset.k.
+- #npbar / #fcbar can be dragged up/down (pointer events, touch-action:none; S.npOff px above the default spot; a drag never counts as a tap). Grip line at the top.
+- Parayanam leak of the next verse: 40 ms poller calls fcOneTick near a verse end (iOS timeupdate is 250–500 ms). Stop-after-each-verse (S.fcauto '0'), part end (S.fcsc 'p') and range repeat now decide at the current verse end (lookahead in fcOneTick).
+- Verse 108 opening phrase once: practice segB starts at HOFF-0.45 s after round 1; Parayanam 2x repeat starts at FCRSK['v108:108']=4.9 s (line 1 at 5.2 s in full3).
+- Practice highlight (hlBuild) anchored on trim2 speech start/end and pada4 half-line pauses (putP).
+- Parayanam One verse: Dhyanam/Phala-sruti 4-line verses page one LINE at a time (data-hf = line index, FCHF = current line); CSS hides other lines for data-h 0–3; fcFitD then makes it big.
+- Today's name: tdnLg() (S.lang te → Telugu, hi → Hindi, else S.main te → Telugu, else English). Calm card shows one row (class .one, no moving strip).
+- Sankalpa: selected wide chip dark text in every style; Rādhā-Krishna (and others) dark band ::after now covers the whole picture (no hard edge); round icons 38 px.
+- Practice: g3-par rpverse padding-top 4 px. Full screen: fsSub(t) adds "🪷 Vishnu Sahasranāmam · N of 108" under the title; dock padding-bottom 16 px + safe area.
+- Language & display: .stn-bk small pill; page-look switch hidden inside sub pages (:has); .spk / .pv-pill smaller.
+- One-line purpose under Satsang / Revise / Learn / You titles (TSUB en/te/hi, tabSub() after render).
+- Microsoft: msLogin(mode) adds login_hint (last account) and skips the account picker; msExpMsg tries a silent sign-in (prompt=none) once per 20 min (localStorage sg_silt/sg_sil); failed silent sign-in shows a plain message. Root cause stays: SPA refresh tokens last 24 h. Real fix = token exchange on the Azure backend (web platform, 90-day refresh) or app-only access to the guru's folder.
+- Theme "Black & pink" (kali) in THEMES (accents only).
+- Owner only: You › "My vision for the app" (HMS 'vis', visPage(): the Nitya Sadhana circle, 9 areas with now/started/later).
+- Audio (Guru Dev only): audio/full3.m4a levelled per piece (was −23.2…−14.9 dB, now −17.0…−16.7; tools/level-full3.py, timings unchanged, checked 0 ms lag); audio/v2/all108.m4a levelled the same way; audio/v2/v001–v108 levelled to the median (tools/level-v2.py).
+- Pace check (syllables/s from trim2): median 2.50; faster than +8%: 7, 9, 10, 16, 29, 33, 55, 57, 72, 74, 94, 96, 101, 105; slower than −8%: 1, 2, 4, 5, 6, 24, 64, 66, 70. Not changed (needs owner's choice: re-record or gentle time-stretch).
+- Mock-ups (not built): preview-assets/dec11-A_todays_name_parayanam.png (top pull-down name tab, right-side Parayanam tab, My names by day), dec11-C_readaloud_colours.png, dec11-D_swadhyayam_cards.png, dec11-E_black_pink.png.
+- Tests: node --check; smoke.py 13 screens no errors; Sankalpa 19 styles; Dhyanam line paging; full screen 393×852.
