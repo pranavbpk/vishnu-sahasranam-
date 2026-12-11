@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ideas from Miracle of Mind and Ashtotra</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9dfc8;font:15px/1.35 system-ui,-apple-system,sans-serif;color:#3a2a16;padding:22px}
+h1{font-size:1.3rem;margin:0 0 4px}p.s{margin:0 0 18px;color:#6a5a40}
+.row{display:flex;gap:22px;flex-wrap:wrap}
+.it{width:340px}.it h2{font-size:1rem;margin:0 0 2px;color:#14524f}.it .from{font-size:.8rem;color:#8a6a40;margin:0 0 8px}
+.ph{position:relative;width:340px;height:700px;border-radius:38px;overflow:hidden;background:#fbf4e4;box-shadow:0 10px 26px rgba(60,40,10,.18);border:6px solid #2b2218}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 4px;font-weight:700;font-size:.8rem}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fffaf0;border-top:1px solid #ecdcb6;display:flex;justify-content:space-around;align-items:center;font-size:.68rem;color:#8a7a60;font-weight:700}
+.tabs span{text-align:center}.tabs i{display:block;font-style:normal;font-size:1.1rem}.tabs .on{color:#14524f}
+.note{font-size:.84rem;color:#5a4a30;margin:8px 2px 0}
+.card{background:#fffaf0;border:1.5px solid #ecdcb6;border-radius:18px;padding:12px;margin:0 12px 10px}
+.lbl{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#a0782a}
+/* 1 day card */
+.day{margin:0 12px 10px;border-radius:20px;padding:16px;color:#fff;background:linear-gradient(135deg,#c2557a,#8e1f4a);position:relative;overflow:hidden;box-shadow:0 8px 18px rgba(140,30,70,.25)}
+.day small{opacity:.9;font-weight:600}.day b{display:block;font-size:1.5rem;margin:4px 0 2px}.day .sa{font-size:1.05rem;opacity:.9}
+.day .act{display:flex;gap:8px;margin-top:12px}.day .act span{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:6px 12px;font-weight:700;font-size:.82rem}
+.day img{position:absolute;right:-6px;top:-4px;width:74px;opacity:.35;border-radius:10px}.day b{position:relative;z-index:1}
+.also{display:flex;align-items:center;gap:10px;margin:0 12px 10px;background:#fffaf0;border:1.5px solid #ecdcb6;border-radius:14px;padding:11px 12px;font-weight:700}
+.wk7{display:flex;gap:6px;margin-top:6px}.wk7 div{flex:1;text-align:center;font-size:.7rem;color:#8a7a60;font-weight:700}
+.wk7 em{display:block;font-style:normal;font-size:.62rem;color:#a0782a;margin-top:2px}
+.wk7 .t{color:#7a1f2b}
+/* 2 rings */
+.ring{width:36px;height:36px;margin:4px auto 0;display:block}
+.today{margin:0 12px 10px;background:#fffaf0;border:1.5px solid #ecdcb6;border-radius:18px;padding:12px}
+.step{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #f2e6c8}.step:first-of-type{border-top:0}
+.step i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.step .d{background:#2e7d4f;color:#fff}.step .n{border:2px solid #d9c08a;color:#a0782a}
+.step b{flex:1;font-size:.92rem}.step small{color:#8a7a60}
+/* 3 streak */
+.dark{background:radial-gradient(circle at 50% 30%,#3a2412,#120a04 70%);color:#fbe7b0}
+.glow{position:absolute;left:50%;top:110px;width:200px;height:200px;margin-left:-100px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,80,.55),rgba(255,140,30,.15) 50%,transparent 70%)}
+.glow img{position:absolute;left:50%;top:50%;width:120px;margin:-60px 0 0 -60px}
+.big{position:absolute;top:350px;left:0;right:0;text-align:center}
+.big b{font-size:3.2rem;color:#f2b53a;font-weight:800}.big span{font:italic 600 2rem Georgia,serif;color:#fbe7b0;margin-left:8px}
+.big p{margin:6px 30px 0;color:#d9c59a;font-size:.92rem}
+.dots{position:absolute;top:470px;left:22px;right:22px;display:flex;justify-content:space-between}
+.dots div{text-align:center;font-size:.7rem;color:#bfa980}.dots i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#3a2a1a;font-style:normal;margin-bottom:5px;color:#fff;font-weight:800}
+.dots .y i{background:#d9a33a;color:#3a1a00}
+.bt{position:absolute;bottom:26px;left:18px;right:18px;display:flex;gap:10px}
+.bt span{display:grid;place-items:center;height:52px;border-radius:26px;border:1.5px solid #8a6a3a;font-weight:700}
+.bt .sh{width:52px}.bt .go{flex:1;background:linear-gradient(180deg,#f3cf6d,#d9a33a);color:#3a1a00;border:0}
+/* 4 picker */
+.pk{margin:20px 12px 0;text-align:center}
+.pk h3{font:600 1.6rem Georgia,serif;color:#8a2a14;margin:6px 0 2px}
+.pk p{color:#7a6248;margin:0 0 20px;font-size:.9rem}
+.nums{display:flex;justify-content:center;align-items:flex-end;gap:26px;font-weight:800;color:#c9b48a;height:90px}
+.nums span{font-size:2.2rem}.nums .on{font-size:4.6rem;color:#14524f;line-height:1}
+.tick{width:4px;height:18px;background:#7a1f2b;margin:6px auto 0;border-radius:2px}
+.est{margin:18px 30px 0;background:#fffaf0;border:1.5px solid #ecdcb6;border-radius:14px;padding:10px;font-size:.88rem}
+.est b{color:#14524f}
+.gob{margin:22px 16px 0;padding:15px;border-radius:20px;text-align:center;font-weight:800;font-size:1.1rem;background:linear-gradient(180deg,#f3cf6d,#d9a33a);color:#4a2a08;box-shadow:0 6px 14px rgba(120,80,10,.2)}
+/* 5 what's new */
+.wn{background:radial-gradient(circle at 50% 38%,#fffaf0,#f3e3bf 75%)}
+.skip{position:absolute;right:16px;top:44px;background:#efe3c6;border-radius:99px;padding:6px 14px;font-weight:700;font-size:.85rem}
+.bars{position:absolute;top:88px;left:18px;right:18px;display:flex;gap:6px}.bars i{flex:1;height:4px;border-radius:2px;background:#e3d3ad}.bars i.on{background:#a0782a}
+.orb{position:absolute;top:120px;left:0;right:0;height:330px}
+.orb .c1,.orb .c2{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(160,120,42,.3)}
+.orb .c1{width:180px;height:180px;margin:-90px}.orb .c2{width:290px;height:290px;margin:-145px}
+.orb .me{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:50%;overflow:hidden;border:3px solid #d9a33a;background:#fff}
+.orb .me img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ob{position:absolute;width:86px;text-align:center;font-size:.74rem;font-weight:700;color:#5a3a1a}
+.ob i{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 4px;border-radius:50%;background:#fffaf0;border:1.5px solid #d9a33a;font-style:normal;font-size:1.3rem;box-shadow:0 3px 8px rgba(120,80,10,.15)}
+.wt{position:absolute;top:470px;left:22px;right:22px}
+.wt h3{font:600 1.7rem/1.1 Georgia,serif;color:#8a2a14;margin:0 0 8px}.wt p{margin:0;color:#6a5a40;font-size:.9rem}
+.cont{position:absolute;bottom:26px;left:18px;right:18px;height:52px;border-radius:26px;background:#14524f;color:#fff;display:grid;place-items:center;font-weight:800}
+</style></head><body>
+<h1>Ideas from Miracle of Mind and Ashtotra, in our look</h1>
+<p class="s">Mock-ups only. Nothing here is in the app yet.</p>
+<div class="row">
+
+<div class="it"><h2>1 · Day-of-the-week card</h2><div class="from">from Ashtotra · on Today</div>
+<div class="ph"><div class="sb"><span>6:04</span><span>●●● 100%</span></div>
+ <div style="padding:6px 16px 10px;font:600 1.3rem Georgia,serif;color:#8a2a14">Today</div>
+ <div class="day"><small>Friday is Lakshmi’s day</small><b>Lakshmi Ashtottaram</b><div class="sa">श्री लक्ष्म्यष्टोत्तरशतनामावली</div><div class="act"><span>▶ Listen</span><span>📖 Read</span></div><img src="art/sty/lord/lak.webp" alt=""></div>
+ <div class="also"><span>🪷</span>Also: your verse 85 · ~6 min</div>
+ <div class="card"><div class="lbl">Each day</div><div class="wk7"><div>Mo<em>Śiva</em></div><div>Tu<em>Hanumān</em></div><div>We<em>Viṣṇu</em></div><div>Th<em>Guru</em></div><div class="t">Fr<em>Lakṣmī</em></div><div>Sa<em>Veṅkaṭeśa</em></div><div>Su<em>Sūrya</em></div></div></div>
+ <div class="tabs"><span class="on"><i>☀️</i>Today</span><span><i>🔁</i>Revise</span><span><i>🪔</i>Satsang</span><span><i>📖</i>Learn</span><span><i>🙂</i>You</span></div></div>
+<p class="note">A different prayer each weekday, with Ekādaśī on its own day. Which prayer goes with which day is for Swamy to decide.</p></div>
+
+<div class="it"><h2>2 · Today’s ring fills as you go</h2><div class="from">from Ashtotra · on Today</div>
+<div class="ph"><div class="sb"><span>7:40</span><span>●●● 82%</span></div>
+ <div style="padding:6px 16px 10px;font:600 1.3rem Georgia,serif;color:#8a2a14">Today</div>
+ <div class="card"><div class="lbl">This week</div><div class="wk7">
+  <div>M<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#e3efe9" stroke="#2e7d4f" stroke-width="3"/><path d="M12 18l4 4 8-8" fill="none" stroke="#2e7d4f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+  <div>T<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#e3efe9" stroke="#2e7d4f" stroke-width="3"/><path d="M12 18l4 4 8-8" fill="none" stroke="#2e7d4f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+  <div>W<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#efe3c6" stroke-width="3"/></svg></div>
+  <div>T<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#e3efe9" stroke="#2e7d4f" stroke-width="3"/><path d="M12 18l4 4 8-8" fill="none" stroke="#2e7d4f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+  <div class="t">F<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#fbecd2" stroke="#efe3c6" stroke-width="3"/><circle cx="18" cy="18" r="15" fill="none" stroke="#d9822a" stroke-width="3.4" stroke-dasharray="62.8 94.2" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg></div>
+  <div>S<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#f3ead6" stroke-width="3"/></svg></div>
+  <div>S<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#f3ead6" stroke-width="3"/></svg></div></div></div>
+ <div class="today"><div class="lbl">Today’s practice · 2 of 3 done</div>
+  <div class="step"><i class="d">✓</i><b>Revise 5 verses</b><small>done</small></div>
+  <div class="step"><i class="d">✓</i><b>Today’s name</b><small>done</small></div>
+  <div class="step"><i class="n">3</i><b>New verse 85</b><small>~6 min</small></div></div>
+ <div class="tabs"><span class="on"><i>☀️</i>Today</span><span><i>🔁</i>Revise</span><span><i>🪔</i>Satsang</span><span><i>📖</i>Learn</span><span><i>🙂</i>You</span></div></div>
+<p class="note">Today’s circle fills a third with each step, so you see it growing through the day. It turns green with a tick when all are done.</p></div>
+
+<div class="it"><h2>3 · Streak celebration</h2><div class="from">from Miracle of Mind · after the day’s practice</div>
+<div class="ph dark"><div class="sb" style="color:#fbe7b0"><span>8:15</span><span>●●● 74%</span></div>
+ <div class="glow"><img src="art/sty/sym/dip.webp" alt=""></div>
+ <div class="big"><b>12</b><span>day streak</span><p>Your lamp is burning bright. Jai Sriman Narayana 🙏</p></div>
+ <div class="dots"><div class="y"><i>✓</i>Mo</div><div class="y"><i>✓</i>Tu</div><div class="y"><i>✓</i>We</div><div class="y"><i>✓</i>Th</div><div class="y"><i>✓</i>Fr</div><div><i></i>Sa</div><div><i></i>Su</div></div>
+ <div class="bt"><span class="sh">⇪</span><span class="go">Continue</span></div></div>
+<p class="note">A full screen for a moment, then back to Today. Share sends a small picture to family on WhatsApp. Milestones (7, 21, 48, 108 days) get a bigger one.</p></div>
+
+<div class="it"><h2>4 · Number picker</h2><div class="from">from Miracle of Mind · choosing verses a day</div>
+<div class="ph"><div class="sb"><span>9:02</span><span>●●● 90%</span></div>
+ <div class="pk"><img src="art/sty/sym/lot.webp" alt="" style="width:64px"><h3>New verses a day</h3><p>Slide to choose. You can change it any day.</p>
+ <div class="nums"><span>1</span><span class="on">2</span><span>3</span><span>5</span></div><div class="tick"></div>
+ <div class="est">At <b>2 a day</b> your last 84 verses take about <b>42 days</b>, finishing around 23 January.</div>
+ <div class="gob">🙏 Start today</div></div>
+ <div class="tabs"><span><i>☀️</i>Today</span><span><i>🔁</i>Revise</span><span><i>🪔</i>Satsang</span><span><i>📖</i>Learn</span><span class="on"><i>🙂</i>You</span></div></div>
+<p class="note">Big numbers you slide through, instead of a dropdown. The finish date updates as you slide.</p></div>
+
+<div class="it"><h2>5 · What’s new screen</h2><div class="from">from Miracle of Mind · once, after a big update</div>
+<div class="ph wn"><div class="sb"><span>10:52</span><span>●●● 73%</span></div>
+ <div class="skip">Skip</div><div class="bars"><i class="on"></i><i></i><i></i></div>
+ <div class="orb"><div class="c2"></div><div class="c1"></div><div class="me"><img src="art/sty/lord/vai.webp" alt=""></div>
+  <div class="ob" style="left:28px;top:14px"><i>🪷</i>Today’s name</div>
+  <div class="ob" style="right:28px;top:4px"><i>🪔</i>Saṅkalpa</div>
+  <div class="ob" style="left:4px;top:140px"><i>📖</i>Swādhyāyam</div>
+  <div class="ob" style="right:4px;top:150px"><i>🎧</i>Mini player</div>
+  <div class="ob" style="left:46px;top:252px"><i>👥</i>Satsang</div>
+  <div class="ob" style="right:46px;top:258px"><i>📿</i>Full chant</div></div>
+ <div class="wt"><h3>Your practice got a new look</h3><p>A calmer Saṅkalpa, today’s name with its meaning, and Satsang reminders. Take a look in a minute.</p></div>
+ <div class="cont">Continue</div></div>
+<p class="note">Three short pages, then the app as usual. Skip at any time. It shows once per big update.</p></div>
+</div></body></html>
