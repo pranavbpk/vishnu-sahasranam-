@@ -1,0 +1,27 @@
+/* b582 Home progress circles */
+html[data-hcs=s] body .scb{width:70px;top:92px}
+html[data-hcs=s] body .scb .scw{width:62px;height:66px}
+html[data-hcs=s] body .scb svg.sca{width:62px;height:62px}
+html[data-hcs=s] body .scb img{height:46px;margin-top:5px}
+html[data-hcs=s] body #app .scb b{font-size:.76rem!important}
+html[data-hcs=s] body #app .scb small{font-size:.7rem!important}
+html[data-hcs=x] body .scb{width:58px;top:104px}
+html[data-hcs=x] body .scb .scw{width:46px;height:50px}
+html[data-hcs=x] body .scb svg.sca{width:46px;height:46px}
+html[data-hcs=x] body .scb img{height:33px;margin-top:4px}
+html[data-hcs=x] body #app .scb b{font-size:.68rem!important}
+html[data-hcs=x] body #app .scb small{font-size:.62rem!important}
+/* b582 full chant parts bar: B smaller */
+html[data-fcj=b] body .fcjc{padding:4px 3px 5px;gap:3px}
+html[data-fcj=b] body .fcjh small{display:none}
+html[data-fcj=b] body .fcjh b{font-size:.72rem}
+html[data-fcj=b] body .fcjd button{width:21px;height:21px;font-size:.66rem;border-width:1.2px}
+html[data-fcj=b] body .fcjd button.on{box-shadow:0 0 0 2px rgba(122,31,31,.15)}
+/* C slim line */
+html[data-fcj=c] body .fcjc{padding:0 2px 2px;gap:2px;background:none!important}
+html[data-fcj=c] body .fcjh small{display:none}
+html[data-fcj=c] body .fcjh b{font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:#a0782a}
+html[data-fcj=c] body .fcjc.on .fcjh b{color:#7a1f1f}
+html[data-fcj=c] body .fcjd{background:linear-gradient(#eadfc4,#eadfc4) center/100% 3px no-repeat;border-radius:2px}
+html[data-fcj=c] body .fcjd button{width:18px;height:18px;font-size:.58rem;border-width:1px}
+html[data-fcj=c] body .fcjd button.on{width:21px;height:21px;box-shadow:none}

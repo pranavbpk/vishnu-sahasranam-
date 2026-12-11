@@ -1374,3 +1374,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Swadhyayam icon: owner's six Gemini pictures cropped to img/swi/g-{lamp,leaf,stand,feather,om,mala}.webp (256 px). S.swi glamp default (one-time S.b581 moves unset/'lamp'); old drawn lamp = 'lamp0'.
 - Preview only: preview-dec11c.html / preview-assets/dec11c-part-bar.png — full chant 1–7 parts bar A now 86 px / B smaller 50 px (pick) / C slim line 46 px.
 - Tests: node --check; smoke.py 13 screens no errors; screenshots 393×852 of Today, name sheet, tab r/l/b open+closed+hidden, Satsang, 6 Saṅkalpa looks, mini player open/tucked.
+
+## Build 582 (11 Dec 2026, evening) — Guru Dev. tools/patches/p582.py + p582.js + p582.css
+- Home progress circles (conch / chakra beside the picture): S.hcs n Large (before) / s Smaller (default, 62 px ring) / x Extra small (46 px), html[data-hcs]. Selectors need #app to beat the older #app .scb small rule.
+- Full chant 1–7 parts bar: S.fcj a Large (before) / b Smaller (default, 21 px numbers, no sub-lines) / c Slim line (18 px numbers on a line, uppercase group names), html[data-fcj].
+- Both rows in You › Language & display. Tests: node --check; smoke 13 clean; screenshots of the three sizes each.
