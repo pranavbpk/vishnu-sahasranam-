@@ -1388,3 +1388,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Day card #b83day: wraps home(), inserted after .tcard; b83Place() keeps it there after other cards move. Weekday Vishnu forms B83WD (DRAFT for Swamy: Sun Raṅganātha, Mon Rāma, Tue Lakṣmī Nṛsiṁha, Wed Kṛṣṇa, Thu Hayagrīva, Fri Mahālakṣmī/Tāyār, Sat Veṅkaṭeśa). Special days B83SK (Ekādaśī, Dvādaśī, Śravaṇam, Vaikuṇṭha Ekādaśī, Rāma Navamī, Śrī Jayantī, Nṛsiṁha Jayantī); dates list B83SP is EMPTY until Swamy gives his calendar. Owner preview chips (session only, B83PV). Button = 📿 Chant Sahasranāmam (lpopen fc).
 - Tradition labels (hidden): TRAD {sv, adv, mad}, MTRAD='sv', tradOf(x) default 'sv'. App is Śrī Vaiṣṇava (Rāmānuja) first; room for Śaṅkara etc. later.
 - Tests: node --check; smoke 13 screens clean; screenshots 393×852 on/off, picker, arc at 1 of 2, lamp, Ekādaśī preview, settings row.
+
+## Build 584 (12 Dec 2026) — Guru Dev. Owner's "Few things" note — tools/patches/p584.py + p584.js + p584.css
+- Same switch as 583 (S.nf83, You › Language & display › ✨ New features). Off = build 582.
+- Today's name: sheet button now "Hide for today" (S.tdnOff=2, S.tdnOffD=today; cleared on the first render of a new day) + small "Turn off always" link (S.tdnOff=1). Both show an Undo message (#b84t, 6 s). Settings Show/Hide unchanged.
+- Today's practice: order = Revise/New verse rows → Start → week strip (html.b84 #app .tcard order rules). Week strip header "This week · N of 7 days" (no step count; b83Ring redefined). Corner count "0 of 2 done". Orange arc on today's ring kept.
+- Full chant progress: home circles (ribbon style 'sc' only) show learned across Opening prayers (open, dial, nyasa, dhy = 38) + 1000 names (108) = 146; % of that. My progress sheet card: "Full chant learned N of 146" with 3 rows (Opening, 1000 names, Closing prayers = coming soon, 42 pieces, not counted) → "See all parts ›" opens the parts library (LP slk).
+- Tests: node --check; smoke.py 13 screens no errors; switch off gives old text; hide-for-today returns next day; undo works; 393×852 screenshots.
