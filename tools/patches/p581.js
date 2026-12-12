@@ -14,8 +14,8 @@ var _np581=npSync;npSync=function(){var r=_np581.apply(this,arguments);try{mpHan
 var _fb581=fcBarSync;fcBarSync=function(){var r=_fb581.apply(this,arguments);try{mpHandle()}catch(e){}return r};
 /* ---------- Today's name: bigger arrow, smaller sheet, the verse meaning right there ---------- */
 var _tdnT581=tdnT;tdnT=function(){var h=_tdnT581.apply(this,arguments);return h.replace('<i>▾</i>','<i class="tdnT-ar" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>')};
-var TDNL=null,TDNMORE=false;
-function tdnSh81(){if(!window.TDNS)return '';var x=tdnPick();if(!x)return '';var n=x[0],w=x[1],lg=TDNL===null?tdnLg():TDNL,src=S.tdnSrc==='all'?'all':'my',cnt=Object.keys(S.tdnH||{}).length;
+var TDNLG=null,TDNMORE=false;
+function tdnSh81(){if(!window.TDNS)return '';var x=tdnPick();if(!x)return '';var n=x[0],w=x[1],lg=TDNLG===null?tdnLg():TDNLG,src=S.tdnSrc==='all'?'all':'my',cnt=Object.keys(S.tdnH||{}).length;
  var nm=lg===1?(w[3]||w[2]):lg===2?(w[4]||w[2]):w[2],m=M[n],vm=m&&m.v?(m.v[lg]||m.v[0]):'',ben=BEN[n]&&BEN[n].t?(BEN[n].t[['en','te','hi'][lg]]||BEN[n].t.en):'';
  var scr=lg===1?'<b class="te">'+tdnTe(w[0])+'</b>':'<b class="sa">'+w[0]+'</b>';
  return '<div class="dmsh-bg" data-act="tdnsh"></div><div class="l1sh tdnsh tdn81'+(S.tdnSty==='t'?' tdtop':'')+' notr">'
@@ -69,7 +69,7 @@ var _tdnSet581=tdnSet;tdnSet=function(){var h=_tdnSet581.apply(this,arguments),c
 /* ---------- actions ---------- */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-b81]');if(!b)return;e.preventDefault();e.stopPropagation();var a=b.dataset.b81,v=b.dataset.v;
  if(a==='mptk'){S.mpTk=1;sv();['npbar','fcbar'].forEach(function(id){var d=document.getElementById(id);if(d)d.classList.add('tk')})}
- else if(a==='tdnl'){TDNL=+v;render()}
+ else if(a==='tdnl'){TDNLG=+v;render()}
  else if(a==='tdnmore'){TDNMORE=!TDNMORE;render()}
  else if(a==='tdnplay'){window.TDNS=false;JVV=+v;JSR=false;render();try{jumpPlay()}catch(x){}}
  else if(a==='tdnfull'){window.TDNS=false;render();var t=document.createElement('button');t.dataset.act='mvopen';t.dataset.v=v;t.style.display='none';document.getElementById('app').appendChild(t);t.click();t.remove()}

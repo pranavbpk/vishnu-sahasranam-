@@ -1,0 +1,64 @@
+/* b585 */
+/* 2: day card "More about Him" + sheet */
+#app .b83day .b83act{flex-wrap:wrap}
+#app .b83day .b85more{background:rgba(246,215,122,.18);border-color:rgba(246,215,122,.7);color:#f6d77a}
+#b85sh{position:fixed;inset:0;z-index:9000;display:none}
+#b85sh.on{display:block}
+#b85sh .b85bg{position:absolute;inset:0;background:rgba(30,20,8,.45)}
+#b85sh .b85s{position:absolute;left:0;right:0;bottom:0;max-width:520px;max-height:86vh;overflow:auto;margin:0 auto;background:#fffaf0;border-radius:26px 26px 0 0;padding:10px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.2);animation:b83up .25s ease-out;color:#2a2416}
+#b85sh .b85hd{width:42px;height:5px;border-radius:3px;background:#e3d3ad;margin:0 auto 6px}
+#b85sh .b85x{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;border:1.5px solid #e3d3ad;background:#fff;font-size:1rem;color:#5a4a30;cursor:pointer}
+#b85sh .b85im{display:block;width:96px;height:96px;margin:4px auto 4px;border-radius:50%;background:center top/cover no-repeat;border:2.5px solid #d9a62e;box-shadow:0 4px 12px rgba(90,58,16,.2)}
+#b85sh .b85big{font-size:3.4rem;text-align:center;line-height:1.1;margin-top:2px}
+#b85sh .b85k{display:block;text-align:center;font-size:.76rem;font-weight:800;letter-spacing:.06em;color:#8a6a2a;text-transform:uppercase}
+#b85sh h3{text-align:center;font:600 1.55rem/1.2 Georgia,serif;color:#0d4747;margin:2px 0 0}
+#b85sh .b85sc{text-align:center;color:#7a6248;font-size:1rem;margin-top:1px}
+#b85sh .b85p{font-size:1rem;line-height:1.45;margin:10px 2px 0}
+#b85sh .b85dk,#b85sh .b85pr,#b85sh .b85nm{margin-top:10px;background:#fff;border:1.5px solid #ecdcb6;border-radius:14px;padding:9px 12px;font-size:.95rem;line-height:1.4}
+#b85sh .b85dk small,#b85sh .b85pr small,#b85sh .b85nm small{display:block;font-size:.74rem;font-weight:800;color:#8a6a2a;margin-bottom:2px}
+#b85sh .b85nm{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}
+#b85sh .b85nm small{grid-column:1/-1}
+#b85sh .b85nm b{font-size:1.1rem;color:#0d4747}
+#b85sh .b85nm span{grid-column:1;font-size:.86rem;color:#6a5a40}
+#b85sh .b85nm button{grid-column:2;grid-row:2/4;min-height:38px;padding:4px 12px;border-radius:99px;border:0;background:#0d4747;color:#fff;font-weight:700;font-size:.85rem;cursor:pointer}
+#b85sh .b85pr b{display:block;font-style:italic;font-weight:600;color:#5a3a10}
+#b85sh .b85pr i{display:block;color:#9a8a70;font-size:.86rem}
+#b85sh .b85go{display:block;width:100%;margin:12px 0 0;min-height:48px;border:0;border-radius:18px;font-weight:800;font-size:1rem;background:linear-gradient(180deg,#f3cf6d,#d9a33a);color:#4a2a08;cursor:pointer}
+#b85sh .b85nav{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+#b85sh .b85nav button{flex:1;min-height:42px;border-radius:14px;border:1.5px solid #e2c98a;background:#fff;color:#0d4747;font-weight:700;font-size:.88rem;cursor:pointer}
+#b85sh .b85dr{display:block;text-align:right;font-size:.68rem;font-style:normal;color:#a89878;margin-top:8px}
+/* 3: Learn cards */
+#app .b85sec{margin:0 0 6px}
+#app .b85sub{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.84rem;color:#6a5a40;margin:14px 2px 8px}
+#app .b85hide{background:none;border:1px solid #e2d3ae;border-radius:99px;padding:3px 10px;font-size:.74rem;color:#8a7a5a;cursor:pointer}
+#app .b85cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#app .b85cards::-webkit-scrollbar{display:none}
+#app .b85c{flex:0 0 104px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 6px 9px;border-radius:16px;border:1.5px solid #ecd6a0;background:linear-gradient(180deg,#fffdf6,#fbf1da);cursor:pointer;font:inherit;color:#2a2416}
+#app .b85c .b85ci{font-size:2rem;line-height:1.1;width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;border:1.5px solid #e2c98a}
+#app .b85c b{font-size:.84rem;line-height:1.2;margin-top:4px;color:#0d4747}
+#app .b85c small{font-size:.7rem;line-height:1.2;color:#8a7a5a}
+#app .b85drl{text-align:right;font-size:.66rem;color:#a89878;margin:-2px 2px 10px}
+/* 3: Did you know on Today */
+#app .b85tdk{display:flex;align-items:flex-start;gap:8px;margin:0 0 14px;padding:10px 8px 10px 12px;border-radius:16px;background:#fff8e6;border:1.5px dashed #e2c98a}
+#app .b85tdk>span{font-size:1.2rem;line-height:1.2}
+#app .b85tdk p{flex:1;margin:0;font-size:.9rem;line-height:1.4;color:#4a3a20}
+#app .b85tdk p b{color:#8a5a10}
+#app .b85tdk button{background:none;border:0;color:#a89878;font-size:.9rem;padding:2px 6px;cursor:pointer}
+.b85srow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0}
+.b85srow>span{font-size:.86rem}
+.b85srow .chips{margin:0}
+/* 5: My progress side window fits its width */
+.sdrw.dts{width:236px!important}
+.sdrw .dt{width:auto!important;box-sizing:border-box}
+.sdrw .b84fc{padding:8px 10px 8px 10px!important}
+.sdrw .b84fc::before{display:none}
+.sdrw .b84fc .b84rt{flex-wrap:wrap;column-gap:6px;row-gap:0}
+.sdrw .b84fc .b84rt b{white-space:nowrap}
+/* 6: read aloud, half a line per row */
+html.b85ra .rpsheet .rpverse .prb .pd.b85r{white-space:nowrap!important;text-wrap:nowrap;display:block!important;max-width:100%;box-sizing:border-box}
+html.b85ra .rpsheet .rpverse .prb .pd.b85r.b85w{white-space:normal!important;text-wrap:balance}
+
+.b85srow{flex-wrap:nowrap;padding:8px 2px;border-bottom:1px solid #efe3c6}
+.b85tg{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:4px 12px 4px 4px;border-radius:99px;border:1.5px solid #d9c79a;background:#f3ead4;color:#6a5a40;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;flex:none}
+.b85tg i{width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.b85tg[aria-checked=true]{background:#0d4747;border-color:#0d4747;color:#fff;flex-direction:row-reverse;padding:4px 4px 4px 12px}
