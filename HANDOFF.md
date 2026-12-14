@@ -1471,3 +1471,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Today's name reminder: pshState st.tdn = today's + tomorrow's name (t/b text). Reminders card: "🪷 Today's name" switch (p.tdn, default off) + time (p.tn, default 12:00) + "🪷 Test Today's name" button (pshPost test kind 'tdn'). api push.js test op sends st.tdn[0] when kind=tdn; send.js rule 5 sends it in the 3-hour window from p.tn.
 - Previews (not built): preview-dec15-meaning.html / preview-assets/dec15-meaning-ideas.png (heart of the verse as step 4, Chant with meaning in Parayanam, Understood + Sunday picture quiz, Satsang verse of the week). Screens of this build: preview-assets/dec15-build593.jpg.
 - Tests: node --check; smoke 13 clean; push test.js ALL OK + decide() tdn case; mini player swipe → tab right edge, drag moves, tap opens full width at left 10 (was 323).
+
+## Build 594 (15 Dec 2026, 6:50 am) — Guru Dev. Meaning step setting — tools/patches/p594.py + p594.js
+- You › Language & display › "📖 Meaning step": Full meaning (default, as before) / Heart of the verse (new) = S.b94mean 'h'.
+- 'h' replaces mCard (step 4 card after recording a new verse, inside mHL): OL one-line meaning, ▶ Hear it (phone voice, that line only), 📖 Full meaning (mopen), "🌸 One name to keep today" (first name of the verse), 🔁 Chant it once more (omw), ✓ Understood → S.b94u[n]=date and MSEEN. S.b94u is for the later "Understood" count + Sunday quiz (not shown anywhere yet).
+- Tests: node --check; smoke 13 clean; card en, Understood click stores the date.
