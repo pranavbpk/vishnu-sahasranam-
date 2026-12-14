@@ -4822,7 +4822,7 @@ html:not(#z1) body .rpsheet .rpverse :is(.prb.big2,:is(.sa,.te,.enb)+.prb,.dfirs
 .scr-h{position:relative;margin:22px 0 10px;text-align:center;color:#7a1f1f;font-size:1.05rem;letter-spacing:.02em}.scr-h::before,.scr-h::after{content:'❖';color:#d9a62e;font-size:.7rem;margin:0 8px;vertical-align:2px}
 .scr-v{position:relative;padding:8px 0 10px 30px;border-bottom:1px solid #f1e4c4}.scr-v:last-of-type{border-bottom:0}
 .scr-n{position:absolute;left:0;top:10px;min-width:22px;text-align:center;font:800 .68rem system-ui,sans-serif;color:#a0782e;background:#fff3d1;border-radius:8px;padding:2px 3px}
-.scr-t{line-height:1.7;color:#2e2220}.scr-t.sa,.scr-t.te{font-size:.97em}.scr-t.enb{font-size:.85em}
+.scr-t{line-height:1.7;color:#2e2220}.scr-t.sa,.scr-t.te{font-size:.9em}.scr-t.enb{font-size:.85em}
 .scr-d{margin-top:4px;color:#0f6b6b;font-size:1.08em;font-weight:600;line-height:1.55}
 .scr-sp{font:700 .72rem system-ui,sans-serif;color:#8a6a2a;margin-bottom:2px}
 .scr-t108{cursor:pointer}
@@ -8852,10 +8852,10 @@ function plSheet(){var n=PL.list[PL.idx],v=V[vIdx(n)],mn=S.main||'sa',P1=PL.one&
  return (P1?plHead1(n):'<div class="rpsheet plsh"><div class="row"><span class="mute">Verse '+n+(PL.one?(PL.rep>1?' \u00b7 '+PL.k+' of '+PL.rep:''):' \u00b7 '+(PL.idx+1)+' of '+PL.list.length)+'</span><button class="chip" data-act="plclose">Close</button></div><div class="rpph listen">\ud83c\udfb6 '+(PL.done?'Finished':PL.paused?'Paused':(PL.all&&S.plmute?'Chant along':'Listening'))+(PL.one&&PL.rep>1&&!PL.done?'<span class="rph2">Time '+PL.k+' of '+PL.rep+'</span>':'')+'</div>')+'<div class="rpverse'+(dFirst()?' dfirst':'')+' sh'+(S.prshow==='scr'||S.prshow==='dash'?S.prshow:'both')+'">'+(P1?plLbl1(n):'')+rdChips()+v0Pre(n)+(P1&&M[n]?'<div class="pl1m"><button data-act="plmean" aria-label="Meaning of verse '+n+'">🪷 Meaning</button></div>':'')+(function(){var a='<div class="'+(mn==='te'?'te':mn==='en'?'enb':'sa')+'">'+(P1?'<div class="ln l1">'+ndn(v[mn][0])+'</div><div class="ln l2">'+ndn(v[mn][1])+'</div>':ndn(v[mn][0])+'<br>'+ndn(v[mn][1]))+'</div>',b='<div class="prb big2"><div class="ln l1">'+lendW(wordsHTML(dP(v)[0],0,1),'|')+'</div><div class="ln l2">'+lendW(wordsHTML(dP(v)[1],1,1),'||')+'</div></div>';var sh=S.prshow;return sh==='scr'?a:sh==='dash'?b:dFirst()?b+a:a+b})()+'</div>'+(PL.all?'<div class="plsp"><span class="mute">Speed</span><button class="chip'+((S.plsp||1)===1?' on':'')+'" data-act="plsp" data-v="1">Normal</button><button class="chip'+((S.plsp||1)>1?' on':'')+'" data-act="plsp" data-v="1.25">Faster</button></div><div class="plsp"><button class="chip plm'+(S.plmute?' on':'')+'" data-act="plmute">'+(S.plmute?'\ud83d\udd07 Sound off \u00b7 chant in your own voice':'\ud83d\udd0a Sound on')+'</button></div>':'')+(PL.err?'<div class="plain">'+PL.err+'</div>':'')+'<div class="g2-dock pldock"><div class="rpbar" data-seek="pl"><i id="plbar" style="width:'+plPct()+'%"></i></div>'+(sm()||PL.one||!PL.all?'<div class="pl-sk">Drag to move · '+(sm()?'within verse '+PL.list[PL.idx]:'in this verse')+'</div>':'')+'<div class="g2-b"><button data-act="plprev"><span>'+icSvg('⏮')+'</span>'+(PL.one?'Start':'Last verse')+'</button><button class="p" data-act="plpause"><span>'+(PL.done?'↺':icSvg(PL.paused?'▶':'⏸'))+'</span>'+(PL.done?'Play again':PL.paused?'Play':'Pause')+'</button><button data-act="plnext"'+(PL.one?' disabled':'')+'><span>'+icSvg('⏭')+'</span>Next verse</button></div></div>'+(P1?mSheet():'')+'</div>'}
 function plHead1(n){var st=PL.done?'Finished':PL.paused?'Paused':'Listening',sub='Whole verse'+(PL.rep>1?' · time '+Math.min(PL.k,PL.rep)+' of '+PL.rep:'');return '<div class="rpsheet plsh g2 pl1"><div class="g2-tb g4-tb"><button class="g2-x xb" data-act="plclose" aria-label="Close"><svg class="xi" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"></path></svg></button><div class="g2-t g4-t"><b>Verse '+n+'</b><small>'+(S.learned.indexOf(n)>=0?'Listen and revise':'Listen')+'</small></div><span class="g4-ics"><button class="g4-ib lgi" data-act="pl1lang" aria-label="Language">अ</button></span></div>'+'<div class="g2-st listen"><span class="g9-av g"><img src="art/g2-guru.jpg" alt="Guru"><em>Guru</em></span><div class="g2-bt"><b>'+st+'</b><small><span>'+sub+'</span></small></div><span class="g2-r">🎧</span></div>'}
 function plShow1(){var sh=S.prshow==='scr'||S.prshow==='dash'?S.prshow:'both';return '<div class="pl1sh"><span>Show</span>'+[['scr','Verse'],['dash','Read aloud'],['both','Both']].map(function(x){return '<button data-act="prshow" data-v="'+x[0]+'" aria-pressed="'+(sh===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
-function pl1Pill(){var m=S.main||'sa',ab={sa:'सं',te:'తె',hi:'हि',en:'En'}[rdL()==='hi'?'hi':m]||'सं',ra=S.prshow==='scr'?'Off':'En';return '<div class="pl1p"><button class="fnd-lp pl1lp" data-act="pl1lang"><i class="rai"></i>'+ab+' · '+ra+' ▾</button></div>'}
+function pl1Pill(){var m=S.main||'sa',ab={sa:'सं',te:'తె',hi:'हि',en:'En'}[rdL()==='hi'?'hi':m]||'सं',ra=S.prshow==='scr'?'Off':({te:'తె',hi:'हि'}[dashL()]||'En');return '<div class="pl1p"><button class="fnd-lp pl1lp" data-act="pl1lang"><i class="rai"></i>'+ab+' · '+ra+' ▾</button></div>'}
 function pl1LangSh(){if(!window.PL1LS)return '';var sh=S.prshow==='scr'||S.prshow==='dash'?S.prshow:'both',cur=rdL()==='hi'?'hi':(S.main||'sa');
  var seg=function(L,act,c){return '<div class="l1seg">'+L.map(function(x){return '<button data-act="'+act+'" data-v="'+x[0]+'" aria-pressed="'+(c===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'};
- return '<div class="dmsh-bg" data-act="pl1lang"></div><div class="l1sh"><div class="l1h"><b>Language</b><button data-act="pl1lang">Done</button></div><div class="l1l">📜 VERSE IN</div>'+seg([['sa','संस्कृत'],['te','తెలుగు'],['hi','हिन्दी'],['en','English']],'rdsel',cur)+'<div class="l1l"><i class="rai"></i>READ ALOUD IN</div>'+seg([['both','English'],['scr','Off']],'prshow',sh==='scr'?'scr':'both')+'<div class="l1n">Read aloud is in English letters, or Off (verse only, bigger).</div><div class="l1l">SHOW</div><div class="l1g">'+[['both','Verse + read-aloud'],['dash','Read-aloud only'],['scr','Verse only']].map(function(x){return '<button data-act="prshow" data-v="'+x[0]+'" aria-pressed="'+(sh===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div>'}
+ return '<div class="dmsh-bg" data-act="pl1lang"></div><div class="l1sh"><div class="l1h"><b>Language</b><button data-act="pl1lang">Done</button></div><div class="l1l">📜 VERSE IN</div>'+seg([['sa','संस्कृत'],['te','తెలుగు'],['hi','हिन्दी'],['en','English']],'rdsel',cur)+'<div class="l1l"><i class="rai"></i>READ ALOUD IN</div>'+b87RaSeg(cur)+'<div class="l1l">SHOW</div><div class="l1g">'+[['both','Verse + read-aloud'],['dash','Read-aloud only'],['scr','Verse only']].map(function(x){return '<button data-act="prshow" data-v="'+x[0]+'" aria-pressed="'+(sh===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div>'}
 function plLbl1(n){return '<div class="g7-lbl"><span class="g7-lo">🪷</span><b>Vishnu Sahasranāmam</b><i>·</i><span><em class="g7-vn">Verse '+n+' of 108</em></span></div>'+rptTag(n)}
 function plMeta(){try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Verse '+PL.list[PL.idx],artist:'Vishnu Sahasranamam',album:PL.all?'All 108 verses':'Learned verses'});navigator.mediaSession.setActionHandler('nexttrack',function(){plPlay(PL.idx+1)});navigator.mediaSession.setActionHandler('previoustrack',function(){plPlay(PL.idx-1)})}}catch(e){}}
 var TRIM=null,PLNX=null,M108=null;fetch('audio/v2/all108.json').then(function(r){return r.json()}).then(function(j){M108=j}).catch(function(){});
@@ -9140,7 +9140,7 @@ function fcPicU(k){var p=k.split(':'),sec=p[0],n=+p[1];/* b524: Dhyanam uses the
 function fcPicD(k){if(S.fcbg==='0')return '';var u=fcPicU(k),lo=0;if(!u&&S.fcclean==='s'&&FCLORD[S.fclord]){u='art/sty/lord/'+S.fclord+'.webp';lo=1}/* b519: Lord's picture inside the card when the verse has no picture of its own */return '<div class="fnd-bgp'+(u?'':' dflt')+(lo?' lord':'')+'"'+(u?' style="background-image:url('+u+')"':'')+' aria-hidden="true"></div>'}
 (function(){try{var st=document.createElement('style');st.textContent='.fnd-bgp.dflt{background-image:url('+IMG+')}';document.head.appendChild(st)}catch(e){}})();
 function fcOrn(){return '<div class="fnd-orn" aria-hidden="true"><i></i><b>❁</b><span>read aloud</span><b>❁</b><i></i></div>'}
-function fcFitD(){var c=document.querySelector('.fnd-c.big'),f=c&&c.querySelector('.fnd-fit');if(!c||!f)return;var ly=fcLy(),R=ly==='1'||ly==='2'||ly==='4'?1:ly==='3'?1.05:ly==='c'?(S.fcclean==='s'?(FCSC==='en'?0.85:0.9):0.68):ly==='s'?1.45:0.8,cs=getComputedStyle(c),AV=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)+4-(S.fcclean==='s'&&c.querySelector('.fnd-ic')?c.querySelector('.fnd-ic').offsetHeight+14:0)-(S.fcclean==='s'&&c.querySelector('.fnd-no')&&getComputedStyle(c.querySelector('.fnd-no')).position!=='absolute'?c.querySelector('.fnd-no').offsetHeight+12:0),sc=f.querySelector('.fc2t:not(.fnd-help)'),da=f.querySelector('.fc2d:not(.fnd-hide):not(.fnd-help)'),sh=S.fcclean==='g'?'both':(S.fcshow||'both'),lo=12,hi=sh==='both'?(ly==='s'?30:40):(ly==='5'?46:30),best=lo;/* b527 steady size: short verses don't grow much bigger than the usual size */var CAP=b86T();/* b533: ~10% bigger */if(S.fcsteady!=='0')hi=Math.min(hi,CAP*(sh==='both'?1:1.25)),k=S.fcfs==1?1.18:S.fcfs==-1?0.85:1;
+function fcFitD(){var c=document.querySelector('.fnd-c.big'),f=c&&c.querySelector('.fnd-fit');if(!c||!f)return;var ly=fcLy(),R=ly==='1'||ly==='2'||ly==='4'?1:ly==='3'?1.05:ly==='c'?(S.fcclean==='s'?(FCSC==='en'?0.8:0.84):0.68):ly==='s'?1.45:0.8,cs=getComputedStyle(c),AV=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)+4-(S.fcclean==='s'&&c.querySelector('.fnd-ic')?c.querySelector('.fnd-ic').offsetHeight+14:0)-(S.fcclean==='s'&&c.querySelector('.fnd-no')&&getComputedStyle(c.querySelector('.fnd-no')).position!=='absolute'?c.querySelector('.fnd-no').offsetHeight+12:0),sc=f.querySelector('.fc2t:not(.fnd-help)'),da=f.querySelector('.fc2d:not(.fnd-hide):not(.fnd-help)'),sh=S.fcclean==='g'?'both':(S.fcshow||'both'),lo=12,hi=sh==='both'?(ly==='s'?30:40):(ly==='5'?46:30),best=lo;/* b527 steady size: short verses don't grow much bigger than the usual size */var CAP=b86T();/* b533: ~10% bigger */if(S.fcsteady!=='0')hi=Math.min(hi,CAP*(sh==='both'?1:1.25)),k=S.fcfs==1?1.18:S.fcfs==-1?0.85:1;
  for(var it=0;it<11;it++){var mid=(lo+hi)/2;if(sc)sc.style.fontSize=(mid*(da?R:1))+'px';if(da)da.style.fontSize=mid+'px';var ok=f.scrollHeight<=AV&&f.scrollWidth<=f.clientWidth+2;if(ok){best=mid;lo=mid}else hi=mid}
  var ck=c.getAttribute('data-fck');if(c.classList.contains('hlc')&&!c.classList.contains('hlf')&&best<CAP*0.9&&ck&&!FCLG[ck]){FCLG[ck]=1;c.classList.add('hlf');return fcFitD()}
  best=best*k;if(sc)sc.style.fontSize=(best*(da?R:1))+'px';if(da)da.style.fontSize=best+'px';
@@ -9598,7 +9598,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=586,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=587,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -10952,14 +10952,14 @@ function b83Ring(){var w=document.querySelector('#app .wk6');if(!w)return;var td
 
 /* ---- 3: streak lamp ---- */
 var B83T=null;
-function b83StEl(){var d=document.getElementById('b83st');if(!d){d=document.createElement('div');d.id='b83st';document.body.appendChild(d);d.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();b83StClose()})}return d}
+function b83StEl(){var d=document.getElementById('b83st');if(!d){d=document.createElement('div');d.id='b83st';document.body.appendChild(d);d.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(Date.now()-(+d.dataset.t0||0)<1500)return;b83StClose()})}return d}
 function b83StClose(){clearTimeout(B83T);var d=document.getElementById('b83st');if(d)d.classList.remove('on')}
 function b83StMsg(n){if(n>=108)return '108 days. Truly inspiring. Jai Śrīman Nārāyaṇa 🙏';if(n>=48)return 'A full maṇḍala of practice. Jai Śrīman Nārāyaṇa 🙏';if(n>=21)return 'Three weeks of steady practice. Jai Śrīman Nārāyaṇa 🙏';if(n>=7)return 'A full week. Your lamp is burning bright. 🙏';if(n>1)return 'Your lamp is burning bright. Jai Śrīman Nārāyaṇa 🙏';return 'Your lamp is lit for today. Jai Śrīman Nārāyaṇa 🙏'}
 function b83StCheck(){if(!nf83()||S.doneDay!==tdy()||S.b83cel===tdy())return;if(view!=='home'||HT!=='today'||LP||HMS||OWNP)return;try{if(RP&&RP.on)return;if(PL&&PL.on)return}catch(e){}
  var n=streak();if(n<1)return;S.b83cel=tdy();sv();var d=b83StEl(),x=new Date(),wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);var dots='';
  for(var i=0;i<7;i++){var ds=dstr(x),y=S.days.indexOf(ds)>=0;dots+='<div class="'+(y?'y':'')+'"><i>'+(y?'✓':'')+'</i>'+['Mo','Tu','We','Th','Fr','Sa','Su'][i]+'</div>';x.setDate(x.getDate()+1)}
- d.innerHTML='<div class="b83glow"><img src="art/sty/sym/dip.webp" alt=""></div><div class="b83big"><b>'+n+'</b><span>day'+(n>1?'s':'')+' in a row</span><p>'+b83StMsg(n)+'</p></div><div class="b83dots">'+dots+'</div><button class="b83go">Continue</button>';
- d.classList.add('on');clearTimeout(B83T);B83T=setTimeout(b83StClose,3500)}
+ d.innerHTML='<div class="b83glow"><img src="art/sty/sym/dip.webp" alt=""></div><div class="b83big"><b>'+n+'</b><span>day'+(n>1?'s':'')+' in a row</span><p>'+b83StMsg(n)+'</p></div><div class="b83dots">'+dots+'</div><button class="b83go">Continue</button><i class="b87bar"></i>';
+ d.classList.add('on');clearTimeout(B83T);B83T=setTimeout(b83StClose,6000);d.dataset.t0=Date.now()}
 
 /* ---- switch in You › Language & display ---- */
 var _st583=stnItems;stnItems=function(){var I=_st583.apply(this,arguments);
@@ -11187,6 +11187,72 @@ var B86RF=0;new MutationObserver(function(){if(B86RF)return;B86RF=requestAnimati
 document.addEventListener('click',function(ev){var m=ev.target&&ev.target.closest&&ev.target.closest('.b86more');if(!m)return;ev.stopPropagation();ev.preventDefault();B86EXP[m.getAttribute('data-k')]=1;b86More()},true);
 (function(){var st=document.createElement('style');st.id='b586';st.textContent='html .rpsheet .rpverse .prb .wd{white-space:nowrap!important}.b86more{border:1.5px dashed #c8962e;background:#fffaf0;color:#7a4a12;border-radius:10px;padding:0 10px;font:700 .85rem system-ui,sans-serif;min-height:34px;cursor:pointer;white-space:nowrap}';document.head.appendChild(st)})();
 
+/* ===== b587 ===== */
+/* b587 (owner 14 Dec): see tools/patches/p587.py for the list */
+/* (1) Language sheet in practice / revision / verse player: Read aloud in = the verse's own letters, English, or Off (was always labelled English) */
+function b87RaK(c){if(S.prshow==='scr')return 'off';return S.rde&&(c==='te'||c==='hi')?'en':'same'}
+function b87RaO(c){var n={te:'తెలుగు',hi:'हिन्दी'}[c];return (n?[['same',n],['en','English']]:[['same','English']]).concat([['off','Off']])}
+function b87RaSeg(c){var k=b87RaK(c);return '<div class="l1seg">'+b87RaO(c).map(function(x){return '<button data-act="l1ra" data-v="'+x[0]+'" aria-pressed="'+(k===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
+ '<div class="l1n">'+(c==='te'||c==='hi'?'Read aloud in the verse’s own letters, in English letters, or Off (verse only).':'Read aloud is in English letters, or Off (verse only).')+'</div>'}
+document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('[data-act=l1ra]');if(!b)return;ev.stopPropagation();ev.preventDefault();var v=b.getAttribute('data-v');
+ if(v==='off'){S.prshow='scr';S.fcshow='scr'}else{if(S.prshow==='scr'||!S.prshow){S.prshow='both'}if((S.fcshow||'both')==='scr')S.fcshow='both';if(v==='en')S.rde=1;else delete S.rde}
+ sv();render()},true);
+
+/* (2) Verse a little smaller than Read aloud, each line of the verse on one row when it can be (min 16 px, so it stays easy to read); if it still doesn't fit it wraps evenly. Normal and full screen. */
+function b87Vs(){var T=b86T(),ind=/[ऀ-ॿఀ-౿]/;document.querySelectorAll('.rpsheet .rpverse').forEach(function(rv){if(rv.closest('.recg,.dvsh,.dmsh'))return;
+ rv.querySelectorAll('.pd').forEach(function(p){if(p.closest('.prb')||!p.offsetWidth)return;var I=ind.test(p.textContent),f=T*(I?0.88:0.8),lo=16;
+  p.style.removeProperty('text-wrap');var rows=function(){var lh=parseFloat(getComputedStyle(p).lineHeight)||f*1.45;return Math.round(p.offsetHeight/lh)};
+  for(;;){p.style.setProperty('font-size',f.toFixed(1)+'px','important');if(rows()<=1||f<=lo)break;f=Math.max(lo,f-0.5)}
+  if(rows()>1)p.style.setProperty('text-wrap','balance')})})}
+var B87VS=b86Vs;b86Vs=function(){var r=B87VS.apply(this,arguments);try{b87Vs()}catch(e){}return r};
+window.addEventListener('resize',function(){setTimeout(function(){try{b87Vs()}catch(e){}},120)});
+
+/* (4) Today's kaiṅkaryam screen: Revised shows 3 verses + "+N more"; words follow the app language */
+var B87EXP=0;
+function b87More(){document.querySelectorAll('.svday .svr').forEach(function(r){var bs=r.querySelectorAll('.svc'),m=r.querySelector('.b87more');
+ if(B87EXP||bs.length<=3){if(m)m.remove();[].forEach.call(bs,function(b){b.style.removeProperty('display')});return}
+ [].forEach.call(bs,function(b,i){if(i>=3)b.style.setProperty('display','none','important');else b.style.removeProperty('display')});
+ var t='+'+(bs.length-3)+' '+(S.lang==='te'?'ఇంకా':S.lang==='hi'?'और':'more');
+ if(!m){m=document.createElement('button');m.className='b87more notr';r.appendChild(m)}if(m.textContent!==t)m.textContent=t})
+ var R=document.documentElement,u=(S.lang==='te'||S.lang==='hi')?S.lang:'';if((R.dataset.b87ul||'')!==u)R.dataset.b87ul=u}
+var B87RF=0;new MutationObserver(function(){if(B87RF)return;B87RF=requestAnimationFrame(function(){B87RF=0;try{b87More()}catch(e){}})}).observe(document.getElementById('app'),{childList:true,subtree:true});
+document.addEventListener('click',function(ev){var m=ev.target&&ev.target.closest&&ev.target.closest('.b87more');if(!m)return;ev.stopPropagation();ev.preventDefault();B87EXP=1;b87More()},true);
+document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('[data-act=enddone]');if(b)B87EXP=0},true);
+(function(){var A={"Today’s kaiṅkaryam is complete":["ఈరోజు కైంకర్యం పూర్తయింది","आज का कैंकर्य पूर्ण हुआ"],"Jai Śrīman Nārāyaṇa":["జై శ్రీమన్నారాయణ","जय श्रीमन्नारायण"],
+ "śrīmate rāmānujāya namaḥ":["శ్రీమతే రామానుజాయ నమః","श्रीमते रामानुजाय नमः"],"✨ Learned":["✨ నేర్చుకున్నవి","✨ सीखे"],"🔁 Revised":["🔁 రివిజన్","🔁 रिवीज़न"],
+ "Thank your ācārya:":["మీ ఆచార్యులకు నమస్కరించండి:","अपने आचार्य को प्रणाम करें:"],"Asmad gurubhyo namaḥ":["అస్మద్ గురుభ్యో నమః","अस्मद् गुरुभ्यो नमः"],
+ "🙏 Done for today":["🙏 ఈరోజుకు పూర్తి","🙏 आज के लिए पूरा"],"Today’s blessing":["ఈరోజు ఆశీర్వాదం","आज का आशीर्वाद"],"🌸 Today’s blessing":["🌸 ఈరోజు ఆశీర్వాదం","🌸 आज का आशीर्वाद"],
+ "Tap to open · a verse for you":["తెరవడానికి నొక్కండి · మీ కోసం ఒక శ్లోకం","खोलने के लिए दबाएँ · आपके लिए एक श्लोक"],"🌸 Puṣpa vṛṣṭi":["🌸 పుష్ప వృష్టి","🌸 पुष्प वृष्टि"],
+ "verses learned":["శ్లోకాలు నేర్చుకున్నారు","श्लोक सीखे"],"in a row":["వరుసగా","लगातार"],"today":["ఈరోజు","आज"],"practised":["సాధన చేశారు","अभ्यास किया"],
+ "day in a row":["రోజు వరుసగా","दिन लगातार"],"days in a row":["రోజులు వరుసగా","दिन लगातार"],
+ "Your lamp is lit for today. Jai Śrīman Nārāyaṇa 🙏":["ఈరోజు మీ దీపం వెలిగింది. జై శ్రీమన్నారాయణ 🙏","आज आपका दीप जल गया. जय श्रीमन्नारायण 🙏"],
+ "Your lamp is burning bright. Jai Śrīman Nārāyaṇa 🙏":["మీ దీపం ప్రకాశంగా వెలుగుతోంది. జై శ్రీమన్నారాయణ 🙏","आपका दीप उज्ज्वल जल रहा है. जय श्रीमन्नारायण 🙏"],
+ "A full week. Your lamp is burning bright. 🙏":["ఒక పూర్తి వారం. మీ దీపం ప్రకాశంగా వెలుగుతోంది. 🙏","पूरा एक सप्ताह. आपका दीप उज्ज्वल जल रहा है. 🙏"],
+ "Three weeks of steady practice. Jai Śrīman Nārāyaṇa 🙏":["మూడు వారాల నిరంతర సాధన. జై శ్రీమన్నారాయణ 🙏","तीन सप्ताह का लगातार अभ्यास. जय श्रीमन्नारायण 🙏"],
+ "A full maṇḍala of practice. Jai Śrīman Nārāyaṇa 🙏":["ఒక పూర్తి మండల సాధన. జై శ్రీమన్నారాయణ 🙏","पूरे एक मंडल का अभ्यास. जय श्रीमन्नारायण 🙏"],
+ "108 days. Truly inspiring. Jai Śrīman Nārāyaṇa 🙏":["108 రోజులు. నిజంగా స్ఫూర్తిదాయకం. జై శ్రీమన్నారాయణ 🙏","108 दिन. सचमुच प्रेरणादायक. जय श्रीमन्नारायण 🙏"],
+ "Mo":["సో","सो"],"Tu":["మం","मं"],"We":["బు","बु"],"Th":["గు","गु"],"Fr":["శు","शु"],"Sa":["శ","श"],"Su":["ఆ","र"],
+ "📤 Share the blessing":["📤 ఆశీర్వాదం పంచుకోండి","📤 आशीर्वाद साझा करें"]};
+ for(var k in A)if(!UIT.hasOwnProperty(k))UIT[k]=A[k];
+ UIP.push([/^(\d+) days?$/,'$1 రోజులు','$1 दिन'],[/^in a row · (\d+) of (\d+) verses$/,'వరుసగా · $2లో $1 శ్లోకాలు','लगातार · $2 में से $1 श्लोक'],[/^📖 Verse (\d+) meaning$/,'📖 శ్లోకం $1 అర్థం','📖 श्लोक $1 का अर्थ'])})();
+
+/* (6) Mini player tucked to the side: a small tab you can drag anywhere on the screen; tap it to open the bar again */
+function b87Pos(){['npbar','fcbar'].forEach(function(id){var d=document.getElementById(id);if(!d)return;var p=S.mpXY;
+ if(d.classList.contains('tk')&&d.classList.contains('on')&&p){var w=d.offsetWidth||66,h=d.offsetHeight||50,x=Math.max(4,Math.min(innerWidth-w-4,p.x*innerWidth)),y=Math.max(40,Math.min(innerHeight-h-70,p.y*innerHeight));
+  d.classList.add('b87fr');d.style.setProperty('left',x+'px','important');d.style.setProperty('top',y+'px','important');d.style.setProperty('right','auto','important');d.style.setProperty('bottom','auto','important')}
+ else if(d.classList.contains('b87fr')){d.classList.remove('b87fr');['left','top','right','bottom'].forEach(function(k){d.style.removeProperty(k)})}})}
+var B87NP=npSync;npSync=function(){var r=B87NP.apply(this,arguments);try{b87Pos()}catch(e){}return r};
+var B87FB=fcBarSync;fcBarSync=function(){var r=B87FB.apply(this,arguments);try{b87Pos()}catch(e){}return r};
+(function(){var D=null,SUP=0;
+ window.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('#npbar.on.tk,#fcbar.on.tk');if(!b)return;e.stopPropagation();var r=b.getBoundingClientRect();D={x:e.clientX,y:e.clientY,ox:r.left,oy:r.top,b:b,mv:false}},true);
+ window.addEventListener('pointermove',function(e){if(!D)return;e.stopPropagation();var dx=e.clientX-D.x,dy=e.clientY-D.y;if(!D.mv&&Math.hypot(dx,dy)<8)return;if(!D.mv){D.mv=true;D.b.classList.add('drag')}if(e.cancelable)e.preventDefault();
+  S.mpXY={x:(D.ox+dx)/innerWidth,y:(D.oy+dy)/innerHeight};b87Pos()},{capture:true,passive:false});
+ function end(e){if(!D)return;if(e)e.stopPropagation();if(D.mv){SUP=Date.now();D.b.classList.remove('drag');sv()}D=null}
+ window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',end,true);
+ window.addEventListener('click',function(e){if(Date.now()-SUP<450&&e.target.closest&&e.target.closest('#npbar,#fcbar')){e.stopPropagation();e.preventDefault()}},true);
+ window.addEventListener('resize',function(){try{b87Pos()}catch(x){}})})();
+
+(function(){var st=document.createElement('style');st.id='b587';st.textContent='\n/* b587 */\n#b83st .b87bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,#f3cf6d,#e8641a);transform-origin:left;animation:b87run 6s linear forwards}\n@keyframes b87run{from{transform:scaleX(1)}to{transform:scaleX(0)}}\n.svday .svr .b87more{border:1.5px dashed #c8962e;background:#fffaf0;color:#7a4a12;border-radius:10px;padding:0 10px;font:700 .85rem system-ui,sans-serif;min-height:32px;cursor:pointer;white-space:nowrap}\nhtml[data-b87ul=te] .sv-tl,html[data-b87ul=hi] .sv-tl{display:none}\nhtml body #npbar.on.tk.b87fr,html body #fcbar.on.tk.b87fr{position:fixed!important;margin:0!important;border-radius:16px!important;border-right:1px solid rgba(201,138,18,.45)!important;transition:none!important;z-index:9050}\n';document.head.appendChild(st)})();
 trkInit();
 render();
 </script>
