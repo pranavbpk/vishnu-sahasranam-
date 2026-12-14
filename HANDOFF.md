@@ -1454,3 +1454,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Titles: html[data-b91l] = app language; Telugu .slk3-t b uses Noto Serif Telugu 19 px one line (was the Sanskrit font, so iPhone fell back to a mismatched Telugu font). Today's name tab margin-bottom −14 px.
 - Not built (proposal): Daśāvatāra & devotees move from two Learn shelves into one GO DEEPER row → page with tabs, Stories look (preview-dec15-learn.html, preview-assets/dec15-dasavatara-plan.png).
 - Tests: node --check; smoke 13 clean; strip te normal / Mārgaḻi day 3 / Ekādaśī; calendar switch ind↔mel; practice without underline.
+
+## Build 592 (14 Dec 2026, late night) — Guru Dev. Owner's picture of the calm Today's name card + meaning page — tools/patches/p592.py + p592.js
+- Today's name: one-time migration S.b592 → S.tdnSty 't' (top tab) becomes 'c' (calm cream card .tdn2, owner's picture). b92Tdn() after render: class b92sh (cream→gold gradient, soft white shine sweep every 7 s, off with reduced motion) and the existing hidden <i>EN</i> becomes a pill (data-b92="tl") that cycles EN/తె/हि (S.b92tl; tdnLg() returns it when set). Tab style still selectable in Today's name settings.
+- Meaning page (meanVerse replaced): top row ‹ N−1 · Verse N · N+1 › · ✕; Verse box with "📜 Verse" label + "▶ Guru chants" (own Audio B92A, stops on leave/next/olhear); "🗣 Read aloud" label; read-aloud words wrapped in .b92w (nowrap) so a name is never split at its hyphens; "In one line" → "🪷 The heart of this verse"; "verse, then the line" hint removed; Full meaning / Each name with the same label pills; bottom ‹ › kept. Telugu/Hindi labels in UIT.
+- Bug: "Hear the meaning" (rng 'one') played the guru's verse first; olVerse wrapper goes straight to olMean for rng 'one'. Listen-to-all (today/learned/all) still plays verse then line.
+- Tests: node --check; smoke 13 clean; meaning 82 te/en; EN pill tap → తె without opening the sheet; Hear the meaning: no verse audio requested.
