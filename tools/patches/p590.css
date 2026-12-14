@@ -1,0 +1,40 @@
+/* b590 */
+/* (1) turn your phone upright */
+#b90rot{display:none}
+@media (orientation:landscape) and (max-height:500px) and (hover:none) and (pointer:coarse){
+ #b90rot{display:flex;position:fixed;inset:0;z-index:2147483000;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1f6358,#0f3e3b 75%);color:#fbecc4;text-align:center;padding:20px}
+ html:has(#swfl.full) #b90rot,html:has(video:fullscreen) #b90rot{display:none!important}}
+#b90rot .b90rb{max-width:360px;border:1.5px solid #d9a74a;border-radius:20px;padding:22px 26px;box-shadow:inset 0 0 0 4px rgba(217,167,74,.18)}
+#b90rot .b90ph{font-size:44px;display:inline-block;animation:b90turn 2.4s ease-in-out infinite;margin-bottom:8px}
+#b90rot b{display:block;font:700 20px Georgia,serif;color:#ffe6a8;margin-bottom:6px}
+#b90rot small{display:block;font-size:14px;opacity:.85;line-height:1.4}
+@keyframes b90turn{0%,30%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){#b90rot .b90ph{animation:none}}
+
+/* (2) text size controls + Read on my own follows them */
+.b90w{display:flex;flex-direction:column;gap:6px}
+.b90l{display:flex;align-items:center;gap:8px}
+.b90n{flex:1;font-weight:700;font-size:.9rem}
+.b90b{width:46px;height:38px;border-radius:12px;border:1.5px solid #d9b46a;background:#fffaf0;color:#7a1f2b;font:800 15px system-ui,sans-serif}
+.b90b:active{transform:scale(.95)}
+.b90p{min-width:50px;text-align:center;font-weight:800;color:#14524f}
+.b90s{border:1px dashed #e2c27a;border-radius:10px;padding:6px 10px;background:#fffdf6;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b90s.b90ra{color:#0f5f5a;font-weight:700}
+.b90f{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:.8rem;margin-top:2px}
+html[data-b90] .scr-t.sa,html[data-b90] .scr-t.te{font-size:calc(.9em * var(--b90v))!important}
+html[data-b90] .scr-t.enb{font-size:calc(.85em * var(--b90v))!important}
+html[data-b90] .scr-d{font-size:calc(1.08em * var(--b90r))!important}
+
+/* (5) speaker lines (Yudhiṣṭhira uvāca, Bhīṣma uvāca …): a maroon ribbon with gold, like the verse title ribbon; reads well on every colour */
+html body .fnv-sp,html body .fc2sp{background:linear-gradient(180deg,#8a2433,#6e1a27)!important;border:1.5px solid #d9a74a!important;color:#ffe6a8!important;box-shadow:0 2px 8px rgba(110,26,39,.28),inset 0 0 0 2px rgba(255,230,168,.12)!important;font-weight:800!important;padding:5px 18px!important;letter-spacing:.03em}
+html body .fnv-sp::before,html body .fc2sp::before{content:'🪷 '!important;font-weight:400}
+html body .fnv-sp::after,html body .fc2sp::after{content:' 🪷';font-weight:400}
+
+/* (6) Today's name tab at the top: teal strip with a gold frame, like the owner's Gemini picture */
+#app .tdnT{background:linear-gradient(180deg,#2b7e70,#1b5a50)!important;border:2px solid #d9a74a!important;border-top:0!important;border-radius:0 0 22px 22px!important;padding:6px 10px 7px 8px!important;gap:8px!important;
+ box-shadow:inset 0 0 0 3px #1b5a50,inset 0 0 0 4px rgba(242,210,122,.55),0 6px 14px rgba(15,62,59,.28)!important}
+#app .tdnT .tdnT-i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff6dc,#f2d27a);border:1.5px solid #b8862b;font-size:.85rem!important;box-shadow:0 0 0 2px rgba(242,210,122,.35)}
+#app .tdnT{color:#ffe6a8!important;font-family:Georgia,"Times New Roman",serif!important;letter-spacing:.01em}
+#app .tdnT-ar{background:radial-gradient(circle,#ffe7a3,#d9a74a)!important;color:#1b5a50!important;border:1px solid #b8862b}
+#app .tdnT::before,#app .tdnT::after{content:'❖';position:absolute;bottom:2px;font-size:7px;color:#f2d27a;opacity:.85}
+#app .tdnT::before{left:4px}#app .tdnT::after{right:4px}
