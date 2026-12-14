@@ -9598,7 +9598,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=588,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=589,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -11256,6 +11256,37 @@ var B87FB=fcBarSync;fcBarSync=function(){var r=B87FB.apply(this,arguments);try{b
  window.addEventListener('resize',function(){try{b87Pos()}catch(x){}})})();
 
 (function(){var st=document.createElement('style');st.id='b587';st.textContent='\n/* b587 */\n#b83st .b87bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,#f3cf6d,#e8641a);transform-origin:left;animation:b87run 6s linear forwards}\n@keyframes b87run{from{transform:scaleX(1)}to{transform:scaleX(0)}}\n.svday .svr .b87more{border:1.5px dashed #c8962e;background:#fffaf0;color:#7a4a12;border-radius:10px;padding:0 10px;font:700 .85rem system-ui,sans-serif;min-height:32px;cursor:pointer;white-space:nowrap}\nhtml[data-b87ul=te] .sv-tl,html[data-b87ul=hi] .sv-tl{display:none}\nhtml,body{overflow-x:clip}\nhtml body .rpsheet{overflow-x:clip}\nhtml body #npbar.on.tk.b87fr,html body #fcbar.on.tk.b87fr{position:fixed!important;margin:0!important;border-radius:16px!important;border-right:1px solid rgba(201,138,18,.45)!important;transition:none!important;z-index:9050}\n';document.head.appendChild(st)})();
+/* ===== b589 ===== */
+/* b589 (owner 14 Dec): God card option B. The big day card (#b83day, ~330 px) and the "Did you know?" line (#b85dk)
+   become one slim strip under Today's practice (~64 px): round picture, "Monday · Śrī Rāma", "His name Rāmaḥ · verse 43", ›.
+   Tap opens the same "More about Him" sheet. Hide/On-Off settings still apply (no day card = no strip). */
+function b89Info(){var d=document.getElementById('b83day');if(!d)return null;var im=d.querySelector('.b83im'),sm=d.querySelector('small'),bt=d.querySelector('b');
+ var lab=(sm&&sm.textContent.trim())||(bt&&bt.textContent.trim())||'',src=im?(im.style.backgroundImage||'').replace(/^url\(["']?|["']?\)$/g,''):'',sub='Tap to know more about Him';
+ var i=-1;try{B83WD.forEach(function(w,k){if(i<0&&lab.indexOf(w.f)>=0)i=k})}catch(e){}
+ if(!d.classList.contains('sp')&&i>=0&&typeof B85WD!=='undefined'&&B85WD[i]&&B85WD[i].v)sub='His name '+B85WD[i].nm+' · verse '+B85WD[i].v;
+ else if(d.classList.contains('sp'))sub='A special day · tap to know more';
+ return {lab:lab,src:src,sub:sub}}
+function b89Sync(){var d=document.getElementById('b83day'),s=document.getElementById('b89st'),dk=document.getElementById('b85dk');
+ if(dk)dk.classList.add('b89h');
+ if(!d||S.b89day==='big'){if(s)s.remove();if(d)d.classList.remove('b89h');return}
+ d.classList.add('b89h');var x=b89Info();if(!x)return;
+ var h='<span class="b89im"'+(x.src?' style="background-image:url(\''+x.src+'\')"':'')+'></span><span class="b89t"><b>'+x.lab+'</b><small>'+x.sub+'</small></span><span class="b89ar">›</span>';
+ if(!s){s=document.createElement('button');s.id='b89st';s.className='b89st notr';s.setAttribute('aria-label','More about today’s form of the Lord')}
+ if(s.dataset.h!==h){s.innerHTML=h;s.dataset.h=h}
+ if(d.previousElementSibling!==s&&d.nextElementSibling!==s)d.insertAdjacentElement('afterend',s)}
+document.addEventListener('click',function(ev){var s=ev.target&&ev.target.closest&&ev.target.closest('#b89st');if(!s)return;ev.preventDefault();ev.stopPropagation();
+ var d=document.getElementById('b83day'),m=d&&d.querySelector('.b85more');if(m)m.click();else{var c=d&&d.querySelector('[data-act=lpopen]');if(c)c.click()}},true);
+var _r589=render;render=function(){var r=_r589.apply(this,arguments);try{b89Sync()}catch(e){}return r};
+var B89RF=0;new MutationObserver(function(){if(B89RF)return;B89RF=requestAnimationFrame(function(){B89RF=0;try{b89Sync()}catch(e){}})}).observe(document.getElementById('app'),{childList:true,subtree:true});
+(function(){var st=document.createElement('style');st.id='b589';st.textContent=
+ '#app .b89h{display:none!important}'+
+ '#app .b89st{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:9px 12px;border-radius:16px;background:linear-gradient(90deg,#fff7e4,#fffdf6);border:1.5px solid #e2bd6a;box-shadow:0 2px 6px rgba(90,60,10,.08);text-align:left;cursor:pointer;font:inherit;color:inherit}'+
+ '#app .b89im{width:46px;height:46px;border-radius:50%;flex:none;background:#f3e3bd center/cover no-repeat;border:2px solid #d9a62e}'+
+ '#app .b89t{flex:1;min-width:0;line-height:1.3}'+
+ '#app .b89t b{display:block;font:700 15px Georgia,"Times New Roman",serif;color:#7a1f2b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+ '#app .b89t small{display:block;font-size:12.5px;color:#7a6a50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+ '#app .b89ar{color:#a0782a;font:700 22px system-ui;flex:none}';document.head.appendChild(st)})();
+
 trkInit();
 render();
 </script>

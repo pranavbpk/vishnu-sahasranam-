@@ -1429,3 +1429,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Cause: something on the practice screen was wider than the phone (the long read-aloud name యజ్-ఞ-గుహ్-య-మన్-న-మన్-నా-ద with the iPhone Telugu font, and the Listen-for tip pill), so iOS let the whole page slide sideways: Close and the card's left border went off the left edge.
 - Fix (in p587.py/p587.js, applied as build 588): html, body and .rpsheet overflow-x:clip (the page can't slide sideways any more); b87Vs also shrinks any single read-aloud name wider than the read-aloud box, measured on screen (getBoundingClientRect, so the vFit zoom and full screen ×1.12 are included).
 - Rebuilt from 586 + p587, APPV 588. Tests: node --check; smoke 13 clean; verse 105 normal + full screen scrollWidth = 393.
+
+## Build 589 (14 Dec 2026, evening) — Guru Dev. God card option B (owner picked from preview-assets/dec14-god-card-options.png) — tools/patches/p589.py + p589.js
+- #b83day (big teal day card) and #b85dk (Did you know line) are hidden (class b89h); #b89st slim strip (~66 px) sits next to #b83day under Today's practice: round picture (the card's .b83im), "Monday · Śrī Rāma" (card's small label, special days too), "His name <B85WD.nm> · verse <B85WD.v>" (weekday found by matching B83WD[].f in the label; special day → "A special day · tap to know more"), ›. Tap clicks the card's .b85more → same "More about Him" sheet (Did you know, ▶ verse, prayer, Chant).
+- Built from the card's DOM after each render + MutationObserver, so B83PV preview chips, Hide and On/Off settings keep working (no card = no strip). S.b89day='big' brings the old big card back (no settings row).
+- Tests: node --check; smoke 13 clean; strip text/height 66 px; tap opens sheet; tab switch keeps one strip.
