@@ -72,6 +72,11 @@ function decide(e, now, SAT) {
     if (left > 22 * 60 && left <= 26 * 60 && !sent['s:' + s.id + ':d']) add('s:' + s.id + ':d', '📿 Tomorrow: ' + s.title, new Date(s.t).toLocaleString('en-AU', { timeZone: e.tz || 'Australia/Melbourne', weekday: 'short', hour: 'numeric', minute: '2-digit' }) + (s.where ? ' · ' + s.where : ''), u + '#sat');
     if (left > 0 && left <= 75 && !sent['s:' + s.id + ':h']) add('s:' + s.id + ':h', '🙏 ' + s.title + ' starts soon', 'In about ' + Math.round(left / 5) * 5 + ' min' + (s.where ? ' · ' + s.where : ''), u + '#sat');
   });
+  // 5 Today's name (nāma smaraṇam), only if turned on (P.tdn === 1); the app sends today's and tomorrow's name
+  if (P.tdn === 1 && Array.isArray(st.tdn) && inW(hm(P.tn, 720)) && sent.tdn !== d) {
+    const n = st.tdn.find((x) => x && pad(x.d) === d);
+    if (n && typeof n.t === 'string') add('tdn', n.t.slice(0, 80), String(n.b || '').slice(0, 160));
+  }
   // keep the sent map small
   const keep = {}; Object.keys(sent).forEach((k) => { if (sent[k] >= prevDay(prevDay(prevDay(d)))) keep[k] = sent[k]; });
   return { msgs: msgs.slice(0, 2), sent: keep };

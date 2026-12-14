@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meaning ideas — previews (not built)</title>
+<style>
+body{margin:0;background:#e9e2d2;font:16px system-ui,-apple-system,sans-serif;color:#2b2015}
+.row{display:flex;gap:18px;padding:18px;align-items:flex-start;width:max-content}
+.cap{font:700 15px system-ui;color:#6b4b1a;margin:0 0 8px 6px;width:393px}
+.ph{width:393px;height:852px;background:#faf6ec;border-radius:34px;overflow:hidden;position:relative;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.in{padding:20px 16px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.x{width:40px;height:40px;border-radius:50%;border:1.5px solid #e2c98c;background:#fff;display:grid;place-items:center;font-size:18px;color:#5a4320}
+.top b{font-size:21px;display:block}.top small{color:#7b6a55}
+.stp{display:flex;justify-content:space-between;background:#fff;border:1.5px solid #ecd9ae;border-radius:16px;padding:10px 12px;margin-bottom:12px}
+.stp div{text-align:center;font-size:12.5px;color:#8a7a60;flex:1}.stp i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;border:1.5px solid #e2c98c;font-style:normal;font-weight:700;background:#fff}
+.stp .d i{background:#2b7a4b;color:#fff;border-color:#2b7a4b}.stp .d{color:#2b7a4b}.stp .c i{background:#0f6b6b;color:#fff;border-color:#0f6b6b;box-shadow:0 0 0 4px #cfe5e2}.stp .c{color:#0f6b6b;font-weight:700}
+.ban{background:linear-gradient(135deg,#1f7f73,#14524f);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px}.ban b{font-size:19px;display:block}.ban small{opacity:.9}
+.card{background:#fffdf6;border:1.5px solid #ecd9ae;border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.lb{display:inline-block;background:#fbefd3;color:#8a5a12;border:1px solid #ecd3a0;border-radius:99px;padding:3px 11px;font:700 13px system-ui;margin-bottom:8px}
+.sa{font-family:"Noto Serif Devanagari",serif;color:#7a1f2b;font-size:19px;line-height:1.7}
+.heart{background:linear-gradient(135deg,#fff7e6,#fbe9c4);border:1.5px solid #e2bd6a}
+.heart p{font-size:19px;line-height:1.5;margin:4px 0 12px;color:#3b2a14}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:700 16px system-ui;text-align:center;box-sizing:border-box}
+.teal{background:#0f6b6b;color:#fff}.gold{background:linear-gradient(#f4cf63,#e2ac2e);color:#3a2410}.ghost{background:#fff;border:1.5px solid #e2c98c;color:#0f6b6b}
+.two{display:flex;gap:8px}.two .btn{flex:1}
+.note{font-size:13px;color:#7b6a55;text-align:center;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #e2c98c;background:#fff;border-radius:99px;padding:6px 12px;font:700 13px system-ui;color:#5a4320}
+.pill.on{background:#0f6b6b;color:#fff;border-color:#0f6b6b}
+.pc{background:#fffdf6;border:2px solid #d9b45e;border-radius:22px;padding:16px;margin:10px 0}
+.pc .hd{background:linear-gradient(#8a2433,#6e1a27);color:#fbe7b0;border-radius:12px;padding:7px 12px;font:700 14px system-ui;text-align:center;margin-bottom:12px}
+.ra{color:#0a5354;font-weight:700;font-size:20px;line-height:1.6}
+.mn{margin-top:12px;background:#fff4da;border-left:4px solid #e2ac2e;border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.45;color:#3b2a14}
+.mn small{display:block;color:#8a6a2a;font:700 11.5px system-ui;letter-spacing:.06em;margin-bottom:4px}
+.bar{height:6px;background:#eadfc6;border-radius:9px;overflow:hidden;margin-top:6px}.bar u{display:block;height:100%;background:#0f6b6b}
+.pr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed #ead7ad}.pr:last-child{border:0}
+.pr .ic{width:40px;height:40px;border-radius:50%;background:#fbefd3;display:grid;place-items:center;font-size:20px;flex:none}
+.pr b{display:block}.pr .n{margin-left:auto;font:800 20px system-ui;color:#0f6b6b}
+.q{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.q div{border:2px solid #ecd9ae;border-radius:14px;overflow:hidden;background:#fff;text-align:center;font:700 13px system-ui;padding-bottom:6px}
+.q img{width:100%;height:78px;object-fit:cover;display:block;margin-bottom:5px}
+.q .ok{border-color:#2b7a4b;box-shadow:0 0 0 3px #cfe8d8}
+.ag{counter-reset:a}.ag div{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #ead7ad}.ag div:last-child{border:0}
+.ag i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#0f6b6b;color:#fff;display:grid;place-items:center;font-weight:700;flex:none;font-size:14px}
+.ag .new{background:#7a1f2b}.ag b{display:block}.ag small{color:#7b6a55}
+.tag{background:#7a1f2b;color:#ffe9a8;font-size:10px;padding:2px 7px;border-radius:9px;margin-left:6px;vertical-align:2px}
+.strip{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fff7e6,#fbe9c4);border:1.5px solid #e2bd6a;border-radius:18px;padding:10px 12px}
+.strip .ic{width:42px;height:42px;border-radius:50%;background:#fff;border:1.5px solid #e2bd6a;display:grid;place-items:center;font-size:20px;flex:none}
+.strip b{display:block;font-size:15px;color:#5a2a10}.strip small{color:#7b6a55;font-size:12.5px}
+</style></head><body><div class="row">
+
+<div><p class="cap">1 · Daily practice, step 4: “The heart of this verse” (30 s) instead of the long meaning page</p><div class="ph"><div class="in">
+<div class="top"><span class="x">✕</span><span><b>Verse 23</b><small>New verse</small></span></div>
+<div class="ban"><b>✅ Saved · Step 4 of 5</b><small>Now hold its meaning in your heart</small></div>
+<div class="stp"><div class="d"><i>✓</i>Listen</div><div class="d"><i>✓</i>Chant</div><div class="d"><i>✓</i>Record</div><div class="c"><i>4</i>Meaning</div><div><i>5</i>Finish</div></div>
+<div class="card heart"><span class="lb">🪷 The heart of this verse</span>
+<p>Vishnu is the greatest teacher and the light of all; He never stops watching over us.</p>
+<div class="two"><span class="btn teal">▶ Hear it · 30 s</span><span class="btn ghost">📖 Full meaning</span></div></div>
+<div class="card"><span class="lb">🌸 One name to keep today</span><div style="font-size:18px"><b style="color:#7a1f2b">Gurur-gurutamaḥ</b> · the Teacher of all teachers</div></div>
+<span class="btn gold">Chant it once more, thinking of this ›</span>
+<div class="note">Then “Finish”. Adds about 30 seconds a day.<br>Today step 4 opens the full meaning page.</div>
+</div></div></div>
+
+<div><p class="cap">2 · Parayanam: “Chant with meaning” switch shows the heart under each verse</p><div class="ph"><div class="in">
+<div class="top"><span class="x">‹</span><span><b>Parayanam</b><small>1000 names · verse 23 of 108</small></span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">अ Script</span><span class="pill on">🪷 Chant with meaning · On</span><span class="pill">⛶</span></div>
+<div class="pc"><div class="hd">Vishnu Sahasranāmam · Verse 23</div>
+<div class="sa">गुरुर्गुरुतमो धाम सत्यः सत्यपराक्रमः ।<br>निमिषोऽनिमिषः स्रग्वी वाचस्पतिरुदारधीः ॥२३॥</div>
+<div class="ra" style="margin-top:8px">Gu-rur Gu-ru-ta-mo Dhaa-ma Sat-yas Sat-ya-pa-raak-ra-mah<br>Ni-mi-sho Ni-mi-shas Srag-vee Vaa-chas-pa-ti-ru-daa-ra-dheeh</div>
+<div class="mn"><small>🪷 HEART OF THIS VERSE</small>Vishnu is the greatest teacher and the light of all; He never stops watching over us.</div>
+</div>
+<div class="bar"><u style="width:38%"></u></div>
+<div class="note">Same line as on the meaning page. Off by default; one tap on the pill.<br>Full screen: shows in a smaller line under the verse.</div>
+</div></div></div>
+
+<div><p class="cap">3 · Progress shows “understood” next to “learned”; Sunday picture quiz for children</p><div class="ph"><div class="in">
+<div class="top"><span class="x">‹</span><span><b>My progress</b><small>Vishnu Sahasranāmam</small></span></div>
+<div class="card"><div class="pr"><span class="ic">🗣</span><span><b>Learned</b><small>can chant it</small></span><span class="n">82</span></div>
+<div class="pr"><span class="ic">🪷</span><span><b>Understood</b><small>heard “the heart” and kept one name</small></span><span class="n">41</span></div>
+<div class="bar"><u style="width:38%"></u></div><div class="note" style="text-align:left">41 of 108 understood · counts when step 4 is done</div></div>
+<div class="card"><span class="lb">🧒 Sunday picture quiz · 1 of 3</span>
+<div style="font-size:17px;font-weight:700">Who lifted Mother Earth from the deep waters?</div>
+<div class="q"><div><img src="img/story/narasimha-s.jpg">Nṛsiṁha</div><div class="ok"><img src="img/story/varaha-s.jpg">Varāha ✓</div><div><img src="img/story/vamana-s.jpg">Vāmana</div></div>
+<div class="mn" style="margin-top:10px">Yes! His name <b>Vṛṣākapiḥ</b> is in verse 11. ▶ Hear it</div></div>
+<div class="note">3 gentle questions from the verses they learned that week. No score, no “wrong”, just “try again”.</div>
+</div></div></div>
+
+<div><p class="cap">4 · Satsang: one verse’s meaning, right after the Parayanam</p><div class="ph"><div class="in">
+<div class="top"><span class="x">‹</span><span><b>Satsang</b><small>Friday 18 Dec · 7:30 PM</small></span></div>
+<div class="card ag"><span class="lb">Tonight</span>
+<div><i>1</i><span><b>Parayanam</b><small>All together · about 35 min</small></span></div>
+<div><i class="new">2</i><span><b>Verse of the week · 23<span class="tag">NEW</span></b><small>Swamy explains one verse · 5 min. Everyone sees the verse and its heart on their phone.</small></span></div>
+<div><i>3</i><span><b>Your questions</b><small>about 10 min</small></span></div>
+<div><i>4</i><span><b>Prasadam</b></span></div></div>
+<div style="font:700 13px system-ui;color:#0f6b6b;letter-spacing:.06em;margin:4px 2px 8px">THEN, ALL WEEK ON TODAY</div>
+<div class="strip"><span class="ic">🪷</span><span><b>Verse of the week · 23</b><small>Swamy’s talk · ▶ 5 min · the heart of the verse</small></span><span style="margin-left:auto;font-weight:700;color:#0f6b6b">›</span></div>
+<div class="note">Swamy (or the owner) picks the verse in the satsang list. If Swamy’s talk is recorded, it plays here; otherwise the written heart and meaning show.</div>
+</div></div></div>
+
+</div></body></html>

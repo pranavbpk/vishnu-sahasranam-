@@ -31,7 +31,11 @@ app.http('push', {
       if (op === 'off') { await store.remove(b.sub.endpoint); return ok(); }
       if (op === 'test') {
         if (!vapid()) return bad('Reminders are not set up on the server yet', 503);
-        await webpush.sendNotification(b.sub, JSON.stringify({ t: '🪷 Sloka Guru', b: 'Reminders are on. Hari Om 🙏', u: b.u || '/', tag: 'test' }), { TTL: 600 });
+        let m = { t: '🪷 Sloka Guru', b: 'Reminders are on. Hari Om 🙏', u: b.u || '/', tag: 'test' };
+        // b593: test of the Today's name reminder (text made by the app, kept short)
+        const n = b.kind === 'tdn' && b.st && Array.isArray(b.st.tdn) ? b.st.tdn[0] : null;
+        if (n && typeof n.t === 'string' && typeof n.b === 'string') m = { t: n.t.slice(0, 80), b: n.b.slice(0, 160), u: b.u || '/', tag: 'tdn' };
+        await webpush.sendNotification(b.sub, JSON.stringify(m), { TTL: 600 });
         return ok();
       }
     } catch (e) { ctx.error(e); return bad(String(e.message || e).slice(0, 200), 500); }
