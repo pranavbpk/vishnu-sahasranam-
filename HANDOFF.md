@@ -1424,3 +1424,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Kaiṅkaryam (Well done) screen: rows in .svday show 3 chips + "+N more" (.b87more, B87EXP until Done for today). Words follow S.lang via UIT/UIP entries; the small "జై శ్రీమన్నారాయణ · जय श्रीमन्नारायण" line hides when the app is te/hi (html[data-b87ul]).
 - Mini player tucked tab (#npbar/#fcbar .tk): drag anywhere (window-capture pointer handlers so the older up/down drag and swipe don't fire), S.mpXY fractions, class b87fr, clamped above the tab bar; tap still opens.
 - Tests: node --check; smoke 13 clean; language sheet en/same/off on verse 90 (Telugu); verse sizes 393×852 normal + full screen; lamp 6 s + early tap ignored; kaiṅkaryam en/te + "+5 more"; tucked tab drag.
+
+## Build 588 (14 Dec 2026, evening) — Guru Dev. Fix: practice screen shifted left (owner's verse 105 screenshots, full screen, Telugu read aloud)
+- Cause: something on the practice screen was wider than the phone (the long read-aloud name యజ్-ఞ-గుహ్-య-మన్-న-మన్-నా-ద with the iPhone Telugu font, and the Listen-for tip pill), so iOS let the whole page slide sideways: Close and the card's left border went off the left edge.
+- Fix (in p587.py/p587.js, applied as build 588): html, body and .rpsheet overflow-x:clip (the page can't slide sideways any more); b87Vs also shrinks any single read-aloud name wider than the read-aloud box, measured on screen (getBoundingClientRect, so the vFit zoom and full screen ×1.12 are included).
+- Rebuilt from 586 + p587, APPV 588. Tests: node --check; smoke 13 clean; verse 105 normal + full screen scrollWidth = 393.

@@ -13,7 +13,10 @@ function b87Vs(){var T=b86T(),ind=/[ऀ-ॿఀ-౿]/;document.querySelectorAll('
  rv.querySelectorAll('.pd').forEach(function(p){if(p.closest('.prb')||!p.offsetWidth)return;var I=ind.test(p.textContent),f=T*(I?0.88:0.8),lo=16;
   p.style.removeProperty('text-wrap');var rows=function(){var lh=parseFloat(getComputedStyle(p).lineHeight)||f*1.45;return Math.round(p.offsetHeight/lh)};
   for(;;){p.style.setProperty('font-size',f.toFixed(1)+'px','important');if(rows()<=1||f<=lo)break;f=Math.max(lo,f-0.5)}
-  if(rows()>1)p.style.setProperty('text-wrap','balance')})})}
+  if(rows()>1)p.style.setProperty('text-wrap','balance')});
+ /* b587 fix: a single read-aloud name wider than the box (e.g. verse 105 Yaj-na-guh-ya-man-na-man-naa-da with the iPhone Telugu font) is shrunk to fit the box itself, measured on screen */
+ var pb=rv.querySelector('.prb');if(!pb)return;var cs=getComputedStyle(pb),av=pb.getBoundingClientRect().width-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-4;
+ if(av>50)[].forEach.call(pb.querySelectorAll('.wd'),function(x){var w=x.getBoundingClientRect().width;if(w>av){var f=parseFloat(getComputedStyle(x).fontSize)||20;x.style.setProperty('font-size',(f*av/w*0.97).toFixed(1)+'px','important')}})})}
 var B87VS=b86Vs;b86Vs=function(){var r=B87VS.apply(this,arguments);try{b87Vs()}catch(e){}return r};
 window.addEventListener('resize',function(){setTimeout(function(){try{b87Vs()}catch(e){}},120)});
 

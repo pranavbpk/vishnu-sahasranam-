@@ -36,6 +36,8 @@ CSS = """
 @keyframes b87run{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .svday .svr .b87more{border:1.5px dashed #c8962e;background:#fffaf0;color:#7a4a12;border-radius:10px;padding:0 10px;font:700 .85rem system-ui,sans-serif;min-height:32px;cursor:pointer;white-space:nowrap}
 html[data-b87ul=te] .sv-tl,html[data-b87ul=hi] .sv-tl{display:none}
+html,body{overflow-x:clip}
+html body .rpsheet{overflow-x:clip}
 html body #npbar.on.tk.b87fr,html body #fcbar.on.tk.b87fr{position:fixed!important;margin:0!important;border-radius:16px!important;border-right:1px solid rgba(201,138,18,.45)!important;transition:none!important;z-index:9050}
 """
 JS = open('tools/patches/p587.js', encoding='utf8').read()
