@@ -9598,7 +9598,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=602,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=603,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -12229,6 +12229,123 @@ document.addEventListener('click',function(e){try{if(e.target.closest&&e.target.
  '@keyframes tdnGring{0%{transform:scale(1);opacity:.95}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}'+
  '@keyframes tdnGbob{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(12%)}}'+
  '@media (prefers-reduced-motion:reduce){#app .tdnG-ar.pls::after,#app .tdnG-ar.pls svg{animation:none}}';
+ document.head.appendChild(st)})();
+
+
+/* ===== b603 ===== */
+/* b603 (owner): "Home top design" setting (S.hds) in You › Language & display.
+   Gemini's own pictures exactly (A/B/C), Gemini's pictures with a change (A2/B2/C2, live progress ring),
+   and Claude's own suggestions (sunrise, japa mala, temple doorway). '' = the app's own top, as before.
+   Pictures: img/gem/*. The progress numbers are always the app's own (full chant learned, %, verses a day). */
+var HDS=[['','As now','now'],
+ ['pk','A · Peacock halo','gem'],['ck','B · Golden chakra','gem'],['lt','C · Lotus mandala','gem'],
+ ['pk2','A2 · Peacock, live ring','var'],['ck2','B2 · Chakra on sandal','var'],['lt2','C2 · Lotus at night','var'],
+ ['sun','🌅 Sunrise darśan','own'],['mala','📿 Japa mala','own'],['arch','🛕 Temple doorway','own']];
+var HDSMED={pk:'pk',pk2:'pk',ck:'ck',ck2:'ck',lt:'lt',lt2:'lt'};
+var HDSAR={pk:[600,590],ck:[600,609],lt:[600,655]};
+/* ring over the picture's own progress band: centre x, centre y, radius (picture pixels) */
+var HDSRG={pk:{cx:297,cy:298,r:211,tw:27,tc:'#0d4a3f',fw:9,fc:'url(#hdsgd)'},ck:{cx:300,cy:316,r:235,tw:17,tc:'rgba(95,58,12,.55)',fw:9,fc:'url(#hdsgl)'},lt:{cx:300,cy:318,r:229,tw:13,tc:'rgba(95,55,12,.6)',fw:8,fc:'url(#hdsgl)'}};
+function hdsV(){var v=S.hds||'';return HDS.some(function(x){return x[0]===v})?v:''}
+function hdsProg(){var L=S.learned.length,T=TOTAL,pc=Math.round(L/T*100);try{if(nf83()){var F=b84Fc();L=F.L;T=F.T;pc=F.pc}}catch(e){}
+ var day=S.pace+' a day';try{var r=document.querySelector('#app .scb.r small');if(r&&r.textContent.trim())day=r.textContent.trim()}catch(e){}
+ return {L:L,T:T,pc:pc,day:day}}
+function hdsRing(k,pc,W,H){var g=HDSRG[k],c=2*Math.PI*g.r,f=Math.max(0,Math.min(1,pc/100))*c,a=(-90+360*pc/100)*Math.PI/180,ex=g.cx+g.r*Math.cos(a),ey=g.cy+g.r*Math.sin(a);
+ return '<defs><linearGradient id="hdsgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#e9b949"/><stop offset="1" stop-color="#b07d1c"/></linearGradient>'
+ +'<linearGradient id="hdsgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffd86a"/><stop offset="1" stop-color="#e8a325"/></linearGradient>'
+ +'<filter id="hdsglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+ +'<circle cx="'+g.cx+'" cy="'+g.cy+'" r="'+g.r+'" fill="none" stroke="'+g.tc+'" stroke-width="'+g.tw+'"/>'
+ +(k==='pk'?'<circle cx="'+g.cx+'" cy="'+g.cy+'" r="'+g.r+'" fill="none" stroke="rgba(233,185,73,.35)" stroke-width="1.5" stroke-dasharray="2 9"/>':'')
+ +'<circle cx="'+g.cx+'" cy="'+g.cy+'" r="'+g.r+'" fill="none" stroke="'+g.fc+'" stroke-width="'+g.fw+'" stroke-linecap="round" stroke-dasharray="'+f.toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 '+g.cx+' '+g.cy+')" filter="url(#hdsglow)"/>'
+ +(pc>0?'<circle cx="'+ex.toFixed(1)+'" cy="'+ey.toFixed(1)+'" r="'+(g.fw*1.6)+'" fill="url(#hdsgd)" stroke="#fff7d6" stroke-width="2" filter="url(#hdsglow)"/>':'')}
+function hdsMala(pc){var n=108,on=Math.round(pc/100*n),s='',R=118,C=130;for(var i=0;i<n;i++){var a=(90+ (i+0.5)*360/n)*Math.PI/180,x=C+R*Math.cos(a),y=C+R*Math.sin(a),lit=i<on;
+  s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(lit?4.3:3.8)+'" fill="'+(lit?'url(#hdsbg)':'#8a5a3a')+'" stroke="'+(lit?'#fff4c8':'#5a3418')+'" stroke-width=".8"/>'}
+ return '<svg viewBox="0 0 260 300" aria-hidden="true"><defs><radialGradient id="hdsbg" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#f0c24e"/><stop offset="1" stop-color="#a87418"/></radialGradient></defs>'
+ +'<path d="M130 248 C 130 262 130 268 130 276" stroke="#b3202a" stroke-width="3" fill="none"/><path d="M122 274 L 130 300 L 138 274 Z" fill="#c42a32"/><path d="M125 278 L130 298 L135 278" stroke="#7d121a" stroke-width="1" fill="none"/>'
+ +s+'<circle cx="130" cy="252" r="8" fill="url(#hdsbg)" stroke="#7a4a10" stroke-width="1.2"/></svg>'}
+function hdsSun(pc){var r=112,c=2*Math.PI*r,f=pc/100*c;return '<svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="hdssg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".55" stop-color="#f2a93b"/><stop offset="1" stop-color="#c5521a"/></linearGradient></defs>'
+ +'<circle cx="120" cy="120" r="'+r+'" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="7"/><circle cx="120" cy="120" r="'+r+'" fill="none" stroke="url(#hdssg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+f.toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 120 120)"/></svg>'}
+function hdsDeco(){var v=hdsV(),de=document.documentElement;
+ if(de.getAttribute('data-hds')!==(v||null)){if(v)de.setAttribute('data-hds',v);else de.removeAttribute('data-hds')}
+ var fam=v?(HDSMED[v]?'g':'o'):'';if(fam)de.setAttribute('data-hdf',fam);else de.removeAttribute('data-hdf');
+ var dh=document.querySelector('#app .dh.dh-circ');if(!dh)return;
+ dh.querySelectorAll('.hds-x').forEach(function(x){x.remove()});if(!v)return;
+ var c=dh.querySelector('.dh-c'),t=dh.querySelector('.dh-t'),P=hdsProg();if(!c)return;
+ var tap='<span class="hds-x hds-tap" data-act="sdo" role="button" aria-label="My progress: '+P.L+' of '+P.T+' learned"></span>';
+ if(fam==='g'){var k=HDSMED[v],A=HDSAR[k],W=A[0],H=A[1],svg='';c.style.setProperty('--gar',W+'/'+H);c.style.setProperty('--gimg','url(img/gem/med-'+k+'.webp)');
+  var live=/2$/.test(v);
+  if(k==='pk'){svg=(live?hdsRing(k,P.pc,W,H):'')+'<text x="300" y="'+(0.868*H+12)+'" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="46" fill="#f6dc97">'+P.pc+'%</text>'
+   +'<text x="300" y="'+(0.94*H+8)+'" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="25" fill="#f6dc97">'+P.L+' / '+P.T+' · '+oEsc(P.day)+'</text>'}
+  else{var g=k==='ck'?{cx:.515,cy:.955,r:.776,hc:.34,fs:27}:{cx:.517,cy:.945,r:.643,hc:.31,fs:30},cx=W*g.cx,cy=H*g.cy,r=W*g.r,hc=W*g.hc,s=r-Math.sqrt(r*r-hc*hc);
+   svg=(live?hdsRing(k,P.pc,W,H):'')+'<defs><path id="hdsp'+k+'" d="M '+(cx-hc)+' '+(cy-s)+' A '+r+' '+r+' 0 0 0 '+(cx+hc)+' '+(cy-s)+'"/></defs>'
+   +'<text font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="'+g.fs+'" fill="#5a3a12"><textPath href="#hdsp'+k+'" startOffset="50%" text-anchor="middle">'+P.pc+'% · '+P.L+' / '+P.T+' · '+oEsc(P.day)+'</textPath></text>'}
+  c.insertAdjacentHTML('beforeend','<span class="hds-x hds-rib"><svg viewBox="0 0 '+W+' '+H+'">'+svg+'</svg></span>'+tap);
+  if(t)t.insertAdjacentHTML('beforeend','<img class="hds-x hds-fl" src="img/gem/flute.webp" alt=""><img class="hds-x hds-fe" src="img/gem/feather.webp" alt="">')}
+ else{var pill='<span class="hds-x hds-pill" data-act="sdo" role="button">'+P.pc+'% · '+P.L+' / '+P.T+' · '+oEsc(P.day)+'</span>';
+  if(v==='sun')c.insertAdjacentHTML('beforeend','<span class="hds-x hds-sring">'+hdsSun(P.pc)+'</span>'+tap);
+  if(v==='mala')c.insertAdjacentHTML('beforeend','<span class="hds-x hds-mala">'+hdsMala(P.pc)+'</span>'+tap);
+  if(v==='arch')c.insertAdjacentHTML('beforeend','<span class="hds-x hds-tor" aria-hidden="true"></span><span class="hds-x hds-dy l" aria-hidden="true">🪔</span><span class="hds-x hds-dy r" aria-hidden="true">🪔</span>'+tap);
+  c.insertAdjacentHTML('afterend',pill)}
+ try{tdnGFit()}catch(e){}}
+var _r603=render;render=function(){var r=_r603.apply(this,arguments);try{hdsDeco()}catch(e){}return r};
+document.addEventListener('click',function(e){try{var b=e.target.closest&&e.target.closest('[data-act="hds"]');if(!b)return;S.hds=b.getAttribute('data-v')||'';sv();render(1)}catch(x){}});
+function hdsSet(){var cur=hdsV(),grp=[['now|gem','As now, or Gemini’s design exactly as given'],['var','Gemini’s pictures, with a change (live progress ring)'],['own','New ideas']];
+ return '<h2>Home top design</h2><div class="mute" style="margin:-4px 0 6px">The picture at the top of Today. The words and numbers stay the app’s own.</div>'
+ +grp.map(function(G){var o=HDS.filter(function(x){return G[0].split('|').indexOf(x[2])>=0});return (G[1]?'<div class="mute" style="font-size:.78rem;margin:8px 0 4px;font-weight:700">'+G[1]+'</div>':'')+'<div class="chips">'+o.map(function(z){return '<button class="chip" data-act="hds" data-v="'+z[0]+'" aria-pressed="'+(cur===z[0])+'">'+z[1]+'</button>'}).join('')+'</div>'}).join('')}
+var _stn603=stnSub;stnSub=function(k){var h=_stn603.apply(this,arguments);if(String(k)!=='1')return h;var i=h.indexOf('<div class="sgx-b">');return i<0?h:h.slice(0,i+19)+hdsSet()+h.slice(i+19)};
+(function(){var G='html[data-hdf="g"] body #app ',O='html[data-hdf="o"] body #app ',st=document.createElement('style');st.id='b603';st.textContent=
+ /* Gemini family: shared */
+ G+'.tdnT.tdnG{background-image:url(img/gem/tdn-card2.webp)!important;aspect-ratio:1000/187!important}'+
+ G+'.tdnG .tdnG-tx{left:30.5%!important;right:28.5%!important;top:36%!important;bottom:30%!important}'+
+ G+'.tdnG .tdnG-rib{top:4%!important;height:22%!important}'+
+ G+'.tdnG .tdnG-ar{left:77.4%!important;top:53.5%!important;width:6.2%!important}'+
+ G+'.dh.dh-circ{background:#f7f0e1 url(img/gem/peacock-bg.webp) center top/100% auto no-repeat!important;border-radius:4px!important;border:0!important;box-shadow:0 4px 14px rgba(40,60,60,.18)!important;padding-top:22px!important;overflow:visible}'+
+ 'html[data-hdf] body #app .dh.dh-circ::before,html[data-hdf] body #app .dh.dh-circ::after{display:none!important}'+
+ 'html[data-hdf] body #app .dh .scb,html[data-hdf] body #app .dh .kr-bd,html[data-hdf] body #app .dh .kr-ln{display:none!important}'+
+ G+'.dh .dh-pill,'+G+'.dh .dh-ic{background:#fffaf0!important;border:1.5px solid #d9a74a!important;box-shadow:0 2px 6px rgba(0,0,0,.2)!important}'+G+'.dh .dh-pill{color:#7a1f2b!important}'+
+ G+'.dh .dh-c{width:212px!important;height:auto!important;aspect-ratio:var(--gar)!important;background:var(--gimg) center/contain no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;position:relative!important;margin:8px auto 0!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28))}'+
+ G+'.dh .dh-c::before,'+G+'.dh .dh-c::after{display:none!important}'+
+ '#app .hds-rib{position:absolute;inset:0;pointer-events:none}#app .hds-rib svg{width:100%;height:100%;overflow:visible}'+
+ '#app .hds-tap{position:absolute;left:20%;right:20%;bottom:0;height:18%;pointer-events:auto;cursor:pointer}'+
+ G+'.dh .dh-t{position:relative;width:max-content!important;margin:14px auto 2px!important;padding:2px 26px 4px!important;background:linear-gradient(180deg,#fffdf6,#f8efd8)!important;border:2px solid #d9a74a!important;border-radius:999px!important;color:#0f3f3b!important;font-family:"Tiro Devanagari Sanskrit",Georgia,serif!important;font-size:30px!important;font-weight:700!important;box-shadow:0 3px 8px rgba(60,40,10,.18);-webkit-text-fill-color:#0f3f3b!important;background-clip:padding-box!important}'+
+ '#app .hds-fl{position:absolute;left:-40px;top:-14px;width:96px;transform:rotate(-55deg);pointer-events:none}'+
+ '#app .hds-fe{position:absolute;right:-58px;top:-30px;width:96px;transform:rotate(-20deg);pointer-events:none}'+
+ /* B2: sandal background with soft rays */
+ 'html[data-hds="ck2"] body #app .dh.dh-circ{background:repeating-conic-gradient(from 0deg at 50% 30%,rgba(255,255,255,.42) 0 3deg,rgba(255,255,255,0) 3deg 10deg),radial-gradient(circle at 50% 30%,#fffaf0 0,#f8e7c2 38%,#ecd39f 70%,#f7f0e1 100%)!important}'+
+ 'html[data-hds="ck2"] body #app .dh .dh-t{color:#6b1d27!important;-webkit-text-fill-color:#6b1d27!important}'+
+ /* C2: night sky, moon-glow behind the lotus, fades to cream under the title */
+ 'html[data-hds="lt2"] body #app .dh.dh-circ{background:radial-gradient(circle at 50% 32%,rgba(255,214,120,.6) 0,rgba(255,190,90,.18) 24%,rgba(255,190,90,0) 42%),'+
+  'radial-gradient(1.4px 1.4px at 12% 14%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 84% 10%,#fff 60%,transparent),radial-gradient(1.6px 1.6px at 72% 24%,#ffe9a8 60%,transparent),radial-gradient(1.2px 1.2px at 22% 36%,#fff 60%,transparent),radial-gradient(1.3px 1.3px at 90% 40%,#fff 60%,transparent),radial-gradient(1.1px 1.1px at 6% 46%,#ffe9a8 60%,transparent),radial-gradient(1.2px 1.2px at 40% 8%,#fff 60%,transparent),'+
+  'linear-gradient(180deg,#0a1a36 0%,#12305a 42%,#2a4f74 55%,#efe4cc 66%,#f7f0e1 100%)!important}'+
+ 'html[data-hds="lt2"] body #app .dh .dh-c{filter:drop-shadow(0 0 22px rgba(255,200,110,.55)) drop-shadow(0 6px 10px rgba(0,0,0,.35))!important}'+
+ /* Own designs: shared */
+ O+'.dh.dh-circ{border-radius:4px!important;border:0!important;box-shadow:0 4px 14px rgba(40,40,40,.16)!important;padding-top:22px!important;overflow:visible}'+
+ O+'.dh .dh-pill,'+O+'.dh .dh-ic{background:#fffaf0!important;border:1.5px solid #d9a74a!important;box-shadow:0 2px 6px rgba(0,0,0,.16)!important}'+O+'.dh .dh-pill{color:#7a1f2b!important}'+
+ O+'.dh .dh-c{position:relative!important;margin:14px auto 0!important;overflow:visible!important}'+
+ O+'.dh .dh-c::before,'+O+'.dh .dh-c::after{display:none!important}'+
+ '#app .hds-pill{display:block;width:max-content;margin:10px auto 0;padding:4px 14px;border-radius:999px;background:rgba(255,250,240,.92);border:1.5px solid #d9a74a;color:#5a3a12;font:700 .84rem/1.3 system-ui,-apple-system,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.12);cursor:pointer;position:relative;z-index:2}'+
+ '#app .hds-pill:active{transform:scale(.97)}'+
+ O+'.dh .dh-t{margin:8px auto 2px!important;font-family:"Tiro Devanagari Sanskrit",Georgia,serif!important;font-weight:700!important}'+
+ /* Sunrise */
+ 'html[data-hds="sun"] body #app .dh.dh-circ{background:repeating-conic-gradient(from 0deg at 50% 24%,rgba(255,255,255,.28) 0 4deg,rgba(255,255,255,0) 4deg 12deg),linear-gradient(180deg,#f6a15a 0%,#ffc988 22%,#ffe7bf 42%,#fbf3e2 60%,#f7f0e1 100%)!important}'+
+ 'html[data-hds="sun"] body #app .dh .dh-c{width:196px!important;height:196px!important;border-radius:50%!important;border:4px solid #fff6dc!important;background-size:cover!important;box-shadow:0 0 0 2px #e0a33c,0 0 36px 10px rgba(255,190,80,.75)!important}'+
+ '#app .hds-sring{position:absolute;inset:-22px;pointer-events:none}#app .hds-sring svg{width:100%;height:100%;display:block}'+
+ 'html[data-hds="sun"] body #app .dh .dh-t{color:#9a3412!important;-webkit-text-fill-color:#9a3412!important}'+
+ /* Japa mala */
+ 'html[data-hds="mala"] body #app .dh.dh-circ{background:radial-gradient(circle at 50% 26%,rgba(255,214,140,.35) 0,rgba(255,214,140,0) 40%),linear-gradient(180deg,#4a1220 0%,#6e1f2d 34%,#b8805a 50%,#efe0c4 60%,#f7f0e1 100%)!important}'+
+ 'html[data-hds="mala"] body #app .dh .dh-c{width:188px!important;height:188px!important;margin-top:40px!important;border-radius:50%!important;border:3px solid #e8c15c!important;background-size:cover!important;box-shadow:0 0 26px 4px rgba(255,200,100,.35)!important}'+
+ '#app .hds-mala{position:absolute;left:50%;top:50%;width:257px;height:296px;transform:translate(-50%,-43.9%);pointer-events:none}#app .hds-mala svg{width:100%;height:100%;display:block}'+
+ 'html[data-hds="mala"] body #app .dh .hds-pill{margin-top:62px}'+
+ 'html[data-hds="mala"] body #app .dh .dh-pill,html[data-hds="mala"] body #app .dh .dh-ic{background:#fff6e4!important}'+
+ 'html[data-hds="mala"] body #app .dh .dh-t{color:#6b1d27!important;-webkit-text-fill-color:#6b1d27!important}'+
+ /* Temple doorway */
+ 'html[data-hds="arch"] body #app .dh.dh-circ{background:radial-gradient(ellipse at 50% 30%,rgba(255,226,150,.55) 0,rgba(255,226,150,0) 45%),linear-gradient(180deg,#e9d3a6 0%,#f2e2c0 40%,#f7f0e1 100%)!important}'+
+ 'html[data-hds="arch"] body #app .dh .dh-c{width:176px!important;height:224px!important;margin-top:30px!important;border-radius:88px 88px 10px 10px!important;border:5px solid #c9973a!important;outline:2px solid #f3dc9a;outline-offset:3px;background-size:cover!important;background-position:center 30%!important;box-shadow:0 0 0 9px #8b2b2b,0 0 0 11px #d9a74a,0 10px 24px rgba(60,30,10,.35),inset 0 0 26px rgba(255,220,140,.55)!important}'+
+ '#app .hds-tor{position:absolute;left:-20px;right:-20px;top:-34px;height:26px;pointer-events:none;background:radial-gradient(circle at 50% 30%,#ffb02e 0 5px,transparent 5.5px) 0 0/18px 14px repeat-x,radial-gradient(ellipse at 50% 0%,#2f7a3a 0 6px,transparent 6.5px) 9px 10px/18px 16px repeat-x}'+
+ '#app .hds-dy{position:absolute;bottom:-8px;font-size:30px;line-height:1;filter:drop-shadow(0 0 8px rgba(255,170,40,.9));animation:hdsfl 2.4s ease-in-out infinite;pointer-events:none}#app .hds-dy.l{left:-62px}#app .hds-dy.r{right:-62px;animation-delay:.7s}'+
+ '@keyframes hdsfl{0%,100%{filter:drop-shadow(0 0 6px rgba(255,170,40,.75))}50%{filter:drop-shadow(0 0 13px rgba(255,190,60,1))}}'+
+ 'html[data-hds="arch"] body #app .dh .hds-pill{margin-top:20px}'+
+ 'html[data-hds="arch"] body #app .dh .dh-t{color:#6b1d27!important;-webkit-text-fill-color:#6b1d27!important}'+
+ '@media (prefers-reduced-motion:reduce){#app .hds-dy{animation:none}}';
  document.head.appendChild(st)})();
 
 trkInit();

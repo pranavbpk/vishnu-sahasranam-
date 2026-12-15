@@ -1522,3 +1522,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - 5-row verses: b596Vc rewritten. Only when a verse needs more than 4 Read aloud rows: font down to 15 px in 0.25 px steps; still more → .prb.b99t (names 1 px side padding, -0.2 px letters) from the start size again; still more → back to normal size (no point shrinking). Verse script stays ≥ 18.5 px. Result at 393 px: 8, 15, 24, 27, 30, 47, 62, 63, 90, 91 now 4 rows at 15–15.5 px; 17, 19, 36, 67, 105 keep 16 px and 5 rows.
 - azure/push-alerts.sh (Cloud Shell): action group ag-sahasranama-alerts (email, default pranavazurelab@gmail.com) + 2 metric alerts on la-sahasranama-reminders: RunsFailed > 0 in 1 h; RunsSucceeded < 3 in 1 h (eval every 15 min). Tagged. Covered by the RG allowedLocations exemption (global resources).
 - Tests: node --check, smoke 13 clean, 108 sweep, bash -n.
+
+## Build 603 (16 Dec 2026)
+- You › Language & display › Look & more › "Home top design" (S.hds, hdsSet/hdsDeco, block b603 at the end of the script).
+  '' = as now; pk/ck/lt = Gemini's pictures exactly (img/gem); pk2/ck2/lt2 = same pictures with a live progress ring painted over the picture's own ring (HDSRG) and new backgrounds (peacock / sandal rays / night sky);
+  sun / mala / arch = Claude's own (sunrise rays + ring, 108-bead japa mala that fills, temple arch with toran and diyas). Numbers = full-chant learned, %, verses a day.
+  Decoration is added after each render (html[data-hds], html[data-hdf] g|o). Preview: preview-assets/dec16-home-designs.png.
