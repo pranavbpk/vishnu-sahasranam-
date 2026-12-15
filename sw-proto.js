@@ -42,6 +42,8 @@ self.addEventListener('fetch',function(e){
   var req=e.request;
   if(req.method!=='GET'||!isProto(req))return;
   var u=new URL(req.url),p=rel(req.url);
+  /* b597: server calls (reminders, backup, sign-in) always go to the internet, never a saved copy */
+  if(/^(api|\.auth)\//.test(p))return;
   /* the version check (?vc=) always goes to the network */
   if(u.searchParams.has('vc'))return;
   /* the app page: network first, fall back to the saved copy */
