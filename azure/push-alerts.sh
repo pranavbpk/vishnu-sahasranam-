@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Email alerts for the reminders timer (build 599). Paste into Azure Cloud Shell (Bash), signed in as pranavazurelab.
+# Email alerts for the reminders timer (build 599). Run in Azure Cloud Shell (Bash), signed in as pranavazurelab:
+#   curl -sL https://raw.githubusercontent.com/pranavbpk/vishnu-sahasranam-/main/azure/push-alerts.sh -o push-alerts.sh && bash push-alerts.sh
+# (Run it as a file: pasting long scripts into Cloud Shell can drop lines.)
 # You get an email only when something is wrong:
 #   1. "Reminders: a run failed"  - any run of la-sahasranama-reminders failed in the last hour.
 #   2. "Reminders: timer stopped" - fewer than 3 good runs in the last hour (it should run 4 times an hour).
@@ -11,7 +13,8 @@ EMAIL=${EMAIL:-pranavazurelab@gmail.com}     # change: EMAIL=you@example.com bas
 RG=rg-sahasranama-guru; LA=la-sahasranama-reminders; AG=ag-sahasranama-alerts
 TAGS="env=prod owner=pranav project=sahasranama"
 
-LAID=$(az logic workflow show -g $RG -n $LA --query id -o tsv)
+# plain 'az resource' (no Logic Apps extension needed)
+LAID=$(az resource show -g $RG -n $LA --resource-type Microsoft.Logic/workflows --query id -o tsv)
 echo "Timer: $LA"
 
 az monitor action-group create -g $RG -n $AG --short-name sgalerts \
