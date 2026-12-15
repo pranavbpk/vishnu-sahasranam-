@@ -9598,7 +9598,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=600,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=601,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -12189,6 +12189,7 @@ b596Vc=function(){if(S.b596ra==='big')return;var ind=/[ऀ-ॿఀ-౿]/;
  st.textContent=sel+' .wd,'+sel+' .wd.now{padding-left:1px!important;padding-right:1px!important;letter-spacing:-.2px}';document.head.appendChild(st)})();
 
 /* ===== b600 ===== */
+/* b601 (owner): no space above the card; lotus tips line up with the edges of the picture box below (picture's visible part = 95.7% of its width). */
 /* b600 (owner 15 Dec): Today's name tab = Gemini's picture itself (img/tdn-banner.webp: lotus sprays, gold beaded frame, lotus medallion, ▾).
    Printed text was removed from the picture; the label, today's name and the ribbon word (DEV / TEST / PREVIEW, blank in live) are written on top. Text shrinks to fit. */
 var _tdnT600=tdnT;tdnT=function(){var h=_tdnT600.apply(this,arguments);if(!h)return h;try{
@@ -12199,10 +12200,10 @@ function tdnGFit(){try{document.querySelectorAll('#app .tdnG-tx').forEach(functi
 var _r600=render;render=function(){var r=_r600.apply(this,arguments);tdnGFit();setTimeout(tdnGFit,60);setTimeout(tdnGFit,400);return r};
 window.addEventListener('resize',function(){tdnGFit()});
 (function(){var st=document.createElement('style');st.id='b600';st.textContent=
- 'html body #app .tdnT.tdnG{box-sizing:border-box!important;position:relative!important;display:block!important;cursor:pointer;width:calc(100% + 8px)!important;max-width:520px!important;margin:2px 0 -8px 50%!important;transform:translateX(-50%)!important;aspect-ratio:1000/129;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;'+
+ 'html body #app .tdnT.tdnG{box-sizing:border-box!important;position:relative!important;display:block!important;cursor:pointer;width:calc(100% / .957)!important;max-width:none!important;margin:-17px 0 -8px 50%!important;transform:translateX(calc(-50% + 1px))!important;aspect-ratio:1000/129;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;'+
  'background:url(img/tdn-banner.webp) center/100% 100% no-repeat!important;filter:drop-shadow(0 3px 4px rgba(60,40,10,.18));-webkit-tap-highlight-color:transparent;color:inherit!important}'+
  'html body #app .tdnT.tdnG::before,html body #app .tdnT.tdnG::after{display:none!important}'+
- 'html body #app .tdnT.tdnG:active{transform:translateX(-50%) scale(.985)!important}'+
+ 'html body #app .tdnT.tdnG:active{transform:translateX(calc(-50% + 1px)) scale(.985)!important}'+
  '#app .tdnG-rib{position:absolute;left:50%;top:7%;height:21%;transform:translateX(-50%);display:flex;align-items:center;font:800 clamp(9px,2.9vw,13px)/1 system-ui,-apple-system,sans-serif;letter-spacing:.06em;color:#fff3d6;text-shadow:0 1px 0 #8f2a22}'+
  '#app .tdnG-tx{position:absolute;left:30.2%;right:30.6%;top:37%;bottom:16%;display:flex;align-items:center;justify-content:center;gap:.42em;white-space:nowrap;overflow:hidden;font-size:clamp(11px,3.7vw,17px)}'+
  '#app .tdnG-tx small,#app .tdnG-tx b{background:linear-gradient(180deg,#fff2c2 0%,#f1d48a 55%,#c99a45 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(20,50,40,.6));max-width:none!important;overflow:visible!important;text-overflow:clip!important;text-shadow:none!important;padding:0!important;margin:0!important}'+
