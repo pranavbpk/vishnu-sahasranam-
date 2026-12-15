@@ -9598,7 +9598,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=598,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=599,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -12162,6 +12162,31 @@ try{document.fonts.addEventListener('loadingdone',function(){try{b98Pl()}catch(e
  '.rpsheet .rpverse .prb:not(:has(.pd)) .ln{text-wrap:balance}'+
  '.scrl .b98d1{color:#c8962a;font-weight:700}.scrl .b98d2{color:#8a1f2b;font-weight:800;margin-right:.35em}';
  document.head.appendChild(st)})();
+
+/* ===== b599 ===== */
+/* b599: the 15 verses that took 5 Read aloud rows at 16 px (8, 15, 17, 19, 24, 27, 30, 36, 47, 62, 63, 67, 90, 91, 105 on a
+   393-px iPhone). Only for those: Read aloud may go a little smaller (to 15 px, a quarter-pixel at a time) and, if still
+   needed, names sit slightly closer (b99t: 1 px side padding, letters 0.2 px tighter). The verse script is NOT shrunk with
+   it (stays 18.5 px or more), so these verses look like the others. All other verses are unchanged. 17, 19, 36, 67, 105 still need 5 rows at 15 px, so they keep 16 px and 5 rows. */
+b596Vc=function(){if(S.b596ra==='big')return;var ind=/[ऀ-ॿఀ-౿]/;
+ document.querySelectorAll('.rpsheet .rpverse').forEach(function(rv){var w=rv.querySelector('.prb .pd');if(!w||!w.offsetHeight)return;
+  [].forEach.call(rv.querySelectorAll('.prb .ln'),function(l){l.classList.remove('b596i');if(l.querySelector('.pd.b85w'))l.classList.add('b596i')});
+  var pr=rv.querySelector('.prb'),ps=pr.querySelectorAll('.pd'),
+   rows=function(){var t=[];[].forEach.call(pr.querySelectorAll('.wd'),function(x){var r=x.getBoundingClientRect();if(!r.width)return;var k=r.top+r.height/2;if(!t.some(function(y){return Math.abs(y-k)<r.height*0.45}))t.push(k)});return t.length},
+   setF=function(g){[].forEach.call(ps,function(e){e.style.setProperty('font-size',g.toFixed(2)+'px','important')})};
+  pr.classList.remove('b99t');
+  if(pr.querySelector('.ln.b596i')&&rows()>4){var g0=parseFloat(getComputedStyle(ps[0]).fontSize)||16,g=g0;
+   while(rows()>4&&g>15){g=Math.max(15,g-0.25);setF(g)}
+   if(rows()>4){pr.classList.add('b99t');g=g0;setF(g);while(rows()>4&&g>15){g=Math.max(15,g-0.25);setF(g)}}
+   /* still 5 rows even then (5 verses with very long names): smaller would not help, so keep the normal size */
+   if(rows()>4){pr.classList.remove('b99t');setF(g0)}
+   w=ps[0]}
+  var f=parseFloat(getComputedStyle(w).fontSize)||0;if(!f)return;
+  rv.querySelectorAll('.pd').forEach(function(p){if(p.closest('.prb')||!p.offsetHeight)return;var mx=ind.test(p.textContent)?Math.max(18.5,f*1.12):Math.max(15,f*0.92),cur=parseFloat(getComputedStyle(p).fontSize)||0;
+   if(cur>mx+0.3)p.style.setProperty('font-size',mx.toFixed(1)+'px','important')})})};
+(function(){var st=document.createElement('style');st.id='b599';
+ var sel='html:not([data-b91ul]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) body .rpsheet.rpsheet.rpsheet.rpsheet.rpsheet .rpverse.rpverse .prb.b99t';
+ st.textContent=sel+' .wd,'+sel+' .wd.now{padding-left:1px!important;padding-right:1px!important;letter-spacing:-.2px}';document.head.appendChild(st)})();
 
 trkInit();
 render();

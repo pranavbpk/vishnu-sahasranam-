@@ -1516,3 +1516,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Verse player (plsh, lines without .pd half-lines): b98Pl fits each line to ≤ 2 rows (down to 16 px, 16 px spare for the moving highlight, rows balanced), runs after b86Vs and on fonts loaded.
 - Read on my own: speed pill drag up/down (S.b98y), swipe sideways or › to tuck to the edge (⇅ tab, tap to bring back); | gold, || maroon (b98Dandas); Settings › Verse text size: "📖 Read on my own A−/A+" (S.scrfs, same 5 steps) and "🔊 Hear the meaning: Heart only ★ / Heart + each name" (S.b98mn; names: romanised for en/te, Devanagari for hi).
 - Tests: node --check; smoke 13 clean; 108-verse sweep (4–5 rows, min 16 px); verse player v12 at 130%: 2+2 rows; browse → play closes the list; pill tuck/untuck; dandas; meaning text with names.
+
+## Build 599 (15 Dec 2026, night) — Guru Dev — tools/patches/p599.py + p599.js, azure/push-alerts.sh
+- Owner's dry run: {"ok":true,"phones":1,"sent":0} (timer working, his phone registered).
+- 5-row verses: b596Vc rewritten. Only when a verse needs more than 4 Read aloud rows: font down to 15 px in 0.25 px steps; still more → .prb.b99t (names 1 px side padding, -0.2 px letters) from the start size again; still more → back to normal size (no point shrinking). Verse script stays ≥ 18.5 px. Result at 393 px: 8, 15, 24, 27, 30, 47, 62, 63, 90, 91 now 4 rows at 15–15.5 px; 17, 19, 36, 67, 105 keep 16 px and 5 rows.
+- azure/push-alerts.sh (Cloud Shell): action group ag-sahasranama-alerts (email, default pranavazurelab@gmail.com) + 2 metric alerts on la-sahasranama-reminders: RunsFailed > 0 in 1 h; RunsSucceeded < 3 in 1 h (eval every 15 min). Tagged. Covered by the RG allowedLocations exemption (global resources).
+- Tests: node --check, smoke 13 clean, 108 sweep, bash -n.
