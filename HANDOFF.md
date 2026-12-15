@@ -1476,3 +1476,19 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - You › Language & display › "📖 Meaning step": Full meaning (default, as before) / Heart of the verse (new) = S.b94mean 'h'.
 - 'h' replaces mCard (step 4 card after recording a new verse, inside mHL): OL one-line meaning, ▶ Hear it (phone voice, that line only), 📖 Full meaning (mopen), "🌸 One name to keep today" (first name of the verse), 🔁 Chant it once more (omw), ✓ Understood → S.b94u[n]=date and MSEEN. S.b94u is for the later "Understood" count + Sunday quiz (not shown anywhere yet).
 - Tests: node --check; smoke 13 clean; card en, Understood click stores the date.
+
+## Build 595 (15 Dec 2026, midday) — Guru Dev. Fixes from the user tests — tools/patches/p595.py + p595.js
+- Tests: 7 test users (new adult, child with extra large text, Telugu grandparent, returning user after 3 missed days, Hindi on iPhone SE size, Swadhyayam listener, no mic / no sound) + 24 size/text/language variations (320/375/393/430 wide; text Small/Normal/Large/Extra large; verse size 80/100/150%; en/te/hi). Report: claude/user-test-2026-12-15.md in the project.
+- gsw(): Practice style dropdown only when OWN (it squeezed the practice header for everyone). .gvt spans nowrap.
+- qtSync wrapper: Quiet time tip waits until the verse tip (RP.phase 'tip') is over and is not shown on day one (no S.days, no S.learned). Telugu/Hindi text (B595QT).
+- b595Wrap(): a verse line (.ln .pd.sl) still wider than its box after the size fitting gets pdw + b595w (wraps at a word, inline font-size removed). Runs after render (80/400 ms) and every 1 s.
+- .dh-ess wraps (Home pills with big text). .lvch min-height 32px; Today's name EN/తె/हि pill min 30px.
+- Hindi app + Sanskrit script: tapping the script chip deleted S.rd → read aloud in English letters. Now S.rd='hi' kept (and repaired once on load, S.b595rd).
+- On your own header (own2): uses sessPos(), so it says "Revision 1 of 7" like the guided header (was "1 of 8" counting the new verse).
+- tdnPick wrapper: Today's name chosen once a day (S.b595tn {d,k,x}); learning a verse no longer changes it mid-day.
+- b89Info wrapper: weekday day strip drops "His name … · verse N" (Today's name already shows a name). Special days unchanged. S.b595nm='1' brings it back.
+- npSync wrapper: ended class says Finished (te/hi too).
+- Microphone error: no technical name; NotAllowedError says how to allow it in Settings › Safari › Microphone.
+- Telugu/Hindi: ~35 more UIT/UIP texts (Today's name sheet, tip screen buttons, revision "How did it go?", auto-start screen, Welcome back, Finish by … at N a day). Today's name card/sheet are .notr, so trRun wrapper translates their labels separately (names untouched).
+- Not changed (content, needs Swamy): per-verse pronunciation tips (v.tip) are English only.
+- Tests: node --check; smoke 13 clean; 24 variations: no cut text, nothing off the right edge, no sideways scroll, no script errors.
