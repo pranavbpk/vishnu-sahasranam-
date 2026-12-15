@@ -9598,7 +9598,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=601,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=602,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -12211,6 +12211,24 @@ window.addEventListener('resize',function(){tdnGFit()});
  '#app .tdnG-tx b{font-weight:700!important;font-size:1.18em!important;line-height:1.25!important}'+
  'html[data-b91l="te"] #app .tdnG-tx small{font-family:"Noto Serif Telugu",Georgia,serif!important}'+
  'html:has(#app .tdnG) #envtag{display:none!important}';
+ document.head.appendChild(st)})();
+
+/* ===== b602 ===== */
+/* b602 (owner): the ▾ on Today's name is brighter: glowing gold button with a bold arrow; it pulses and nudges down until the user opens Today's name once (S.tdnOpened), then just glows. */
+var _tdnT602=tdnT;tdnT=function(){var h=_tdnT602.apply(this,arguments);if(!h||h.indexOf('tdnG')<0)return h;
+ return h.replace('</button>','<span class="tdnG-ar'+(S.tdnOpened?'':' pls')+'" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 9.5 L12 15 L17.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>')};
+document.addEventListener('click',function(e){try{if(e.target.closest&&e.target.closest('.tdnG')&&!S.tdnOpened){S.tdnOpened=1;sv();var a=document.querySelector('.tdnG-ar.pls');if(a)a.classList.remove('pls')}}catch(x){}},true);
+(function(){var st=document.createElement('style');st.id='b602';st.textContent=
+ '#app .tdnG-ar{position:absolute;left:75.25%;top:49.6%;width:5.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;'+
+ 'background:radial-gradient(circle at 50% 35%,#fffdf0 0%,#ffe9a6 45%,#f3c44e 100%);border:1.5px solid #9c6f1e;color:#0b4a42;'+
+ 'box-shadow:0 0 0 2px rgba(255,246,205,.95),0 0 7px 2px rgba(255,220,110,.9),0 2px 3px rgba(0,0,0,.35)}'+
+ '#app .tdnG-ar svg{width:90%;height:90%;display:block}'+
+ '#app .tdnG-ar::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(255,232,150,.95);opacity:0;pointer-events:none}'+
+ '#app .tdnG-ar.pls::after{animation:tdnGring 2.2s ease-out infinite}'+
+ '#app .tdnG-ar.pls svg{animation:tdnGbob 2.2s ease-in-out infinite}'+
+ '@keyframes tdnGring{0%{transform:scale(1);opacity:.95}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}'+
+ '@keyframes tdnGbob{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(12%)}}'+
+ '@media (prefers-reduced-motion:reduce){#app .tdnG-ar.pls::after,#app .tdnG-ar.pls svg{animation:none}}';
  document.head.appendChild(st)})();
 
 trkInit();
