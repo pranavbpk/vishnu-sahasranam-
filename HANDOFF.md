@@ -1572,3 +1572,13 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Bug: Parayanam tab hidden with ✕ ("Hide for today", S.satx) could not be brought back from the new "Parayanam tab on the side" chips. Now: Neat/Big chips and the Right/Left/Bottom/Strip chips also clear S.satx; when hidden, a gold "🪔 You hid it for today · Show it again" button sits under that heading (toast after).
 - Tests: node --check; smoke 13 clean; widths 320/375/393/430 in en/te/hi; hide → Show it again / Neat chip / Right edge chip all bring the tab back; One line / As before / As given / As now switch cleanly.
 - Picture: preview-assets/dec17-b608-home.png.
+
+## Build 609 (17 Dec 2026) — Guru Dev — tools/patches/p609.py + p609.js (head script + block b609 after b608)
+- Android finding (owner's mother, Galaxy A15 in dark mode): the app followed the phone's dark mode — navy pages, and titles on cream cards went faint (light text on cream). Now a head script sets html[data-theme=light] and makes matchMedia('(prefers-color-scheme: dark)') report false, plus <meta name="color-scheme" content="light">. Setting: Look & more › 🎨 Colours: Always light ★ / Follow my phone (localStorage sg_dark='1', reloads).
+- Parayanam side tab: S.ptsz '' = Short ★ (new, data-s9: 46×84, 🪔 · day · time, no › button), 'n' Neat (b607), 'b' Big. Drag the tab up/down and across to the other side (pointer events on document; S.pty = top as share of screen height, S.ptpos l/r); tap still opens. "↺ Put it back in its place" clears S.pty. Old b607 Parayanam chips removed from Look & more (the "Show it again" button kept).
+- Today's name: one-line card 46 px high, name 1.68em weight 900 #9c1414; As now banner: name 1.32em solid gold #ffe08a with dark shadow (no gradient text).
+- Other designs (pk ck lt pk2 ck2 lt2 sun mala arch): S.h9 '' Neat ★ / 'o' As before. Neat = html[data-h9] + data-gn + data-tn8=c: one-line Today's name, Sloka Guru plate (barplaque-d, live %/learned/pace) instead of the big title + flute/feather, picture's own numbers/pill hidden, smaller picture.
+- Icons clear of the Lord's picture: D/E art 124 px starting below the icons, F 76% wide, G background moved down 34 px, H–L soft band grows by 40 px to hold the icons and the picture starts below them.
+- sw-proto.js: notifications silent:false + vibrate [200,100,200].
+- Start today's practice bottom at 384×832 (Galaxy A15): As now 599, D 633, G 611, H 634, L 625, pk 643, ck2 647, sun 647, mala 655, arch 661 (tab bar at 761).
+- Tests: node --check; smoke 13 clean; dark-mode phone renders light; drag right→left, tap opens, position kept after render.
