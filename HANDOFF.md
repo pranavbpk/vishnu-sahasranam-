@@ -1537,3 +1537,13 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
   - Known: in H–L the bar fill is the picture's own (about 78%); numbers are live. To be made live when one is picked.
   - Everything below the picture (Learning now, practice, week, day strip) unchanged. Switching back to "As now" restores the old top exactly (only properties set by b604 are removed: data-gxp).
 - Preview: preview-assets/dec16-home-designs-gemini.png. Tests: node --check; smoke 13 clean; en 393 + te 375; cycle through designs back to As now.
+
+## Build 605 (16 Dec 2026) — Guru Dev — tools/patches/p605.py + p605.js (block b605 at the end of the script)
+- Gemini designs (data-gx D–L) and picture designs (data-hds): progress badge (.rb2, .scb, kr-*) hidden — the design shows progress.
+- One name plate for all Gemini designs: img/gem2/barplaque-d.webp ("Sloka Guru" big) with a slim live line inside (.gx5: %, lotus marker, learned / total · pace). Old plaques/bars (gx-bp, gx-b9, gx-pl, gx-fb, gx-jb, gx-splq, gx-sp/sn) removed after b604 deco.
+- Scene designs H–L: picture cropped (CROP top/bottom share) just above Gemini's drawn bar (its fill was fake ~78%), bottom fades to cream, plate overlaps the fade. D/E art 37vw/148px. Start today's practice bottom at 393×852: As now 695, D 762, E 757, F 745, G 739, H 766, I/J/K 754, L 766 (tabs start at 781). 430×932 all fit; SE 375×667 none fit (As now neither).
+- Progress badge: RIBST + ['off','🚫 Off (no badge)'] (You › Language & display › Look & more › More looks); dhRib returns '' when off.
+- Parayanam tab (#partab, right/left): 46 px wide, words straight (🪔, day, time), "Parayanam" word hidden; bottom position unchanged.
+- Whole-chant bar (#fcbar) and class bar (#npbar): short pills on the right (Part N · vN, ⏸, ✕; class title ellipsis), 34/36 px buttons.
+- Section names (S.secLbl='1'; toggle at the top of Look & more, or the 🏷 Hide names button): #seclbl overlay with codes (T Today, R Revise, S Satsang, L Learn, Y You auto-numbered, B bars, P practice screen). Map in claude/app-map.md (project).
+- Tests: node --check; smoke 13 clean; 10 designs at 393/375/430; badge Off; tab open; pills.
