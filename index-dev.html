@@ -9598,7 +9598,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=607,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=608,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -12485,8 +12485,14 @@ document.head.appendChild(st);
 /* b604: Home top design · Gemini 16 Dec pictures (S.hds = gxD..gxL), exactly as Gemini drew them; the app's own texts on top */
 var GX4=[['gxD','D · Peacock, gold circle'],['gxE','E · Peacock, lotus mandala'],['gxF','F · Lotus pond'],['gxG','G · Lakṣmī-Nārāyaṇa, Garuḍa'],['gxH','H · Lake at dusk'],['gxI','I · Petals, teal bar'],['gxJ','J · Sunrise, jewel bar'],['gxK','K · Sunrise, lotus bar'],['gxL','L · Scroll, ruby bar']];
 var _hs604=hdsSet;hdsSet=function(){var h=_hs604.apply(this,arguments),cur=S.hds||'';if(/^gx/.test(cur))h=h.replace('data-v="" aria-pressed="true"','data-v="" aria-pressed="false"');return h+'<div class="mute" style="font-size:.78rem;margin:8px 0 4px;font-weight:700">Gemini, 16 Dec (exactly as given)</div><div class="chips">'+GX4.map(function(z){return '<button class="chip" data-act="hds" data-v="'+z[0]+'" aria-pressed="'+(cur===z[0])+'">'+z[1]+'</button>'}).join('')+'</div>'};
-/* ===== b607 ===== */
-/* b607 (16 Dec 2026, evening) replaces b606. Owner:
+/* ===== b608 ===== */
+/* b608 (17 Dec 2026, morning) replaces b607. Owner:
+   - Gemini designs: "2 a day" next to the progress line; Today's name card in ONE line (label + name), not wide,
+     words in their own colours and bold, the ▾ a bright saffron button; Learning now box narrower and smaller;
+     less space above Today's practice so Start today's practice is on the first screen.
+   - Bug: Parayanam tab hidden from Home could not be brought back from Settings (the tab chips there did not undo
+     "Hide for today"). Now every Parayanam tab chip shows it again, and there is a clear "Show it again" button.
+   b607 (16 Dec 2026, evening) replaced b606. Owner:
    - Gemini designs keep their own look (no framed picture). Only: Today's name card narrower, "Sloka Guru" plate
      narrower and smaller (same plate design), no extra badge. "As given this morning" still selectable.
    - Parayanam tab on the side: new neat tab (short), the window that slides out is the same height as the tab.
@@ -12510,30 +12516,37 @@ var CS=.78; /* Today's name card size in the scene pictures */
 var FR={H:[764,862,45,25,720,246,.74],I:[824,800,110,48,715,272,.855],J:[824,800,100,40,725,272,.855],K:[824,800,100,22,725,272,.855],L:[664,720,60,38,604,244,.79]};
 function plate(P,cls){var w=Math.max(3,Math.min(100,P.pc));
  return '<span class="gx-x gx5 '+(cls||'')+'" data-act="sdo" role="button" aria-label="My progress: '+P.pc+'%, '+P.L+' of '+P.T+'"><img src="'+I+'barplaque-d.webp" alt="Sloka Guru">'
-  +'<span class="gx5-b"><b>'+P.pc+'%</b><span class="gx5-tr"><i style="width:'+w+'%"></i><img src="'+I+'lotus-gold.webp" alt="" style="left:'+w+'%"></span><small><b>'+P.L+'</b>/'+P.T+'</small></span></span>'}
-function g7(){var de=document.documentElement,v=de.getAttribute('data-gx');if(!v||gxm()==='given'){de.removeAttribute('data-gn');return}
- de.setAttribute('data-gn','1');
+  +'<span class="gx5-b"><b>'+P.pc+'%</b><span class="gx5-tr"><i style="width:'+w+'%"></i><img src="'+I+'lotus-gold.webp" alt="" style="left:'+w+'%"></span><small><b>'+P.L+'</b>/'+P.T+'</small><em class="g8-pc">'+paceTx()+'</em></span></span>'}
+function paceTx(){var n=S.pace||1,l=S.lang;return l==='te'?'రోజుకు '+n:l==='hi'?'रोज़ '+n:n+' a day'}
+function tn8(){return S.tn8==='o'?'o':'1'}
+function unsp(e){if(!e)return;(e.getAttribute('data-gxp')||'').split(',').forEach(function(k){if(k)e.style.removeProperty(k)});e.removeAttribute('data-gxp')}
+function tn8Fit(){var cd=document.querySelector('#app .tdnT.tdnG'),de=document.documentElement;if(!cd||!de.hasAttribute('data-tn8'))return;var b=cd.querySelector('.tdnG-tx b'),t=cd.querySelector('.tdnG-tx');if(!b||!t)return;
+ b.style.fontSize='';t.style.fontSize='';var mx=Math.min(document.querySelector('#app').getBoundingClientRect().width*.84,330),f=1;
+ while(cd.getBoundingClientRect().width>mx+.5&&f>.62){f-=.04;t.style.fontSize=f+'em'}}
+function g7(){var de=document.documentElement,v=de.getAttribute('data-gx');if(!v||gxm()==='given'){de.removeAttribute('data-gn');de.removeAttribute('data-tn8');return}
+ de.setAttribute('data-gn','1');var one=tn8()==='1';if(one)de.setAttribute('data-tn8',FR[v]?'s':'c');else de.removeAttribute('data-tn8');
  var dh=document.querySelector('#app .dh.dh-circ');if(!dh)return;
  var P=prog(),app=document.querySelector('#app'),W=app.getBoundingClientRect().width,cd=document.querySelector('#app .tdnT');
  dh.querySelectorAll('.gx-bp,.gx-b9,.gx-pl,.gx-fb,.gx-jb,.gx-splq,.gx-sp,.gx-sn').forEach(function(x){x.remove()});
  var slk=dh.querySelector('.dh-slk3');
  if(FR[v]){var f=FR[v],wi=f[0],hi=f[1],x0=f[2],y0=f[3],x1=f[4],y1=f[5],k=W/wi,src='url('+I+'hero-'+v.toLowerCase()+'.webp)';
-  var ch=CS*(y1-y0)*k,cw=CS*(x1-x0)*k,cl=(W-cw)/2,ct=6,bandH=ct+ch+6,delta=bandH-y1*k,bot=f[6]*hi*k+delta;
+  var ch=one?40:CS*(y1-y0)*k,cw=CS*(x1-x0)*k,cl=(W-cw)/2,ct=one?10+Math.max(0,-(dh.getBoundingClientRect().top+scrollY)):6,bandH=ct+ch+(one?8:6),delta=bandH-y1*k,bot=f[6]*hi*k+delta;
   /* the picture below the card starts where Gemini's frame ended */
   sp(dh,'padding-top',bot.toFixed(1)+'px');
   sp(dh,'background','linear-gradient(180deg,rgba(247,241,227,0) '+(bot-46).toFixed(0)+'px,#f7f1e3 '+bot.toFixed(0)+'px),'+src+' center '+delta.toFixed(1)+'px/100% auto no-repeat,#f7f1e3');
   /* soft band behind the smaller card: the same picture, blurred */
   dh.insertAdjacentHTML('afterbegin','<span class="gx-x g7-bb" style="height:'+bandH.toFixed(1)+'px"><i style="background-image:'+src+';background-size:100% '+(hi*k*bandH/(y1*k)).toFixed(1)+'px"></i></span>'
-   +'<span class="gx-x g7-cd" style="left:'+cl.toFixed(1)+'px;top:'+ct+'px;width:'+cw.toFixed(1)+'px;height:'+ch.toFixed(1)+'px;background-image:'+src+';background-size:'+(CS*wi*k).toFixed(1)+'px auto;background-position:'+(-CS*x0*k).toFixed(1)+'px '+(-CS*y0*k).toFixed(1)+'px"></span>');
+   +(one?'':'<span class="gx-x g7-cd" style="left:'+cl.toFixed(1)+'px;top:'+ct+'px;width:'+cw.toFixed(1)+'px;height:'+ch.toFixed(1)+'px;background-image:'+src+';background-size:'+(CS*wi*k).toFixed(1)+'px auto;background-position:'+(-CS*x0*k).toFixed(1)+'px '+(-CS*y0*k).toFixed(1)+'px"></span>'));
   /* Today's name words move onto the smaller card */
-  if(cd){var l=px(cd,'left'),t=px(cd,'top'),w=px(cd,'width'),h=px(cd,'height');
+  if(cd&&one){unsp(cd);unsp(cd.querySelector('.tdnG-rib'));sp(cd,'top',ct.toFixed(1)+'px')}
+  else if(cd){var l=px(cd,'left'),t=px(cd,'top'),w=px(cd,'width'),h=px(cd,'height');
    if(l!==null&&t!==null){sp(cd,'left',(cl+(l/k-x0)*CS*k).toFixed(1)+'px');sp(cd,'top',(ct+(t/k-y0)*CS*k).toFixed(1)+'px');sp(cd,'width',(w*CS).toFixed(1)+'px');sp(cd,'height',(h*CS).toFixed(1)+'px');sp(cd,'z-index','6');sp(cd,'font-size',(CS*100).toFixed(0)+'%')}
    var rb=cd.querySelector('.tdnG-rib');if(rb){['left','top','width','height','line-height'].forEach(function(q){var a=px(rb,q);if(a!==null)sp(rb,q,(a*CS).toFixed(1)+'px')});}}
   ['.dh-top','.dh-c'].forEach(function(s){var e=dh.querySelector(s);if(!e)return;var t=px(e,'top');if(t===null)return;var nt=t+delta;if(s==='.dh-top')nt=Math.max(nt,bandH+4);sp(e,'top',nt.toFixed(1)+'px')});
   var h=plate(P,'gx5-s');if(slk)slk.insertAdjacentHTML('beforebegin',h);else dh.insertAdjacentHTML('beforeend',h);
   return}
  /* D–G: card narrower, plate after the picture */
- if(cd){sp(cd,'width','80%');sp(cd,'margin-left','auto');sp(cd,'margin-right','auto')}
+ if(cd&&one){unsp(cd);unsp(cd.querySelector('.tdnG-rib'))}else if(cd){sp(cd,'width','80%');sp(cd,'margin-left','auto');sp(cd,'margin-right','auto')}
  var c2=dh.querySelector('.dh-c'),h2=plate(P,'gx5-'+v.toLowerCase());
  if(c2)c2.insertAdjacentHTML('afterend',h2);else if(slk)slk.insertAdjacentHTML('beforebegin',h2)}
 
@@ -12579,32 +12592,39 @@ function secList(){var tabs={today:'Today',prac:'Revise',sat:'Satsang',lib:'Lear
  SEC.forEach(function(z){var tb=z[0].charAt(0)==='B'?'Bars on Today':tabs[z[2]];if(tb!==last){h+='<div class="g6-sh">'+tb+'</div>';last=tb}
   h+='<button class="g6-sr" data-b607="sec" data-v="'+z[0]+'"><b>'+z[0]+'</b><span>'+esc(z[1])+'</span><i>Show ›</i></button>'});return h}
 var SECO=false;
+function ptBack(){try{var x=satEv().filter(function(x){return !x.past})[0];if(!x||!ptHidden(x))return ''}catch(e){return ''}
+ return '<button class="g8-back" data-b607="ptback">🪔 You hid it for today · <b>Show it again</b></button>'}
+/* any Parayanam-tab choice in Settings also undoes "Hide for today" (b81 chips: Right / Left / Bottom / Strip) */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-b81="ptpos"],[data-b80="partab"]');if(b&&S.satx){S.satx='';try{sv()}catch(x){}}},true);
 
 /* ---------- settings (You › Language & display › Look & more, top) ---------- */
 function chip(a,v,on,tx){return '<button class="chip" data-b607="'+a+'" data-v="'+v+'" aria-pressed="'+on+'">'+tx+'</button>'}
 var _hs=hdsSet;hdsSet=function(){
  return '<h2>🏷 Find a section</h2><div class="mute" style="margin:-4px 0 6px">Every part has a short code (T6 Learning now, B1 Parayanam tab…). Tap Show to see where it is, then ask for a change by its code.</div>'
   +'<button class="g6-open" data-b607="seco">'+(SECO?'Hide the list ▴':'Show the list ▾')+'</button>'+(SECO?'<div class="g6-sl">'+secList()+'</div>':'')
-  +'<h2>🪔 Parayanam tab on the side</h2><div class="chips">'+chip('ptsz','n',ptsz()==='n','Neat ★')+chip('ptsz','b',ptsz()==='b','Big (as before)')+'</div>'
+  +'<h2>🪔 Parayanam tab on the side</h2>'+ptBack()+'<div class="chips">'+chip('ptsz','n',ptsz()==='n','Neat ★')+chip('ptsz','b',ptsz()==='b','Big (as before)')+'</div>'
   +'<h2>🪷 Whole-chant player bar</h2><div class="chips">'+chip('fcsz','b',fcsz()==='b','Full (as before)')+chip('fcsz','s',fcsz()==='s','Short')+'</div>'
   +'<h2>📋 Today’s practice box</h2><div class="chips">'+chip('tpc','c',tpc()==='c','Compact ★')+chip('tpc','o',tpc()==='o','As before')+'</div>'
   +_hs.apply(this,arguments)
+  +'<h2>🪷 Today’s name card (Gemini designs)</h2><div class="chips">'+chip('tn8','1',tn8()==='1','One line ★')+chip('tn8','o',tn8()==='o','As before (two lines)')+'</div>'
   +'<h2>Gemini designs (D–L)</h2><div class="chips">'+chip('gxm','neat',gxm()==='neat','Neat: smaller name card and Sloka Guru ★')+chip('gxm','given',gxm()==='given','As given this morning')+'</div>'
   +'<div class="mute" style="margin-top:6px">To go back to the Home you had before the designs: choose “As now” above.</div>'};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-b607]');if(!b)return;var a=b.getAttribute('data-b607'),v=b.getAttribute('data-v');
  if(a==='sec'){secShow(v);return}
  if(a==='seco'){SECO=!SECO;render();return}
- if(a==='ptsz'){S.ptsz=v==='b'?'b':'';var d=document.getElementById('partab');if(d)d.dataset.k=''}
+ if(a==='ptsz'){S.ptsz=v==='b'?'b':'';S.satx='';var d=document.getElementById('partab');if(d)d.dataset.k=''}
+ if(a==='ptback'){S.satx='';if(S.partab==='0')S.partab='1';sv();var d3=document.getElementById('partab');if(d3)d3.dataset.k='';try{toast('🪔 The Parayanam tab is back on Today')}catch(x){}render();return}
+ if(a==='tn8')S.tn8=v==='o'?'o':'';
  if(a==='fcsz')S.fcsz=v==='s'?'s':'';
  if(a==='tpc')S.tpc=v==='o'?'o':'';
  if(a==='gxm')S.gxm=v==='given'?'given':'';
  sv();render();try{fcBarSync()}catch(e){}});
 
-var _r=render;render=function(){var r=_r.apply(this,arguments);try{g7()}catch(e){console.log(e)}document.documentElement.setAttribute('data-tpc',tpc());return r};
+var _r=render;render=function(){var r=_r.apply(this,arguments);try{g7()}catch(e){console.log(e)}try{tn8Fit();setTimeout(tn8Fit,80);setTimeout(tn8Fit,450)}catch(e){}document.documentElement.setAttribute('data-tpc',tpc());return r};
 addEventListener('resize',function(){try{render()}catch(e){}});
 
 /* ---------- styles ---------- */
-var N='html[data-gn] body #app ',st=document.createElement('style');st.id='b607';st.textContent=
+var N='html[data-gn] body #app ',st=document.createElement('style');st.id='b608';st.textContent=
 /* no second progress where a design shows it */
 N+'.rb2,'+N+'.ribh,'+N+'.kr-bd,'+N+'.kr-ln,'+N+'.scb,'+
 'html[data-hds] body #app .rb2,html[data-hds] body #app .ribh,html[data-hds] body #app .kr-bd,html[data-hds] body #app .kr-ln,html[data-hds] body #app .scb{display:none!important}'+
@@ -12619,7 +12639,7 @@ N+'.dh .dh-top{z-index:4!important}'+
 N+'.gx5{display:block;position:relative;width:min(64%,252px);margin:0 auto 2px;cursor:pointer;z-index:2;filter:drop-shadow(0 2px 5px rgba(60,40,10,.2))}'+
 N+'.gx5>img{display:block;width:100%;height:auto}'+
 N+'.gx5-b{position:absolute;left:16%;right:15%;top:14%;height:18%;display:flex;align-items:center;gap:3px;font:600 9.5px/1 system-ui,-apple-system,sans-serif;color:#5c3d14;white-space:nowrap}'+
-N+'.gx5-b>b{font-weight:800}'+N+'.gx5-b small{font-size:9px;font-weight:500}'+N+'.gx5-b small b{font-weight:800}'+
+N+'.gx5-b>b{font-weight:800}'+N+'.gx5-b .g8-pc{font-style:normal;font-weight:800;color:#0f5c5c;margin-left:4px;padding-left:5px;border-left:1px solid rgba(92,61,20,.35)}'+N+'.gx5-b small{font-size:9px;font-weight:500}'+N+'.gx5-b small b{font-weight:800}'+
 N+'.gx5-tr{position:relative;flex:1;height:4px;border-radius:9px;background:#eadfc6;box-shadow:inset 0 1px 1px rgba(0,0,0,.12);margin:0 4px}'+
 N+'.gx5-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(180deg,#f6dc8a,#d6a640 55%,#b98626)}'+
 N+'.gx5-tr img{position:absolute;top:50%;width:12px;transform:translate(-50%,-56%)}'+
@@ -12631,6 +12651,33 @@ N+'.gx5-tr img{position:absolute;top:50%;width:12px;transform:translate(-50%,-56
 'html[data-gn][data-gx="G"] body #app .gx5{margin-top:-8px}'+
 N+'.gx5.gx5-s{margin-top:-26px}'+
 N+'.dh-slk3{margin-top:2px!important}'+
+/* b608: Today's name card in one line (Gemini designs) */
+(function(){var T='html[data-gn][data-tn8] body #app .tdnT.tdnG';return T+'{box-sizing:border-box!important;position:relative!important;display:flex!important;align-items:center!important;gap:8px!important;width:max-content!important;max-width:86%!important;height:40px!important;aspect-ratio:auto!important;margin:8px auto 2px!important;left:auto!important;top:auto!important;transform:none!important;padding:0 5px 0 12px!important;border:1.5px solid #d4a637!important;border-image:none!important;border-radius:999px!important;background:linear-gradient(180deg,#fffcf3,#f7ebcd)!important;box-shadow:0 2px 8px rgba(60,40,10,.25),inset 0 1px 0 #fff!important;filter:none!important;font-size:16px!important;z-index:6!important}'+
+ T+':active{transform:scale(.98)!important}'+
+ 'html[data-gn][data-tn8=s] body #app .tdnT.tdnG{position:absolute!important;left:50%!important;top:8px!important;margin:0!important;transform:translateX(-50%)!important}'+
+ 'html[data-gn][data-tn8=s] body #app .tdnT.tdnG:active{transform:translateX(-50%) scale(.98)!important}'+
+ T+' .tdnG-tx{position:static!important;display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:8px!important;white-space:nowrap!important;overflow:visible!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;font-size:1em}'+
+ T+' .tdnG-tx small,'+T+' .tdnG-tx b{background:none!important;-webkit-text-fill-color:currentColor!important;filter:none!important;text-shadow:none!important}'+
+ T+' .tdnG-tx small{font:800 .72em/1 system-ui,-apple-system,sans-serif!important;letter-spacing:.05em!important;text-transform:uppercase;color:#0f5c5c!important}'+
+ T+' .tdnG-tx b{font-weight:800!important;font-size:1.4em!important;line-height:1.1!important;color:#a3201c!important;text-shadow:0 1px 0 rgba(255,214,120,.9)!important}'+
+ T+' .tdnG-rib{position:absolute!important;left:50%!important;top:-9px!important;width:auto!important;height:auto!important;line-height:1!important;transform:translateX(-50%)!important;padding:2px 7px!important;border-radius:6px!important;background:#b3261e!important;box-shadow:none!important;font:800 8.5px/1 system-ui,sans-serif!important;color:#fff!important;text-shadow:none!important}'+
+ T+' .tdnG-rib:empty{display:none!important}'+
+ T+' .tdnG-ar{display:grid!important;place-items:center!important;position:relative!important;left:auto!important;top:auto!important;transform:none!important;flex:none;width:30px!important;height:30px!important;margin-left:2px;border:0!important;color:#fff!important;background:radial-gradient(circle at 40% 30%,#ffd27a 0%,#f59e1b 55%,#d0670a 100%)!important;box-shadow:0 0 0 2px #fff4d6,0 0 10px 3px rgba(245,158,27,.65),0 2px 3px rgba(0,0,0,.3)!important}'+
+ T+' .tdnG-ar svg{width:20px!important;height:20px!important}'+
+ T+' .tdnG-ar::after{border-color:rgba(245,158,27,.9)!important}'+
+ T+'::before{content:""!important;display:block!important;position:static!important;flex:none;width:22px;height:22px;background:url(img/gem2/lotus-gold.webp) center/contain no-repeat!important;border:0!important;inset:auto!important}'+
+ 'html[data-gn][data-tn8] body #app .g7-cd{display:none!important}'+
+ /* Learning now: narrower and smaller */
+ 'html[data-gn] body #app .dh-slk3{width:min(84%,330px)!important;margin:2px auto 4px!important;padding:6px 12px 6px 8px!important;gap:9px!important;border-radius:16px!important}'+
+ 'html[data-gn] body #app .dh-slk3 .slk3-i{width:34px!important;height:34px!important;font-size:1.15rem!important}'+
+ 'html[data-gn] body #app .dh-slk3 .slk3-t b{font-size:1.08rem!important;line-height:1.2!important}'+
+ 'html[data-gn] body #app .dh-slk3 .slk3-t em{font-size:.74rem!important}'+
+ 'html[data-gn] body #app .dh-slk3 .slk3-t small{font-size:.66rem!important}'+
+ 'html[data-gn] body #app .dh-slk3 .slk3-c{font-size:.72rem!important;padding:2px 8px!important}'+
+ 'html[data-gn] body #app .dh-ess{margin-top:4px!important}'+
+ /* little space between Listen · Chant · Meaning and Today's practice (all designs) */
+ 'html body #app>.dh+.dh-panel{margin-top:-10px!important;padding-top:0!important}'+
+ '.g8-back{display:block;width:100%;margin:0 0 8px;padding:10px 12px;border-radius:12px;border:1.5px solid #e0a52c;background:linear-gradient(180deg,#fff8e1,#ffeeba);font:600 14px/1.25 system-ui,-apple-system,sans-serif;color:#6b4a1a;text-align:left}.g8-back b{color:#0f5c5c}'})()+
 /* Today's practice: compact */
 'html[data-tpc=c] body #app .tcard .thead{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:6px!important;margin-bottom:6px!important}'+
 'html[data-tpc=c] body #app .tcard .thl2{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important;min-width:0;flex:1}'+

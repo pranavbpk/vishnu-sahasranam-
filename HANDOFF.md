@@ -1562,3 +1562,13 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Today's practice: S.tpc '' Compact (default: Normal + count on the title line, rows one line, sub-line small) / 'o' As before (data-tpc on html).
 - Kept: Find a section (data-b607), whole-chant bar Full/Short, badge Off.
 - Start button bottom at 393×852: As now 674, D 726, E 721, F 718, G 710, H 721, I 710, J 713, K 720, L 718.
+
+## Build 608 (17 Dec 2026, morning) — Guru Dev — tools/patches/p608.py + p608.js (block b608 replaces b607)
+- Gemini designs (Neat): the Sloka Guru plate line shows the pace too: "27% ━ 40/146 | 2 a day" (te రోజుకు 2, hi रोज़ 2).
+- Today's name card in ONE line (S.tn8 '' One line ★ / 'o' As before): cream pill with gold edge, lotus, "TODAY'S NAME" in bold teal, the name in bold red-maroon, ▾ as a saffron button with glow (pulse until opened once, as b602). Width fits the words (max 86% / 330 px, words shrink if longer). D–G in flow; H–L placed on a short blurred band (40 px card, band 56 px) instead of the 78% frame copy (g7-cd hidden).
+- Learning now box (Gemini designs): min(84%,330px) wide, smaller lotus/title, ~67 px high (was 86).
+- Less space above Today's practice on every design: #app>.dh+.dh-panel margin-top -10px (#app is flex with a 14 px gap).
+- Start today's practice bottom at 393×852: As now 646, D 677, F 671, H 647, J 642 (was 674 / 726 / 718 / 721 / 713).
+- Bug: Parayanam tab hidden with ✕ ("Hide for today", S.satx) could not be brought back from the new "Parayanam tab on the side" chips. Now: Neat/Big chips and the Right/Left/Bottom/Strip chips also clear S.satx; when hidden, a gold "🪔 You hid it for today · Show it again" button sits under that heading (toast after).
+- Tests: node --check; smoke 13 clean; widths 320/375/393/430 in en/te/hi; hide → Show it again / Neat chip / Right edge chip all bring the tab back; One line / As before / As given / As now switch cleanly.
+- Picture: preview-assets/dec17-b608-home.png.
