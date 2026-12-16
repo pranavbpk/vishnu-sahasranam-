@@ -1528,3 +1528,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
   '' = as now; pk/ck/lt = Gemini's pictures exactly (img/gem); pk2/ck2/lt2 = same pictures with a live progress ring painted over the picture's own ring (HDSRG) and new backgrounds (peacock / sandal rays / night sky);
   sun / mala / arch = Claude's own (sunrise rays + ring, 108-bead japa mala that fills, temple arch with toran and diyas). Numbers = full-chant learned, %, verses a day.
   Decoration is added after each render (html[data-hds], html[data-hdf] g|o). Preview: preview-assets/dec16-home-designs.png.
+
+## Build 604 (16 Dec 2026) — Guru Dev. Home top designs from the owner's 16 Dec Gemini pictures — block b604 at the end of the script (same code as tools/gem/gem2.js)
+- You › Language & display › Look & more › Home top design › new group "Gemini, 16 Dec (exactly as given)": S.hds = gxD … gxL.
+  - D Peacock + gold circle, E Peacock + lotus mandala: Gemini's parts cut out (img/gem2/art-d/e, card-a 9-slice card, ribbon, barplaque-d, bar-e, plaque-e); live slim bar (%, learned / total, pace).
+  - F Lotus pond, G Lakṣmī-Nārāyaṇa with Garuḍa: band-f / band-g pictures, card-f, plaque-f; F live slim bar, G live jewel bar (ring + track).
+  - H Lake at dusk, I Petals + teal bar, J Sunrise + jewel bar, K Sunrise + lotus bar, L Scroll + ruby bar: "scene" designs = the whole Gemini top picture (img/gem2/hero-h…l, texts/chip/icons/numbers painted out by tools/gem/heroes.py), the app's own Today's name, chip, icons, % and numbers placed on top at the picture's positions (SCN table, % of width). Plaque for I–L is a separate image under the picture.
+  - Known: in H–L the bar fill is the picture's own (about 78%); numbers are live. To be made live when one is picked.
+  - Everything below the picture (Learning now, practice, week, day strip) unchanged. Switching back to "As now" restores the old top exactly (only properties set by b604 are removed: data-gxp).
+- Preview: preview-assets/dec16-home-designs-gemini.png. Tests: node --check; smoke 13 clean; en 393 + te 375; cycle through designs back to As now.
