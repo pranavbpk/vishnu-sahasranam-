@@ -1547,3 +1547,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Whole-chant bar (#fcbar) and class bar (#npbar): short pills on the right (Part N · vN, ⏸, ✕; class title ellipsis), 34/36 px buttons.
 - Section names (S.secLbl='1'; toggle at the top of Look & more, or the 🏷 Hide names button): #seclbl overlay with codes (T Today, R Revise, S Satsang, L Learn, Y You auto-numbered, B bars, P practice screen). Map in claude/app-map.md (project).
 - Tests: node --check; smoke 13 clean; 10 designs at 393/375/430; badge Off; tab open; pills.
+
+## Build 606 (16 Dec 2026, afternoon) — Guru Dev — tools/patches/p606.py + p606.js (block b606 replaces b605)
+- Owner: on-screen section labels were disturbing → removed. Instead You › Language & display › Look & more › 🏷 Find a section: list of fixed codes (T1–T13 Today, B1–B4 bars, R1–R4 Revise, S1–S4 Satsang, L1–L4 Learn); Show = goes to the tab, scrolls, gold glow + code for ~3 s.
+- Parayanam tab on the side: S.ptsz '' Big (as before, default) / 's' Small (46 px, straight words). Opened window smaller (236 px) in both.
+- Whole-chant bar: S.fcsz '' Full (as before, default) / 's' Short pill.
+- Gemini designs D–L: S.gxm '' Clean (default) / 'given' (exactly b604, this morning). Clean = Home stays "As now" (owner's Today's name card, icons row, Sloka Guru 29.6 px as before); after b604 deco it is undone (unsp, data-gx removed, data-gc=V) and only .dh-c becomes a 158-px framed picture (PIC table; D/E peacock-bg + art), slim progress line (.g6-pl) under the name, no badge. Start button bottom at 393×852: As now 695, all Clean 726; 430×932: 682 / 731.
+- Badge "🚫 Off" kept. "As now" in Home top design = Home before the designs.
