@@ -1554,3 +1554,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Whole-chant bar: S.fcsz '' Full (as before, default) / 's' Short pill.
 - Gemini designs D–L: S.gxm '' Clean (default) / 'given' (exactly b604, this morning). Clean = Home stays "As now" (owner's Today's name card, icons row, Sloka Guru 29.6 px as before); after b604 deco it is undone (unsp, data-gx removed, data-gc=V) and only .dh-c becomes a 158-px framed picture (PIC table; D/E peacock-bg + art), slim progress line (.g6-pl) under the name, no badge. Start button bottom at 393×852: As now 695, all Clean 726; 430×932: 682 / 731.
 - Badge "🚫 Off" kept. "As now" in Home top design = Home before the designs.
+
+## Build 607 (16 Dec 2026, evening) — Guru Dev — tools/patches/p607.py + p607.js (block b607 replaces b606)
+- Owner: Gemini designs keep their own look (606's framed picture dropped). S.gxm '' Neat (default) / 'given' (604).
+  Neat = 605-style (plate barplaque-d with slim live line, H–L cropped above Gemini's bar) with: plate min(64%,252px); Today's name card narrower: D–G tdnT width 80%; H–L the baked frame is shown as a 78% copy (.g7-cd, masked soft edges) on a blurred band of the same picture (.g7-bb), words (tdnT, rib) moved/scaled onto it (FR table = frame box in image px). No badge (data-gn).
+- Parayanam side tab: S.ptsz '' Neat (default: 50×118 tab, 🪔 · day · time; window 218×118, same height, ✕ in corner, Details) / 'b' Big (as before).
+- Today's practice: S.tpc '' Compact (default: Normal + count on the title line, rows one line, sub-line small) / 'o' As before (data-tpc on html).
+- Kept: Find a section (data-b607), whole-chant bar Full/Short, badge Off.
+- Start button bottom at 393×852: As now 674, D 726, E 721, F 718, G 710, H 721, I 710, J 713, K 720, L 718.
