@@ -9600,7 +9600,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=611,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=612,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -12755,7 +12755,7 @@ function dkOn(){try{return localStorage.getItem('sg_dark')==='1'}catch(e){return
 function dkSet(on){try{localStorage.setItem('sg_dark',on?'1':'0')}catch(e){}location.reload()}
 
 /* ---------- other designs (A–C, A2–C2, own ideas): Neat ★ / As before ---------- */
-function h9on(){var v=hdsV();return !!v&&!de.getAttribute('data-gx')&&!/^gx/.test(v)&&S.h9!=='o'}
+function h9on(){var v=hdsV();return !!v&&!de.getAttribute('data-gx')&&!/^gx/.test(v)&&S.h9==='n'}
 function paceTx(){var n=S.pace||1,l=S.lang;return l==='te'?'రోజుకు '+n:l==='hi'?'रोज़ '+n:n+' a day'}
 function prog(){var L=S.learned.length,T=TOTAL,pc=Math.round(L/T*100);try{if(nf83()){var F=b84Fc();L=F.L;T=F.T;pc=F.pc}}catch(e){}return {L:L,T:T,pc:pc}}
 function plate(P){var w=Math.max(3,Math.min(100,P.pc)),I='img/gem2/';
@@ -12769,7 +12769,7 @@ function h9(){var on=h9on();document.querySelectorAll('#app .b9-pl').forEach(fun
 
 /* ---------- icons clear of the Lord's picture ---------- */
 var SC={H:[764,862,45,25,720,246,.74],I:[824,800,110,48,715,272,.855],J:[824,800,100,40,725,272,.855],K:[824,800,100,22,725,272,.855],L:[664,720,60,38,604,244,.79]};
-function icClear(){var v=de.getAttribute('data-gx'),dh=document.querySelector('#app .dh.dh-circ');if(!v||!dh||!de.hasAttribute('data-gn'))return;
+function icClear(){return;var v=de.getAttribute('data-gx'),dh=document.querySelector('#app .dh.dh-circ');if(!v||!dh||!de.hasAttribute('data-gn'))return;
  if(!SC[v]||!de.hasAttribute('data-tn8'))return;
  /* scene pictures (H–L): the soft band grows to hold the icons; the picture starts under them */
  var top=dh.querySelector('.dh-top'),bb=dh.querySelector('.g7-bb');if(!top||!bb)return;
@@ -12812,7 +12812,7 @@ function chip(a,v,on,tx){return '<button class="chip" data-b609="'+a+'" data-v="
 var _hs=hdsSet;hdsSet=function(){
  return '<h2>🎨 Colours</h2><div class="mute" style="margin:-4px 0 6px">Some phones turn apps dark at night. “Always light” keeps the app looking the same on every phone.</div><div class="chips">'+chip('dk','0',!dkOn(),'Always light ★')+chip('dk','1',dkOn(),'Follow my phone (dark at night)')+'</div>'
   +'<h2>🪔 Parayanam tab: size</h2><div class="mute" style="margin:-4px 0 6px">Drag the tab up or down, or across to the other side. It stays where you leave it.</div><div class="chips">'+chip('pts','s',pts()==='s','Short ★')+chip('pts','n',pts()==='n','Neat')+chip('pts','b',pts()==='b','Big (as before)')+chip('ptr','',false,'↺ Put it back in its place')+'</div>'
-  +'<h2>🖼 Other designs (A–C, Sunrise, Japa mala, Temple)</h2><div class="chips">'+chip('h9','',S.h9!=='o','Neat, like the 16 Dec designs ★')+chip('h9','o',S.h9==='o','As before')+'</div>'
+  +'<h2>🖼 Other designs (A–C, Sunrise, Japa mala, Temple)</h2><div class="chips">'+chip('h9','',S.h9!=='n','As this morning ★')+chip('h9','n',S.h9==='n','Neat, like the 16 Dec designs')+'</div>'
   +String(_hs.apply(this,arguments)).replace(/<h2>🪔 Parayanam tab on the side<\/h2>([\s\S]*?)<div class="chips">[\s\S]*?<\/div>/,'$1')};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-b609]');if(!b)return;e.preventDefault();e.stopPropagation();var a=b.getAttribute('data-b609'),v=b.getAttribute('data-v');
  if(a==='dk'){dkSet(v==='1');return}
@@ -12843,10 +12843,10 @@ O+'.gx5.b9-pl{margin-top:-12px!important;position:relative;z-index:3}'+
 'html[data-h9=arch] body #app .dh .dh-c{width:110px!important;height:140px!important;margin:12px auto 4px!important;border-radius:55px 55px 8px 8px!important}'+
 O+'.dh .dh-top{margin-top:2px}'+
 /* Gemini D–G: picture starts below the icons */
-'html[data-gn][data-gx="D"] body #app .dh .dh-c,html[data-gn][data-gx="E"] body #app .dh .dh-c{width:min(32vw,124px)!important;margin:6px auto 0!important}'+
-'html[data-gn][data-gx="F"] body #app .dh .dh-c{width:76%!important;margin:2px auto 0!important}'+
-'html[data-gn][data-gx="G"] body #app .dh.dh-circ{background-position:center 34px,0 0!important}'+
-'html[data-gn][data-gx="G"] body #app .dh .dh-c{aspect-ratio:684/250!important}'+
+
+
+
+
 /* Learning now a little slimmer so Today's practice comes up */
 'html[data-gn] body #app .dh-slk3{padding:4px 12px 4px 8px!important}'+
 'html[data-gn] body #app .dh-ess{margin-top:2px!important}'+
@@ -12946,8 +12946,8 @@ function rdHtml(d){var fs=+S.rdfs||0,sc=RD.sc||S.rdsc||(S.lang==='hi'?'d':S.lang
  if(md)h+='<button class="b10-mg" data-b10="rdgo" data-v="p'+md+'">🪔 '+T('Mārgaḻi day '+md+' · today’s pāśuram '+md,'మార్గళి '+md+'వ రోజు · ఈరోజు పాశురము '+md,'मार्गऴि दिन '+md+' · आज का पाशुरम '+md)+' ›</button>';
  if(d.id==='tp'){h+='<div class="b10-jump">';for(var i=1;i<=30;i++)h+='<button data-b10="rdgo" data-v="p'+i+'"'+(i===md?' class="on"':'')+'>'+i+'</button>';h+='</div>'}
  d.parts.forEach(function(p,i){var id=/^Pāśuram (\d+)/.test(p.lb)?'p'+RegExp.$1:'s'+i;
-  h+='<section class="b10-pt'+(id==='p'+md?' today':'')+'" id="b10-'+id+'"><div class="b10-pl">'+esc(S.lang==='te'?p.te:p.lb)+'</div><div class="b10-tx">'
-   +p.l.map(function(l){if(l==='~')return '<i class="b10-gap"></i>';if(l.charAt(0)==='@')return '<div class="b10-sp">'+esc(scr(l.slice(1)))+'</div>';return '<div class="b10-ln">'+esc(scr(l))+'</div>'}).join('')+'</div></section>'});
+  h+='<section class="b10-pt'+(id==='p'+md?' today':'')+'" id="b10-'+id+'"><div class="b10-pl">'+esc(S.lang==='te'?p.te:p.lb)+'</div>'+(window.b12Pic?b12Pic(d.id,id,i):'')+'<div class="b10-tx">'
+   +p.l.map(function(l){if(l==='~')return '<i class="b10-gap"></i>';if(l.charAt(0)==='@')return '<div class="b10-sp">'+esc(scr(l.slice(1)))+'</div>';return '<div class="b10-ln">'+(window.b12Ln?b12Ln(esc(scr(l))):esc(scr(l)))+'</div>'}).join('')+'</div></section>'});
  h+='<p class="b10-m">'+esc(T('Typed from the book you follow. Draft: please tell us any mistake.','మీరు చదివే పుస్తకం నుండి టైప్ చేశాం. తప్పులుంటే తెలపండి.','आपकी पुस्तक से टाइप किया गया। गलती हो तो बताएँ।'))+'</p><button class="b10-go" data-b10="rdx">✕ '+T('Close','మూసివేయండి','बंद करें')+'</button></div>';return h}
 function rdOpen(id,go){RD.id=id;stLoad(id,function(d){var o=ov('b10rd',rdHtml(d));o.classList.add('b10-full');document.body.classList.add('b10-lock');
  var t=go||(id==='tp'&&mgDay()?'p'+mgDay():'');if(t)setTimeout(function(){var e=document.getElementById('b10-'+t);if(e)e.scrollIntoView({block:'start'})},60)})}
@@ -13045,7 +13045,7 @@ st.textContent=
 'html[data-gn][data-tn8] body #app .tdnT.tdnG .tdnG-ar{width:32px!important;height:32px!important}'+
 'html[data-gn][data-tn8] body #app .tdnT.tdnG::before{width:26px!important;height:26px!important}'+
 /* Neat other designs: less space at the top */
-'html[data-gn][data-tn8=c] body #app>.tdnT.tdnG{margin-top:-14px!important}html[data-h9] body #app>.tdnT{margin-bottom:-6px!important}'+
+'html[data-h9][data-tn8=c] body #app>.tdnT.tdnG{margin-top:-14px!important}html[data-h9] body #app>.tdnT{margin-bottom:-6px!important}'+
 'html[data-h9] body #app .dh.dh-circ{padding-top:4px!important}'+
 'html[data-h9] body #app .dh .dh-top{padding-top:0!important;padding-bottom:4px!important}'+
 /* overlays */
@@ -13111,8 +13111,6 @@ function T(en,te,hi){return S.lang==='te'?te:S.lang==='hi'?hi:en}
 var Z='html body:not(#z1) ';
 var css=
 /* 1 design G: mirror of the picture's top edge fills the 34 px strip (and the status-bar area) */
-'html[data-gn][data-gx="G"] body #app .dh.dh-circ{isolation:isolate}'+
-'html[data-gn][data-gx="G"] body:not(#z1) #app .dh.dh-circ::before{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;width:auto!important;top:calc(-1 * env(safe-area-inset-top, 0px))!important;height:calc(34px + env(safe-area-inset-top, 0px))!important;background:url(img/gem2/band-g.webp) center top/100% auto no-repeat!important;transform:scaleY(-1)!important;z-index:-1!important;pointer-events:none!important;border-radius:0!important;opacity:1!important;margin:0!important;inset:auto 0 auto 0}'+
 /* 2 Today's name: a little less bold */
 'html[data-gn][data-tn8] body #app .tdnT.tdnG .tdnG-tx b{font-weight:700!important;text-shadow:0 1px 0 #ffe7a6!important}'+
 /* 3 Parayanam: line band + word in All verses and Book */
@@ -13121,7 +13119,7 @@ var css=
 /* 4 Mārgaḻi button in the Special day sheet */
 '.b11-tp{display:block;width:100%;margin:4px 0 12px;padding:12px 14px;border-radius:14px;border:1.5px solid #d9a62e;background:linear-gradient(135deg,#7a1f2b,#5a1520);color:#fff;font:700 1rem/1.25 inherit;text-align:center}'+
 /* 7 Revise › Listen to all: no Chant-along option (it lives in Parayanam now) */
-'#b10ch [data-b10="cab"]{display:none!important}'+
+
 '.lpar .lpx-l button{white-space:nowrap}'+
 /* 8 mini players: maroon + gold */
 Z+'#npbar.on,'+Z+'#fcbar.on{background:linear-gradient(135deg,#7a1f2b,#5a1520)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1.5px solid #d9a62e!important;color:#fff!important;box-shadow:0 6px 18px rgba(60,10,10,.32)!important}'+
@@ -13138,10 +13136,10 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 /* 4 Mārgaḻi → Tiruppāvai */
 function mg(){try{var t=b83Today();return t.sp&&t.sp.k==='dhm'?(t.sp.n||1):0}catch(e){return 0}}
 function openTp(){var x=document.createElement('button');x.setAttribute('data-b10','rdo');x.setAttribute('data-v','tp');x.style.display='none';document.body.appendChild(x);x.click();x.remove()}
-window.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#b89st,[data-b11="tp"]');if(!t)return;
+window.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-b11="tp"]');if(!t)return;
  if(t.id==='b89st'&&!mg())return;e.stopPropagation();e.preventDefault();try{b85Close()}catch(x){}openTp()},true);
 if(typeof b85DaySheet==='function'){var _ds=b85DaySheet;b85DaySheet=function(){var h=_ds.apply(this,arguments),n=mg();
- if(n&&h.indexOf('b11-tp')<0)h=h.replace('<div class="b85dk">','<button class="b11-tp" data-b11="tp">📖 '+T('Read today’s pāśuram '+n+' ›','ఈరోజు పాశురము '+n+' చదవండి ›','आज का पाशुरम '+n+' पढ़ें ›')+'</button><div class="b85dk">');return h}}
+ if(n&&h.indexOf('b11-tp')<0)h=h.replace('<div class="b85pr">','<button class="b11-tp" data-b11="tp">📖 '+T('Read today’s pāśuram '+n+' ›','ఈరోజు పాశురము '+n+' చదవండి ›','आज का पाशुरम '+n+' पढ़ें ›')+'</button><div class="b85pr">');return h}}
 
 /* 7 Learn: one Parayanam card, Read on my own */
 function learn611(){if(view!=='home'||HT!=='lib'||OWNP||LP)return;var app=document.getElementById('app');if(!app)return;
@@ -13149,8 +13147,104 @@ function learn611(){if(view!=='home'||HT!=='lib'||OWNP||LP)return;var app=docume
  var l=app.querySelector('.lpar .lpx-l');if(l&&!l.querySelector('[data-b10="cab"]'))l.insertAdjacentHTML('afterbegin','<button data-b10="cab">🔢 '+T('Verses & times','శ్లోకాలు & సార్లు','श्लोक और बार')+'</button>');
  var bk=app.querySelector('.lpar .lpx-l [data-act="parbook"]');if(bk&&!bk.getAttribute('data-b11')){bk.setAttribute('data-b11','1');bk.textContent='📖 '+T('Book','పుస్తకం','पुस्तक')}
  var s=app.querySelector('.lpar .lpx-tx small');if(s&&!s.getAttribute('data-b11')){s.setAttribute('data-b11','1');s.textContent=T('Guru chants · each word lights up','గురువు పఠిస్తారు · ప్రతి పదం వెలుగుతుంది','गुरु पढ़ते हैं · हर शब्द चमकता है')}}
-var _r=render;render=function(){var r=_r.apply(this,arguments);try{learn611()}catch(e){console.log(e)}return r};
-try{learn611()}catch(e){}
+})();
+
+/* ===== b612 ===== */
+/* b612 (17 Dec 2026, owner's list 3:50 pm):
+   1 Home top: Gemini designs (D–L) back to this morning's look (build 608): b609's "icons clear of the Lord"
+     (smaller D/E/F pictures, G picture moved down = the strip, H–L soft band) and b610's card nudge undone
+     (p612.py). Other picture designs default back to their morning look ("As this morning ★"; Neat is a choice).
+     "As now" untouched.
+   2 Today's name card (picture designs): pink lotus; ▾ is maroon with a gold ring and gold arrow.
+   3 Language & display: the Preview starts folded as a small "👁 Preview" button. When you change something it
+     opens for about 7 seconds, then folds again. Tap the button to keep it open.
+   4 Mārgaḻi: the day strip opens the Special day sheet again (it says what Mārgaḻi is), now with today's
+     pāśuram picture and a "Read today's pāśuram" button after the explanation.
+   5 Tiruppāvai pictures from the owner's booklet: img/tp/p1–p30.webp beside each pāśuram, Āṇḍāḷ (cover) for the taniyans.
+   6 Reader (Tiruppāvai, Nārāyaṇa Kavacham, Lakṣmī Aṣṭottaram): "… uvāca" lines as a maroon ribbon; verse numbers
+     as a gold-ringed badge; । gold and ॥ maroon at the line ends; top bar stays on screen; big clear Close at the
+     bottom; ▶ Auto-scroll with Slow / Normal / Fast (tap the page to pause).
+   7 Learn: "Chant along with the book" and "The full chant" rows are back (b611's merge undone in p612.py). */
+(function(){
+function T(en,te,hi){return S.lang==='te'?te:S.lang==='hi'?hi:en}
+var Z='html body:not(#z1) ';
+var css=
+/* 2 Today's name card on picture designs */
+'html[data-gn] body:not(#z1) #app .tdnT.tdnG::before{background-image:url(img/gem2/lotus-pink.webp)!important}'+
+'html[data-gn] body:not(#z1) #app .tdnT.tdnG .tdnG-ar{background:radial-gradient(circle at 40% 30%,#a8323f 0%,#7a1f2b 55%,#561019 100%)!important;color:#ffd86b!important;box-shadow:0 0 0 2px #f3d27a,0 0 10px 2px rgba(217,166,46,.55),0 2px 4px rgba(0,0,0,.3)!important;animation:b12glow 2.6s ease-in-out infinite!important}'+
+'@keyframes b12glow{0%,100%{box-shadow:0 0 0 2px #f3d27a,0 0 8px 1px rgba(217,166,46,.45),0 2px 4px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 2px #f3d27a,0 0 15px 4px rgba(217,166,46,.75),0 2px 4px rgba(0,0,0,.3)}}'+
+'@media (prefers-reduced-motion:reduce){html[data-gn] body:not(#z1) #app .tdnT.tdnG .tdnG-ar{animation:none!important}}'+
+/* 4 Mārgaḻi sheet */
+'.b12-mg{display:flex;gap:12px;align-items:center;margin:2px 0 12px;padding:10px;border-radius:14px;background:#fff6e6;border:1px solid #ecd3a0}'+
+'.b12-mg img{width:88px;height:88px;object-fit:contain;border-radius:10px;background:#fff;flex:none}'+
+'.b12-mg p{margin:0;font-size:.92rem;line-height:1.4;color:#4a3420}'+
+/* 5 pictures in the reader */
+'.b12-pic{float:right;width:44%;max-width:190px;margin:2px 0 8px 10px;border-radius:12px;background:#fffdf8;shape-outside:margin-box}'+
+'.b12-pic.tan{float:none;display:block;width:100%;max-width:none;margin:0 0 10px;border-radius:14px}'+
+'.b10-pt::after{content:"";display:block;clear:both}'+
+/* 6 reader look */
+'#b10rd.b10-full>.b10-rd{align-self:flex-start;height:auto!important;min-height:100%}'+
+'#b10rd .b10-rdt{position:sticky;top:0;z-index:5;background:#fbf6ec;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px;box-shadow:0 6px 10px -8px rgba(60,40,10,.35)}'+
+'#b10rd .b10-sp{display:inline-block;margin:10px 0 6px;padding:4px 14px;border-radius:999px;background:linear-gradient(135deg,#7a1f2b,#5a1520);color:#ffe08a;font-weight:700;letter-spacing:.02em;border:1px solid #d9a62e}'+
+'#b10rd .b12-n{display:inline-block;min-width:1.5em;margin-left:4px;padding:0 5px;border-radius:999px;border:1.5px solid #d9a62e;background:#fff3d6;color:#7a1f2b;font-weight:800;font-size:.82em;text-align:center;line-height:1.5;vertical-align:.08em}'+
+'#b10rd .b12-d1{color:#c8901a;font-weight:700}#b10rd .b12-d2{color:#7a1f2b;font-weight:800}'+
+'html body:not(#z1) #b10rd .b10-rd .b10-go[data-b10=rdx]{display:block!important;width:100%!important;margin:18px 0 calc(90px + env(safe-area-inset-bottom,0px))!important;padding:14px!important;border-radius:16px!important;border:2px solid #d9a62e!important;background:linear-gradient(135deg,#7a1f2b,#5a1520)!important;color:#fff!important;font-weight:700!important;font-size:1.05rem!important;box-shadow:0 4px 12px rgba(90,21,32,.3)!important}'+
+/* auto-scroll control */
+'#b12as{position:fixed;z-index:320;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:linear-gradient(135deg,#7a1f2b,#5a1520);border:1.5px solid #d9a62e;box-shadow:0 6px 16px rgba(60,10,10,.35);font:600 14px/1 system-ui,-apple-system,sans-serif}'+
+'#b12as button{border:0;border-radius:999px;padding:9px 12px;background:transparent;color:#fff;font:inherit}'+
+'#b12as .go{background:#f2c14e;color:#5a1520;font-weight:800}'+
+'#b12as .sp[aria-pressed=true]{background:rgba(255,255,255,.22);color:#ffe08a}'+
+'#b12as:not(.on) .sp{display:none}';
+var st=document.createElement('style');st.id='b612';st.textContent=css;document.head.appendChild(st);
+
+/* 5 pictures */
+window.b12Pic=function(did,id,i){if(did!=='tp')return '';
+ if(/^p\d+$/.test(id))return '<img class="b12-pic" src="img/tp/'+id+'.webp" alt="" loading="lazy" onerror="this.remove()">';
+ if(i===0)return '<img class="b12-pic tan" src="img/tp/taniyan.webp" alt="Śrī Āṇḍāḷ" loading="lazy" onerror="this.remove()">';return ''};
+/* 6 numbers and dandas */
+window.b12Ln=function(h){
+ h=h.replace(/(॥|\|\|)\s*(\d+)\s*(॥|\|\|)/g,'<b class="b12-n">$2</b>');
+ h=h.replace(/॥|\|\|/g,'<i class="b12-d2">॥</i>').replace(/।|\|/g,function(m){return '<i class="b12-d1">'+m+'</i>'});
+ return h};
+
+/* 4 Mārgaḻi sheet: what it is, today's picture, then the link */
+function mg(){try{var t=b83Today();return t.sp&&t.sp.k==='dhm'?(t.sp.n||1):0}catch(e){return 0}}
+if(typeof b85DaySheet==='function'){var _ds=b85DaySheet;b85DaySheet=function(){var h=_ds.apply(this,arguments),n=mg();if(!n||h.indexOf('b12-mg')>=0)return h;
+ var box='<div class="b12-mg"><img src="img/tp/p'+n+'.webp" alt="" onerror="this.remove()"><p>'+T('Mārgaḻi is the holiest month for Śrī Vaiṣṇavas. Each morning one pāśuram of Śrī Āṇḍāḷ’s Tiruppāvai is sung, 30 in all. Today is pāśuram '+n+'.','మార్గళి శ్రీవైష్ణవులకు అత్యంత పవిత్రమైన మాసం. ప్రతి ఉదయం శ్రీ ఆండాళ్ తిరుప్పావై నుండి ఒక పాశురం పాడతారు, మొత్తం 30. ఈరోజు పాశురం '+n+'.','मार्गऴि श्रीवैष्णवों का सबसे पवित्र मास है। हर सुबह श्री आण्डाळ् की तिरुप्पावै का एक पाशुरम गाया जाता है, कुल 30। आज पाशुरम '+n+'।')+'</p></div>';
+ var i=h.indexOf('<div class="b85dk">');h=i>=0?h.slice(0,i)+box+h.slice(i):h;return h}}
+
+/* 3 Preview: folded until something changes */
+var pvWas=false,pvPin=false,pvTm=0,pvK='';
+function pvFold(open){if(typeof PVO==='undefined')return;if(PVO===open)return;PVO=open;var bx=document.getElementById('pvbox');if(bx)bx.innerHTML='';try{PVK=''}catch(e){}try{pvTick()}catch(e){}}
+if(typeof pvOn==='function'&&typeof PVW!=='undefined'&&!PVW){
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#pvbox [data-pv]');if(!b)return;var v=b.getAttribute('data-pv');if(v==='open'){pvPin=true;clearTimeout(pvTm)}if(v==='close'){pvPin=false;clearTimeout(pvTm)}},true);
+ setInterval(function(){var on=false;try{on=pvOn()}catch(e){}if(!on){pvWas=false;return}
+  var k='';try{k=JSON.stringify(S)}catch(e){}
+  if(!pvWas){pvWas=true;pvPin=false;pvK=k;pvFold(false);return}
+  if(k!==pvK){pvK=k;if(!pvPin){pvFold(true);clearTimeout(pvTm);pvTm=setTimeout(function(){if(!pvPin)pvFold(false)},7000)}}},400)}
+
+/* 6 auto-scroll in the reader */
+var AS={on:false,t:0,acc:0,raf:0},SP={s:7,n:12,f:20};
+function asSp(){return SP[S.b12sp]||SP.n}
+function asBar(){var o=document.getElementById('b10rd'),c=document.getElementById('b12as');
+ var want=o&&o.classList.contains('b10-full')&&o.querySelector('.b10-tx');
+ if(!want){if(c)c.remove();if(AS.on)asStop();return}
+ if(!c){c=document.createElement('div');c.id='b12as';document.body.appendChild(c);c.addEventListener('click',asClick)}
+ var sp=S.b12sp||'n',h='<button class="go">'+(AS.on?'⏸':'▶ '+T('Auto-scroll','ఆటో స్క్రోల్','ऑटो स्क्रॉल'))+'</button>'
+  +[['s',T('Slow','నెమ్మది','धीमा')],['n',T('Normal','మామూలు','सामान्य')],['f',T('Fast','వేగం','तेज़')]].map(function(x){return '<button class="sp" data-v="'+x[0]+'" aria-pressed="'+(sp===x[0])+'">'+x[1]+'</button>'}).join('');
+ if(c.getAttribute('data-k')!==h+AS.on){c.setAttribute('data-k',h+AS.on);c.innerHTML=h}c.classList.toggle('on',AS.on)}
+function asClick(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();
+ if(b.classList.contains('go')){AS.on?asStop():asGo();return}
+ S.b12sp=b.getAttribute('data-v');try{sv()}catch(x){}asBar()}
+function asGo(){var o=document.getElementById('b10rd');if(!o)return;AS.on=true;AS.t=0;AS.acc=0;asBar();
+ var step=function(ts){if(!AS.on)return;var o=document.getElementById('b10rd');if(!o){asStop();return}
+  if(AS.t){AS.acc+=asSp()*(ts-AS.t)/1000;var px=Math.floor(AS.acc);if(px>=1){AS.acc-=px;o.scrollTop+=px}}AS.t=ts;
+  if(o.scrollTop+o.clientHeight>=o.scrollHeight-2){asStop();return}AS.raf=requestAnimationFrame(step)};
+ AS.raf=requestAnimationFrame(step)}
+function asStop(){AS.on=false;cancelAnimationFrame(AS.raf);asBar()}
+document.addEventListener('touchstart',function(e){if(AS.on&&e.target.closest&&e.target.closest('#b10rd'))asStop()},{passive:true,capture:true});
+document.addEventListener('wheel',function(e){if(AS.on&&e.target.closest&&e.target.closest('#b10rd'))asStop()},{passive:true,capture:true});
+setInterval(asBar,500);
 })();
 
 </script>
