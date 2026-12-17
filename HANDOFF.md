@@ -1592,3 +1592,14 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Today's name one-line card 52 px, label .8em, name 1.42em; Neat designs: card 8 px from the top (was 28), less padding; gapFix keeps ≥6 px between the card and the icons row.
 - Start today's practice bottom at 384×760: As now 603, pk 617-ish, D 617, G 595, H 637, K 630 (tab bar ~690).
 - Tests: node --check; smoke 13 clean; learned [1,3] skip test (seeks 14.2 → 30.6, stops at end, done); chant-along 5–6 ×3 (range repeats); reader in 3 scripts.
+
+## Build 611 (17 Dec 2026, afternoon) — Guru Dev — tools/patches/p611.py + p611.js (edits inside b610 + block b611 after b610)
+- Owner's iPhone (design G) showed a plain teal strip with a hard line above the picture: b609's `background-position:center 34px` for G. Fix: .dh::before (G only, isolation:isolate on .dh, z-index -1, !important because another rule hid .dh::before) = the picture's own top 34 px (+ safe-area) flipped (scaleY(-1)), so the picture runs to the top with no seam; icons still off the Lord. Picture band-g.webp is only 684 px wide (soft on iPhone); owner to send the full-size Gemini original.
+- Today's name one-line card: name weight 700 (was 900), only the light shadow.
+- Parayanam All verses + Book (.fnp.v-list / .fnp.v-book): script line .fc2t>div.lnon gets a soft --hl band again, read-aloud line .fc2dl:has(.fwon) a lighter band, word .fwon as before. One verse unchanged. (b610 had made .lnon transparent everywhere.)
+- Mārgaḻi (b83Today().sp.k==='dhm'): tap on the Today day strip #b89st opens the Tiruppāvai reader at today's pāśuram (window capture click → hidden data-b10="rdo" tp button). Special day sheet (b85DaySheet wrapped) gets "📖 Read today's pāśuram N ›" (.b11-tp).
+- Śrī Lakṣmī Aṣṭottaraśatanāma Stotram: content/stotras/lakshmi-ashtottaram.json (Opening dialogue, Dhyānam, 14 verses, Prayer, Phala-śruti), typed from owner's Śrīpati Stuti Mālā printed pp. 110–112 = PDF pp. 123–125. STX lk, shelf row and Learn STOTRAS & BOOKS row (p611.py edits b610). Owner OK'd sharing the book PDF.
+- Copy my look: LKNO now includes hds, so the Home design stays on each phone. Default Home design is still "As now".
+- Learn: rows "Chant along with the book" and "The full chant" (fcread2) removed by a render hook; Parayanam card subtitle "Guru chants · each word lights up", links "🔢 Verses & times" (the cab sheet) · "📖 Book" · "⬇ PDF". Revise › Listen to all sheet: Chant-along option hidden (CSS). Read on my own and Meanings unchanged. Today "How would you like to learn?" card unchanged.
+- Mini players #npbar/#fcbar (open and tucked): maroon gradient #7a1f2b→#5a1520, gold edge #d9a62e, white text, gold play button.
+- Tests: node --check; smoke 13 clean; G top seamless at 320/393/430; As now unchanged; line+word bands in All/Book; strip tap opens reader at pāśuram 2; sheet button works; Lakṣmī reader in 3 scripts; mini bar open + tucked.
