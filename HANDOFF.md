@@ -1582,3 +1582,13 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - sw-proto.js: notifications silent:false + vibrate [200,100,200].
 - Start today's practice bottom at 384×832 (Galaxy A15): As now 599, D 633, G 611, H 634, L 625, pk 643, ck2 647, sun 647, mala 655, arch 661 (tab bar at 761).
 - Tests: node --check; smoke 13 clean; dark-mode phone renders light; drag right→left, tap opens, position kept after render.
+
+## Build 610 (17 Dec 2026) — Guru Dev — tools/patches/p610.py + p610.js (block b610 after b609; p609.js icClear also changed: band now fits the taller name card + icons)
+- Revise › Listen to all (data-act plstart intercepted): sheet "My learned verses / All 108 / Chant along with the book". Learned verses = PL with all:true, lrn:true on audio/v2/all108.m4a (sm path); lrnGap() (timeupdate + 150 ms) seeks over verses not learned and stops after the last; S.pl108 (All-108 resume) kept. Keeps playing with the screen locked and when changing tabs.
+- Chant along with the book: sheet (S.cab {w 'n'|'all', f, t, n 1/3/5/11}); cabGo() opens Parayanam (paray, sankalpa skipped, S.fcdv='book') then fcRdStart(a,{a,b,n,i:0}) — the existing range-repeat (fcRngNext). Entry points: Learn row (after Parayanam), Revise listen sheet, Today first-time card "How would you like to learn?" (S.lway s/b; 'b' shows a Chant-along card with ▶ on Today), Settings › Look & more › "How I like to learn".
+- Parayanam player: verse block / line backgrounds removed (.fc2v.cur, .fc2on, .lnon) — only the word lights up; thin gold bar on the left of the current verse.
+- Stotras & books: content/stotras/tiruppavai.json (3 taniyans + 30 pāśurams, Telugu script with ఴ/ఱ, typed from owner's booklet + OCR) and narayana-kavacham.json (Bhāgavatam 6.8.1–42 + dhyānam, from owner's PDF via Telugu OCR). Reader overlay #b10rd: Telugu / Devanagari (code-point shift) / English letters (teLat), A−/A+ (S.rdfs), Tiruppāvai jump 1–30 and today's Mārgaḻi pāśuram (16 Dec–14 Jan). Learn › STOTRAS & BOOKS rows; Books shelf: books/sripati-sthuthi-mala.pdf (owner's PDF, 497 pages).
+- Copy my look: Look & more › 📲 Copy my look — share link (?look=code) or copy code; other phone pastes code or opens link → confirm → applies scalar S settings except progress/language/level/pace (LKNO) + sg_dark.
+- Today's name one-line card 52 px, label .8em, name 1.42em; Neat designs: card 8 px from the top (was 28), less padding; gapFix keeps ≥6 px between the card and the icons row.
+- Start today's practice bottom at 384×760: As now 603, pk 617-ish, D 617, G 595, H 637, K 630 (tab bar ~690).
+- Tests: node --check; smoke 13 clean; learned [1,3] skip test (seeks 14.2 → 30.6, stops at end, done); chant-along 5–6 ×3 (range repeats); reader in 3 scripts.

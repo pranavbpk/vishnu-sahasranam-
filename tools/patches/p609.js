@@ -37,12 +37,12 @@ function icClear(){var v=de.getAttribute('data-gx'),dh=document.querySelector('#
  /* scene pictures (H–L): the soft band grows to hold the icons; the picture starts under them */
  var top=dh.querySelector('.dh-top'),bb=dh.querySelector('.g7-bb');if(!top||!bb)return;
  var f=SC[v],W=document.querySelector('#app').getBoundingClientRect().width,k=W/f[0],hi=f[1];
- var ch=40,ct=10+Math.max(0,-(dh.getBoundingClientRect().top+scrollY)),bandH=ct+ch+8,X=40,delta=bandH-f[5]*k+X,bot=f[6]*hi*k+delta,B=bandH+X;
+ var cdE=document.querySelector('#app .tdnT'),ch=cdE?Math.max(40,cdE.getBoundingClientRect().height):40,ct=10+Math.max(0,-(dh.getBoundingClientRect().top+scrollY)),bandH=ct+ch+6,ih=top.getBoundingClientRect().height||28,B=bandH+ih+8,X=B-bandH,delta=B-f[5]*k,bot=f[6]*hi*k+delta;
  var src='url(img/gem2/hero-'+v.toLowerCase()+'.webp)';
  sp(dh,'padding-top',bot.toFixed(1)+'px');
  sp(dh,'background','linear-gradient(180deg,rgba(247,241,227,0) '+(bot-46).toFixed(0)+'px,#f7f1e3 '+bot.toFixed(0)+'px),'+src+' center '+delta.toFixed(1)+'px/100% auto no-repeat,#f7f1e3');
  bb.style.height=B.toFixed(1)+'px';var bi=bb.querySelector('i');if(bi)bi.style.backgroundSize='100% '+(hi*k*B/(f[5]*k+X)).toFixed(1)+'px';
- sp(top,'top',(bandH-2).toFixed(1)+'px')}
+ sp(top,'top',bandH.toFixed(1)+'px')}
 
 /* ---------- Parayanam tab: Short ★ (new) / Neat / Big; drag to move ---------- */
 function pts(){return S.ptsz==='b'?'b':S.ptsz==='n'?'n':'s'}
