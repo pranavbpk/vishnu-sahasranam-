@@ -71,7 +71,7 @@ function teLat(s){var o='';for(var i=0;i<s.length;i++){var ch=s[i],nx=s[i+1];
  if(CN[ch]){o+=CN[ch];if(nx==='్'){i++}else if(VS[nx]){o+=VS[nx];i++}else o+='a';continue}
  if(IV[ch]){o+=IV[ch];continue}if(ch==='ం')o+='ṁ';else if(ch==='ః')o+='ḥ';else if(ch==='ఽ')o+="'";else if(ch==='।')o+='|';else if(ch==='॥')o+='||';else o+=ch}return o}
 function scr(l){var s=RD.sc||S.rdsc||(S.lang==='hi'?'d':S.lang==='te'||S.main==='te'?'t':'l');return s==='d'?teDeva(l):s==='l'?teLat(l):l}
-function mgDay(){var d=new Date(),a=new Date(2026,11,16),b=new Date(2027,0,14);d.setHours(12);if(d<a||d>b)return 0;return Math.round((d-a)/864e5)+1}
+function mgDay(){var d=new Date(),a=new Date(2026,11,16,12),b=new Date(2027,0,14,12);d.setHours(12,0,0,0);if(d<a||d>b)return 0;return Math.round((d-a)/864e5)+1}
 function rdHtml(d){var fs=+S.rdfs||0,sc=RD.sc||S.rdsc||(S.lang==='hi'?'d':S.lang==='te'||S.main==='te'?'t':'l'),md=d.id==='tp'?mgDay():0;
  var h='<div class="b10-rd fs'+fs+'"><div class="b10-rdt"><button class="b10-x" data-b10="rdx" aria-label="Close">✕</button><b>'+esc(S.lang==='te'?d.te:d.name)+'</b><span class="b10-rdb"><button data-b10="rdfs" data-v="-1">A−</button><button data-b10="rdfs" data-v="1">A+</button></span></div>'
  +'<div class="b10-rds"><button data-b10="rdsc" data-v="t" aria-pressed="'+(sc==='t')+'">తెలుగు</button><button data-b10="rdsc" data-v="d" aria-pressed="'+(sc==='d')+'">देवनागरी</button><button data-b10="rdsc" data-v="l" aria-pressed="'+(sc==='l')+'">English</button></div>'
