@@ -1615,3 +1615,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Reader (all stotras): sticky top bar (fix: .b10-rd align-self:flex-start so it grows with content), "uvāca" lines as maroon ribbon, verse numbers ॥ N ॥ as a gold-ringed badge, । gold / ॥ maroon (b12Ln in the line render), big maroon Close at the bottom, ▶ Auto-scroll pill (Slow 7 / Normal 12 / Fast 20 px/s, S.b12sp; touch or wheel on the page pauses; stops at the end).
 - Learn: b611 merge undone — "Chant along with the book" and "The full chant" rows back, Parayanam card links back to "Read the book · PDF"; Revise › Listen to all shows the Chant-along option again.
 - Tests: node --check; smoke 13 clean; D–L vs 608 screenshots; As now identical; strip → sheet → reader at pāśuram 2 with top bar; auto-scroll moves and pauses; preview pill → open on change → folds after 7 s → pinned stays open; Lakṣmī reader in Devanagari.
+
+## Build 613 (17 Dec 2026, evening) — Guru Dev — tools/patches/p613.py + p613.js (block b613 after b612)
+- Owner's iPhone (H Lake at dusk, J Sunrise): an orange/red band behind Today's name (b608 blurred band .g7-bb; iOS Safari drew the blur over the card) and icons touching the Lord's crowns/faces.
+- H–L: .g7-bb removed after g7(); new pictures img/gem2/hero-{h..l}-c.webp = Gemini picture with its baked frame painted out (OpenCV inpaint, blurred, feathered), so the picture's own sky runs behind the card. b13Scene() places the picture so the crown tip (SCN table, image px) is 10 px below the icons row (delta clamped ≤ 0, never a gap at the top). Start button same as 612 (H 646).
+- D–G (data-tn8=c): card and icons row translate −12 px; F picture margin −10 px (was −34); G uses img/gem2/band-g-x.webp (top 170 rows stretched to 196, old boxy light patch blurred away), so crowns sit below the icons with no strip. Start: D 642, F 660, G 628.
+- Learn: one line "👤 For …" (en/te/hi) under Parayanam, Chant along with the book, The full chant, Read on my own, Meanings (.b13who).
+- Tests: node syntax check; smoke 13 clean; As now pixel-identical to 612; D–L at 393×852; Learn en 393 / te 360.
