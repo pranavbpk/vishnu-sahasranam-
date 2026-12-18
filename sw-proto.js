@@ -40,6 +40,12 @@ function ranged(req,resp){
 
 self.addEventListener('fetch',function(e){
   var req=e.request;
+  /* b619: Guru Dev page: always ask the server (a quick "has it changed?"), so a phone can never bring back an old build; saved copy only when offline */
+  if(req.method==='GET'&&req.mode==='navigate'&&/\/index-dev\.html$/.test(new URL(req.url).pathname)&&new URL(req.url).origin===self.location.origin){
+    e.respondWith(fetch(req.url,{cache:'no-cache',credentials:'same-origin'}).then(function(r){if(r.redirected)return fetch(req);if(r.ok){var cp=r.clone();e.waitUntil(caches.open(CORE).then(function(c){return c.put('index-dev.html',cp)}).catch(function(){}))}return r})
+      .catch(function(){return caches.match('index-dev.html',{ignoreSearch:true}).then(function(h){return h||fetch(req)})}));
+    return;
+  }
   if(req.method!=='GET'||!isProto(req))return;
   var u=new URL(req.url),p=rel(req.url);
   /* b597: server calls (reminders, backup, sign-in) always go to the internet, never a saved copy */

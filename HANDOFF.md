@@ -1674,3 +1674,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Settings: "Picture designs" heading is now "⭐ Standard styles".
 - Tests: node --check; smoke 13 clean; check-standard 19 same; ▶ Play for 108 verses en/te at 393×852 and 360×740 in 4 rows (only te v108 is 17 px too tall on 360×740).
 - Next: when the owner says it is fine → benchmark (branch benchmark-…, index copy, claude/benchmarks.md).
+
+## Build 619 (18 Dec 2026, evening) — Guru Dev — tools/patches/p619.py + p619.js + sw-proto.js
+- Owner: app froze (had to be killed) when he changed language / read aloud / show while a verse from Coming back was playing. Reproduced in WebKitGTK 2.44 (Safari 17): 618 locks up at "VERSE IN Telugu" while playing. Cause (since 614, in the verse player since 618): raFill() / b17Fill() did `if(fonts.status!=='loaded') fonts.ready.then(delete cache; fill again)`. Older Safari never renews `document.fonts.ready`, so it is already "done" while a new language font is loading → endless microtask loop, the font can never arrive. Newer WebKit (2.52) and Chrome renew it, so it never showed there.
+- RULE: never loop on document.fonts.ready. Use b19Font(key, fn): timers, at most 10 s, one at a time.
+- Owner: screen jumped to build 551 by itself; after a kill it was 618. Guru Dev was not handled by sw-proto.js, so when iOS reloads a page by itself (for example after a hang or low memory) it could show an old saved copy. Probable cause, not seen on his phone. Now sw-proto.js answers index-dev.html page loads with cache:'no-cache' (saved copy only when offline), and the page remembers the newest build it has seen (sg_build) and reloads once if it is older. Guru Test and live pages: not changed (same small risk with fetch(req); do the same when they are next released).
+- Tests: node --check; WebKit 2.44: his steps + 1000 random taps (play / revision, en te hi, two styles) no freeze; old-copy test 551 → 619 in Chrome, offline still opens; smoke 13 clean; check-standard 19 same.
+- To test on an old Safari engine: apt install webkit2gtk 2.44.0-2 (Ubuntu noble) + python3.12 gi, xvfb-run.

@@ -9600,7 +9600,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=618,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=619,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -13367,6 +13367,8 @@ function rvShow(){document.querySelectorAll('#app .b14rv').forEach(function(x){x
 /* ================= 4. verse + read aloud fill the box ================= */
 function raOld(){return S.b14ra==='o'}
 var RAC={};
+/* b619: see tools/patches/p619.js */
+var B19F={};function b19Font(k,fn){if(!document.fonts||document.fonts.status==='loaded'||B19F[k])return;var n=0;B19F[k]=1;(function t(){setTimeout(function(){if(document.fonts.status!=='loaded'){if(++n<40)t();else B19F[k]=0;return}B19F[k]=0;try{fn()}catch(e){}},250)})()}window.b19Font=b19Font;
 function raFill(){de.toggleAttribute('data-b14ra',!raOld());if(raOld())return;if(window.b17Fill){b17Fill();return}
  document.querySelectorAll('#app .rpsheet .rpverse').forEach(function(rv){if(rv.closest('.recg,.dvsh,.dmsh,.vcomp,.peek'))return;var pb=rv.querySelector('.prb'),sc=rv.querySelector(':scope>.te,:scope>.sa,:scope>.enb');
   if((!pb||!pb.offsetHeight)&&(!sc||!sc.offsetHeight))return;
@@ -13393,7 +13395,7 @@ function raFill(){de.toggleAttribute('data-b14ra',!raOld());if(raOld())return;if
   /* too tall for the screen: both a little smaller, together */
   if(!RAC[key]){var full=function(){var b=0,t0=rv.getBoundingClientRect().top;[].forEach.call(rv.children,function(x){if(getComputedStyle(x).position==='absolute')return;var r=x.getBoundingClientRect();if(r.height)b=Math.max(b,r.bottom-t0)});return b+parseFloat(cs.paddingBottom)};
    rv.style.setProperty('min-height','0','important');rv.classList.add('b14m');var n=0;while(full()>H+1&&n++<26&&(c.F||c.G)>15.5){c.F*=.97;c.G=Math.max(15,c.G*.975);if(c.F)set(P,c.F);if(c.G)set(Q,c.G)}if(full()>H+1){rv.classList.add('b14t');c.t=1}rv.classList.remove('b14m');rv.style.setProperty('min-height',Math.floor(H)+'px','important');
-   RAC[key]=c;if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(function(){delete RAC[key];raFill()})}})}
+   RAC[key]=c;b19Font('ra',function(){RAC={};raFill()})}})}
 /* big screens: bigger letters in Parayanam and the verse player too */
 var _bt=b86T;b86T=function(){return innerWidth<700?_bt():Math.max(24,Math.min(36,innerWidth/34,innerHeight/21))};
 var _bv=b86Vs;b86Vs=function(){var r=_bv.apply(this,arguments);try{raFill()}catch(e){console.log(e)}return r};
@@ -13746,7 +13748,7 @@ window.b17Fill=function(){
    /* spare room: a little air between the rows, then the box ends where the words end */
    var n=P.length+Q.length,x=(H-nat())/Math.max(1,n),b=F||G;
    c={F:F,G:G,wr:wr,g:Math.max(0,Math.min(x,b*(pOn&&sOn?.5:pOn?.75:.6)))};C[key]=c;
-   if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(function(){delete C[key];b17Fill()})}
+   b19Font('b17',function(){C={};b17Fill()})}
   if(c.F){set(P,c.F);P.forEach(function(e){e.classList.toggle('b14w',c.wr)})}if(c.G)set(Q,c.G);gap(c.g)})};
 window.addEventListener('resize',function(){C={}});
 
@@ -13799,6 +13801,18 @@ P+'.g2-st>.g2-r{width:42px!important;height:42px!important;flex:0 0 42px!importa
 P+'.rpverse .g7-lbl{display:none!important}'+P+'.rpverse{margin-top:14px!important;padding-top:8px!important}'+
 P+'.g2-dock .g2-b button.p span{background:#b4232a!important}';
 document.head.appendChild(st);render(1);
+})();
+
+/* ===== b619 ===== */
+/* b619 (18 Dec 2026, evening). Owner: (1) the app froze when changing language / read aloud while a verse plays; (2) the screen jumped to build 551 by itself.
+   b19Font: run fn once when the web fonts have arrived. Never use document.fonts.ready for this: on Safari before iOS 18-ish it stays "done" while a new
+   language font is still loading, so "wait, measure, wait again" went round for ever and locked the whole app. Plain timers, at most 10 s, one at a time. */
+(function(){
+/* a saved old copy must never stay on screen: remember the newest build seen on this phone; if this page is older, get the newest (once) */
+try{if(window.top===window&&!/[?&](code|state)=/.test(location.search)){var K='sg_build',m=+localStorage.getItem(K)||0;
+ if(APPV>=m){if(APPV>m)localStorage.setItem(K,APPV);sessionStorage.removeItem('sg_newer')}
+ else if(!sessionStorage.getItem('sg_newer'))fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var b=/var APPV=(\d+)/.exec(x||'');if(!b)return;
+  if(+b[1]>APPV){sessionStorage.setItem('sg_newer','1');location.replace(location.pathname+'?v='+b[1]+location.hash)}else localStorage.setItem(K,b[1])}).catch(function(){})}}catch(e){}
 })();
 
 </script>
