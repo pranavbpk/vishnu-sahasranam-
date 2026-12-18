@@ -53,9 +53,15 @@
   "mimeTypes": {
     ".webmanifest": "application/manifest+json",
     ".m4a": "audio/mp4",
-    ".json": "application/json"
+    ".json": "application/json",
+    ".pdf": "application/pdf"
   },
   "platform": {
     "apiRuntime": "node:20"
+  },
+  "responseOverrides": {
+    "404": {
+      "rewrite": "/404.html"
+    }
   }
 }
