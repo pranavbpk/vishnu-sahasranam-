@@ -1681,3 +1681,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Owner: screen jumped to build 551 by itself; after a kill it was 618. Guru Dev was not handled by sw-proto.js, so when iOS reloads a page by itself (for example after a hang or low memory) it could show an old saved copy. Probable cause, not seen on his phone. Now sw-proto.js answers index-dev.html page loads with cache:'no-cache' (saved copy only when offline), and the page remembers the newest build it has seen (sg_build) and reloads once if it is older. Guru Test and live pages: not changed (same small risk with fetch(req); do the same when they are next released).
 - Tests: node --check; WebKit 2.44: his steps + 1000 random taps (play / revision, en te hi, two styles) no freeze; old-copy test 551 → 619 in Chrome, offline still opens; smoke 13 clean; check-standard 19 same.
 - To test on an old Safari engine: apt install webkit2gtk 2.44.0-2 (Ubuntu noble) + python3.12 gi, xvfb-run.
+
+## Build 620 (18 Dec 2026, night) — Guru Dev — tools/patches/p620.py + p620.js (block b620 after b619)
+- New Tiruppāvai reader #b20tp (replaces the old one wherever [data-b10=rdo][data-v=tp] is clicked): Read / Chant along / All 30, 🙏 taniyan + 1–30, te / Devanagari / English letters, A−/A+, swipe and arrow keys. Opens at today's Mārgaḻi pāśuram. The old one-page reader is under All 30 › "Read all on one page" (data-old).
+- Pictures img/tp2/p1–p30.webp: cut from the owner's 3 Gemini sheets (762×303). TMP={4,24} shows the small booklet picture instead until the owner sends corrected ones (4: trident in the Lord's hand; 24: a demon kicks the wheel). Then replace the files and remove the number from TMP.
+- Meanings content/stotras/tiruppavai-meanings.json: all 30, en + te, own words, drafts for guru review. Hindi shows English.
+- Sound: none yet. To add one: audio/tp/pNN.m4a + "N":[8 line starts in seconds] in content/stotras/tiruppavai-audio.json. Listen then appears by itself and lines light up. Plain <audio>, no Web Audio. Until then Chant along moves the lines on a timer (S.sp20 slow/normal/fast).
+- Home not changed. Setting "Mārgaḻi on Home": Small row (as now, default) / Picture card (S.mg20 'p').
+- Tests: node --check; smoke; check-standard 19 same; all 31 pages at 360 px; sound and line timing with a test file.
