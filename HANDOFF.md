@@ -1644,3 +1644,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Learn regrouped by a render hook grp(): CHANT WITH THE GURU (Parayanam, Chant along with the book) · READ BY MYSELF (Read on my own, The full chant) · Meanings first under GO DEEPER. No row removed.
 - As now: pixel-identical to 614.
 - Tests: node --check; smoke 13 clean; 393×852, 430×932, 1366×690; names fit at 320 and 375 px in Telugu and English; Learn after repeated renders, en and te.
+
+## Build 616 (18 Dec 2026, evening) — Guru Dev — tools/patches/p616.py + p616.js (block b616 after b615; edits in b607/b608/b609/b614)
+- Big progress strip (.p14) and separate plate (.pl14) gone from every picture design; back to the 17 Dec plate .gx5 (bar inside the Sloka Guru plate), 75% / max 296 px (was 252). Setting pb14 removed.
+- Today's name: 42 px, one line. Card style html[data-c16] f framed (F G J R V) / p pill (D E H I K L); setting S.tn16 '' own / f / p. N keeps Gemini's peacock frame (two lines; it is part of the picture). S.tn8 'o' (two lines) removed.
+- F G J K R V drawn by b16Home(): pictures hero-{f,g,k,r,v}16.webp = the *15/14 pictures with Gemini's big card painted out (tools/gem/paint616.py). J and K share one picture; only the card differs.
+- D, E picture 138 → 184 px wide (less on short phones). 16 designs removed from the list (A B C A2 B2 C2 Sunrise Japa mala Temple M O P Q S T U); a phone that used one goes to As now. Picture files kept.
+- Practice / revision: Read aloud starts from the left, always 4 rows (raFill: long verses get narrower gaps + smaller letters instead of wrapping; class b16n).
+- Tests: node --check; smoke 13 clean; As now pixel-identical; all 108 verses en/te/hi at 360/375/393 = 4 rows, nothing cut (smallest 13.9 px at 393, 12.6 at 360: v35, 19, 67, 36); home 360/393/430.
+- Waiting for owner: Gemini "one box" idea (Sloka Guru + ring + Learning now), picture preview-assets/dec18-gemini-box-idea.jpg. Not built.
