@@ -1653,3 +1653,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Practice / revision: Read aloud starts from the left, always 4 rows (raFill: long verses get narrower gaps + smaller letters instead of wrapping; class b16n).
 - Tests: node --check; smoke 13 clean; As now pixel-identical; all 108 verses en/te/hi at 360/375/393 = 4 rows, nothing cut (smallest 13.9 px at 393, 12.6 at 360: v35, 19, 67, 36); home 360/393/430.
 - Waiting for owner: Gemini "one box" idea (Sloka Guru + ring + Learning now), picture preview-assets/dec18-gemini-box-idea.jpg. Not built.
+
+## Build 617 (18 Dec 2026, night) — Guru Dev — tools/patches/p617.py + p617.js (block b617 after b616; raFill() now hands over to b17Fill())
+- One box like Gemini (S.bx17 'b', chips "Sloka Guru and progress", only on H K L N R V; default = name plate): .bx17 joined to .dh-slk3; Change moves up into the box.
+- Practice / revision verse box (b17Fill): verse and Read aloud from the left; the box ends where the words end (no stretching); row gap capped (--g17); lotus + label + first row close together; label at the left; Verse only = 2 rows per line, up to 32 px; Read aloud about 8% bigger, always 4 rows.
+- Guru & śiṣya picture above the strip (.g3-pic2: Lotus on tall phones, Guru picture, Gemini green) hidden in practice / revision; the small round face in the strip stays.
+- Fixed a 614 bug: on "Your turn" the text said Hidden but was not blurred.
+- Tests: node --check; smoke 13 clean; 108 verses × en/te/English × both/Read aloud/Verse at 393×852, 360×740 (only te v108 both is 26 px too tall) and 430×932 (Lotus); 1366×800; As now same as 616 (only the arrow's glow animates).
+- As now since 608: 609 made the name on the green card bolder and the Parayanam side tab shorter; nothing else.
