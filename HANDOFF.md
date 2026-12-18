@@ -1636,3 +1636,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Books: in-app viewer b14Pdf() (lib/pdfjs 3.11.174 legacy, Apache-2.0, our own copy): Close, page box, A−/A+, remembers the page (S.bkpg). Cause of the Microsoft error page: azure/build-site.sh did not copy books/. Now copies books and lib; 404.html + responseOverrides give a way back. Site folder is now 233 MB of the 250 MB Free limit.
 - Devices that never chose a practice style now use Pārāyaṇam (S.gstyD=1 keeps the app colours as they were); before, Old. Emoji missing on Windows 10 (🪷 …) are replaced in appSet when the computer lacks them.
 - Tests: node --check; smoke 13 clean; home at 360/393/430/1366; practice at 375/393/820/1366 in te/en/sa; arrow test over all names at 320/375/430; tip off/show/speak/stuck voice; sound gap at verse 81→82; book page 123; settings return. Not tested on a real iPhone.
+
+## Build 615 (18 Dec 2026, afternoon) — Guru Dev — tools/patches/p615.py + p615.js (edits in b614's scene table, block b615 after b614)
+- Owner sent 15 Gemini pictures. G and F now use his larger originals (same designs, in Gemini's own card); new Home top designs P Lotus lake, Q Palm-leaf scroll, R Garuḍa on the right, S Temple arch, T Peacock circle, U Temple tower, V Lotus and feathers. Pictures img/gem2/hero-{f,g,p..v}15.webp: text, chips and DEV tag painted out; F, P–U enlarged ×2 (sources 600–700 px wide), G and V from 1728 px originals.
+- Scene table SC: bt = y where Gemini's bar starts (our strip sits exactly on it and covers it), l = words from the left, m = Gemini's own lotus and arrow stay. Picture height capped (328 px to the bar on screens under 900 px high, else 400) so Start today's practice stays on the first screen (bottom 713–766 at 393×852, tabs at 781).
+- Not used: the sheet of three 300-px phones (too small) and repeats of D, E, K, M–O.
+- Learn regrouped by a render hook grp(): CHANT WITH THE GURU (Parayanam, Chant along with the book) · READ BY MYSELF (Read on my own, The full chant) · Meanings first under GO DEEPER. No row removed.
+- As now: pixel-identical to 614.
+- Tests: node --check; smoke 13 clean; 393×852, 430×932, 1366×690; names fit at 320 and 375 px in Telugu and English; Learn after repeated renders, en and te.

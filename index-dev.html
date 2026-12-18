@@ -9600,7 +9600,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=614,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=615,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -12386,7 +12386,7 @@ function scene(v,P){var g=SCN[v],app=document.querySelector('#app'),dh=document.
  dh.insertAdjacentHTML('beforeend',box(g.pct,'gx-sp',P.pc+'%')+box(g.num,'gx-sn','<b>'+P.L+'</b> / '+P.T+' · '+esc(P.day)));
  if(g.plq&&c)c.insertAdjacentHTML('afterend','<span class="gx-x gx-splq" style="width:'+f(g.plq)+'"><img src="img/gem2/plaque-'+v.toLowerCase()+'.webp" alt="Sloka Guru"></span>');
 }
-function deco(){var hv=S.hds||'',v=/^gx[D-O]$/.test(hv)?hv.slice(2):(window.GXV||''),de=document.documentElement;
+function deco(){var hv=S.hds||'',v=/^gx[D-V]$/.test(hv)?hv.slice(2):(window.GXV||''),de=document.documentElement;
  if(v)de.setAttribute('data-gx',v);else de.removeAttribute('data-gx');de.removeAttribute('data-gxs');
  document.querySelectorAll('#app [data-gxp]').forEach(unsp);
  document.querySelectorAll('#app .gx-x').forEach(function(x){x.remove()});
@@ -13459,12 +13459,17 @@ var _si=stnItems;stnItems=function(){var A=_si.apply(this,arguments),at=-1;A.for
 /* ================= 7. home designs ================= */
 var SC={ /* picture w,h · text box in Gemini's card (x0,y0,x1,y1) · icons row centre y · strip colours */
  J:{f:'k14',w:1333,h:1331,c:[190,212,1160,418],row:530,p:'ruby'},K:{f:'k14',w:1333,h:1331,c:[190,212,1160,418],row:530,p:'cream'},
- M:{f:'m14',w:588,h:608,c:[140,27,450,132],row:171,p:'ruby'},N:{f:'n14',w:588,h:608,c:[139,27,446,132],row:171,p:'teal'},O:{f:'o14',w:588,h:608,c:[140,27,450,132],row:171,p:'amber'}};
+ M:{f:'m14',w:588,h:608,c:[140,27,450,132],row:171,p:'ruby'},N:{f:'n14',w:588,h:608,c:[139,27,446,132],row:171,p:'teal'},O:{f:'o14',w:588,h:608,c:[140,27,450,132],row:171,p:'amber'},
+ F:{f:'f15',w:615,h:529,bt:456,c:[47,12,567,90],row:122,p:'cream',l:1},G:{f:'g15',w:1198,h:1076,bt:933,c:[175,52,1025,200],row:265,p:'ruby',l:1},
+ P:{f:'p15',w:592,h:656,bt:585,c:[35,32,557,152],row:201,p:'cream'},Q:{f:'q15',w:592,h:656,bt:585,c:[51,32,541,152],row:201,p:'cream'},
+ R:{f:'r15',w:715,h:593,bt:508,c:[87,14,629,96],row:128,p:'teal',l:1},S:{f:'s15',w:620,h:496,bt:436,c:[185,16,443,94],row:138,p:'teal',m:1},
+ T:{f:'t15',w:620,h:496,bt:434,c:[184,16,442,94],row:138,p:'cream',m:1},U:{f:'u15',w:620,h:508,bt:447,c:[183,28,441,106],row:150,p:'teal',m:1},
+ V:{f:'v15',w:1198,h:1087,bt:944,c:[150,50,1050,200],row:267,p:'cream',l:1}};
 var PCOL={D:'teal',E:'teal',F:'cream',G:'ruby',H:'teal',I:'teal',L:'ruby',pk:'teal',ck:'teal',lt:'teal',pk2:'teal',ck2:'cream',lt2:'teal',sun:'amber',mala:'ruby',arch:'ruby'};
 function prog(){var L=S.learned.length,N=TOTAL,pc=Math.round(L/N*100);try{if(nf83()){var F=b84Fc();L=F.L;N=F.T;pc=F.pc}}catch(e){}return {L:L,T:N,pc:pc}}
 function strip(col){var P=prog(),w=Math.max(2,Math.min(100,P.pc)),n=S.pace||1;
  return '<span class="gx-x hds-x p14 p14-'+col+'" data-act="sdo" role="button" aria-label="My progress: '+P.pc+'%, '+P.L+' of '+P.T+'"><span class="p14-m"><b>'+P.pc+'<i>%</i></b></span><span class="p14-b"><span class="p14-t"><span><b>'+P.L+'</b> '+T('of','/','/')+' '+P.T+' '+T('learned','నేర్చుకున్నవి','सीखे')+'</span><em>'+T(n+' a day','రోజుకు '+n,'रोज़ '+n)+'</em></span><span class="p14-r"><i style="width:'+w+'%"></i><img src="'+I+'lotus14.webp" alt="" style="left:'+w+'%"></span></span></span>'}
-function homeX(){var hv=S.hds||'',v=/^gx[D-O]$/.test(hv)?hv.slice(2):'',dh=document.querySelector('#app .dh.dh-circ'),cd=document.querySelector('#app .tdnT');
+function homeX(){var hv=S.hds||'',v=/^gx[D-V]$/.test(hv)?hv.slice(2):'',dh=document.querySelector('#app .dh.dh-circ'),cd=document.querySelector('#app .tdnT');
  de.removeAttribute('data-s14');de.removeAttribute('data-p14');
  if(cd)cd.querySelectorAll('.n14').forEach(function(x){x.remove()});
  if(!dh||!hv||!(v?de.hasAttribute('data-gx'):de.hasAttribute('data-hds')))return;
@@ -13478,7 +13483,7 @@ function homeX(){var hv=S.hds||'',v=/^gx[D-O]$/.test(hv)?hv.slice(2):'',dh=docum
  var tc=app.querySelector('.tcard'),lev=function(){if(!tc)return;var w=tc.getBoundingClientRect().width;if(w<200)return;[dh.querySelector('.p14'),dh.querySelector('.dh-slk3')].forEach(function(e){if(!e)return;e.style.setProperty('width',w.toFixed(1)+'px','important');e.style.setProperty('max-width','none','important');var g='calc((100% - '+w.toFixed(1)+'px)/2)';e.style.setProperty('margin-left',g,'important');e.style.setProperty('margin-right',g,'important')})};
  var s=SC[v];if(!s){lev();return}de.setAttribute('data-s14',v);
  if(getComputedStyle(app).position==='static')app.style.position='relative';
- var ar=app.getBoundingClientRect(),fw=Math.min(ar.width,470),W=fw<ar.width||innerHeight<900?fw*.925:fw,k=W/s.w,off=(ar.width-W)/2,hp=s.h*k,UP=s.f==='k14'?0:8,px=function(x){return (x*k).toFixed(1)+'px'};
+ var ar=app.getBoundingClientRect(),fw=Math.min(ar.width,470),W=s.bt?fw*Math.min(1,(innerHeight<900?328:400)/(s.bt*fw/s.w)):fw<ar.width||innerHeight<900?fw*.925:fw,k=W/s.w,off=(ar.width-W)/2,hp=s.bt?s.bt*k+34:s.h*k,UP=s.bt||s.f==='k14'?0:8,px=function(x){return (x*k).toFixed(1)+'px'};
  var set=function(e,o){for(var q in o){e.style.setProperty(q,o[q],'important');var l=(e.getAttribute('data-gxp')||'').split(',');if(l.indexOf(q)<0){l.push(q);e.setAttribute('data-gxp',l.join(','))}}};
  var r=dh.getBoundingClientRect();
  var lf=dh.getBoundingClientRect().left-ar.left;dh.insertAdjacentHTML('afterbegin','<span class="gx-x fr14'+(W<ar.width-2?' in':'')+'" style="left:'+(off-lf).toFixed(1)+'px;width:'+W.toFixed(1)+'px;height:'+(hp-UP-2).toFixed(1)+'px;background:url('+I+'hero-'+s.f+'.webp) center -'+UP+'px/'+W.toFixed(1)+'px auto no-repeat"></span>');
@@ -13486,7 +13491,7 @@ function homeX(){var hv=S.hds||'',v=/^gx[D-O]$/.test(hv)?hv.slice(2):'',dh=docum
  var tp=dh.querySelector('.dh-top');if(tp)set(tp,{'position':'absolute','left':(off+10).toFixed(1)+'px','width':(W-20).toFixed(1)+'px','top':'calc('+px(s.row)+' - '+(18+UP)+'px)','height':'36px','padding':'0','margin':'0','display':'flex','align-items':'center','justify-content':'space-between'});
  if(cd){var c=s.c;set(cd,{'position':'absolute','left':(off+c[0]*k).toFixed(1)+'px','top':'calc('+px(c[1])+' - '+UP+'px)','width':px(c[2]-c[0]),'height':px(c[3]-c[1]),'margin':'0','max-width':'none'});
   var b=cd.querySelector('.tdnG-tx b'),sm=cd.querySelector('.tdnG-tx small'),ro=(cd.getAttribute('aria-label')||'').split(':').slice(1).join(':').trim().replace(/-/g,'');
-  cd.insertAdjacentHTML('beforeend','<span class="n14"><img src="'+I+'lotus-pink.webp" alt=""><span class="n14-t"><small>'+(sm?sm.textContent:'')+'</small><b class="'+(b?b.className:'')+'">'+(b?b.innerHTML:'')+'</b>'+(ro&&b&&/[\u0900-\u0C7F]/.test(b.textContent)?'<em>'+esc(ro)+'</em>':'')+'</span><i class="n14-a"><svg viewBox="0 0 24 24"><path d="M6.5 9.5 L12 15 L17.5 9.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>');
+  cd.insertAdjacentHTML('beforeend','<span class="n14'+(s.l?' l':'')+(s.m?' m':'')+'"><img src="'+I+'lotus-pink.webp" alt=""><span class="n14-t"><small>'+(sm?sm.textContent:'')+'</small><b class="'+(b?b.className:'')+'">'+(b?b.innerHTML:'')+'</b>'+(ro&&b&&/[\u0900-\u0C7F]/.test(b.textContent)?'<em>'+esc(ro)+'</em>':'')+'</span><i class="n14-a"><svg viewBox="0 0 24 24"><path d="M6.5 9.5 L12 15 L17.5 9.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>');
   b14Nm()}
  /* the picture starts at the very top, whatever the card did to the flow */
  var d=dh.getBoundingClientRect().top-app.getBoundingClientRect().top,m=parseFloat(getComputedStyle(dh).marginTop)||0;if(Math.abs(d)>.6)set(dh,{'margin-top':(m-d).toFixed(1)+'px'});lev()}
@@ -13495,7 +13500,7 @@ window.b14Nm=function(){try{arFit()}catch(e){}var n=document.querySelector('#app
  [b,e].forEach(function(x){if(!x)return;x.style.fontSize='';var f=parseFloat(getComputedStyle(x).fontSize);
   if(x===b&&x.scrollWidth>t.clientWidth*1.25)im.style.display='none';
   var g=0;while(x.scrollWidth>t.clientWidth+.5&&f>9&&g++<40){f-=.6;x.style.fontSize=f+'px'}});
- var g=0,f=parseFloat(getComputedStyle(b).fontSize);while(t.scrollHeight>n.clientHeight+1&&f>13&&g++<20){f-=.8;b.style.fontSize=f+'px'}};
+ if(e){e.style.display='';if(t.scrollHeight>n.clientHeight+1)e.style.display='none'}var g=0,f=parseFloat(getComputedStyle(b).fontSize);while(t.scrollHeight>n.clientHeight+1&&f>13&&g++<20){f-=.8;b.style.fontSize=f+'px'}};
 /* one-line card: long names get smaller until the arrow is inside the card */
 function arFit(){var cd=document.querySelector('#app .tdnT.tdnG');if(!cd||!de.hasAttribute('data-tn8')||de.hasAttribute('data-s14'))return;var a=cd.querySelector('.tdnG-ar'),t=cd.querySelector('.tdnG-tx');if(!a||!t||!a.getBoundingClientRect().width)return;
  var f=parseFloat(t.style.fontSize)||1,g=0;while(a.getBoundingClientRect().right>cd.getBoundingClientRect().right-5&&f>.4&&g++<24){f-=.04;t.style.setProperty('font-size',f.toFixed(2)+'em')}}
@@ -13604,6 +13609,31 @@ function run(){try{styD()}catch(e){}try{homeX()}catch(e){console.log(e)}try{b14N
 var _r=render;render=function(t){var k0=LASTK,y=scrollY;de.removeAttribute('data-s14');de.removeAttribute('data-p14');var r=_r.apply(this,arguments),k=setKey();LASTK=k;if(t&&k&&k===k0)scrollTo(0,y);run();setTimeout(run2,120);setTimeout(run2,520);return r};
 function run2(){try{b14Nm()}catch(e){}try{chg()}catch(e){}try{if(view!=='home')raFill()}catch(e){}}
 window.addEventListener('resize',function(){setTimeout(run,90)});
+render(1);
+})();
+
+/* ===== b615 ===== */
+/* b615 (18 Dec 2026, afternoon). Owner: use the Gemini pictures he sent (G and F sharper, seven new designs P–V), and regroup the ways to chant in Learn. */
+(function(){
+function T(en,te,hi){return S.lang==='te'?te:S.lang==='hi'?hi:en}
+/* 1 names in Settings › Home top design */
+GX4.push(['gxP','P · Lotus lake ✨ new'],['gxQ','Q · Palm-leaf scroll ✨ new'],['gxR','R · Garuḍa on the right ✨ new'],['gxS','S · Temple arch ✨ new'],['gxT','T · Peacock circle ✨ new'],['gxU','U · Temple tower ✨ new'],['gxV','V · Lotus and feathers ✨ new']);
+/* 2 Learn: the same rows, grouped by what you want to do. Nothing is removed.
+   LEARN BY HEART (as before) · CHANT WITH THE GURU (Parayanam, Chant along with the book) · READ BY MYSELF (Read on my own, The full chant) · GO DEEPER starts with Meanings */
+function grp(){if(view!=='home'||HT!=='lib'||OWNP||LP)return;var app=document.getElementById('app');if(!app||app.querySelector('.b15g'))return;
+ var par=app.querySelector('.lpar'),cab=app.querySelector('.lrow[data-b10="cab"]'),q=function(a,v){return app.querySelector('.lrow[data-act="'+a+'"]'+(v?'[data-v="'+v+'"]':''))};
+ var full=q('fcread2'),own=q('lpopen','scr'),mean=q('lpopen','mean'),sto=q('lpopen','sto');if(!par||!cab||!full||!own)return;
+ var hd=par.previousElementSibling;if(!hd||!hd.classList.contains('hh'))return;
+ hd.textContent=T('CHANT WITH THE GURU','గురువుతో కలిసి పఠించండి','गुरु के साथ पाठ');hd.classList.add('notr');
+ var box=full.parentNode;box.insertAdjacentHTML('beforebegin','<div class="hh notr b15g">'+T('READ BY MYSELF','నేనే చదువుతాను','खुद पढ़ूँ')+'</div>');box.insertBefore(own,full);
+ if(mean&&sto)sto.parentNode.insertBefore(mean,sto)}
+var _r=render;render=function(){var r=_r.apply(this,arguments);try{grp()}catch(e){console.log(e)}return r};
+var st=document.createElement('style');st.id='b15css';st.textContent=
+'.n14.l .n14-t{align-items:flex-start;text-align:left}.n14.l{padding:0 10px 0 12px;gap:10px}.n14.m{padding:0}.n14.m>img,.n14.m .n14-a{display:none!important}'+
+/* Telugu letters hang low: never cut them */
+'#app .n14 .n14-t b{overflow:visible!important;line-height:1.5!important;margin:-4px 0 -1px!important}'+
+'#app .lpar+.b10-lr{margin-top:10px}';
+document.head.appendChild(st);
 render(1);
 })();
 
