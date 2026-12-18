@@ -1661,3 +1661,16 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Fixed a 614 bug: on "Your turn" the text said Hidden but was not blurred.
 - Tests: node --check; smoke 13 clean; 108 verses × en/te/English × both/Read aloud/Verse at 393×852, 360×740 (only te v108 both is 26 px too tall) and 430×932 (Lotus); 1366×800; As now same as 616 (only the arrow's glow animates).
 - As now since 608: 609 made the name on the green card bolder and the Parayanam side tab shorter; nothing else.
+
+## RULE (owner, 18 Dec 2026): STANDARD STYLES ARE FROZEN
+- The 13 Home top designs of build 617 (As now, D E F G H I J K L N R V) and the "one box" choice on H K L N R V are perfect and are the foundation. Never edit them.
+- A change he asks for on any of them = a NEW design next to it, with its own letter or name (copy first, then change the copy).
+- Frozen copy: branch standard-styles-b617 (commit f1d4ce1). Before every push run `python3 tools/check-standard.py`; all 19 lines must say "same".
+- The font, size and layout of the practice / revision verse box (b17Fill) are also approved.
+
+## Build 618 (18 Dec 2026, evening) — Guru Dev — tools/patches/p618.py + p618.js
+- Owner: verses opened from Revise (Revise today, Coming back, Kaṇṭhastham, Browse all) were not laid out like practice from Home. Cause: ▶ Play and Listen to all draw their own verse (plSheet) without the half-line rows, so each name fell on its own row and the end was cut off (since 614).
+- Now plSheet makes the same .pd rows (pdD / scrW) and b17Fill sizes them; same width, Meaning in the corner; with the Pārāyaṇam style the strip and play button are red as in practice.
+- Settings: "Picture designs" heading is now "⭐ Standard styles".
+- Tests: node --check; smoke 13 clean; check-standard 19 same; ▶ Play for 108 verses en/te at 393×852 and 360×740 in 4 rows (only te v108 is 17 px too tall on 360×740).
+- Next: when the owner says it is fine → benchmark (branch benchmark-…, index copy, claude/benchmarks.md).
