@@ -1698,3 +1698,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Verse meaning page: Read aloud follows the language tapped on that page (dashL overridden only while meanVerse draws; practice unchanged).
 - SUGGESTED, not built (preview-assets/dec19-suggest-lang-easy.jpg): small EN·తె·हि switch by the close button instead of the three big buttons; Easy reading (split syllables) with a ▶ per line in Tiruppāvai. Needs the owner's yes and recordings.
 - Tests: node --check; smoke 13 clean; check-standard 19 same; 30 pāśurams en/te at 360, 393, 1100.
+
+## Build 622 (19 Dec 2026) — Guru Dev — tools/patches/p622.py
+- Verse meaning page: small EN·తె·हि switch (.b22lg) beside the close button; the three big buttons and the note under them are gone on this page.
+- Tiruppāvai: Text / Easy (S.ez22 '1') on every pāśuram and the taniyan, also in Chant along. syl() splits the Telugu text into syllables; ezW() writes them in Telugu, Devanagari or simple English letters (aa ee oo ae oh long, L ళ, N ణ, zh ఴ, ఱ్ఱ tr, న్ఱ ndr). Machine-made: draft for guru review.
+- ▶ on each line (data-t20=ln, playLn) shows only for a pāśuram that has times in content/stotras/tiruppavai-audio.json and audio/tp/pNN.m4a. Plays that line only. No recording yet, so no ▶ is visible.
+- Pictures 12 (buffaloes) and 17 (the family) from the owner, p12b / p17b (new names so old copies don't stay), shown taller (1200×696).
+- Idea waiting: upload a recording from the app. Suggested: (1) keep it on this phone only, (2) later "Share with everyone" for owner and guru, checked first, needs storage on the server.
+- Online recordings: never in the public app without the singer's permission.
+- Tests: node --check; smoke 13 clean; check-standard 19 same; 31 pages × 3 scripts at 320/360/393; line play with a test sound in Chromium (not on an iPhone).
