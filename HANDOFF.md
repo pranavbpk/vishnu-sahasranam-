@@ -1689,3 +1689,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Sound: none yet. To add one: audio/tp/pNN.m4a + "N":[8 line starts in seconds] in content/stotras/tiruppavai-audio.json. Listen then appears by itself and lines light up. Plain <audio>, no Web Audio. Until then Chant along moves the lines on a timer (S.sp20 slow/normal/fast).
 - Home not changed. Setting "Mārgaḻi on Home": Small row (as now, default) / Picture card (S.mg20 'p').
 - Tests: node --check; smoke; check-standard 19 same; all 31 pages at 360 px; sound and line timing with a test file.
+
+## Benchmark 4 (19 Dec 2026) = build 619, commit 29f4f96, branch benchmark-4-build619 (owner asked). 620 and later (Tiruppāvai reader) are not in it.
+
+## Build 621 (19 Dec 2026) — Guru Dev — tools/patches/p621.py
+- Pictures: img/tp3 (img/tp2 removed). Chosen one by one against the meaning from the owner's 18 and 19 Dec Gemini sheets. From 18 Dec: 3, 10, 13, 14, 15, 16, 20, 21, 25. All others from 19 Dec. p0 = taniyan (Gemini, blue). TMP list removed. ChatGPT sheets not used (small, general scenes). To improve: 12 (cows, must be buffaloes), 17 (Kṛṣṇa seems to appear twice); nice to have: 4 (add conch), 24 (shows the hill only).
+- Meanings rewritten, content/stotras/tiruppavai-meanings.json: per pāśuram c/ct one line, en/te meaning, i/it "What it is really saying"; about = the whole story, groups = 5 parts (shown on All 30). Own words, drafts for guru review. Fixed 22: śāpam is "curse", Telugu said sins. Hindi still shows English.
+- Verse meaning page: Read aloud follows the language tapped on that page (dashL overridden only while meanVerse draws; practice unchanged).
+- SUGGESTED, not built (preview-assets/dec19-suggest-lang-easy.jpg): small EN·తె·हि switch by the close button instead of the three big buttons; Easy reading (split syllables) with a ▶ per line in Tiruppāvai. Needs the owner's yes and recordings.
+- Tests: node --check; smoke 13 clean; check-standard 19 same; 30 pāśurams en/te at 360, 393, 1100.
