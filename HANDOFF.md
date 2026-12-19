@@ -1723,3 +1723,6 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Pictures to remake: 1 (Indra looks like Viṣṇu and holds a trident), 5 (trident in the Lord's hand), 7 (wrong letters on the fingers), 30 (misspelt word కునస్సు), 33 (an elephant-headed figure among the avatāras).
 - Sound: audio/nk/pNN.m4a + line times in narayana-kavacham-audio.json, same as Tiruppāvai.
 - PICTURE RULE for the whole app (owner, 19 Dec): every picture is shrunk before it goes in: webp, about 1000–1200 px wide, about 100 KB, loaded only when needed. Never commit originals. img + art = 18 MB for 320+ files.
+
+## Build 625 (19 Dec 2026) — Guru Dev — tools/patches/p625.py
+- Owner's corrected pictures for Nārāyaṇa Kavacham 1, 5, 7, 30, 33 (img/nk/vNb.webp, NKB; tools/nk-crop2.py). All five mistakes listed under 624 are gone. 7 shows Om na mo bha ga va te vā su de vā ya across both hands: guru to confirm which finger holds which letter.

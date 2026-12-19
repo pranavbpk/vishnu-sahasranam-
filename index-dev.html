@@ -9600,7 +9600,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=624,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=625,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -13824,7 +13824,7 @@ try{if(window.top===window&&!/[?&](code|state)=/.test(location.search)){var K='s
    Home is NOT changed. Picture card for Mārgaḻi = setting S.mg20 'p' (off by default). */
 (function(){
 var W=window,O=null,D=null,ME={},AU={},st={v:'read',n:1,k:-1,on:false},tm=0,A=null,AB=null,GR=[];
-var C='tp',DS={},NKH=[1174,848,927,903,878,942,918,945,963,933,978,957,836,963,957,942,957,951,951,848,972,960,951,911,955,972,993,906,978,882,945,896,966,948,957,909,957,909,936,938,851,927,966];
+var C='tp',DS={},NKH=[1174,930,927,903,878,991,918,961,963,933,978,957,836,963,957,942,957,951,951,848,972,960,951,911,955,972,993,906,978,882,955,896,966,1049,957,909,957,909,936,938,851,927,966],NKB={1:1,5:1,7:1,30:1,33:1};
 function nk(){return C==='nk'}
 function mx(){return nk()?42:30}
 function T(e,t,h){return S.lang==='te'&&t?t:S.lang==='hi'&&h?h:e}
@@ -13835,7 +13835,7 @@ function sc(){return S.rdsc||(S.lang==='hi'?'d':S.lang==='te'||S.main==='te'?'t'
 function tx(l){var s=sc();return esc(s==='d'?W.b10Sc.d(l):s==='l'?W.b10Sc.l(l):l)}
 function P(n){return D.parts[n]} /* 0 = taniyan */
 function ln(n){return P(n).l.filter(function(l){return l!=='~'&&l.charAt(0)!=='@'})}
-function pic(n,lz){if(nk())return '<img class="t20-i" style="--ar:1000/'+NKH[n]+'" src="img/nk/v'+n+'.webp" width="1000" height="'+NKH[n]+'" alt=""'+(lz?' loading="lazy"':'')+'>';var t={0:[1200,751],12:[1200,696,'b'],17:[1200,696,'b']}[n]||[762,303];return '<img class="t20-i" style="--ar:'+t[0]+'/'+t[1]+'" src="img/tp3/p'+n+(t[2]||'')+'.webp" width="'+t[0]+'" height="'+t[1]+'" alt=""'+(lz?' loading="lazy"':'')+'>'}
+function pic(n,lz){if(nk())return '<img class="t20-i" style="--ar:1000/'+NKH[n]+'" src="img/nk/v'+n+(NKB[n]?'b':'')+'.webp" width="1000" height="'+NKH[n]+'" alt=""'+(lz?' loading="lazy"':'')+'>';var t={0:[1200,751],12:[1200,696,'b'],17:[1200,696,'b']}[n]||[762,303];return '<img class="t20-i" style="--ar:'+t[0]+'/'+t[1]+'" src="img/tp3/p'+n+(t[2]||'')+'.webp" width="'+t[0]+'" height="'+t[1]+'" alt=""'+(lz?' loading="lazy"':'')+'>'}
 /* Easy reading: the Telugu text split into syllables, then shown in the chosen letters. First consonant of a cluster closes the syllable before it. */
 function syl(w){var C='[\u0c15-\u0c39\u0c58-\u0c5a]',V='\u0c4d',o=[],re=new RegExp('((?:'+C+V+')*)(?:('+C+')(?!'+V+')([\u0c3e-\u0c4c]?)|([\u0c05-\u0c14]))([\u0c02\u0c03]?)|((?:'+C+V+')+)','g'),m;
  while((m=re.exec(w))){var h=m[1]||'';if(m[6]){if(o.length)o[o.length-1].k+=m[6];else o.push({c:m[6],v:'',k:''});continue}
