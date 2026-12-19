@@ -1714,4 +1714,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Icons for Tiruppāvai, Nārāyaṇa Kavacham, Lakṣmī Aṣṭottaram: img/ico/andal|narayana|lakshmi.webp (cut from the owner's own pictures).
 - .hh and .rlh headings: gold band, teal edge, maroon text. "Go deeper" is now "Meanings & stories".
 - Mārgaḻi strip: follows the app language (it did already); now Dhanurmāsam in Telugu and Hindi. New setting under "Mārgaḻi on Home": Language of this card (S.mgl '' / en / te / hi). b23Mg(n) gives both lines. Its sheet says what the word means and uses the new picture.
-- NEXT: Nārāyaṇa Kavacham reader like Tiruppāvai (one verse at a time, picture, one-line meaning, en + te). Owner uploads 43 pictures to branch picture-inbox, folder narayana-kavacham (00 = dhyānam, 01–42 = verses). Shrink to 1200 px webp in img/nk/, load only when shown. Never merge that branch into main (originals are big; Azure limit 250 MB).
+
+## Build 624 (19 Dec 2026, afternoon) — Guru Dev — tools/patches/p624.py (edits inside block b620)
+- The Tiruppāvai reader (#b20tp) now also serves Nārāyaṇa Kavacham: C = 'tp' | 'nk', DS[id] holds each one's data, mx() = 30 | 42. nkD() turns the 5-part text file into one part per verse (0 = dhyānam); '@' lines (who speaks, chapter opening and closing) show as a soft label. Last verse read is remembered (S.nk24). mgT() = real Mārgaḻi day; mg() is 0 inside nk.
+- Pictures img/nk/v0–v42.webp (1000 px, about 100 KB each, 4.6 MB in all): the painting cut out of the owner's 50 Gemini posters with tools/nk-crop.py (title, frame and scroll text left out, because the app shows the words itself). From his laptop, not GitHub: the picture-inbox branch is not needed.
+- Not used: 4 part-posters (1–11, 20–22, 23–30, 31–42), the overview poster, first versions of 12 and 13.
+- Meanings content/stotras/narayana-kavacham-meanings.json: en + te, guided by the posters' English, checked against the Sanskrit text. Drafts for guru review. 22: the poster gives Dāmodara the twilight and Viśveśvara sunrise; we follow the usual reading (Dāmodara daybreak, Viśveśvara every sandhyā). Guru to confirm.
+- Pictures to remake: 1 (Indra looks like Viṣṇu and holds a trident), 5 (trident in the Lord's hand), 7 (wrong letters on the fingers), 30 (misspelt word కునస్సు), 33 (an elephant-headed figure among the avatāras).
+- Sound: audio/nk/pNN.m4a + line times in narayana-kavacham-audio.json, same as Tiruppāvai.
+- PICTURE RULE for the whole app (owner, 19 Dec): every picture is shrunk before it goes in: webp, about 1000–1200 px wide, about 100 KB, loaded only when needed. Never commit originals. img + art = 18 MB for 320+ files.
