@@ -1707,3 +1707,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Idea waiting: upload a recording from the app. Suggested: (1) keep it on this phone only, (2) later "Share with everyone" for owner and guru, checked first, needs storage on the server.
 - Online recordings: never in the public app without the singer's permission.
 - Tests: node --check; smoke 13 clean; check-standard 19 same; 31 pages × 3 scripts at 320/360/393; line play with a test sound in Chromium (not on an iPhone).
+
+## Build 623 (19 Dec 2026, afternoon) — Guru Dev — tools/patches/p623.py + p623.js (edits in b608/b610/b612/b620, block b623 at the end)
+- Tiruppāvai › Read: folded card "How to read this pāśuram" (how(), S.hr23 '1' = open). Special letters found in that pāśuram (ఴ zh, ఱ్ఱ tr, న్ఱ ndr, ఱ r; ళ L only for en/hi) with words from it, and which lines go together. While open, the lines show numbers and ‿ where a line runs on. RULE used: a line that does not end in , . ! ? ; in the booklet runs on (t23J). This is the booklet's punctuation, not a chanting tradition: the guru must confirm.
+- Pictures 12 and 17 (taller) were trimmed in All 30 and on the Home picture card: now shown whole. All others were already whole; people touching the edge are like that in the original Gemini sheets.
+- Icons for Tiruppāvai, Nārāyaṇa Kavacham, Lakṣmī Aṣṭottaram: img/ico/andal|narayana|lakshmi.webp (cut from the owner's own pictures).
+- .hh and .rlh headings: gold band, teal edge, maroon text. "Go deeper" is now "Meanings & stories".
+- Mārgaḻi strip: follows the app language (it did already); now Dhanurmāsam in Telugu and Hindi. New setting under "Mārgaḻi on Home": Language of this card (S.mgl '' / en / te / hi). b23Mg(n) gives both lines. Its sheet says what the word means and uses the new picture.
+- NEXT: Nārāyaṇa Kavacham reader like Tiruppāvai (one verse at a time, picture, one-line meaning, en + te). Owner uploads 43 pictures to branch picture-inbox, folder narayana-kavacham (00 = dhyānam, 01–42 = verses). Shrink to 1200 px webp in img/nk/, load only when shown. Never merge that branch into main (originals are big; Azure limit 250 MB).
