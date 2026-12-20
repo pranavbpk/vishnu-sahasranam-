@@ -26,4 +26,11 @@ now = new Date('2026-12-10T08:35:00Z'); let S = satsangs(J, now); console.log('s
 r = decide(mk({ on: 1, t: '07:00', ev: '21:00' }, { last: '2026-12-10' }), now, S); console.log(r.msgs.map((m) => m.t + ' | ' + m.b)); assert.ok(r.msgs.some((m) => /:d$/.test(m.k)));
 now = new Date('2026-12-11T07:45:00Z'); S = satsangs(J, now);
 r = decide(mk({ on: 1, t: '07:00', ev: '21:00' }, { last: '2026-12-11' }), now, S); console.log(r.msgs.map((m) => m.t + ' | ' + m.b)); assert.ok(r.msgs.some((m) => /:h$/.test(m.k)));
+// special days (b626): once in the morning of the day, also when practice is already done; off with fes 0
+const fes = [{ d: '2026-12-20', t: '🪔 Vaikuṇṭha Ekādaśī · Gītā Jayantī', b: 'Good today: chant the Sahasranāmam' }];
+now = new Date('2026-12-19T20:10:00Z');
+r = decide(mk(P, { last: '2026-12-20', fes }), now, []); assert.deepEqual(r.msgs.map((m) => m.k), ['fes']); console.log(r.msgs[0].t, '|', r.msgs[0].b);
+assert.equal(decide(mk(P, { last: '2026-12-20', fes }, r.sent), now, []).msgs.length, 0);
+assert.equal(decide(mk({ ...P, fes: 0 }, { last: '2026-12-20', fes }), now, []).msgs.length, 0);
+assert.equal(decide(mk(P, { last: '2026-12-21', fes }), new Date('2026-12-20T20:10:00Z'), []).msgs.length, 0);
 console.log('ALL OK');

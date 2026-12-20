@@ -73,6 +73,11 @@ function decide(e, now, SAT) {
     const n = st.tdn.find((x) => x && pad(x.d) === d);
     if (n && typeof n.t === 'string') add('tdn', n.t.slice(0, 80), String(n.b || '').slice(0, 160));
   }
+  // 6 special days (b626): Ekādaśī and festivals, once, in the morning window; the app sends the next 7 days. On unless P.fes === 0
+  if (P.fes !== 0 && Array.isArray(st.fes) && inW(t) && sent.fes !== d) {
+    const f = st.fes.find((x) => x && pad(x.d) === d);
+    if (f && typeof f.t === 'string') add('fes', f.t.slice(0, 80), String(f.b || '').slice(0, 160));
+  }
   // keep the sent map small
   const keep = {}; Object.keys(sent).forEach((k) => { if (sent[k] >= prevDay(prevDay(prevDay(d)))) keep[k] = sent[k]; });
   return { msgs: msgs.slice(0, 2), sent: keep };

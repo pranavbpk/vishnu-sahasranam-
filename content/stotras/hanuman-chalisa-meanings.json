@@ -1,0 +1,406 @@
+{
+ "note": "Simple meanings of Hanuman Chalisa. Own words, drafts for guru review (20 Dec 2026).",
+ "about": {
+  "en": "Tulasīdās bows to his guru and asks Hanumān for strength and wisdom. Then he sings who Hanumān is, what he did for Śrī Rāma, and how he helps everyone who remembers him. The lesson is simple: great strength, used only to serve.",
+  "te": "తులసీదాసు గురువుకు నమస్కరించి, బలం, బుద్ధి ఇవ్వమని హనుమంతుని అడుగుతాడు. తర్వాత హనుమంతుడు ఎవరు, శ్రీరాముని కోసం ఏమి చేశాడు, తలచుకున్నవారికి ఎలా సాయం చేస్తాడు అని పాడతాడు. ఇందులోని పాఠం ఒకటే: ఎంత బలం ఉన్నా, అది సేవ కోసమే.",
+  "hi": "तुलसीदास गुरु को प्रणाम करके हनुमान जी से बल और बुद्धि माँगते हैं। फिर गाते हैं कि हनुमान जी कौन हैं, उन्होंने श्रीराम के लिए क्या किया, और स्मरण करने वालों की कैसे सहायता करते हैं। सीख सरल है: महान बल, केवल सेवा के लिए।"
+ },
+ "groups": [
+  [
+   1,
+   2,
+   "The opening prayer",
+   "ప్రారంభ ప్రార్థన",
+   "A clean mind, then strength and wisdom.",
+   "శుభ్రమైన మనసు, తర్వాత బలం, బుద్ధి.",
+   "आरंभ की प्रार्थना",
+   "निर्मल मन, फिर बल और बुद्धि।"
+  ],
+  [
+   3,
+   10,
+   "Who Hanumān is",
+   "హనుమంతుడు ఎవరు",
+   "His family, his form and his good qualities.",
+   "ఆయన కుటుంబం, రూపం, సద్గుణాలు.",
+   "हनुमान जी कौन हैं",
+   "उनका कुल, रूप और गुण।"
+  ],
+  [
+   11,
+   22,
+   "What he did for Rāma",
+   "రాముని కోసం చేసినవి",
+   "Sītā, Laṅkā, Sañjīvanī, Sugrīva and Vibhīṣaṇa.",
+   "సీత, లంక, సంజీవని, సుగ్రీవుడు, విభీషణుడు.",
+   "श्रीराम के लिए क्या किया",
+   "सीता, लंका, संजीवनी, सुग्रीव और विभीषण।"
+  ],
+  [
+   23,
+   39,
+   "How he helps us",
+   "మనకు ఎలా సాయం చేస్తాడు",
+   "Courage, protection and love for Rāma.",
+   "ధైర్యం, రక్షణ, రామభక్తి.",
+   "वे हमारी कैसे सहायता करते हैं",
+   "साहस, रक्षा और राम-भक्ति।"
+  ],
+  [
+   40,
+   43,
+   "What it gives, and the last prayer",
+   "ఫలశ్రుతి, చివరి ప్రార్థన",
+   "Tulasīdās asks Hanumān to live in his heart.",
+   "హనుమంతుణ్ణి తన హృదయంలో ఉండమని తులసీదాసు కోరతాడు.",
+   "फल और अंतिम प्रार्थना",
+   "तुलसीदास हनुमान जी से हृदय में बसने की प्रार्थना करते हैं।"
+  ]
+ ],
+ "m": {
+  "1": {
+   "c": "First, a clean mind",
+   "ct": "ముందు మనసు శుభ్రం",
+   "ch": "पहले मन को निर्मल करें",
+   "en": "With the dust of my guru's lotus feet I clean the mirror of my mind. Then I sing the pure glory of Śrī Rāma, which gives the four fruits of life.",
+   "te": "గురువు పాదపద్మాల ధూళితో నా మనసనే అద్దాన్ని శుభ్రం చేసుకుని, నాలుగు పురుషార్థాలను ఇచ్చే శ్రీరాముని నిర్మల కీర్తిని పాడుతున్నాను.",
+   "hi": "गुरु के चरण-कमलों की धूल से अपने मन-रूपी दर्पण को साफ़ करके मैं श्रीराम के निर्मल यश का वर्णन करता हूँ, जो चारों फल देता है।"
+  },
+  "2": {
+   "c": "Give me strength and wisdom",
+   "ct": "బలం, బుద్ధి ఇవ్వు",
+   "ch": "मुझे बल और बुद्धि दें",
+   "en": "I know how little I understand, so I think of you, son of the Wind. Give me strength, wisdom and knowledge, and take away my troubles and faults.",
+   "te": "నాకు తెలివి తక్కువని తెలుసు, అందుకే పవనకుమారా, నిన్ను తలుచుకుంటున్నాను. నాకు బలం, బుద్ధి, విద్య ఇవ్వు. నా కష్టాలను, దోషాలను తొలగించు.",
+   "hi": "अपने को बुद्धिहीन जानकर मैं पवनकुमार का स्मरण करता हूँ। मुझे बल, बुद्धि और विद्या दीजिए और मेरे कष्ट तथा दोष दूर कीजिए।"
+  },
+  "3": {
+   "c": "Victory to Hanumān",
+   "ct": "హనుమంతునికి జయం",
+   "ch": "हनुमान जी की जय",
+   "en": "Victory to Hanumān, ocean of wisdom and good qualities! Victory to the lord of the Vānaras, whose fame lights up the three worlds.",
+   "te": "జ్ఞానానికి, సద్గుణాలకు సముద్రమైన హనుమంతునికి జయం! మూడు లోకాలలో వెలిగే వానరేశ్వరునికి జయం!",
+   "hi": "ज्ञान और गुणों के सागर हनुमान जी की जय! तीनों लोकों में प्रकाशित वानरों के स्वामी की जय!"
+  },
+  "4": {
+   "c": "Rāma's messenger",
+   "ct": "రామదూత",
+   "ch": "श्रीराम के दूत",
+   "en": "You are Rāma's messenger, the home of matchless strength. You are Añjanā's son, also called the son of the Wind.",
+   "te": "నీవు రాముని దూతవు, సాటిలేని బలానికి నిలయం. అంజనీదేవి పుత్రుడవు, పవనసుతుడనే పేరు గలవాడవు.",
+   "hi": "आप श्रीराम के दूत और अतुलित बल के धाम हैं। अंजनी के पुत्र हैं और पवनसुत नाम से जाने जाते हैं।"
+  },
+  "5": {
+   "c": "Friend of good thoughts",
+   "ct": "మంచి బుద్ధికి తోడు",
+   "ch": "अच्छी बुद्धि के साथी",
+   "en": "Great hero, brave, with a body strong as the vajra! You drive away wrong thinking and keep company with those who think well.",
+   "te": "మహావీరా, పరాక్రమవంతుడా, వజ్రంలాంటి దేహం గలవాడా! చెడు బుద్ధిని తొలగిస్తావు, మంచి బుద్ధి గలవారికి తోడుంటావు.",
+   "hi": "हे महावीर, पराक्रमी, वज्र जैसे अंगों वाले! आप कुबुद्धि दूर करते हैं और अच्छी बुद्धि वालों के साथी हैं।"
+  },
+  "6": {
+   "c": "How he looks",
+   "ct": "ఆయన రూపం",
+   "ch": "उनका रूप",
+   "en": "Your colour is golden and your dress is beautiful. You wear earrings, and your hair is curly.",
+   "te": "బంగారు వన్నె, అందమైన వస్త్రాలు, చెవులకు కుండలాలు, ఉంగరాల జుట్టుతో ప్రకాశిస్తావు.",
+   "hi": "आपका वर्ण सोने जैसा है, वेश सुंदर है, कानों में कुंडल हैं और केश घुँघराले हैं।"
+  },
+  "7": {
+   "c": "Mace and flag in hand",
+   "ct": "చేతిలో వజ్రాయుధం, ధ్వజం",
+   "ch": "हाथ में वज्र और ध्वजा",
+   "en": "In your hands shine the vajra and the flag. The sacred thread of muñja grass lies on your shoulder.",
+   "te": "నీ చేతుల్లో వజ్రం, ధ్వజం ప్రకాశిస్తాయి. భుజం మీద ముంజగడ్డి యజ్ఞోపవీతం శోభిస్తుంది.",
+   "hi": "आपके हाथों में वज्र और ध्वजा शोभित हैं, और कंधे पर मूँज का जनेऊ सजता है।"
+  },
+  "8": {
+   "c": "The whole world bows",
+   "ct": "లోకమంతా నమస్కరిస్తుంది",
+   "ch": "सारा जगत वंदना करता है",
+   "en": "You are the son of Śiva and the joy of Kesarī. For your splendour and courage, the whole world bows to you.",
+   "te": "నీవు శివుని అంశవు, కేసరి నందనుడవు. నీ తేజస్సుకు, ప్రతాపానికి లోకమంతా నమస్కరిస్తుంది.",
+   "hi": "आप शंकर के अंश और केसरी के नंदन हैं। आपके तेज और प्रताप की सारा जगत वंदना करता है।"
+  },
+  "9": {
+   "c": "Always ready for Rāma's work",
+   "ct": "రాముని పనికి ఎప్పుడూ సిద్ధం",
+   "ch": "राम-काज को सदा तत्पर",
+   "en": "You are learned, full of virtue and very clever, always eager to do Rāma's work.",
+   "te": "నీవు విద్యావంతుడవు, గుణవంతుడవు, ఎంతో చతురుడవు. రాముని పని చేయడానికి ఎప్పుడూ ఆతురతతో ఉంటావు.",
+   "hi": "आप विद्वान, गुणी और अत्यंत चतुर हैं, और श्रीराम का काम करने को सदा आतुर रहते हैं।"
+  },
+  "10": {
+   "c": "He loves Rāma's story",
+   "ct": "రామకథ అంటే ప్రేమ",
+   "ch": "राम-कथा के रसिक",
+   "en": "You love to hear the Lord's story. Rāma, Lakṣmaṇa and Sītā live in your heart.",
+   "te": "ప్రభువు కథ వినడమంటే నీకు ఎంతో ఇష్టం. సీతారామలక్ష్మణులు నీ మనసులో ఉంటారు.",
+   "hi": "प्रभु का चरित्र सुनने में आपको रस आता है। श्रीराम, लक्ष्मण और सीता आपके मन में बसते हैं।"
+  },
+  "11": {
+   "c": "Tiny before Sītā, fierce in Laṅkā",
+   "ct": "సీత ముందు చిన్నగా, లంకలో భయంకరంగా",
+   "ch": "सीता के सामने सूक्ष्म, लंका में विकट",
+   "en": "You took a tiny form to appear before Sītā, and a fearsome form to burn Laṅkā.",
+   "te": "సూక్ష్మరూపంతో సీతమ్మకు కనిపించావు. భయంకర రూపంతో లంకను కాల్చావు.",
+   "hi": "सूक्ष्म रूप धरकर आप सीता जी के सामने प्रकट हुए, और विकट रूप धरकर लंका जलाई।"
+  },
+  "12": {
+   "c": "He finished Rāma's task",
+   "ct": "రామకార్యం నెరవేర్చాడు",
+   "ch": "श्रीराम के काज सँवारे",
+   "en": "In a mighty form you destroyed the demons and completed Rāmacandra's work.",
+   "te": "భీమరూపంతో అసురులను సంహరించి, రామచంద్రుని కార్యాలను నెరవేర్చావు.",
+   "hi": "भीम रूप धरकर आपने असुरों का संहार किया और श्रीरामचंद्र के काम सँवारे।"
+  },
+  "13": {
+   "c": "He brought the life-giving herb",
+   "ct": "సంజీవని తెచ్చాడు",
+   "ch": "संजीवनी लाए",
+   "en": "You brought the Sañjīvanī and saved Lakṣmaṇa's life. Full of joy, Śrī Rāma held you to His heart.",
+   "te": "సంజీవని తెచ్చి లక్ష్మణుని బ్రతికించావు. ఆనందంతో శ్రీరాముడు నిన్ను గుండెలకు హత్తుకున్నాడు.",
+   "hi": "संजीवनी लाकर आपने लक्ष्मण जी को जीवित किया। श्रीराम ने हर्षित होकर आपको हृदय से लगा लिया।"
+  },
+  "14": {
+   "c": "\"Dear to me as Bharata\"",
+   "ct": "\"భరతునిలా నాకు ప్రియమైనవాడివి\"",
+   "ch": "\"तुम भरत जैसे प्रिय हो\"",
+   "en": "Rāma praised you greatly and said: \"You are as dear to me as my brother Bharata.\"",
+   "te": "రాముడు నిన్ను ఎంతో మెచ్చుకుని అన్నాడు: \"నీవు నాకు తమ్ముడు భరతునితో సమానంగా ప్రియమైనవాడివి.\"",
+   "hi": "श्रीराम ने आपकी बहुत प्रशंसा की और कहा: \"तुम मुझे भाई भरत के समान प्रिय हो।\""
+  },
+  "15": {
+   "c": "A thousand mouths sing of you",
+   "ct": "వేయి నోళ్లు నిన్ను పాడతాయి",
+   "ch": "हज़ार मुख आपका यश गाएँ",
+   "en": "\"May the thousand-headed Śeṣa sing your glory.\" Saying this, the Lord of Śrī embraced you.",
+   "te": "\"వేయి తలల శేషుడు నీ కీర్తిని పాడుగాక\" అని చెప్పి శ్రీపతి నిన్ను కౌగిలించుకున్నాడు.",
+   "hi": "\"हज़ार मुखों वाले शेष तुम्हारा यश गाएँ,\" ऐसा कहकर श्रीपति ने आपको गले लगा लिया।"
+  },
+  "16": {
+   "c": "Sages and gods praise you",
+   "ct": "మునులు, దేవతలు కీర్తిస్తారు",
+   "ch": "मुनि और देव गुण गाते हैं",
+   "en": "Sanaka and the other sages, Brahmā and the gods, Nārada, Sarasvatī and Śeṣa, all sing of you.",
+   "te": "సనకాది మునులు, బ్రహ్మాది దేవతలు, నారదుడు, సరస్వతి, శేషుడు నీ కీర్తిని పాడతారు.",
+   "hi": "सनक आदि मुनि, ब्रह्मा आदि देव, नारद, सरस्वती और शेष आपका यश गाते हैं।"
+  },
+  "17": {
+   "c": "Words are not enough",
+   "ct": "మాటలు చాలవు",
+   "ch": "शब्द कम पड़ते हैं",
+   "en": "Yama, Kubera and the guardians of the directions cannot tell it all. How can poets and scholars?",
+   "te": "యముడు, కుబేరుడు, దిక్పాలకులే పూర్తిగా చెప్పలేరు. ఇక కవులు, పండితులు ఎలా చెప్పగలరు?",
+   "hi": "यम, कुबेर और दिक्पाल भी पूरा नहीं कह सकते, फिर कवि और विद्वान कैसे कहें?"
+  },
+  "18": {
+   "c": "He helped Sugrīva",
+   "ct": "సుగ్రీవునికి సాయం",
+   "ch": "सुग्रीव पर उपकार",
+   "en": "You did Sugrīva a great kindness. You brought him to Rāma, and he got his kingdom back.",
+   "te": "సుగ్రీవునికి గొప్ప ఉపకారం చేశావు. రామునితో కలిపి, రాజ్యం దక్కేలా చేశావు.",
+   "hi": "आपने सुग्रीव पर उपकार किया। उन्हें श्रीराम से मिलाया और राजपद दिलाया।"
+  },
+  "19": {
+   "c": "Vibhīṣaṇa took his advice",
+   "ct": "విభీషణుడు ఆయన మాట విన్నాడు",
+   "ch": "विभीषण ने बात मानी",
+   "en": "Vibhīṣaṇa followed your counsel and became the king of Laṅkā. The whole world knows this.",
+   "te": "విభీషణుడు నీ సలహా విని లంకకు రాజయ్యాడు. ఇది లోకమంతటికీ తెలుసు.",
+   "hi": "विभीषण ने आपकी सलाह मानी और लंका के राजा बने। यह सारा संसार जानता है।"
+  },
+  "20": {
+   "c": "The sun looked like a sweet fruit",
+   "ct": "సూర్యుడు తీయని పండులా కనిపించాడు",
+   "ch": "सूर्य को मीठा फल समझा",
+   "en": "The sun is thousands of yojanas away. As a child you took it for a sweet fruit and swallowed it.",
+   "te": "సూర్యుడు వేల యోజనాల దూరంలో ఉన్నాడు. చిన్నతనంలో తీయని పండనుకుని దానిని మింగావు.",
+   "hi": "सूर्य हज़ारों योजन दूर है। बचपन में आपने उसे मीठा फल समझकर निगल लिया।"
+  },
+  "21": {
+   "c": "Across the ocean with Rāma's ring",
+   "ct": "రాముని ఉంగరంతో సముద్రం దాటాడు",
+   "ch": "श्रीराम की अँगूठी लेकर सागर पार",
+   "en": "With the Lord's ring in your mouth you leapt across the ocean. For you, that is no wonder.",
+   "te": "ప్రభువు ఉంగరాన్ని నోట పెట్టుకుని సముద్రాన్ని దాటావు. నీకది ఆశ్చర్యం కాదు.",
+   "hi": "प्रभु की मुद्रिका मुख में रखकर आप समुद्र लाँघ गए। आपके लिए इसमें आश्चर्य नहीं।"
+  },
+  "22": {
+   "c": "Hard work becomes easy",
+   "ct": "కష్టమైనది సులభమవుతుంది",
+   "ch": "कठिन काम सरल हो जाते हैं",
+   "en": "Every difficult task in this world becomes easy by your grace.",
+   "te": "లోకంలో ఎంత కష్టమైన పనులైనా నీ అనుగ్రహంతో సులభమవుతాయి.",
+   "hi": "संसार के जितने कठिन काम हैं, वे आपकी कृपा से सरल हो जाते हैं।"
+  },
+  "23": {
+   "c": "Guard at Rāma's door",
+   "ct": "రాముని ద్వారపాలకుడు",
+   "ch": "श्रीराम के द्वार के रक्षक",
+   "en": "You guard Rāma's door. No one enters without your leave.",
+   "te": "రాముని ద్వారానికి నీవు కాపలా. నీ ఆజ్ఞ లేనిదే ఎవరూ లోపలికి వెళ్లలేరు.",
+   "hi": "आप श्रीराम के द्वार के रक्षक हैं। आपकी आज्ञा बिना कोई भीतर नहीं जाता।"
+  },
+  "24": {
+   "c": "With you, no fear",
+   "ct": "నీ రక్షణలో భయం లేదు",
+   "ch": "आपकी शरण में भय नहीं",
+   "en": "All happiness comes to those who take shelter in you. When you protect us, why fear anyone?",
+   "te": "నిన్ను ఆశ్రయించినవారికి అన్ని సుఖాలు లభిస్తాయి. నీవు రక్షకుడవై ఉంటే ఎవరి భయం?",
+   "hi": "आपकी शरण में सब सुख मिलते हैं। जब आप रक्षक हैं तो किसी का क्या डर?"
+  },
+  "25": {
+   "c": "Only he can hold his own power",
+   "ct": "తన తేజాన్ని తానే ఆపగలడు",
+   "ch": "अपना तेज स्वयं सँभालते हैं",
+   "en": "Only you can control your own splendour. The three worlds tremble at your roar.",
+   "te": "నీ తేజస్సును నీవే అదుపు చేయగలవు. నీ గర్జనకు మూడు లోకాలు వణుకుతాయి.",
+   "hi": "अपने तेज को आप ही सँभाल सकते हैं। आपकी हुंकार से तीनों लोक काँपते हैं।"
+  },
+  "26": {
+   "c": "His name drives away evil",
+   "ct": "ఆయన పేరు చాలు",
+   "ch": "नाम से ही भूत भागते हैं",
+   "en": "Ghosts and evil spirits do not come near when Mahāvīra's name is spoken.",
+   "te": "మహావీరుని పేరు వినిపిస్తే భూతప్రేతాలు దగ్గరకు రావు.",
+   "hi": "महावीर का नाम सुनाने पर भूत-पिशाच पास नहीं आते।"
+  },
+  "27": {
+   "c": "Illness and pain go away",
+   "ct": "రోగం, బాధ తొలగుతాయి",
+   "ch": "रोग और पीड़ा मिटती है",
+   "en": "The hymn says: repeat brave Hanumān's name without stopping, and illness and pain go away.",
+   "te": "వీర హనుమంతుని నామాన్ని నిరంతరం జపిస్తే రోగాలు, బాధలు తొలగుతాయని ఈ స్తోత్రం చెబుతోంది.",
+   "hi": "वीर हनुमान का निरंतर जप करने से रोग नष्ट होते हैं और पीड़ा दूर होती है, ऐसा इस स्तोत्र में कहा है।"
+  },
+  "28": {
+   "c": "Mind, deed and word",
+   "ct": "మనసు, పని, మాట",
+   "ch": "मन, कर्म और वचन से",
+   "en": "Hanumān frees from trouble those who keep him in mind, deed and word.",
+   "te": "మనసుతో, పనితో, మాటతో ధ్యానించేవారిని హనుమంతుడు కష్టాల నుండి విడిపిస్తాడు.",
+   "hi": "जो मन, कर्म और वचन से ध्यान करते हैं, हनुमान जी उन्हें संकट से छुड़ाते हैं।"
+  },
+  "29": {
+   "c": "He serves Rāma, king above all",
+   "ct": "అందరికీ రాజైన రాముని సేవ",
+   "ch": "सबके राजा श्रीराम की सेवा",
+   "en": "Rāma, the king who lived as an ascetic, is above all. You carried out all His work.",
+   "te": "తపస్విగా జీవించిన రాజు రాముడు అందరికీ పైన ఉన్నాడు. ఆయన పనులన్నీ నీవే చేశావు.",
+   "hi": "तपस्वी राजा श्रीराम सबसे ऊपर हैं। उनके सारे काम आपने सँवारे।"
+  },
+  "30": {
+   "c": "Every good wish",
+   "ct": "ప్రతి మంచి కోరిక",
+   "ch": "हर मनोरथ",
+   "en": "Whoever comes to you with a wish receives fruit without measure in this life.",
+   "te": "ఏ కోరికతో వచ్చినవారైనా జీవితంలో అపారమైన ఫలం పొందుతారు.",
+   "hi": "जो कोई मनोरथ लेकर आता है, वह जीवन में असीम फल पाता है।"
+  },
+  "31": {
+   "c": "Famous in all four ages",
+   "ct": "నాలుగు యుగాలలో ప్రసిద్ధి",
+   "ch": "चारों युगों में प्रताप",
+   "en": "Your glory fills all four ages and lights up the world.",
+   "te": "నీ ప్రతాపం నాలుగు యుగాలలోనూ ఉంది. అది లోకమంతటా వెలుగుతోంది.",
+   "hi": "चारों युगों में आपका प्रताप है, जो सारे जगत को प्रकाशित करता है।"
+  },
+  "32": {
+   "c": "Protector of the good",
+   "ct": "సజ్జనులకు రక్షకుడు",
+   "ch": "सज्जनों के रक्षक",
+   "en": "You protect the good and the saintly, destroy the demons, and are dear to Rāma.",
+   "te": "సాధువులకు, సజ్జనులకు నీవు రక్షకుడవు. అసురులను నాశనం చేస్తావు. రామునికి ప్రియమైనవాడవు.",
+   "hi": "आप साधु-संतों के रक्षक, असुरों के नाशक और श्रीराम के दुलारे हैं।"
+  },
+  "33": {
+   "c": "Sītā's gift",
+   "ct": "సీతమ్మ వరం",
+   "ch": "माता जानकी का वरदान",
+   "en": "Mother Jānakī gave you this boon: you can grant the eight siddhis and the nine treasures.",
+   "te": "అష్టసిద్ధులు, నవనిధులు ఇవ్వగలిగే వరాన్ని జానకీమాత నీకు ఇచ్చింది.",
+   "hi": "माता जानकी ने आपको वरदान दिया कि आप आठ सिद्धियाँ और नौ निधियाँ दे सकते हैं।"
+  },
+  "34": {
+   "c": "Always Rāma's servant",
+   "ct": "ఎప్పటికీ రాముని దాసుడు",
+   "ch": "सदा श्रीराम के दास",
+   "en": "You hold the sweet medicine of devotion to Rāma. Remain His servant always.",
+   "te": "రామభక్తి అనే రసాయనం నీ దగ్గర ఉంది. ఎప్పటికీ రఘుపతి దాసుడిగా ఉంటావు.",
+   "hi": "राम-भक्ति का रसायन आपके पास है। आप सदा रघुपति के दास रहते हैं।"
+  },
+  "35": {
+   "c": "Singing of him leads to Rāma",
+   "ct": "ఆయన భజన రాముని చేరుస్తుంది",
+   "ch": "आपका भजन श्रीराम तक ले जाता है",
+   "en": "By singing of you we reach Rāma, and the sorrows of many births are forgotten.",
+   "te": "నిన్ను భజిస్తే రాముని పొందుతాము. జన్మజన్మల దుఃఖాలు మరిచిపోతాము.",
+   "hi": "आपके भजन से श्रीराम मिलते हैं और जन्म-जन्म के दुख भूल जाते हैं।"
+  },
+  "36": {
+   "c": "At the end, the Lord's home",
+   "ct": "చివరికి స్వామి ధామం",
+   "ch": "अंत में प्रभु का धाम",
+   "en": "At the end one goes to Rāma's abode, and wherever one is born, is known as a devotee of Hari.",
+   "te": "చివరి కాలంలో రాముని ధామానికి చేరుతారు. ఎక్కడ పుట్టినా హరిభక్తులుగా పిలవబడతారు.",
+   "hi": "अंत समय में श्रीराम के धाम जाते हैं, और जहाँ भी जन्म लें, हरि-भक्त कहलाते हैं।"
+  },
+  "37": {
+   "c": "Serve him with one mind",
+   "ct": "ఏకాగ్రతతో సేవ",
+   "ch": "एक मन से सेवा",
+   "en": "Even without turning to any other deity, one who serves Hanumān receives every happiness.",
+   "te": "ఇతర దేవతలను మనసులో తలవకపోయినా, హనుమంతుని సేవించేవారికి అన్ని సుఖాలు లభిస్తాయి.",
+   "hi": "जो किसी और देवता को चित्त में न धरे, वह भी हनुमान जी की सेवा से सब सुख पाता है।"
+  },
+  "38": {
+   "c": "Troubles are cut away",
+   "ct": "కష్టాలు తొలగుతాయి",
+   "ch": "संकट कटते हैं",
+   "en": "Troubles are cut away and pain ends for those who remember mighty Hanumān.",
+   "te": "బలవీరుడైన హనుమంతుని తలచుకునేవారి కష్టాలు తొలగి, బాధలు అంతమవుతాయి.",
+   "hi": "जो बलवीर हनुमान का स्मरण करता है, उसके संकट कटते हैं और पीड़ा मिटती है।"
+  },
+  "39": {
+   "c": "Be kind, like a guru",
+   "ct": "గురువులా దయ చూపు",
+   "ch": "गुरु की तरह कृपा करें",
+   "en": "Victory, victory, victory to you, lord Hanumān! Be kind to me as a guru is kind.",
+   "te": "జయం, జయం, జయం హనుమాన్ స్వామీ! గురుదేవునిలా నాపై దయ చూపు.",
+   "hi": "जय, जय, जय हे हनुमान स्वामी! गुरुदेव की तरह मुझ पर कृपा कीजिए।"
+  },
+  "40": {
+   "c": "A hundred times",
+   "ct": "వంద సార్లు",
+   "ch": "सौ बार पाठ",
+   "en": "Whoever recites this a hundred times is freed from bondage and finds great happiness.",
+   "te": "దీనిని వంద సార్లు పఠించేవారు బంధాల నుండి విడుదలై గొప్ప సుఖం పొందుతారు.",
+   "hi": "जो इसका सौ बार पाठ करता है, वह बंधन से छूटता है और महान सुख पाता है।"
+  },
+  "41": {
+   "c": "Śiva is the witness",
+   "ct": "శివుడే సాక్షి",
+   "ch": "शिव जी साक्षी हैं",
+   "en": "Whoever reads this Hanumān Cālīsā gains success. Śiva Himself is the witness.",
+   "te": "ఈ హనుమాన్ చాలీసా చదివేవారికి సిద్ధి కలుగుతుంది. దానికి గౌరీశుడే సాక్షి.",
+   "hi": "जो यह हनुमान चालीसा पढ़ता है, उसे सिद्धि मिलती है। स्वयं गौरीपति साक्षी हैं।"
+  },
+  "42": {
+   "c": "Tulasīdās's prayer",
+   "ct": "తులసీదాసు ప్రార్థన",
+   "ch": "तुलसीदास की प्रार्थना",
+   "en": "Tulasīdās is always Hari's servant. He prays: \"Lord, make my heart your home.\"",
+   "te": "తులసీదాసు ఎప్పటికీ హరి సేవకుడు. \"స్వామీ, నా హృదయంలో నివసించు\" అని ప్రార్థిస్తున్నాడు.",
+   "hi": "तुलसीदास सदा हरि के सेवक हैं। वे प्रार्थना करते हैं: \"नाथ, मेरे हृदय में निवास कीजिए।\""
+  },
+  "43": {
+   "c": "Live in my heart",
+   "ct": "నా హృదయంలో ఉండండి",
+   "ch": "मेरे हृदय में बसिए",
+   "en": "Son of the Wind, remover of trouble, form of all that is auspicious: live in my heart with Rāma, Lakṣmaṇa and Sītā.",
+   "te": "పవనతనయా, కష్టాలు తొలగించేవాడా, మంగళమూర్తీ! సీతారామలక్ష్మణులతో కలిసి నా హృదయంలో నివసించు.",
+   "hi": "हे पवनपुत्र, संकट हरने वाले, मंगल की मूर्ति! श्रीराम, लक्ष्मण और सीता सहित मेरे हृदय में बसिए।"
+  }
+ }
+}
