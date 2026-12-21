@@ -1751,3 +1751,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - RSVP: rsvpsend opens WhatsApp through waOpen28 (whatsapp:// first, then wa.me after 1.4 s if the app didn't open); the details card says "Saved on this phone · 💬 Tell the organiser on WhatsApp" (it used to say "Reply sent" even when WhatsApp didn't open); hero shows "🙇 Not coming · Change ›" / "🤔 Maybe · Change ›".
 - Held for the owner's choice: 16 big text and 17 verse flow, because the new "picture + verse + meaning on one screen" options A–D (same canvas) decide that layout.
 - Tests: node --check; smoke clean; phone shots of Learn, Today, reader + Aa sheet + picker, Satsang can't-come.
+
+## Build 629 (21 Dec 2026) — Guru Dev — tools/patches/p629.py + p629.js (block b629)
+- Stotra reader Read view (b620 body) now returns lay28(n,pic,gist,verse,how,mean,ME[n],lg()): layouts S.ly28 a/b/c/d (default d), chosen in Aa › Layout. A picture strip on top; B verse on the picture (picture as background, dark band); C picture beside the meaning; D picture and meaning as one card, then How to read chip, then the verse. Old mean() is kept in a hidden div so Aa › Meaning in still works. Long meanings fold to 3 lines (2 for verses over 4 lines), tap to open. Verses over 4 lines (Tiruppāvai) get a shorter picture.
+- 16: fit28() after each draw (S.fit28, on by default; Aa › Verse size: Fit to screen / Fixed size) finds the biggest verse size (0.85×–1.6× of the chosen size, 16–40 px) that fits without scrolling; re-runs when a picture loads and on resize. 17: How to read is a chip right above the verse.
+- Result on a 393×852 phone: Hanuman Chalisa and Nārāyaṇa Kavacham fit with no scrolling; 8-line Tiruppāvai pāśurams need a short scroll.
+- Taniyan without a meaning shows the picture alone.
