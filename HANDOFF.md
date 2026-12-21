@@ -1744,3 +1744,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Poster readings that differ from the Devanagari (guru to choose): c28 తాసు (Devanagari सोइ), c38 యహ శత వార (जो सत बार), c34 రఘుపతి (रघुबर), c5 జనేవూ.
 - Azure site size after this build: about 241 of 250 MiB. Audio is 172 MB of it.
 - Tests: node --check; smoke 13 clean; check-standard all same (pl27 off); phone shots of Today, Satsang, Chalisa reader (te/en), taniyan, zoom, time capsule.
+
+## Build 628 (21 Dec 2026) — Guru Dev — tools/patches/p628.py + p628.js (block b628)
+- Owner said yes to the 21 Dec previews. Built: Learn tiles "Stotras · Slokas · Pāśurams" (lg28 after .ltoday; each tile clicks the old hidden row, so all old actions keep working; old LEARN BY HEART and STOTRAS & BOOKS lists hidden with CSS :has rules; "Continue where you left off" from S.last28, set when a stotra opens, 14 days); Hanuman Chalisa tile has a "Learn by heart" button. Reader (b620): Aa button in the top bar; old A−/A+/ⓘ/⛶, script chips, number strip, Text/Easy and meaning-language chips are hidden and pressed by the Aa sheet (#aa28); bottom bar "n / max ▾" (Chalisa "Verse 2 ▾") opens a verse picker. b627 auto-scroll now has W.as27set/as27get.
+- Today's practice (multi-stotra rows): Revise and New on one line, 2 numbers then +N (tckChips(L,2)); each row shows done / all (.tck-cnt). check-standard: only As now changes, in the Today's practice row (y 1507–1562), as asked.
+- RSVP: rsvpsend opens WhatsApp through waOpen28 (whatsapp:// first, then wa.me after 1.4 s if the app didn't open); the details card says "Saved on this phone · 💬 Tell the organiser on WhatsApp" (it used to say "Reply sent" even when WhatsApp didn't open); hero shows "🙇 Not coming · Change ›" / "🤔 Maybe · Change ›".
+- Held for the owner's choice: 16 big text and 17 verse flow, because the new "picture + verse + meaning on one screen" options A–D (same canvas) decide that layout.
+- Tests: node --check; smoke clean; phone shots of Learn, Today, reader + Aa sheet + picker, Satsang can't-come.
