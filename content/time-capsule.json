@@ -1,0 +1,14 @@
+{
+ "note": "Time capsule: what the app looked like before, newest first. Every entry is also kept on GitHub (benchmark branches, backups branch, commit history). Add a new entry each time something is removed from the app (build 627, 21 Dec 2026).",
+ "items": [
+  {"d": "21 Dec 2026", "b": "Guru Dev 627", "t": "Satsang looks A–D put away", "s": "Picture, Calendar, Weekly and Peacock looks. The Simple list (E) stays.", "img": "img/tc/satsang-looks-abcd.webp"},
+  {"d": "19 Dec 2026", "b": "Benchmark 4 · build 619", "t": "Version you can go back to", "s": "Standard Home styles and the freeze fix, before the new Tiruppāvai reader. Kept on GitHub (branch benchmark-4-build619)."},
+  {"d": "18 Dec 2026", "b": "Guru Dev 620", "t": "First Tiruppāvai reader with pictures", "s": "Read, Chant along and All 30, with the first set of pāśuram pictures.", "img": "img/tc/tiruppavai-first.webp"},
+  {"d": "18 Dec 2026", "b": "Guru Dev 616", "t": "16 Home designs put away", "s": "A, B, C, A2, B2, C2, Sunrise darśan, Japa mala, Temple doorway, M, O, P, Q, S, T, U. The 13 Standard styles were kept and frozen.", "img": "img/tc/home-29-designs.webp"},
+  {"d": "17 Dec 2026", "b": "Guru Dev 608", "t": "The Home look you liked", "s": "Brought back in build 612; ‘As now’ is this look with a bolder name.", "img": "img/tc/home-b608.webp"},
+  {"d": "15 Dec 2026", "b": "Guru Dev 593", "t": "First Home picture designs", "s": "The first set of picture designs for the top of Home.", "img": "img/tc/home-designs-dec15.webp"},
+  {"d": "1 Nov 2026", "b": "Version 101", "t": "First look with bottom tabs", "s": "Today · Revise · Satsang · Learn · You.", "img": "img/tc/v101-first-tabs.webp", "open": "https://pranavbpk.github.io/vishnu-sahasranam-/index-v101.html"},
+  {"d": "31 Oct 2026", "b": "Version 89", "t": "The original one-page app", "s": "Everything on one page, before the tabs.", "img": "img/tc/v89-old-style.webp", "open": "https://pranavbpk.github.io/vishnu-sahasranam-/index-v89.html"},
+  {"d": "16 Oct 2026", "b": "First version", "t": "Where it started", "s": "Verses 61, 62 and 63 with listen, repeat and record. Kept on GitHub (tag v2-benchmark)."}
+ ]
+}

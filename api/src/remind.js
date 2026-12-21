@@ -8,6 +8,8 @@ function local(now, tz) {
 }
 const hm = (s, def) => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : def; };
 const pad = (s) => { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s || ''); return m ? m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0') : ''; };
+const days = (a, b) => Math.round((Date.parse(pad(b) + 'T12:00:00Z') - Date.parse(pad(a) + 'T12:00:00Z')) / 864e5);
+const dayNo = (d) => Math.floor(Date.parse(d + 'T12:00:00Z') / 864e5);
 const prevDay = (d) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - 1); return t.toISOString().slice(0, 10); };
 
 // ---- satsang / parayanam occurrences (next 2 days) ----
@@ -47,12 +49,28 @@ function decide(e, now, SAT) {
   const due = (st.due || []).map(pad).filter((x) => x && x <= d).length;
   const u = e.u || '/';
   const add = (k, title, body, url) => { msgs.push({ k, t: title, b: body, u: url || u, tag: k.split(':')[0] }); sent[k] = d; };
-  // 1 morning: today's practice (with revisions)
-  if (!doneToday && inW(t) && sent.day !== d && (P.day !== 0 || (P.rev !== 0 && due))) {
-    const bits = [];
+  // 1 morning: today's practice (with revisions). Build 627: kind words that change each day, and fewer
+  //   messages the longer someone is away: every day (away 0–2 days), every 2nd day (3–13), once a week (14–59),
+  //   once a month (60+). Never stops completely, never scolds. sent.nd = day of the last nudge (kept longer).
+  const away = last ? days(last, d) : 99, gap = away <= 2 ? 1 : away < 14 ? 2 : away < 60 ? 7 : 30;
+  if (!doneToday && inW(t) && sent.day !== d && (!sent.nd || days(sent.nd, d) >= gap) && (P.day !== 0 || (P.rev !== 0 && due))) {
+    const bits = [], k = dayNo(d), nm = Array.isArray(st.tdn) ? st.tdn.find((x) => x && pad(x.d) === d) : null;
     if (P.rev !== 0 && due) bits.push(due + ' verse' + (due > 1 ? 's' : '') + ' to revise');
     if (P.day !== 0 && st.nv) bits.push('new verse ' + st.nv);
-    add('day', '🪔 Time for today’s practice', (bits.length ? bits.join(' · ') + ' · ' : '') + 'about ' + (st.min || 10) + ' min');
+    const plan = (bits.length ? bits.join(' · ') + ' · ' : '') + 'about ' + (st.min || 10) + ' min';
+    let T, B;
+    if (away <= 1) {
+      T = ['🪔 Time for today’s practice', '🌅 A few quiet minutes with the Lord', '🙏 Your guru is waiting', '🪷 Today’s verses are ready'][k % 4];
+      B = [plan, plan + (st.stk ? ' · 🔥 ' + st.stk + ' days' : ''), plan + ' · Swādhyāyam: daily chanting keeps the mind steady', plan][k % 4];
+    } else if (away < 14) {
+      T = ['🙏 Welcome back whenever you are ready', '🪔 The lamp is still lit for you', '🌼 One verse is enough today'][k % 3];
+      B = ['No rush. Even one verse or just listening counts.', 'Your verses are waiting: ' + plan, 'Start small: listen once, chant once. That is practice too.'][k % 3];
+    } else {
+      T = ['🪷 We miss you at Sloka Guru', '🙏 Whenever you are ready', '🌅 A gentle hello from Sloka Guru'][k % 3];
+      B = 'It has been ' + (away > 90 ? 'a while' : away + ' days') + '. No pressure: one verse, or just listening, is a good start.';
+    }
+    if (nm && typeof nm.t === 'string' && P.tdn !== 1) B = String(B + ' · ' + nm.t).slice(0, 170);
+    add('day', T, B); sent.nd = d;
   }
   // 2 evening: streak at risk
   const alive = last && last === prevDay(d) && (st.stk || 0) >= 1;
@@ -79,7 +97,7 @@ function decide(e, now, SAT) {
     if (f && typeof f.t === 'string') add('fes', f.t.slice(0, 80), String(f.b || '').slice(0, 160));
   }
   // keep the sent map small
-  const keep = {}; Object.keys(sent).forEach((k) => { if (sent[k] >= prevDay(prevDay(prevDay(d)))) keep[k] = sent[k]; });
+  const keep = {}; Object.keys(sent).forEach((k) => { if (k === 'nd' || sent[k] >= prevDay(prevDay(prevDay(d)))) keep[k] = sent[k]; });
   return { msgs: msgs.slice(0, 2), sent: keep };
 }
 
