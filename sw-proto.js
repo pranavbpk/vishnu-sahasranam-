@@ -1,4 +1,4 @@
-/* Offline support for the live app (index.html) and Guru Test (index-proto.html).
+/* Offline support for the live app (index.html), Guru Test (index-proto.html) and, from build 630, Guru Dev (index-dev.html) and index-pre.html.
    Old benchmark pages (index-vNN.html) are never touched. */
 var CORE='gt-core-v5', AUD='gt-audio-v2';
 var CORE_FILES=['index.html','manifest.webmanifest','index-proto.html','manifest-test.webmanifest','icon-180.png','icon-192.png','icon-512.png','audio/cuts.json','audio/pada.json','audio/segends.json','satsang.json','vishnu-sahasranamam-108-verses.pdf'];
@@ -14,7 +14,7 @@ self.addEventListener('activate',function(e){
   }).then(function(){return self.clients.claim()}));
 });
 
-function page(u){var p=u.pathname;if(/index-proto\.html$/.test(p))return 'index-proto.html';if(/\/index\.html$/.test(p)||/\/$/.test(p))return 'index.html';return null}
+function page(u){var p=u.pathname;if(/index-proto\.html$/.test(p))return 'index-proto.html';if(/index-dev\.html$/.test(p))return 'index-dev.html';if(/index-pre\.html$/.test(p))return 'index-pre.html';if(/\/index\.html$/.test(p)||/\/$/.test(p))return 'index.html';return null}
 function isProto(req){
   var u=new URL(req.url);
   if(u.origin!==self.location.origin)return false;
@@ -92,6 +92,8 @@ self.addEventListener('fetch',function(e){
 /* the page sends the list of guide audio files to keep on the phone */
 self.addEventListener('message',function(e){
   var d=e.data||{};
+  /* b630: keep the text files (stotras, meanings) on the phone: refresh from the internet, keep the old copy if offline */
+  if(d.t==='pre'&&d.urls){e.waitUntil(caches.open(CORE).then(function(c){return Promise.all(d.urls.map(function(f){return fetch(f,{cache:'no-cache'}).then(function(r){if(r.ok)return c.put(f,r)}).catch(function(){})}))}));return}
   if(d.t!=='audio'||!d.urls)return;
   e.waitUntil(caches.open(AUD).then(function(c){
     return d.urls.reduce(function(pr,f){return pr.then(function(){

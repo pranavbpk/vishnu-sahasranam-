@@ -1757,3 +1757,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - 16: fit28() after each draw (S.fit28, on by default; Aa › Verse size: Fit to screen / Fixed size) finds the biggest verse size (0.85×–1.6× of the chosen size, 16–40 px) that fits without scrolling; re-runs when a picture loads and on resize. 17: How to read is a chip right above the verse.
 - Result on a 393×852 phone: Hanuman Chalisa and Nārāyaṇa Kavacham fit with no scrolling; 8-line Tiruppāvai pāśurams need a short scroll.
 - Taniyan without a meaning shows the picture alone.
+
+## Build 630 (21 Dec 2026) — Guru Dev — tools/patches/p630.py + p630.js (block b630) + sw-proto.js
+- Bug: after choosing a layout the stotra could not be closed: the b629 layout sat over the reader's top bar, so a finger tap on ✕ hit the layout (a script click still worked, so tests missed it). Fixed: top bar sticky with z-index 20; checked with elementFromPoint.
+- Owner did not like A–D. New One screen layout (W.lay28 / W.fit28 replaced): picture (takes the room left, hidden if under ~0 px), verse (biggest size 14–30 px that fits), meaning 2 lines (tap = whole meaning in a sheet with language buttons), How to read chip in the verse header (opens a sheet). Space is found by trying heights until the page does not scroll. Aa › Layout: One screen ★ / Long page (S.ly28='old' = before 629). On 393×852: Chalisa 30 px, Kavacham 30 px, Tiruppāvai 6 in Easy 14 px, taniyan without picture — no scrolling in any.
+- Learn tiles (b628 lg28) switched off (S.lg28on would bring them back); old Learn lists visible again. Time capsule entry added with a picture of the tiles and layout D.
+- Offline: sw-proto.js now treats index-dev.html and index-pre.html as app pages, so their text, pictures and audio are saved like the live app's; the page sends 'pre' with all content/*.json (20 files, ~0.6 MB) every 6 h, so every stotra can be read offline. Pictures are saved when seen; guide audio as before.

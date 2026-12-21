@@ -9607,7 +9607,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=629,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=630,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -13926,7 +13926,7 @@ function body(){var n=st.n,m=mg(),L,h;
  if(st.v==='all'){var te=S.lang==='te',hi=S.lang==='hi';h=AB?'<details class="t20-c t20-m t21-a"'+(S.ab21==='0'?'':' open')+'><summary>🪷 '+T('The whole story','మొత్తం కథ','पूरी कथा')+'</summary><p>'+esc(te?AB.te:hi&&AB.hi||AB.en)+'</p></details>':'';h+='<div class="t20-g">';for(var i=1;i<=mx();i++)h+=GR.map(function(g){return g[0]===i?'<h3 class="t21-h"><small>'+(hc()?D.parts[g[0]].chip+'–'+D.parts[g[1]].chip:g[0]===g[1]?g[0]:g[0]+'–'+g[1])+'</small>'+esc(te?g[3]:hi&&g[6]||g[2])+'<em>'+esc(te?g[5]:hi&&g[7]||g[4])+'</em></h3>':''}).join('')+'<button data-t20="o" data-v="'+i+'"'+(i===m?' class="t"':'')+'>'+pic(i,1)+'<span><b>'+(hc()?D.parts[i].chip:i)+(i===m?' · '+T('Today','ఈరోజు','आज'):'')+'</b>'+tx(ln(i)[0].split(' ').slice(0,2).join(' ').replace(/[,!]$/,''))+(hc()&&ME[i]?'<small class="c26">'+esc(te?ME[i].ct:hi?ME[i].ch:ME[i].c)+'</small>':'')+'</span></button>';return h+'</div><button class="t20-o"'+(hc()?' hidden':'')+' data-t20="old">📜 '+T('Read all on one page','అన్నీ ఒకే పేజీలో చదవండి','सब एक पृष्ठ पर पढ़ें')+'</button>'}
  if(st.v==='chant'){L=ln(n);var c=Math.max(0,st.k);var sk=spk(n);return (st.k<0?gist():'')+'<div class="t20-c">'+pic(n)+'<div class="t20-k" data-t20="nx">'+(sk[c]?'<div class="t24-s">'+tx(sk[c])+'</div>':'')+'<p>'+(c?tl(n,c-1,L[c-1]):'&nbsp;')+'</p><p class="c">'+tl(n,c,L[c])+'</p><p>'+(L[c+1]?tl(n,c+1,L[c+1]):'&nbsp;')+'</p></div><div class="t20-s">'+L.map(function(x,i){return '<i'+(i<=st.k?' class="d"':'')+'></i>'}).join('')+'</div></div><p class="t20-t">'+T('Tap the words for the next line','తర్వాతి వరుసకు పదాలపై నొక్కండి','अगली पंक्ति के लिए शब्दों पर दबाएँ')+'</p>'}
  var k=-1;L=P(n).l.map(function(l){if(l==='~')return '<i class="g"></i>';if(l.charAt(0)==='@')return '<div class="t24-s">'+tx(l.slice(1))+'</div>';k++;return '<div class="t20-l'+(k===st.k?' on':'')+'" data-k="'+k+'" data-n="'+(k+1)+'">'+(AU[n]?'<button class="t22-p" data-t20="ln" data-v="'+k+'" aria-label="'+T('Hear line ','వరుస వినండి ','पंक्ति सुनें ')+(k+1)+'">▶</button><span>'+tl(n,k,l)+'</span>':tl(n,k,l))+(n&&!nk()&&!hc()&&t23J(l)?'<i class="t23-j">&nbsp;‿</i>':'')+'</div>'}).join('');
- var ns=n<mx()?spk(n+1)[0]:'';var pc27=pic(n),v28='<div class="t20-c t20-v'+(ezo()?' ez':'')+(AU[n]?' au':'')+'"><div class="t20-n"><span class="t20-sg s t22-t">'+[['',T('Text','పాఠం','पाठ')],['1',T('Easy','సులభం','आसान')]].map(function(x){return '<button data-t20="ez" data-v="'+x[0]+'" aria-pressed="'+((ezo()?'1':'')===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>'+nm(n)+(n&&n===m?' <small>'+T('Today · Mārgaḻi day ','ఈరోజు · ధనుర్మాసం ','आज · धनुर्मास ')+m+'</small>':'')+'</div>'+L+(ns&&!/^ఇతి/.test(ns)?'<button class="n26" data-t20="s" data-v="1">'+T('Next: ','తర్వాత: ','आगे: ')+tx(ns)+' ›</button>':'')+(ezo()&&sc()==='l'?'<p class="t22-n">'+(nk()||hc()?T('aa, ee, oo, ae, oh are long. N: curl the tongue back.','aa, ee, oo, ae, oh దీర్ఘాలు. N = ణ.','aa, ee, oo, ae, oh दीर्घ हैं। N = ण।'):T('aa, ee, oo, ae, oh are long. L and N: curl the tongue back. zh is the Tamil ழ.','aa, ee, oo, ae, oh దీర్ఘాలు. L = ళ, N = ణ, zh = ఴ.','aa, ee, oo, ae, oh दीर्घ हैं। L = ळ, N = ण, zh = ऴ।'))+'</p>':'')+'</div>';if(W.lay28)return '<div class="t20-2 np">'+lay28(n,pc27,gist(),v28,how(),mean(),ME[n],lg())+'</div>';return '<div class="t20-2'+(pc27?'':' np')+'">'+(pc27?'<div class="t20-c">'+pc27+'</div>':'')+'<div>'+gist()+v28+how()+mean()+'</div></div>'}
+ var ns=n<mx()?spk(n+1)[0]:'';var pc27=pic(n),v28='<div class="t20-c t20-v'+(ezo()?' ez':'')+(AU[n]?' au':'')+'"><div class="t20-n"><span class="t20-sg s t22-t">'+[['',T('Text','పాఠం','पाठ')],['1',T('Easy','సులభం','आसान')]].map(function(x){return '<button data-t20="ez" data-v="'+x[0]+'" aria-pressed="'+((ezo()?'1':'')===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>'+nm(n)+(n&&n===m?' <small>'+T('Today · Mārgaḻi day ','ఈరోజు · ధనుర్మాసం ','आज · धनुर्मास ')+m+'</small>':'')+'</div>'+L+(ns&&!/^ఇతి/.test(ns)?'<button class="n26" data-t20="s" data-v="1">'+T('Next: ','తర్వాత: ','आगे: ')+tx(ns)+' ›</button>':'')+(ezo()&&sc()==='l'?'<p class="t22-n">'+(nk()||hc()?T('aa, ee, oo, ae, oh are long. N: curl the tongue back.','aa, ee, oo, ae, oh దీర్ఘాలు. N = ణ.','aa, ee, oo, ae, oh दीर्घ हैं। N = ण।'):T('aa, ee, oo, ae, oh are long. L and N: curl the tongue back. zh is the Tamil ழ.','aa, ee, oo, ae, oh దీర్ఘాలు. L = ళ, N = ణ, zh = ఴ.','aa, ee, oo, ae, oh दीर्घ हैं। L = ळ, N = ण, zh = ऴ।'))+'</p>':'')+'</div>';if(W.lay28&&S.ly28!=='old')return '<div class="t20-2 np">'+lay28(n,pc27,gist(),v28,how(),mean(),ME[n],lg())+'</div>';return '<div class="t20-2'+(pc27?'':' np')+'">'+(pc27?'<div class="t20-c">'+pc27+'</div>':'')+'<div>'+gist()+v28+how()+mean()+'</div></div>'}
 function draw(top){if(!O)return;var pp=O.querySelector('.t20-p'),x=pp?pp.scrollLeft:0,y=O.scrollTop;O.className='fs'+Math.max(-1,Math.min(3,+S.rdfs||0))+' '+st.v+(S.hr23==='1'&&st.n&&!nk()?' hr':'')+(nk()?' nk':'')+(sc()==='l'?' lat':'');
  O.innerHTML=head()+'<div class="t20-w">'+body()+'<p class="t20-f">'+T('Text and meanings are drafts for guru review.','పాఠం, భావం గురువు పరిశీలన కోసం ఉన్న ముసాయిదా.','पाठ और अर्थ गुरु की समीक्षा के लिए प्रारूप हैं।')+'</p></div>'+(st.v==='all'?'':bar());
  pp=O.querySelector('.t20-p');if(pp){pp.scrollLeft=x;if(top){var o=pp.querySelector('[aria-pressed=true]');pp.scrollLeft=o.offsetLeft-pp.offsetLeft-pp.clientWidth/2+22}}
@@ -14309,7 +14309,7 @@ render(1)})();
  W.b20Go&&(function(){var g=W.b20Go;W.b20Go=function(id,v,n){S.last28={c:id,t:Date.now()};sv();return g.apply(this,arguments)}})();
  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-b10="rdo"]');if(b&&b.getAttribute('data-v')){S.last28={c:b.getAttribute('data-v'),t:Date.now()};sv()}},true);
  var NM={tp:['Tiruppāvai','తిరుప్పావై','तिरुप्पावै'],nk:['Nārāyaṇa Kavacham','నారాయణ కవచం','नारायण कवचम्'],lk:['Lakṣmī Aṣṭottaram','లక్ష్మీ అష్టోత్తరం','लक्ष्मी अष्टोत्तरम्'],hc:['Hanuman Chalisa','హనుమాన్ చాలీసా','हनुमान चालीसा']};
- function lg28(){var old=document.querySelectorAll('#app .lg28');for(var i=0;i<old.length;i++)old[i].remove();
+ function lg28(){var old=document.querySelectorAll('#app .lg28');for(var i=0;i<old.length;i++)old[i].remove();if(!S.lg28on)return;
   if(view!=='home'||HT!=='lib'||OWNP||LP)return;var q=document.querySelector('#app .libq');if(!q)return;var c=q.parentElement;
   var kids=[].slice.call(c.children),hd=function(re){return kids.filter(function(x){return /\bhh\b/.test(x.className)&&re.test(x.textContent)})[0]};
   
@@ -14360,7 +14360,7 @@ render(1)})();
  /* ---------- after each render ---------- */
  var _r=render;render=function(){var x=_r.apply(this,arguments);try{lg28()}catch(e){}return x};
 
- css('.hid28{display:none!important}#app .hh:has(+ .rlist [data-act="ht"][data-v="today"]),#app .rlist:has(> [data-act="ht"][data-v="today"]),html body #app div.hh:has(+ .rlist > [data-b10=\"rdo\"]),#app .rlist:has(> [data-b10="rdo"]){display:none!important}'
+ css('.hid28{display:none!important}'
   +'#app .lg28{display:flex;flex-direction:column;gap:10px;margin:10px 0 6px}#app .lg-cn{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border:0;border-radius:16px;background:var(--acc,#0f6b6b);color:#fff;text-align:left;font:inherit}#app .lg-cn span{display:flex;flex-direction:column;flex:1}#app .lg-cn small{font-size:.78rem;opacity:.9}#app .lg-cn b{font-size:1rem}#app .lg-cn i{font-style:normal;font-size:1.3rem}'
   +'#app .lg-ci{flex:none;width:40px;height:40px;border-radius:50%;background:#fff center/cover;border:2px solid #ffe08a}'
   +'#app .lg-h{display:flex;align-items:center;gap:8px;margin-top:4px;font:800 .8rem system-ui,sans-serif;letter-spacing:.06em;color:#7a1f2b;text-transform:uppercase}#app .lg-h:after{content:"";flex:1;height:1px;background:#e3cf9e}'
@@ -14426,6 +14426,60 @@ render(1)})();
   +'#b20tp .ly-ri{margin-top:6px}#b20tp .ly-ri summary{font-weight:700;font-size:.85rem;color:#7a4a08;cursor:pointer}#b20tp .ly-ri p{font-size:.95rem}'
   +'#b20tp .ly28 .t23-h:not([open]){align-self:flex-start;margin:0;padding:0;border:0;background:transparent;box-shadow:none}#b20tp .ly28 .t23-h:not([open])>summary{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid #e8b04a;background:#fff3d6;color:#7a4a08;font:700 .85rem system-ui,sans-serif;list-style:none}#b20tp .ly28 .t23-h:not([open])>summary::-webkit-details-marker{display:none}'
   +'#b20tp .ly28 .g26{display:none}#aa28 .aa-ly{margin:6px 2px 0;font-size:.82rem;color:#6b5443;text-align:center}';
+ document.head.appendChild(c);
+})();
+window.PRE30=["content/arrangement.json", "content/dhyanam.json", "content/fullchant.json", "content/guru-explains.json", "content/hanuman-chalisa.json", "content/oneline.json", "content/parts-meanings.json", "content/stories.json", "content/stotras/hanuman-chalisa-meanings.json", "content/stotras/intro.json", "content/stotras/lakshmi-ashtottaram.json", "content/stotras/narayana-kavacham-audio.json", "content/stotras/narayana-kavacham-meanings.json", "content/stotras/narayana-kavacham.json", "content/stotras/tiruppavai-audio.json", "content/stotras/tiruppavai-meanings.json", "content/stotras/tiruppavai.json", "content/students.json", "content/time-capsule.json", "content/why-we-chant.json"];
+/* ===== b630 ===== */
+/* b630 (21 Dec 2026). Owner: could not close a stotra after choosing a layout (the layout covered the ✕); did not like A–D;
+   wants picture, verse and meaning on one screen with no scrolling. Also: Learn tiles and "Continue" put away (old Learn back),
+   offline for Guru Dev (texts of all stotras saved on the phone, pictures saved when seen).
+   One screen (default): the picture takes whatever room is left, the verse is as big as fits, the meaning shows 2 lines
+   (tap = whole meaning in a sheet), How to read is a chip that opens a sheet. Aa › Layout: One screen ★ / Long page (as before). */
+(function(){
+ var W=window;
+ function T(e,t,h){return S.lang==='te'&&t?t:S.lang==='hi'&&h?h:e}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ W.lay28=function(n,p,g,v,h,mn,m,l){var src=(/src="([^"]+)"/.exec(p||'')||[])[1]||'',
+   gt=(/<p class="g26">([\s\S]*?)<\/p>/.exec(g||'')||[])[1]||'',mt=m?esc(m[l]||m.en):'';
+  var hw=h?'<button class="l3-hw" data-l30="how">🗣 '+T('How to read','ఎలా చదవాలి','कैसे पढ़ें')+'</button>':'';
+  v=v.replace('<div class="t20-n">','<div class="t20-n">'+hw);
+  return '<div class="ly30">'+(src?'<div class="l3-p"><img class="t20-i" src="'+src+'" alt=""></div>':'')+v
+   +((gt||mt)?'<button class="l3-m" data-l30="mean"><b>📖 '+(gt||T('Meaning','భావము','अर्थ'))+'</b>'+(mt?'<span>'+mt+'</span>':'')+'</button>':'')
+   +'<div hidden>'+(h||'')+(mn||'')+'</div></div>'};
+ W.fit28=function(O){if(!O)return;var ly=O.querySelector('.ly30');if(!ly)return;var v=ly.querySelector('.t20-v'),pp=ly.querySelector('.l3-p');
+  var lo0=150,hi0=O.clientHeight,ok=function(H){ly.style.height=H+'px';return O.scrollHeight<=O.clientHeight+1};if(!ok(lo0)){ly.style.height=lo0+'px'}else{for(var j=0;j<12;j++){var mid=Math.floor((lo0+hi0)/2);if(ok(mid))lo0=mid;else hi0=mid}ly.style.height=lo0+'px'}var avail=lo0;if(!v)return;
+  if(pp)pp.style.display='';var mins=[Math.min(150,avail*.24),90,0],fits=function(f){v.style.setProperty('--f30',f+'px');return ly.scrollHeight<=ly.clientHeight+1};
+  for(var k=0;k<mins.length;k++){if(pp){pp.style.minHeight=mins[k]+'px';if(!mins[k])pp.style.display='none'}var lo=14,hi=30;if(!fits(lo))continue;if(fits(hi))return;
+   for(var i=0;i<7;i++){var md=(lo+hi)/2;if(fits(md))lo=md;else hi=md}v.style.setProperty('--f30',Math.floor(lo)+'px');return}
+  if(pp)pp.style.minHeight='0px';v.style.setProperty('--f30','14px')};
+ W.aa29=function(){var o=S.ly28==='old',b=function(k,t,on){return '<button data-a28p="ly:'+k+'"'+(on?' aria-pressed="true"':'')+'>'+t+'</button>'};
+  return '<div class="aa-s"><small>'+T('Layout','అమరిక','रूप')+'</small><div class="aa-g">'+b('1',T('One screen ★','ఒకే స్క్రీన్ ★','एक स्क्रीन ★'),!o)+b('old',T('Long page (as before)','పొడవు పేజీ (ముందులా)','लंबा पेज (पहले जैसा)'),o)+'</div></div>'};
+ /* sheets for the meaning and How to read */
+ function sheet(t,h){var o=document.getElementById('sh30');if(o)o.remove();o=document.createElement('div');o.id='sh30';o.className='notr';
+  o.innerHTML='<div class="s3-w"><div class="s3-t"><b>'+t+'</b><button data-s30="x" aria-label="Close">✕</button></div><div class="s3-b">'+h+'</div></div>';document.body.appendChild(o);
+  o.addEventListener('click',function(e){if(e.target===o||e.target.closest('[data-s30="x"]')){o.remove();return}var b=e.target.closest('[data-s30ml]');if(b){var x=document.querySelector('#b20tp [data-t20="ml"][data-v="'+b.getAttribute('data-s30ml')+'"]');if(x)x.click();setTimeout(function(){var m=document.querySelector('#b20tp .l3-m');if(m)m.click()},80)}})}
+ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-l30]');if(!b)return;ev.preventDefault();ev.stopPropagation();var R=document.getElementById('b20tp');if(!R)return;
+  if(b.getAttribute('data-l30')==='how'){var d=R.querySelector('.ly30 [hidden] .t23-h');if(!d)return;var c=d.cloneNode(true);var sm=c.querySelector('summary');if(sm)sm.remove();sheet('🗣 '+T('How to read','ఎలా చదవాలి','कैसे पढ़ें'),c.innerHTML);return}
+  var md=R.querySelector('.ly30 [hidden] details.t20-m:not(.t23-h)');if(!md)return;var c2=md.cloneNode(true);var s2=c2.querySelector('summary');if(s2)s2.remove();
+  var cur=(R.querySelector('[data-t20="ml"][aria-pressed="true"]')||{}).getAttribute;var cv=cur?R.querySelector('[data-t20="ml"][aria-pressed="true"]').getAttribute('data-v'):'en';
+  sheet('📖 '+T('Meaning','భావము','अर्थ'),'<div class="s3-l">'+[['en','English'],['te','తెలుగు'],['hi','हिन्दी']].map(function(x){return '<button data-s30ml="'+x[0]+'"'+(cv===x[0]?' aria-pressed="true"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'+c2.innerHTML)},true);
+ setInterval(function(){var o=document.getElementById('sh30');if(o&&!document.getElementById('b20tp'))o.remove()},700);
+
+ /* offline: keep the text of every stotra on the phone (about 0.6 MB) */
+ try{if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(function(reg){var ts=0;try{ts=+localStorage.getItem('gt_pre30')||0}catch(x){}
+  if(reg.active&&Date.now()-ts>6*36e5){reg.active.postMessage({t:'pre',urls:W.PRE30||[]});try{localStorage.setItem('gt_pre30',Date.now())}catch(x){}}}).catch(function(){})}catch(e){}
+
+ var c=document.createElement('style');c.id='b630css';c.textContent=
+  '#b20tp .t20-h{position:sticky;top:0;z-index:20}#b20tp .t20-2:has(.ly30){display:block!important}'
+  +'#b20tp .ly30{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;box-sizing:border-box;overflow:hidden;position:relative;z-index:1}#b20tp .ly30>*{flex:none}'
+  +'#b20tp .l3-p{flex:1 1 0!important;min-height:56px;border-radius:16px;overflow:hidden;background:#f3e6c8;border:1.5px solid #ecdcb8}#b20tp .l3-p img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;aspect-ratio:auto!important;max-height:none!important;border:0!important;border-radius:0!important;cursor:zoom-in}'
+  +'#b20tp .ly30 .t20-v{margin:0!important;padding:10px 14px!important}#b20tp .ly30 .t20-v .t20-l{font-size:var(--f30,22px)!important;line-height:1.42!important;margin:0!important;padding:1px 0!important}#b20tp .ly30 .t20-v .n26,#b20tp .ly30 .t20-v .t22-n{display:none!important}'
+  +'#b20tp .ly30 .t20-n{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}#b20tp .l3-hw{order:9;margin-left:auto;min-height:34px;padding:0 12px;border-radius:99px;border:1.5px solid #e8b04a;background:#fff3d6;color:#7a4a08;font:700 .8rem system-ui,sans-serif}'
+  +'#b20tp .l3-m{display:block;width:100%;text-align:left;padding:9px 14px;border-radius:16px;background:#fff3d6;border:1.5px solid #ecc98a;color:#2e2220;font:inherit}#b20tp .l3-m b{display:block;color:#6d1a27;font-size:.95rem;line-height:1.3}#b20tp .l3-m span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem;line-height:1.4;margin-top:2px}'
+  +'#b20tp:has(.ly30) .t20-f,body:has(#b20tp .ly30) #as27{display:none!important}#b20tp:has(.ly30) .g26{display:none}'
+  +'#sh30{position:fixed;inset:0;z-index:100160;background:rgba(30,20,10,.45);display:flex;align-items:flex-end;justify-content:center}#sh30 .s3-w{width:100%;max-width:560px;max-height:82vh;display:flex;flex-direction:column;background:#fbf6ec;border-radius:24px 24px 0 0;padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box;font:16px/1.55 system-ui,-apple-system,sans-serif;color:#2e2220}'
+  +'#sh30 .s3-t{display:flex;align-items:center;gap:10px;margin-bottom:8px}#sh30 .s3-t b{flex:1;font:700 1.2rem Georgia,serif;color:#7a1f2b}#sh30 .s3-t button{width:44px;height:44px;border-radius:50%;border:1.5px solid #d9b56a;background:#fff;font-size:17px}#sh30 .s3-b{overflow-y:auto}#sh30 .s3-b p{margin:0 0 10px}'
+  +'#sh30 .s3-l{display:flex;border:1.5px solid #d9b56a;border-radius:99px;overflow:hidden;background:#fff;margin-bottom:12px}#sh30 .s3-l button{flex:1;min-height:42px;border:0;background:transparent;font:600 14px system-ui;color:#5a3a12}#sh30 .s3-l button[aria-pressed="true"]{background:#0f6b6b;color:#fff}';
  document.head.appendChild(c);
 })();
 </script>
