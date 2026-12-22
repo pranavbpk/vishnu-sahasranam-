@@ -9458,7 +9458,7 @@ function wordsHTML(s,l,idx){var ws=s.split(' ').filter(Boolean),last=-1;for(var 
 /* b455: one row per pada, fitted to the width */
 function pdTxt(h){return String(h).replace(/<[^>]*>/g,'').replace(/&[a-z]+;/g,' ').length}
 function pdS(h){var tk=String(h).split(/ (?![^<]*>)/).filter(function(x){return x!==''});if(tk.length<2)return '<span class="pd">'+h+'</span>';var L=tk.map(pdTxt),tot=L.reduce(function(a,b){return a+b},0),best=1,bd=1e9,acc=0;for(var k=1;k<tk.length;k++){acc+=L[k-1];var d=Math.abs(acc-(tot-acc));if(d<bd){bd=d;best=k}}return '<span class="pd">'+tk.slice(0,best).join(' ')+'</span><span class="pd">'+tk.slice(best).join(' ')+'</span>'}
-function pdD(h,n,L){var p=PADA&&PADA[n]&&PADA[n].w?PADA[n].w[L]:null;if(p==null){var c=(String(h).match(/<span class="wd/g)||[]).length;if(c<2)return '<span class="pd">'+h+'</span>';p=Math.round(c/2)}var re=new RegExp('<span class="wd[^"]*" data-l="'+L+'" data-w="'+p+'">'),m=re.exec(h);if(!m)return pdS(h);var i=m.index,lw='<span class="lendw">';if(h.slice(Math.max(0,i-lw.length),i)===lw)i-=lw.length;return '<span class="pd">'+h.slice(0,i).replace(/\s+$/,'')+'</span><span class="pd">'+h.slice(i)+'</span>'}
+function pdD(h,n,L){var lw0=TRK!=='vsn'&&(V[vIdx(n)]||{}).lw;if(lw0){var A0=lw0[L],i0=[];A0.forEach(function(w){var m0=new RegExp('(?:<span class="lendw">)?<span class="wd[^"]*" data-l="'+L+'" data-w="'+w+'">').exec(h);if(m0)i0.push(m0.index)});if(i0.length===A0.length){i0[0]=0;return i0.map(function(x,q){return '<span class="pd">'+h.slice(x,i0[q+1]).trim()+'</span>'}).join('')}}var p=PADA&&PADA[n]&&PADA[n].w?PADA[n].w[L]:null;if(p==null){var c=(String(h).match(/<span class="wd/g)||[]).length;if(c<2)return '<span class="pd">'+h+'</span>';p=Math.round(c/2)}var re=new RegExp('<span class="wd[^"]*" data-l="'+L+'" data-w="'+p+'">'),m=re.exec(h);if(!m)return pdS(h);var i=m.index,lw='<span class="lendw">';if(h.slice(Math.max(0,i-lw.length),i)===lw)i-=lw.length;return '<span class="pd">'+h.slice(0,i).replace(/\s+$/,'')+'</span><span class="pd">'+h.slice(i)+'</span>'}
 function pdFit(){/* b474: one size for all rows of a block (faded rows sized on their own), set as important so it beats the stylesheet sizes */document.querySelectorAll('.rpverse .pd').forEach(function(e){e.style.removeProperty('font-size');e.classList.remove('pdw');e.classList.remove('raw')});
  document.querySelectorAll('.rpverse').forEach(function(rv){var fd=rv.classList.contains('s0')?'l2':rv.classList.contains('s1')?'l1':'';[].forEach.call(rv.querySelectorAll('.sa,.te,.enb,.prb'),function(b){if((b.classList.contains('prb')||rv.classList.contains('shscr'))&&b.closest('.rpsheet')&&!b.closest('.recg,.dvsh,.dmsh'))return;[false,true].forEach(function(fa){var ps=[].slice.call(b.querySelectorAll('.ln .pd')).filter(function(e){var l=e.closest('.ln');return !!(fd&&l&&l.classList.contains(fd))===fa});var r=1,ok=0;ps.forEach(function(e){var w=e.clientWidth,sw=e.scrollWidth;if(!w)return;ok=1;if(sw>w+1)r=Math.min(r,w/sw*0.97)});if(!ok||r>=1)return;ps.forEach(function(e){var fs=parseFloat(getComputedStyle(e).fontSize)||16;if(r<0.5){e.classList.add('pdw');e.style.setProperty('font-size',(fs*0.72).toFixed(1)+'px','important')}else e.style.setProperty('font-size',(fs*r).toFixed(1)+'px','important')})})})});try{g4Fit()}catch(e){}try{raFit()}catch(e){}try{spFit()}catch(e){}try{tdnBPos()}catch(e){}try{vsFit()}catch(e){}try{g4Dock()}catch(e){}}
 
@@ -9614,7 +9614,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=631,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=632,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -9859,7 +9859,7 @@ function rpStart(){rpKill();clsStop();try{rpA.onended=null;rpA.pause()}catch(e){
  if((LST[vi]||{}).rt==='recap'){RP={on:true,n:n,round:1,phase:'listen',paused:false,tried:0,steps:[2],cut:0,recap:true};try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){RP.wl=l}).catch(function(){})}catch(e){}rpListen();return}
  var lmE=(S.lm||'auto')==='auto'&&lvl()==='b'&&!(LST[vi]||{}).r?'pada':(S.lm||'auto');
  if((lmE==='line'||lmE==='pada'||(lmE==='auto'&&!(LST[vi]||{}).r))&&CUTS[n]===undefined){RP={on:true,n:n,round:1,phase:'listen',paused:false,tried:0,steps:[2,2,2],wait:true};render();getCut(n).then(function(){if(RP.on&&RP.n===n&&RP.wait){RP.wait=false;rpStart()}});return}
- var it0=LST[vi]||{},mode0=lmE,wantLine=mode0==='line'||mode0==='pada'||(mode0==='auto'&&!it0.r),lm=wantLine&&CUTS[n]>0,pd=lm&&mode0==='pada'&&!it0.r&&PADA[n];
+ var it0=LST[vi]||{},mode0=lmE,wantLine=mode0==='line'||mode0==='pada'||(mode0==='auto'&&!it0.r),lm=wantLine&&CUTS[n]>0,pd=lm&&(mode0==='pada'||(mode0==='auto'&&(V[vIdx(n)].lw||[[],[]]).join().split(',').length>4))&&!it0.r&&PADA[n];
  RP={on:true,n:n,round:1,phase:'listen',paused:false,tried:0,steps:pd?[5,6,0,7,8,1,2,2,2]:lm?(S.lx!=='1'?[0,1,2,2,2]:[0,0,1,1,2,2,2]):[2,2,2],cut:lm?CUTS[n]:0};if(rvShort(it0)){var r1=S.rev&&S.rev[n];RP.steps=r1&&r1.stage>0?[2]:[2,2];RP.short=1}else if(togOn()){RP.steps=RP.steps.concat([2]);RP.togR=RP.steps.length}var gr0=GRES&&GRES.n===n?GRES:(S.rpRes&&S.rpRes.d===tdy()&&S.rpRes.n===n&&!!S.rpRes.r===!!it0.r&&GS.on?S.rpRes:null);if(gr0&&gr0.steps&&gr0.round>1){RP.steps=gr0.steps.slice();RP.cut=gr0.cut;RP.round=Math.min(gr0.round,gr0.steps.length);if(gr0.togR)RP.togR=gr0.togR;/* b483: after I've got it + phone locked, the chant-together step was counted as a 4th whole verse ("2 of 4") */if(RP.togR>RP.steps.length)RP.togR=RP.steps.length;RP.resumed=RP.round}GRES=null;
  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){RP.wl=l}).catch(function(){})}catch(e){}
  if(!RP.resumed&&tipWant())tipGo();else rpListen()}
@@ -13762,7 +13762,7 @@ window.b17Fill=function(){
   var gap=function(g){rv.style.setProperty('--g17',g.toFixed(1)+'px')},nat=function(){return rv.getBoundingClientRect().height};
   if(!c){gap(0);var F=0,G=0,wr=false,i;
    if(P.length){var U=W>=560?LN:P,cap=(big?44:34)*pct('--b90r');set(P,20);F=Math.min(cap,20*W/mx(U)*.995);for(i=0;i<10;i++){set(P,F);if(mx(U)<=W)break;F*=.985}
-    if(F<12.5){F=Math.min(16,cap);wr=true;P.forEach(function(e){e.classList.add('b14w')});set(P,F)}}
+    if(F<(st31On()?15:12.5)){F=Math.min(16,cap);wr=true;P.forEach(function(e){e.classList.add('b14w')});set(P,F)}}
    if(Q.length){set(Q,20);var q=20*W/mx(Q)*.98,ind=/[\u0900-\u097F\u0C00-\u0C7F]/.test(sc.textContent);
     if(F){G=Math.min((big?38:28)*pct('--b90v'),q);if(G<16)G=17;G=Math.min(G,F*(ind?.96:.84));set(Q,G)}
     else{G=(big?44:32)*pct('--b90v');for(i=0;i<40;i++){set(Q,G);if(G<15||!Q.some(function(e){return rows(e)>2||e.scrollWidth>e.clientWidth+1}))break;G*=.975}}}
@@ -13848,12 +13848,14 @@ var W=window,O=null,D=null,ME={},AU={},st={v:'read',n:1,k:-1,on:false},tm=0,A=nu
 var C='tp',DS={},NKH=[1174,930,927,903,878,991,918,961,963,933,978,957,836,963,957,942,957,951,951,848,972,960,951,911,955,972,993,906,978,882,955,896,966,1049,957,909,957,909,936,938,851,927,966],NKB={1:1,5:1,7:1,30:1,33:1};
 function nk(){return C==='nk'}
 function hc(){return C==='hc'}
-function mx(){return hc()?43:nk()?42:30}
-function mn(){return hc()?1:0}
+function lk(){return C==='lk'}
+function cp(){return hc()||lk()} /* parts have their own short names (chip) */
+function mx(){return lk()?30:hc()?43:nk()?42:30}
+function mn(){return cp()?1:0}
 /* letters for Hanuman Chalisa: its text is kept in Devanagari */
 function hk27(x){return String(x).replace(/[\s\u0964\u0965|\-]/g,'')} function hcT27(l){if(!D||!D.parts)return null;if(!D._t27){D._t27={};D.parts.forEach(function(p){if(p&&p.t)p.l.forEach(function(x,i){if(p.t[i])D._t27[hk27(x)]=p.t[i]})})}var r=D._t27[hk27(l)];return r==null?null:r} function teOf(l){if(hc()){var t27=hcT27(l);if(t27!=null)return t27}return hc()?l.replace(/ड़/g,'ड').replace(/ढ़/g,'ढ').replace(/[\u0900-\u0963]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0x300)}).replace(/\u0c3c/g,'').replace(/-/g,' '):l}
 function lg(){var l=S.mn20||S.lang;return l==='te'||l==='hi'?l:'en'}
-function ezo(){return S.ez22==null?C==='tp':!!S.ez22} /* Tiruppāvai opens in Easy until he chooses */
+function ezo(){return S.ez22==null?true:!!S.ez22} /* Tiruppāvai opens in Easy until he chooses */
 /* a half-line of a Sanskrit verse in two equal parts (8+8, 11+11 …), so the eye has a place to rest; ‿ = the word runs on */
 function pada(l){var C0='[\u0c15-\u0c39]',R=new RegExp('((?:'+C0+'\u0c4d)*)(?:'+C0+'(?!\u0c4d)[\u0c3e-\u0c4c]?|[\u0c05-\u0c14])[\u0c01-\u0c03]?\u0c3d?|((?:'+C0+'\u0c4d)+)','g'),m,A=[];while((m=R.exec(l)))A.push({i:m.index,e:R.lastIndex,v:m[2]===undefined,h:m[1]||''});
  var n=A.filter(function(x){return x.v}).length;if(n<16||n>28)return [l];
@@ -13862,7 +13864,9 @@ function pada(l){var C0='[\u0c15-\u0c39]',R=new RegExp('((?:'+C0+'\u0c4d)*)(?:'+
  function cut(h){var c=0,k=0;for(;k<A.length;k++){if(A[k].v&&++c===h)break}var p=A[k].e;while(A[k+1]&&!A[k+1].v&&!/\s/.test(l.slice(p,A[k+1].i)))p=A[++k].e;
  var nx=A[k+1];if(!nx)return [l];if(/\s/.test(l.slice(p,nx.i)))return [l.slice(0,p).trim(),l.slice(p).trim()];if(nx.h.length>=2)p=nx.i+2;return [l.slice(0,p)+'\u00a0‿',l.slice(p)]}}
 function spk(n){var o={},k=0;P(n).l.forEach(function(l){if(l==='~')return;if(l.charAt(0)==='@')o[k]=l.slice(1);else k++});return o}
-function gist(){var m=ME[st.n],l=lg();return m&&m.c?'<p class="g26">'+esc(l==='te'?m.ct:l==='hi'?m.ch||m.c:m.c)+'</p>':''}
+function sh32(){var l=lg();return l==='te'?'క్లుప్తంగా':l==='hi'?'संक्षेप में':'In short'}
+W.sh32=sh32;
+function gist(){var m=ME[st.n],l=lg();return m&&m.c?'<p class="g26"><small class="sh32">'+sh32()+'</small> '+esc(l==='te'?m.ct:l==='hi'?m.ch||m.c:m.c)+'</p>':''}
 function T(e,t,h){return S.lang==='te'&&t?t:S.lang==='hi'&&h?h:e}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function mg(){return C==='tp'?mgT():0}
@@ -13871,7 +13875,7 @@ var SCF='';function sc(){return SCF||S.rdsc||(S.lang==='hi'?'d':S.lang==='te'||S
 function tx(l){var s=sc();if(hc())l=l.replace(/\s*([।॥])/g,' $1');if(hc())return esc(s==='d'?l:s==='l'?W.b10Sc.l(teOf(l)).replace(/\u0c01/g,'n'):teOf(l));return esc(s==='d'?W.b10Sc.d(l):s==='l'?W.b10Sc.l(l):l)}
 function P(n){return D.parts[n]} /* 0 = taniyan */
 function ln(n){return P(n).l.filter(function(l){return l!=='~'&&l.charAt(0)!=='@'})}
-function pic(n,lz){if(hc()){var q=P(n);return q&&q.ph?'<img class="t20-i" style="--ar:900/'+q.ph+';max-height:52vh;object-fit:contain;background:#f3e6c8" src="img/hc/'+q.k+'.webp" width="900" height="'+q.ph+'" alt=""'+(lz?' loading="lazy"':'')+'>':''}if(nk())return '<img class="t20-i" style="--ar:1000/'+NKH[n]+'" src="img/nk/v'+n+(NKB[n]?'b':'')+'.webp" width="1000" height="'+NKH[n]+'" alt=""'+(lz?' loading="lazy"':'')+'>';var t={0:[1000,1333,'b'],12:[1200,696,'b'],17:[1200,696,'b']}[n]||[762,303];return '<img class="t20-i" style="--ar:'+t[0]+'/'+t[1]+(n===0?';max-height:52vh;object-fit:contain;background:#f3e6c8':'')+'" src="img/tp3/p'+n+(t[2]||'')+'.webp" width="'+t[0]+'" height="'+t[1]+'" alt=""'+(lz?' loading="lazy"':'')+'>'}
+function pic(n,lz){if(lk())return '<img class="t20-i" style="--ar:853/882" src="img/lk/v0.webp" width="853" height="882" alt=""'+(lz?' loading="lazy"':'')+'>';if(hc()){var q=P(n);return q&&q.ph?'<img class="t20-i" style="--ar:900/'+q.ph+';max-height:52vh;object-fit:contain;background:#f3e6c8" src="img/hc/'+q.k+'.webp" width="900" height="'+q.ph+'" alt=""'+(lz?' loading="lazy"':'')+'>':''}if(nk())return '<img class="t20-i" style="--ar:1000/'+NKH[n]+'" src="img/nk/v'+n+(NKB[n]?'b':'')+'.webp" width="1000" height="'+NKH[n]+'" alt=""'+(lz?' loading="lazy"':'')+'>';var t={0:[1200,751,''],12:[1200,696,'b'],17:[1200,696,'b']}[n]||[762,303];return '<img class="t20-i" style="--ar:'+t[0]+'/'+t[1]+'"'+(n?'':' data-zv="img/tp3/p0b.webp"')+' src="img/tp3/p'+n+(t[2]||'')+'.webp" width="'+t[0]+'" height="'+t[1]+'" alt=""'+(lz?' loading="lazy"':'')+'>'}
 /* Easy reading: the Telugu text split into syllables, then shown in the chosen letters. First consonant of a cluster closes the syllable before it. */
 function syl(w){var C='[\u0c15-\u0c39\u0c58-\u0c5a]',V='\u0c4d',o=[],re=new RegExp('((?:'+C+V+')*)(?:('+C+')(?!'+V+')([\u0c3e-\u0c4c]?)|([\u0c05-\u0c14]))([\u0c01\u0c02\u0c03]?)|((?:'+C+V+')+)','g'),m;
  while((m=re.exec(w))){var h=m[1]||'';if(m[6]){if(o.length)o[o.length-1].k+=m[6];else o.push({c:m[6],v:'',k:''});continue}
@@ -13891,31 +13895,31 @@ function ezW(w,sk){var a=syl(w),all=a.map(function(x){return x.c+x.k});return a.
   return o}).filter(Boolean).join('-')}
 function ez(l,sk){return l.split(/\s+/).map(function(w){var p=/[,.!?।॥]+$/.exec(w),t=ezW(w,sk);return t?'<span class="t22-w">'+t+(p&&!/[।॥]/.test(p[0])?p[0]:'')+'</span>':''}).join(' ')}
 /* line k of part n, as Text or Easy */
-function tl1(n,k,l){return ezo()?ez(teOf(l),nk()||hc()||!n&&k<4)+(/‿$/.test(l)?' ‿':''):tx(l)}
+function tl1(n,k,l){return ezo()?ez(teOf(l),nk()||cp()||!n&&k<4)+(/‿$/.test(l)?' ‿':''):tx(l)}
 function tl(n,k,l){if(!nk())return tl1(n,k,l);var p=pada(l);return p.length<2?tl1(n,k,l):'<span class="p26">'+tl1(n,k,p[0])+'</span><span class="p26">'+tl1(n,k,p[1])+'</span>'}
 var LE=null; /* end time when one line is played */
-function nm(n){if(hc())return (n<3||n>42?T('Dohā ','దోహా ','दोहा ')+(n>42?3:n):T('Verse ','చౌపాయీ ','चौपाई ')+(n-2));if(nk())return n?T('Verse ','శ్లోకం ','श्लोक ')+n:T('Dhyānam','ధ్యానం','ध्यानम्');return n?T('Pāśuram ','పాశురము ','पाशुरम ')+n:T('Taniyan','తనియన్','तनियन्')}
+function nm(n){if(lk()){var q=D.parts[n];return T(q.lb,q.te,q.hi)}if(hc())return (n<3||n>42?T('Dohā ','దోహా ','दोहा ')+(n>42?3:n):T('Verse ','చౌపాయీ ','चौपाई ')+(n-2));if(nk())return n?T('Verse ','శ్లోకం ','श्लोक ')+n:T('Dhyānam','ధ్యానం','ध्यानम्');return n?T('Pāśuram ','పాశురము ','पाशुरम ')+n:T('Taniyan','తనియన్','तनियन्')}
 function get(u,d){return fetch(u).then(function(r){return r.ok?r.json():d}).catch(function(){return d})}
-function load(cb,id){id=id||'tp';function use(){var d=DS[id];C=id;D=d.D;ME=d.ME;AU=d.AU;AB=d.AB;GR=d.GR;cb()}if(DS[id])return use();var f='content/stotras/'+(id==='nk'?'narayana-kavacham':id==='hc'?'hanuman-chalisa':'tiruppavai');
+function load(cb,id){id=id||'tp';function use(){var d=DS[id];C=id;D=d.D;ME=d.ME;AU=d.AU;AB=d.AB;GR=d.GR;cb()}if(DS[id])return use();var f='content/stotras/'+(id==='nk'?'narayana-kavacham':id==='hc'?'hanuman-chalisa':id==='lk'?'lakshmi-verses':'tiruppavai');
  Promise.all([get(id==='hc'?'content/hanuman-chalisa.json':f+'.json',null),get(f+'-meanings.json',{}),get(f+'-audio.json',{})]).then(function(r){if(!r[0]){C=id;old();return}
- DS[id]={D:id==='nk'?nkD(r[0]):id==='hc'?{parts:[null].concat(r[0].parts)}:r[0],ME:r[1].m||{},AB:r[1].about,GR:r[1].groups||[],AU:r[2]||{}};use()})}
+ DS[id]={D:id==='nk'?nkD(r[0]):id==='hc'||id==='lk'?{parts:[null].concat(r[0].parts)}:r[0],ME:r[1].m||{},AB:r[1].about,GR:r[1].groups||[],AU:r[2]||{}};use()})}
 /* Nārāyaṇa Kavacham: the text file has 5 parts; here one part per verse (0 = dhyānam). '@' lines say who speaks. */
 function nkD(d){var P=[{l:d.parts[0].l}],b=[];d.parts.slice(1).forEach(function(p){p.l.forEach(function(l){var m=/\s*॥\s*\d+\s*॥\s*$/.exec(l);if(/^(అథ|ఇతి) శ్రీమద్భాగవతే/.test(l))l='@'+l;b.push(m?l.slice(0,m.index)+'\u00a0॥':l.replace(/ +।/,'\u00a0।'));if(m){P.push({l:b});b=[]}})});if(b.length)P[P.length-1].l=P[P.length-1].l.concat(b);return {parts:P}}
 function old(){var x=document.createElement('button');x.setAttribute('data-b10','rdo');x.setAttribute('data-v',C);x.setAttribute('data-old','1');x.style.display='none';document.body.appendChild(x);x.click();x.remove()}
-function stop(){clearTimeout(tm);tm=0;st.on=false;if(A){try{A.pause()}catch(e){}}}
+function stop(){try{if(W.WK32)W.WK32.release()}catch(e){}clearTimeout(tm);tm=0;st.on=false;if(A){try{A.pause()}catch(e){}}}
 function shut(){stop();A=null;if(O){O.remove();O=null}document.body.classList.remove('b10-lock')}
-function open(v,id,to){load(function(){if(O)O.remove();O=document.createElement('div');O.id='b20tp';document.body.appendChild(O);document.body.classList.add('b10-lock');st.v=v||'read';st.n=to!=null?Math.max(mn(),Math.min(mx(),to)):hc()?Math.max(1,Math.min(43,+S.hc26||1)):nk()?Math.max(0,Math.min(42,+(S.nk24==null?1:S.nk24)||0)):mg()||Math.min(30,+S.tp26||1);st.k=-1;stop();draw(1);b26About(C,1)},id)}
+function open(v,id,to){load(function(){if(O)O.remove();O=document.createElement('div');O.id='b20tp';document.body.appendChild(O);document.body.classList.add('b10-lock');st.v=v||'read';st.n=to!=null?Math.max(mn(),Math.min(mx(),to)):lk()?Math.max(1,Math.min(30,+S.lk32||1)):hc()?Math.max(1,Math.min(43,+S.hc26||1)):nk()?Math.max(0,Math.min(42,+(S.nk24==null?1:S.nk24)||0)):mg()||Math.min(30,+S.tp26||1);st.k=-1;stop();draw(1);b26About(C,1)},id)}
 W.b20At=function(){return O?{c:C,v:st.v,n:st.n}:null};W.b20Go=function(id,v,n){open(v,id,n)};W.b20Re=function(){draw()};
-function head(){var s=sc(),m=mg(),h='<div class="t20-h"><div class="t20-r"><button class="t20-x" data-t20="x" aria-label="Close">✕</button><b>'+(hc()?T('Hanumān Cālīsā','హనుమాన్ చాలీసా','हनुमान चालीसा'):nk()?T('Nārāyaṇa Kavacham','నారాయణ కవచం','नारायण कवचम्'):T('Tiruppāvai','తిరుప్పావై','तिरुप्पावै'))+'</b><button class="t20-aa" data-a28="aa" aria-label="'+T('Reading settings','చదివే విధానం','पढ़ने की सेटिंग')+'">Aa</button><button class="t20-a" data-t20="fs" data-v="-1">A−</button><button class="t20-a" data-t20="fs" data-v="1">A+</button><button class="t20-a" data-b26="ab" data-v="'+C+'" aria-label="'+T('About','గురించి','परिचय')+'">ⓘ</button><button class="t20-a" data-b26="full" aria-label="'+T('Full screen','పూర్తి స్క్రీన్','पूर्ण स्क्रीन')+'">⛶</button></div>'
+function head(){var s=sc(),m=mg(),h='<div class="t20-h"><div class="t20-r"><button class="t20-x" data-t20="x" aria-label="Close">✕</button><b>'+(lk()?T('Lakṣmī Aṣṭottaram','లక్ష్మీ అష్టోత్తరం','लक्ष्मी अष्टोत्तरम्'):hc()?T('Hanumān Cālīsā','హనుమాన్ చాలీసా','हनुमान चालीसा'):nk()?T('Nārāyaṇa Kavacham','నారాయణ కవచం','नारायण कवचम्'):T('Tiruppāvai','తిరుప్పావై','तिरुप्पावै'))+'</b><button class="t32-fs" data-b26="full" aria-label="'+T('Full screen','పూర్తి స్క్రీన్','पूर्ण स्क्रीन')+'">⛶</button><button class="t20-aa" data-a28="aa" aria-label="'+T('Reading settings','చదివే విధానం','पढ़ने की सेटिंग')+'">Aa</button><button class="t20-a" data-t20="fs" data-v="-1">A−</button><button class="t20-a" data-t20="fs" data-v="1">A+</button><button class="t20-a" data-b26="ab" data-v="'+C+'" aria-label="'+T('About','గురించి','परिचय')+'">ⓘ</button><button class="t20-a" data-b26="full" aria-label="'+T('Full screen','పూర్తి స్క్రీన్','पूर्ण स्क्रीन')+'">⛶</button></div>'
  +'<div class="t20-r"><span class="t20-sg">'+[['read',T('Read','చదవండి','पढ़ें')],['chant',T('Chant along','పాడండి','साथ गाएँ')],['all',T('All ','అన్నీ ','सभी ')+mx()]].map(function(x){return '<button data-t20="v" data-v="'+x[0]+'" aria-pressed="'+(st.v===x[0])+'">'+x[1]+'</button>'}).join('')+'</span><span class="t20-sg s">'+[['t','తె'],['d','हि'],['l','En']].map(function(x){return '<button data-t20="sc" data-v="'+x[0]+'" aria-pressed="'+(s===x[0])+'">'+x[1]+'</button>'}).join('')+'</span></div>';
- if(st.v!=='all'){h+='<div class="t20-p">';for(var i=mn();i<=mx();i++)h+='<button data-t20="n" data-v="'+i+'" aria-pressed="'+(i===st.n)+'"'+(i===m&&m?' class="t"':'')+(i?'':' aria-label="'+nm(0)+'"')+'>'+(hc()?D.parts[i].chip:i||'🙏')+'</button>';h+='</div>'}
+ if(st.v!=='all'){h+='<div class="t20-p">';for(var i=mn();i<=mx();i++)h+='<button data-t20="n" data-v="'+i+'" aria-pressed="'+(i===st.n)+'"'+(i===m&&m?' class="t"':'')+(i?'':' aria-label="'+nm(0)+'"')+'>'+(cp()?D.parts[i].chip:i||'🙏')+'</button>';h+='</div>'}
  return h+tb31()+'</div>'}
 function bar(){var a=AU[st.n],go=st.on?'❚❚ '+T('Pause','ఆపండి','रोकें'):'▶ '+(a?T('Listen','వినండి','सुनें'):T('Start','మొదలు','शुरू')),b=function(d,t,x){return '<button class="n" data-t20="s" data-v="'+d+'"'+(x?' disabled':'')+'>'+t+'</button>'};
- return '<div class="t20-b"><div>'+b(-1,'‹ '+T('Back','వెనుక','पीछे'),st.n<=mn())+(a||st.v==='chant'?'<button class="go" data-t20="play">'+go+'</button>':(st.v==='all'?'':'<button class="t20-nb" data-a28="num" aria-label="'+T('Go to a verse','శ్లోకానికి వెళ్ళండి','श्लोक पर जाएँ')+'">'+(hc()?T('Verse ','శ్లోకం ','श्लोक ')+D.parts[st.n].chip:(st.n||'🙏')+' / '+mx())+' ▾</button>'))+b(1,T('Next','తర్వాత','आगे')+' ›',st.n>=mx())+'</div>'
- +(st.v==='chant'&&!a?'<p>'+T('No recording yet. The lines move by themselves.','ఆడియో ఇంకా లేదు. వరుసలు వాటంతట అవే కదులుతాయి.','रिकॉर्डिंग अभी नहीं। पंक्तियाँ अपने आप चलती हैं।')+' <button data-t20="sp">'+({s:T('Slow','నెమ్మది','धीमा'),f:T('Fast','వేగం','तेज़')}[S.sp20]||T('Normal','మామూలు','सामान्य'))+' ▾</button></p>':'')+'</div>'}
+ return '<div class="t20-b"><div>'+b(-1,'‹ '+T('Back','వెనుక','पीछे'),st.n<=mn())+(a||st.v==='chant'?'<button class="go" data-t20="play">'+go+'</button>':(st.v==='all'?'':'<button class="t20-nb" data-a28="num" aria-label="'+T('Go to a verse','శ్లోకానికి వెళ్ళండి','श्लोक पर जाएँ')+'">'+(cp()?(/^\d/.test(D.parts[st.n].chip)?T('Verse ','శ్లోకం ','श्लोक '):'')+D.parts[st.n].chip:(st.n||'🙏')+' / '+mx())+' ▾</button>'))+b(1,T('Next','తర్వాత','आगे')+' ›',st.n>=mx())+'</div>'
+ +(st.v==='chant'?'<div class="c32"><button data-t20="co" aria-pressed="'+co32()+'">'+(co32()?'⏭ '+T('Goes on to ','చివరి వరకు: ','अंत तक: ')+mx():'⏹ '+T('Stops after this one','ఇది అయ్యాక ఆగుతుంది','इसके बाद रुकेगा'))+'</button>'+(a?'':'<button data-t20="sp">⏱ '+({s:T('Slow','నెమ్మది','धीमा'),f:T('Fast','వేగం','तेज़')}[S.sp20]||T('Normal','మామూలు','सामान्य'))+'</button>')+'</div>'+(a?'':'<p>'+T('No recording yet. The lines move by themselves.','ఆడియో ఇంకా లేదు. వరుసలు వాటంతట అవే కదులుతాయి.','रिकॉर्डिंग अभी नहीं। पंक्तियाँ अपने आप चलती हैं।')+'</p>'):'')+'</div>'}
 function t23J(l){return !/[,.!?;।॥]\s*$/.test(l)} /* the booklet has no stop here: the sentence runs on */
 /* How to read this pāśuram: the special letters found in it, and which lines belong together (from the booklet's punctuation) */
-function how(){var n=st.n;if(!n||nk()||hc())return '';var L=ln(n),ws=L.join(' ').split(/[\s,.!?;]+/).filter(Boolean),seen={},R=[
+function how(){var n=st.n;if(!n||nk()||cp())return '';var L=ln(n),ws=L.join(' ').split(/[\s,.!?;]+/).filter(Boolean),seen={},R=[
  ['ఴ','zh',/ఴ/,T('Curl the tongue back and do not touch the roof of the mouth. A sound between L and R, like the r in American “bird”.','నాలుకను వెనక్కి మడిచి, పైన తాకకుండా పలకాలి. ళ, ర మధ్య శబ్దం.','जीभ पीछे मोड़ें, ऊपर न छुएँ। ळ और र के बीच की ध्वनि।')],
  ['ఱ్ఱ','tr',/ఱ్ఱ/,T('Like tr in “tree”.','“ట్ర” లాగా.','“ट्र” जैसा।')],
  ['న్ఱ','ndr',/న్ఱ/,T('Like ndr in “laundry”.','“న్డ్ర” లాగా.','“न्ड्र” जैसा।')],
@@ -13929,19 +13933,19 @@ function how(){var n=st.n;if(!n||nk()||hc())return '';var L=ln(n),ws=L.join(' ')
  +'<h4>'+T('Where to stop','ఎక్కడ ఆగాలి','कहाँ रुकें')+'</h4><div class="t23-g">'+g.map(function(x){return '<span'+(x.length>1?' class="j"':'')+'>'+x.join(' ‿ ')+'</span>'}).join('')+'</div>'
  +'<p>'+(j?T('The numbers are the lines above. Lines in one box go together: take only a small breath at ‿. Stop after each box.','అంకెలు పై వరుసలు. ఒకే పెట్టెలోని వరుసలు కలిపి చదవాలి: ‿ దగ్గర చిన్న ఊపిరి మాత్రమే. ప్రతి పెట్టె తర్వాత ఆగండి.','अंक ऊपर की पंक्तियाँ हैं। एक डिब्बे की पंक्तियाँ साथ पढ़ें: ‿ पर बस छोटी साँस। हर डिब्बे के बाद रुकें।'):T('Every line is complete. Stop at the end of each one.','ప్రతి వరుస పూర్తిగా ఉంది. ప్రతి వరుస చివర ఆగండి.','हर पंक्ति पूरी है। हर पंक्ति के अंत में रुकें।'))
  +' '+T('A comma inside a line is a tiny pause.','వరుస మధ్యలో కామా ఉంటే కొద్దిగా ఆగండి.','पंक्ति के बीच अल्पविराम पर ज़रा रुकें।')+'</p></details>'}
-function mean(){var m=ME[st.n];if(!m)return '';var l=lg();return '<details class="t20-c t20-m"'+(S.mo20==='0'?'':' open')+'><summary>📖 '+T('Meaning','భావము','अर्थ')+'<span class="t20-sg s">'+[['en','EN'],['te','తె'],['hi','हि']].map(function(x){return '<button data-t20="ml" data-v="'+x[0]+'" aria-pressed="'+(l===x[0])+'">'+x[1]+'</button>'}).join('')+'</span></summary>'+'<p>'+esc(m[l]||m.en)+'</p>'+(m.i?'<p class="t21-i"><b>🪷 '+(l==='te'?'ఇందులోని అసలు మాట':l==='hi'?'इसका असली भाव':'What it is really saying')+'</b>'+esc(l==='te'?m.it:l==='hi'?m.ih||m.i:m.i)+'</p>':'')+'</details>'}
+function mean(){var m=ME[st.n];if(!m)return '';var l=lg();return '<details class="t20-c t20-m"'+(S.mo20==='0'?'':' open')+'><summary>📖 '+T('Full meaning','పూర్తి భావము','पूरा अर्थ')+'<span class="t20-sg s">'+[['en','EN'],['te','తె'],['hi','हि']].map(function(x){return '<button data-t20="ml" data-v="'+x[0]+'" aria-pressed="'+(l===x[0])+'">'+x[1]+'</button>'}).join('')+'</span></summary>'+'<p>'+esc(m[l]||m.en)+'</p>'+(m.i?'<p class="t21-i"><b>🪷 '+(l==='te'?'ఇందులోని అసలు మాట':l==='hi'?'इसका असली भाव':'What it is really saying')+'</b>'+esc(l==='te'?m.it:l==='hi'?m.ih||m.i:m.i)+'</p>':'')+'</details>'}
 /* b631: "All" as one page: choose which verses and what to show (text, read aloud, one-line meaning, full meaning, pictures) */
 var OP31=null;
 function op31(){if(OP31&&OP31.c===C)return OP31;var d=(S.op31||{})[C]||{};OP31={c:C,m:d.m||'grid',w:d.w||'all',a:d.a||1,b:d.b||Math.min(mx(),10),k:d.k||[],t:d.t==null?1:d.t,r:d.r==null?1:d.r,g:d.g==null?1:d.g,f:d.f||0,p:d.p||0,o:d.m==='page'?0:1};return OP31}
 function op31Sv(){var o=op31(),d=JSON.parse(JSON.stringify(o));delete d.c;delete d.o;S.op31=S.op31||{};S.op31[C]=d;sv()}
 function op31W(){return C==='tp'?T('pāśurams','పాశురాలు','पाशुरम'):T('verses','శ్లోకాలు','श्लोक')}
-function chp31(n){return hc()?D.parts[n].chip:n||'🙏'}
+function chp31(n){return cp()?D.parts[n].chip:n||'🙏'}
 function op31Ns(){var o=op31(),L=[],i;if(o.w==='pick')return o.k.slice().sort(function(a,b){return a-b});if(o.w==='day'&&mg())return [mg()];var a=o.w==='rng'?Math.min(o.a,o.b):mn(),b=o.w==='rng'?Math.max(o.a,o.b):mx();for(i=a;i<=b;i++)L.push(i);return L}
 function op31Seg(){var o=op31();return '<div class="o31-s"><button data-o31="m:grid" aria-pressed="'+(o.m!=='page')+'">🖼 '+T('Pictures','చిత్రాలు','चित्र')+'</button><button data-o31="m:page" aria-pressed="'+(o.m==='page')+'">📜 '+T('One page','ఒకే పేజీ','एक पृष्ठ')+'</button></div>'}
 function op31Html(){var o=op31(),L=op31Ns(),l=lg(),W1=op31W(),
  ck=function(k,t){return '<button class="o31-c" data-o31="t:'+k+'" aria-pressed="'+!!o[k]+'">'+(o[k]?'✓ ':'＋ ')+t+'</button>'},
  wh=function(k,t){return '<button class="o31-c r" data-o31="w:'+k+'" aria-pressed="'+(o.w===k)+'">'+t+'</button>'},
- opt=function(k){var h='';for(var i=mn();i<=mx();i++)h+='<option value="'+i+'"'+(i===o[k]?' selected':'')+'>'+(hc()?D.parts[i].chip:i||T('0 (opening)','0 (మొదలు)','0 (आरंभ)'))+'</option>';return '<select data-o31s="'+k+'">'+h+'</select>'},
+ opt=function(k){var h='';for(var i=mn();i<=mx();i++)h+='<option value="'+i+'"'+(i===o[k]?' selected':'')+'>'+(cp()?D.parts[i].chip:i||T('0 (opening)','0 (మొదలు)','0 (आरंभ)'))+'</option>';return '<select data-o31s="'+k+'">'+h+'</select>'},
  nT={t:T('Text','పాఠం','पाठ'),r:T('Read aloud','చదవడానికి','बोलकर पढ़ें'),g:T('One-line meaning','ఒక్క వాక్యంలో భావం','एक पंक्ति में अर्थ'),f:T('Full meaning','పూర్తి భావం','पूरा अर्थ'),p:T('Pictures','చిత్రాలు','चित्र')},
  on=['t','r','g','f','p'].filter(function(k){return o[k]}).map(function(k){return nT[k]});
  var z0=L.indexOf(0)>=0,cN=L.length-(z0?1:0),cT=(cN?cN+' '+(cN===1&&S.lang==='en'?(C==='tp'?'pāśuram':'verse'):W1):'')+(z0?(cN?' + ':'')+nm(0):'')||'0';
@@ -13955,9 +13959,9 @@ function op31Html(){var o=op31(),L=op31Ns(),l=lg(),W1=op31W(),
  if(!L.length||!on.length)return h+'<p class="o31-e">'+T('Nothing chosen yet.','ఇంకా ఏమీ ఎంచుకోలేదు.','अभी कुछ नहीं चुना।')+'</p>';
  return h+L.map(function(n){var m=ME[n],sk=spk(n),k=-1,gl=m&&(l==='te'?m.ct:l==='hi'?m.ch||m.c:m.c),
   ls=o.t||o.r?P(n).l.map(function(x){if(x==='~')return '<i class="g"></i>';if(x.charAt(0)==='@')return '<div class="t24-s">'+tx(x.slice(1))+'</div>';k++;
-   var ps=nk()?pada(x):[x];return ps.map(function(y,q){return (o.t?'<div class="o31-t'+(q?' in':'')+'">'+tx(y)+'</div>':'')+(o.r?'<div class="o31-a'+(q?' in':'')+(o.t?'':' big')+'">'+ez(teOf(y),nk()||hc()||!n&&k<4)+'</div>':'')}).join('')}).join(''):'';
+   var ps=nk()?pada(x):[x];return ps.map(function(y,q){return (o.t?'<div class="o31-t'+(q?' in':'')+'">'+tx(y)+'</div>':'')+(o.r?'<div class="o31-a'+(q?' in':'')+(o.t?'':' big')+'">'+ez(teOf(y),nk()||cp()||!n&&k<4)+'</div>':'')}).join('')}).join(''):'';
   return '<article class="t20-c o31-v" id="o31-'+n+'"><button class="o31-nm" data-t20="o" data-v="'+n+'">'+nm(n)+(n&&n===mg()?' <small>'+T('Today','ఈరోజు','आज')+'</small>':'')+'<i>›</i></button>'
-   +(o.p?'<div class="o31-im">'+pic(n,1)+'</div>':'')+(o.g&&gl?'<p class="o31-gl">'+esc(gl)+'</p>':'')+(ls?'<div class="o31-ls">'+ls+'</div>':'')+(o.f&&m?'<p class="o31-f">📖 '+esc(m[l]||m.en)+'</p>':'')+'</article>'}).join('')}
+   +(o.p?'<div class="o31-im">'+pic(n,1)+'</div>':'')+(o.g&&gl?'<p class="o31-gl"><small class="sh32">'+sh32()+'</small> '+esc(gl)+'</p>':'')+(ls?'<div class="o31-ls">'+ls+'</div>':'')+(o.f&&m?'<p class="o31-f">📖 '+esc(m[l]||m.en)+'</p>':'')+'</article>'}).join('')}
 W.addEventListener('click',function(e){var b=O&&e.target.closest&&e.target.closest('[data-o31]');if(!b)return;e.preventDefault();e.stopPropagation();var a=b.getAttribute('data-o31').split(':'),o=op31(),top=0;
  if(a[0]==='m'){o.m=a[1];o.o=a[1]==='page'&&!((S.op31||{})[C]||{}).seen?1:o.o;top=1}else if(a[0]==='o'){o.o=o.o?0:1;if(!o.o)top=1}else if(a[0]==='t')o[a[1]]=o[a[1]]?0:1;else if(a[0]==='w')o.w=a[1];
  else if(a[0]==='k'){var n=+a[1],i=o.k.indexOf(n);if(i>=0)o.k.splice(i,1);else o.k.push(n)}
@@ -13966,23 +13970,27 @@ document.addEventListener('change',function(e){var x=O&&e.target.getAttribute&&e
 /* b631: the row every reading screen has: letters · Easy · scroll by itself · full screen */
 function tb31(){var s=sc(),as=W.as27get?as27get():0;return '<div class="t20-r tb31"><span class="t20-sg">'+[['t','తె'],['d','हि'],['l','En']].map(function(x){return '<button data-t20="sc" data-v="'+x[0]+'" aria-pressed="'+(s===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>'
  +(st.v==='all'?'':'<button class="tb31-b" data-t20="ez" data-v="'+(ezo()?'':'1')+'" aria-pressed="'+ezo()+'">'+T('Easy','సులభం','आसान')+'</button>')
- +(st.v==='chant'?'':'<button class="tb31-b" data-tb31="as" aria-pressed="'+!!as+'">⇣ '+T('Scroll','స్క్రోల్','स्क्रॉल')+'</button>')+'<button class="tb31-b i" data-b26="full" aria-label="'+T('Full screen','పూర్తి స్క్రీన్','पूर्ण स्क्रीन')+'">⛶</button></div>'}
+ +(st.v==='chant'?'':'<button class="tb31-b" data-tb31="as" aria-pressed="'+!!as+'">⇣ '+T('Scroll','స్క్రోల్','स्क्रॉल')+'</button>')+'</div>'}
 W.addEventListener('click',function(e){var b=O&&e.target.closest&&e.target.closest('[data-tb31]');if(!b)return;e.preventDefault();e.stopPropagation();if(W.as27set)as27set(as27get()?0:(+S.as27||2));b.setAttribute('aria-pressed',!!as27get())},true);
 /* b631: split-syllable line in any letters, for the learning screens (l = Telugu letters) */
 W.b20Ez=function(l,s,sk){var c0=C,f0=SCF;C='nk';SCF=s;try{return ez(l,sk).replace(/<[^>]+>/g,'').replace(/&#39;/g,"'")}finally{C=c0;SCF=f0}};
 W.b20L=function(l){return W.b10Sc.l(l)};
 function body(){var n=st.n,m=mg(),L,h;
  if(st.v==='all'&&op31().m==='page')return op31Seg()+op31Html();
- if(st.v==='all'){var te=S.lang==='te',hi=S.lang==='hi';h=op31Seg();h+=AB?'<details class="t20-c t20-m t21-a"'+(S.ab21==='0'?'':' open')+'><summary>🪷 '+T('The whole story','మొత్తం కథ','पूरी कथा')+'</summary><p>'+esc(te?AB.te:hi&&AB.hi||AB.en)+'</p></details>':'';h+='<div class="t20-g">';for(var i=1;i<=mx();i++)h+=GR.map(function(g){return g[0]===i?'<h3 class="t21-h"><small>'+(hc()?D.parts[g[0]].chip+'–'+D.parts[g[1]].chip:g[0]===g[1]?g[0]:g[0]+'–'+g[1])+'</small>'+esc(te?g[3]:hi&&g[6]||g[2])+'<em>'+esc(te?g[5]:hi&&g[7]||g[4])+'</em></h3>':''}).join('')+'<button data-t20="o" data-v="'+i+'"'+(i===m?' class="t"':'')+'>'+pic(i,1)+'<span><b>'+(hc()?D.parts[i].chip:i)+(i===m?' · '+T('Today','ఈరోజు','आज'):'')+'</b>'+tx(ln(i)[0].split(' ').slice(0,2).join(' ').replace(/[,!]$/,''))+(hc()&&ME[i]?'<small class="c26">'+esc(te?ME[i].ct:hi?ME[i].ch:ME[i].c)+'</small>':'')+'</span></button>';return h+'</div><button class="t20-o"'+(hc()?' hidden':'')+' data-t20="old">📜 '+T('Read all on one page','అన్నీ ఒకే పేజీలో చదవండి','सब एक पृष्ठ पर पढ़ें')+'</button>'}
- if(st.v==='chant'){L=ln(n);var c=Math.max(0,st.k);var sk=spk(n);return (st.k<0?gist():'')+'<div class="t20-c">'+pic(n)+'<div class="t20-k" data-t20="nx">'+(sk[c]?'<div class="t24-s">'+tx(sk[c])+'</div>':'')+'<p>'+(c?tl(n,c-1,L[c-1]):'&nbsp;')+'</p><p class="c">'+tl(n,c,L[c])+'</p><p>'+(L[c+1]?tl(n,c+1,L[c+1]):'&nbsp;')+'</p></div><div class="t20-s">'+L.map(function(x,i){return '<i'+(i<=st.k?' class="d"':'')+'></i>'}).join('')+'</div></div><p class="t20-t">'+T('Tap the words for the next line','తర్వాతి వరుసకు పదాలపై నొక్కండి','अगली पंक्ति के लिए शब्दों पर दबाएँ')+'</p>'}
- var k=-1;L=P(n).l.map(function(l){if(l==='~')return '<i class="g"></i>';if(l.charAt(0)==='@')return '<div class="t24-s">'+tx(l.slice(1))+'</div>';k++;return '<div class="t20-l'+(k===st.k?' on':'')+'" data-k="'+k+'" data-n="'+(k+1)+'">'+(AU[n]?'<button class="t22-p" data-t20="ln" data-v="'+k+'" aria-label="'+T('Hear line ','వరుస వినండి ','पंक्ति सुनें ')+(k+1)+'">▶</button><span>'+tl(n,k,l)+'</span>':tl(n,k,l))+(n&&!nk()&&!hc()&&t23J(l)?'<i class="t23-j">&nbsp;‿</i>':'')+'</div>'}).join('');
- var ns=n<mx()?spk(n+1)[0]:'';var pc27=pic(n),v28='<div class="t20-c t20-v'+(ezo()?' ez':'')+(AU[n]?' au':'')+'"><div class="t20-n"><span class="t20-sg s t22-t">'+[['',T('Text','పాఠం','पाठ')],['1',T('Easy','సులభం','आसान')]].map(function(x){return '<button data-t20="ez" data-v="'+x[0]+'" aria-pressed="'+((ezo()?'1':'')===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>'+nm(n)+(n&&n===m?' <small>'+T('Today · Mārgaḻi day ','ఈరోజు · ధనుర్మాసం ','आज · धनुर्मास ')+m+'</small>':'')+'</div>'+L+(ns&&!/^ఇతి/.test(ns)?'<button class="n26" data-t20="s" data-v="1">'+T('Next: ','తర్వాత: ','आगे: ')+tx(ns)+' ›</button>':'')+(ezo()&&sc()==='l'?'<p class="t22-n">'+(nk()||hc()?T('aa, ee, oo, ae, oh are long. N: curl the tongue back.','aa, ee, oo, ae, oh దీర్ఘాలు. N = ణ.','aa, ee, oo, ae, oh दीर्घ हैं। N = ण।'):T('aa, ee, oo, ae, oh are long. L and N: curl the tongue back. zh is the Tamil ழ.','aa, ee, oo, ae, oh దీర్ఘాలు. L = ళ, N = ణ, zh = ఴ.','aa, ee, oo, ae, oh दीर्घ हैं। L = ळ, N = ण, zh = ऴ।'))+'</p>':'')+'</div>';if(W.lay28)return '<div class="t20-2 np">'+lay28(n,pc27,gist(),v28,how(),mean(),ME[n],lg())+'</div>';return '<div class="t20-2'+(pc27?'':' np')+'">'+(pc27?'<div class="t20-c">'+pc27+'</div>':'')+'<div>'+gist()+v28+how()+mean()+'</div></div>'}
-function draw(top){if(!O)return;var pp=O.querySelector('.t20-p'),x=pp?pp.scrollLeft:0,y=O.scrollTop;O.className='fs'+Math.max(-1,Math.min(3,+S.rdfs||0))+' '+st.v+(S.hr23==='1'&&st.n&&!nk()?' hr':'')+(nk()?' nk':'')+(sc()==='l'?' lat':'');
+ if(st.v==='all'){var te=S.lang==='te',hi=S.lang==='hi';h=op31Seg();h+=AB?'<details class="t20-c t20-m t21-a"'+(S.ab21==='0'?'':' open')+'><summary>🪷 '+T('The whole story','మొత్తం కథ','पूरी कथा')+'</summary><p>'+esc(te?AB.te:hi&&AB.hi||AB.en)+'</p></details>':'';h+='<div class="t20-g">';for(var i=1;i<=mx();i++)h+=GR.map(function(g){return g[0]===i?'<h3 class="t21-h"><small>'+(cp()?D.parts[g[0]].chip+'–'+D.parts[g[1]].chip:g[0]===g[1]?g[0]:g[0]+'–'+g[1])+'</small>'+esc(te?g[3]:hi&&g[6]||g[2])+'<em>'+esc(te?g[5]:hi&&g[7]||g[4])+'</em></h3>':''}).join('')+'<button data-t20="o" data-v="'+i+'"'+(i===m?' class="t"':'')+'>'+pic(i,1)+'<span><b>'+(cp()?D.parts[i].chip:i)+(i===m?' · '+T('Today','ఈరోజు','आज'):'')+'</b>'+tx(ln(i)[0].split(' ').slice(0,2).join(' ').replace(/[,!]$/,''))+(cp()&&ME[i]?'<small class="c26">'+esc(te?ME[i].ct:hi?ME[i].ch:ME[i].c)+'</small>':'')+'</span></button>';return h+'</div><button class="t20-o"'+(cp()?' hidden':'')+' data-t20="old">📜 '+T('Read all on one page','అన్నీ ఒకే పేజీలో చదవండి','सब एक पृष्ठ पर पढ़ें')+'</button>'}
+ if(st.v==='chant'){L=ln(n);var c=Math.max(0,st.k);var sk=spk(n);return '<div class="l31-h h32"><b>'+nm(n)+'</b><i>'+(st.n&&!cp()?st.n+' / '+mx():'')+'</i></div>'+(st.k<0?gist():'')+'<div class="t20-c">'+pic(n)+'<div class="t20-k" data-t20="nx">'+(sk[c]?'<div class="t24-s">'+tx(sk[c])+'</div>':'')+'<p>'+(c?tl(n,c-1,L[c-1]):'&nbsp;')+'</p><p class="c">'+tl(n,c,L[c])+'</p><p>'+(L[c+1]?tl(n,c+1,L[c+1]):'&nbsp;')+'</p></div><div class="t20-s">'+L.map(function(x,i){return '<i'+(i<=st.k?' class="d"':'')+'></i>'}).join('')+'</div></div><p class="t20-t">'+T('Tap the words for the next line','తర్వాతి వరుసకు పదాలపై నొక్కండి','अगली पंक्ति के लिए शब्दों पर दबाएँ')+'</p>'}
+ var k=-1;L=P(n).l.map(function(l){if(l==='~')return '<i class="g"></i>';if(l.charAt(0)==='@')return '<div class="t24-s">'+tx(l.slice(1))+'</div>';k++;return '<div class="t20-l'+(k===st.k?' on':'')+'" data-k="'+k+'" data-n="'+(k+1)+'">'+(AU[n]?'<button class="t22-p" data-t20="ln" data-v="'+k+'" aria-label="'+T('Hear line ','వరుస వినండి ','पंक्ति सुनें ')+(k+1)+'">▶</button><span>'+tl(n,k,l)+'</span>':tl(n,k,l))+(n&&!nk()&&!cp()&&t23J(l)?'<i class="t23-j">&nbsp;‿</i>':'')+'</div>'}).join('');
+ var ns=n<mx()?spk(n+1)[0]:'';var pc27=pic(n),v28='<div class="t20-c t20-v'+(ezo()?' ez':'')+(AU[n]?' au':'')+'"><div class="t20-n"><span class="t20-sg s t22-t">'+[['',T('Text','పాఠం','पाठ')],['1',T('Easy','సులభం','आसान')]].map(function(x){return '<button data-t20="ez" data-v="'+x[0]+'" aria-pressed="'+((ezo()?'1':'')===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>'+nm(n)+(n&&n===m?' <small>'+T('Today · Mārgaḻi day ','ఈరోజు · ధనుర్మాసం ','आज · धनुर्मास ')+m+'</small>':'')+'</div>'+L+(ns&&!/^ఇతి/.test(ns)?'<button class="n26" data-t20="s" data-v="1">'+T('Next: ','తర్వాత: ','आगे: ')+tx(ns)+' ›</button>':'')+(ezo()&&sc()==='l'?'<p class="t22-n">'+(nk()||cp()?T('aa, ee, oo, ae, oh are long. N: curl the tongue back.','aa, ee, oo, ae, oh దీర్ఘాలు. N = ణ.','aa, ee, oo, ae, oh दीर्घ हैं। N = ण।'):T('aa, ee, oo, ae, oh are long. L and N: curl the tongue back. zh is the Tamil ழ.','aa, ee, oo, ae, oh దీర్ఘాలు. L = ళ, N = ణ, zh = ఴ.','aa, ee, oo, ae, oh दीर्घ हैं। L = ळ, N = ण, zh = ऴ।'))+'</p>':'')+'</div>';if(W.lay28)return '<div class="t20-2 np">'+lay28(n,pc27,gist(),v28,how(),mean(),ME[n],lg())+'</div>';return '<div class="t20-2'+(pc27?'':' np')+'">'+(pc27?'<div class="t20-c">'+pc27+'</div>':'')+'<div>'+gist()+v28+how()+mean()+'</div></div>'}
+function draw(top){if(!O)return;var pp=O.querySelector('.t20-p'),x=pp?pp.scrollLeft:0,y=O.scrollTop;O.className='fs'+Math.max(-1,Math.min(3,+S.rdfs||0))+' '+st.v+(S.hr23==='1'&&st.n&&!nk()?' hr':'')+(nk()?' nk':'')+(sc()==='l'?' lat':'')+(S.cw32==='0'?'':' cw32');
  O.innerHTML=head()+'<div class="t20-w">'+body()+'<p class="t20-f">'+T('Text and meanings are drafts for guru review.','పాఠం, భావం గురువు పరిశీలన కోసం ఉన్న ముసాయిదా.','पाठ और अर्थ गुरु की समीक्षा के लिए प्रारूप हैं।')+'</p></div>'+(st.v==='all'?'':bar());
  pp=O.querySelector('.t20-p');if(pp){pp.scrollLeft=x;if(top){var o=pp.querySelector('[aria-pressed=true]');pp.scrollLeft=o.offsetLeft-pp.offsetLeft-pp.clientWidth/2+22}}
  O.scrollTop=top?0:y;try{if(W.fit28)fit28(O,st)}catch(e){}}
 function mark(k){if(k===st.k||!O)return;st.k=k;if(st.v==='chant')draw();else O.querySelectorAll('.t20-l').forEach(function(e){e.classList.toggle('on',+e.getAttribute('data-k')===k)})}
-function step(){if(!st.on)return;var L=ln(st.n);if(st.k>=L.length-1){stop();st.k=-1;draw();return}st.k++;draw();tm=setTimeout(step,{s:7500,f:3800}[S.sp20]||5500)}
+/* b632: at the end of one, go on to the next (S.co32 '1' = stop after this one) */
+function co32(){return S.co32!=='1'}
+function on32(){var a=A;if(!co32()||st.v!=='chant'||st.n>=mx())return false;go(st.n+1);st.on=true;if(AU[st.n]&&a){A=a;st.on=false;tm=setTimeout(function(){if(O&&st.v==='chant'){A=a;play()}},1500);O.classList.add('w32')}else{draw();tm=setTimeout(step,{s:4200,f:2200}[S.sp20]||3000)}return true}
+function wk32(){try{if(W.WK32)return;navigator.wakeLock.request('screen').then(function(w){W.WK32=w;w.addEventListener('release',function(){W.WK32=null});if(!st.on)w.release()}).catch(function(){})}catch(e){}}
+function step(){if(!st.on)return;var L=ln(st.n);if(st.k>=L.length-1){if(on32())return;stop();st.k=-1;draw();return}st.k++;draw();tm=setTimeout(step,{s:7500,f:3800}[S.sp20]||5500)}
 var LT=0;
 function lnStop(me){clearInterval(LT);LE=null;st.on=false;st.k=-1;me.pause();draw()}
 function playLn(k){var g=AU[st.n];if(!g)return;if(st.on&&LE!==null&&st.k===k){stop();LE=null;st.k=-1;draw();return}
@@ -13991,16 +13999,16 @@ function playLn(k){var g=AU[st.n];if(!g)return;if(st.on&&LE!==null&&st.k===k){st
  var t0=Date.now();LT=setInterval(function(){if(me!==A||!st.on){clearInterval(LT);return}
   if(Date.now()-t0<2500&&me.currentTime<s-.4&&me.readyState>0)at(); /* iPhone sometimes ignores the first seek */
   if(LE!==null&&me.currentTime>=LE)lnStop(me)},40)}
-function play(){if(st.on){stop();LE=null;draw();return}if(LE===null&&A&&st.k<0&&A.currentTime>0)try{A.currentTime=0}catch(e){}var a=AU[st.n];st.on=true;
+function play(){if(st.on){stop();LE=null;draw();return}if(LE===null&&A&&st.k<0&&A.currentTime>0)try{A.currentTime=0}catch(e){}var a=AU[st.n];st.on=true;if(st.v==='chant')wk32();
  if(!a){if(st.k>=ln(st.n).length-1)st.k=-1;step();return}
- var u='audio/'+C+'/p'+('0'+st.n).slice(-2)+'.m4a';if(!A||A.t20!==u){A=new Audio(u);A.t20=u;(function(me){
+ var u='audio/'+C+'/p'+('0'+st.n).slice(-2)+'.m4a';if(A&&A.t20!==u&&A.r32){A.src=u;A.t20=u}else if(!A||A.t20!==u){A=new Audio(u);A.t20=u;A.r32=1;(function(me){
   me.addEventListener('timeupdate',function(){if(me!==A||!st.on)return;if(LE!==null&&me.currentTime>=LE){lnStop(me);return}var k=0,c=me.currentTime,g=AU[st.n]||[];while(k+1<g.length&&c>=g[k+1]-.1)k++;mark(k)});
-  me.addEventListener('ended',function(){if(me!==A)return;LE=null;st.on=false;st.k=-1;draw()});
+  me.addEventListener('ended',function(){if(me!==A)return;var w=LE;LE=null;st.on=false;if(w===null&&on32())return;st.k=-1;draw()});
   me.addEventListener('pause',function(){if(me===A&&st.on&&me.paused&&!me.ended){st.on=false;draw()}})})(A)}
  var p=A.play();if(p&&p.catch)p.catch(function(){if(st.on){st.on=false;draw()}});draw()}
-function go(n){stop();A=null;LE=null;clearInterval(LT);st.n=Math.max(mn(),Math.min(mx(),n));st.k=-1;if(nk())S.nk24=st.n;else if(hc())S.hc26=st.n;else S.tp26=st.n;sv();draw(1)}
+function go(n){stop();A=null;LE=null;clearInterval(LT);st.n=Math.max(mn(),Math.min(mx(),n));st.k=-1;if(nk())S.nk24=st.n;else if(hc())S.hc26=st.n;else if(lk())S.lk32=st.n;else S.tp26=st.n;sv();draw(1)}
 W.addEventListener('click',function(e){var q=e.target.closest;if(!q)return;
- var o=e.target.closest('[data-b10="rdo"][data-v="tp"],[data-b10="rdo"][data-v="nk"],[data-b10="rdo"][data-v="hc"]');if(o&&!o.hasAttribute('data-old')){e.stopPropagation();e.preventDefault();var sh=document.getElementById('b10rd');if(sh)sh.remove();open(o.getAttribute('data-go19')||'read',o.getAttribute('data-v'));return}
+ var o=e.target.closest('[data-b10="rdo"][data-v="tp"],[data-b10="rdo"][data-v="nk"],[data-b10="rdo"][data-v="hc"],[data-b10="rdo"][data-v="lk"]');if(o&&!o.hasAttribute('data-old')){e.stopPropagation();e.preventDefault();var sh=document.getElementById('b10rd');if(sh)sh.remove();open(o.getAttribute('data-go19')||'read',o.getAttribute('data-v'));return}
  var b=e.target.closest('[data-t20]');if(!b)return;var a=b.getAttribute('data-t20'),v=b.getAttribute('data-v');
  if(a==='home'){e.stopPropagation();e.preventDefault();open(v);return}
  if(a==='set'){S.mg20=v;sv();render();return}
@@ -14008,7 +14016,7 @@ W.addEventListener('click',function(e){var q=e.target.closest;if(!q)return;
  e.preventDefault();
  if(a==='x')shut();else if(a==='v'){stop();st.v=v;st.k=-1;draw(1)}else if(a==='n')go(+v);else if(a==='s')go(st.n+ +v);else if(a==='o'){st.v='read';go(+v)}
  else if(a==='sc'){S.rdsc=v;sv();draw()}else if(a==='fs'){S.rdfs=Math.max(-1,Math.min(3,(+S.rdfs||0)+ +v));sv();draw()}else if(a==='ml'){S.mn20=v;sv();draw()}
- else if(a==='play'){LE=null;play()}else if(a==='ln')playLn(+v);else if(a==='ez'){S.ez22=v;sv();draw()}else if(a==='sp'){S.sp20=S.sp20==='s'?'':S.sp20==='f'?'s':'f';sv();draw()}else if(a==='nx'){if(AU[st.n]&&st.on)return;var r=st.on;clearTimeout(tm);st.k=(Math.max(0,st.k)+1)%ln(st.n).length;draw();if(r)tm=setTimeout(step,5500)}
+ else if(a==='play'){LE=null;play()}else if(a==='ln')playLn(+v);else if(a==='ez'){S.ez22=v;sv();draw()}else if(a==='co'){S.co32=co32()?'1':'';sv();draw()}else if(a==='sp'){S.sp20=S.sp20==='s'?'':S.sp20==='f'?'s':'f';sv();draw()}else if(a==='nx'){if(AU[st.n]&&st.on)return;var r=st.on;clearTimeout(tm);st.k=(Math.max(0,st.k)+1)%ln(st.n).length;draw();if(r)tm=setTimeout(step,5500)}
  else if(a==='old'){shut();old()}},true);
 document.addEventListener('toggle',function(e){if(O&&e.target.classList&&e.target.classList.contains('t23-h')){S.hr23=e.target.open?'1':'';sv();O.classList.toggle('hr',e.target.open)}else if(O&&e.target.classList&&e.target.classList.contains('t20-m')){S[e.target.classList.contains('t21-a')?'ab21':'mo20']=e.target.open?'':'0';sv()}},true);
 var sx=null,sy=0;document.addEventListener('touchstart',function(e){sx=O&&st.v!=='all'&&e.touches.length===1&&O.contains(e.target)&&!e.target.closest('.t20-p')?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
@@ -14302,7 +14310,7 @@ render(1)})();
   document.body.appendChild(o);var im=o.querySelector('img'),s=o.querySelector('.zv-s'),lt=0;
   o.querySelector('.zv-x').onclick=function(){o.remove()};
   s.addEventListener('click',function(e){var n=Date.now();if(n-lt<350){o.classList.toggle('z');if(o.classList.contains('z')){s.scrollLeft=(s.scrollWidth-s.clientWidth)/2;s.scrollTop=(s.scrollHeight-s.clientHeight)/3}}lt=n})}
- document.addEventListener('click',function(ev){var im=ev.target.closest&&ev.target.closest('#b20tp img.t20-i');if(!im||im.closest('[data-t20="o"]')||im.closest('#b20hm'))return;ev.preventDefault();ev.stopPropagation();zvOpen(im.getAttribute('src'))},true);
+ document.addEventListener('click',function(ev){var im=ev.target.closest&&ev.target.closest('#b20tp img.t20-i');if(!im||im.closest('[data-t20="o"]')||im.closest('#b20hm'))return;ev.preventDefault();ev.stopPropagation();zvOpen(im.getAttribute('data-zv')||im.getAttribute('src'))},true);
  W.addEventListener('popstate',function(){var o=document.getElementById('zv27');if(o)o.remove()});
 
  /* ---------- 5 Time capsule (You › More) ---------- */
@@ -14388,12 +14396,13 @@ render(1)})();
  function pr(sel){var e=q(sel);return !!(e&&e.getAttribute('aria-pressed')==='true')}
  function aaDraw(){var o=document.getElementById('aa28');if(!o){o=document.createElement('div');o.id='aa28';o.className='notr';document.body.appendChild(o);
    o.addEventListener('click',function(ev){if(ev.target===o){o.remove();return}var b=ev.target.closest('[data-a28p]');if(!b)return;var v=b.getAttribute('data-a28p');
-    if(v==='x'){o.remove();return}if(v.indexOf('as:')===0){W.as27set&&as27set(+v.slice(3))}else if(v.indexOf('ly:')===0){S.ly31=S.ly31||{};S.ly31[W.b20At&&b20At()?b20At().c:'tp']=v.slice(3);sv();W.b20Re&&b20Re()}else if(v.indexOf('fit:')===0){S.fit28=v.slice(4)==='1'?'1':'0';sv();W.b20Re&&b20Re()}else{var t=q(v);if(t)t.click();if(/data-b26/.test(v)){o.remove();return}}
+    if(v==='x'){o.remove();return}if(v.indexOf('as:')===0){W.as27set&&as27set(+v.slice(3))}else if(v.indexOf('ly:')===0){S.ly31=S.ly31||{};S.ly31[W.b20At&&b20At()?b20At().c:'tp']=v.slice(3);sv();W.b20Re&&b20Re()}else if(v.indexOf('cw:')===0){S.cw32=v.slice(3);sv();W.b20Re&&b20Re()}else if(v.indexOf('fit:')===0){S.fit28=v.slice(4)==='1'?'1':'0';sv();W.b20Re&&b20Re()}else{var t=q(v);if(t)t.click();if(/data-b26/.test(v)){o.remove();return}}
     setTimeout(function(){if(document.getElementById('aa28'))aaDraw()},90)})}
   var sp=W.as27get?as27get():0,h='<div class="aa-w"><div class="aa-bar"></div><div class="aa-t"><b>'+T('Reading settings','చదివే విధానం','पढ़ने की सेटिंग')+'</b><button data-a28p="x" aria-label="Close">✕</button></div>';
   if(q('[data-t20="sc"]'))h+=seg(T('Letters','లిపి','लिपि'),[['[data-t20="sc"][data-v="t"]','తెలుగు',pr('[data-t20="sc"][data-v="t"]')],['[data-t20="sc"][data-v="d"]','हिन्दी',pr('[data-t20="sc"][data-v="d"]')],['[data-t20="sc"][data-v="l"]','English',pr('[data-t20="sc"][data-v="l"]')]]);
   if(q('[data-t20="ez"]'))h+=seg(T('Text','పాఠం','पाठ'),[['[data-t20="ez"][data-v=""]',T('As written','పాఠం','जैसा लिखा'),pr('[data-t20="ez"][data-v=""]')],['[data-t20="ez"][data-v="1"]',T('Easy (split words)','సులభం','आसान'),pr('[data-t20="ez"][data-v="1"]')]]);
   h+='<div class="aa-s"><small>'+T('Size','అక్షర పరిమాణం','आकार')+'</small><div class="aa-sz"><button data-a28p=\'[data-t20="fs"][data-v="-1"]\'>A−</button><span>'+T('Smaller · bigger','చిన్నది · పెద్దది','छोटा · बड़ा')+'</span><button data-a28p=\'[data-t20="fs"][data-v="1"]\' class="big">A+</button></div></div>';
+  h+=seg(T('Easy words','సులభం పదాలు','आसान शब्द'),[['cw:1',T('Colourful','రంగుల్లో','रंगीन'),S.cw32!=='0'],['cw:0',T('One colour','ఒకే రంగు','एक रंग'),S.cw32==='0']]);
   h+=seg(T('Scroll by itself','దానంతట అదే స్క్రోల్','अपने-आप स्क्रॉल'),[['as:0',T('Off','ఆఫ్','बंद'),!sp],['as:1',T('Slow','నెమ్మది','धीमा'),sp===1],['as:2',T('Medium','మధ్యమ','मध्यम'),sp===2],['as:3',T('Fast','వేగం','तेज़'),sp===3]]);
   if(q('[data-t20="ml"]'))h+=seg(T('Meaning in','భావం భాష','अर्थ की भाषा'),[['[data-t20="ml"][data-v="en"]','English',pr('[data-t20="ml"][data-v="en"]')],['[data-t20="ml"][data-v="te"]','తెలుగు',pr('[data-t20="ml"][data-v="te"]')],['[data-t20="ml"][data-v="hi"]','हिन्दी',pr('[data-t20="ml"][data-v="hi"]')]]);
   h+=(W.aa29&&R()&&R().querySelector('.ly28')?aa29():'');h+='<div class="aa-2">'+(q('[data-b26="ab"]')?'<button data-a28p=\'[data-b26="ab"]\'>ⓘ '+T('About this stotra','ఈ స్తోత్రం గురించి','इस स्तोत्र के बारे में')+'</button>':'')+(q('[data-b26="full"]')?'<button data-a28p=\'[data-b26="full"]\'>⛶ '+T('Full screen','పూర్తి స్క్రీన్','पूर्ण स्क्रीन')+'</button>':'')+'</div>'
@@ -14478,7 +14487,7 @@ render(1)})();
   +'#b20tp .ly28 .g26{display:none}#aa28 .aa-ly{margin:6px 2px 0;font-size:.82rem;color:#6b5443;text-align:center}';
  document.head.appendChild(c);
 })();
-window.PRE30=["content/arrangement.json", "content/dhyanam.json", "content/fullchant.json", "content/guru-explains.json", "content/hanuman-chalisa.json", "content/oneline.json", "content/parts-meanings.json", "content/stories.json", "content/stotras/hanuman-chalisa-meanings.json", "content/stotras/intro.json", "content/stotras/lakshmi-ashtottaram.json", "content/stotras/narayana-kavacham-audio.json", "content/stotras/narayana-kavacham-meanings.json", "content/stotras/narayana-kavacham.json", "content/stotras/tiruppavai-audio.json", "content/stotras/tiruppavai-meanings.json", "content/stotras/tiruppavai.json", "content/students.json", "content/time-capsule.json", "content/why-we-chant.json"];
+window.PRE30=["content/arrangement.json", "content/dhyanam.json", "content/fullchant.json", "content/guru-explains.json", "content/hanuman-chalisa.json", "content/oneline.json", "content/parts-meanings.json", "content/stories.json", "content/stotras/hanuman-chalisa-meanings.json", "content/stotras/intro.json", "content/stotras/lakshmi-ashtottaram.json", "content/stotras/lakshmi-verses.json", "content/stotras/lakshmi-verses-meanings.json", "content/stotras/tiruppavai-learn.json", "content/stotras/narayana-kavacham-learn.json", "content/stotras/narayana-kavacham-audio.json", "content/stotras/narayana-kavacham-meanings.json", "content/stotras/narayana-kavacham.json", "content/stotras/tiruppavai-audio.json", "content/stotras/tiruppavai-meanings.json", "content/stotras/tiruppavai.json", "content/students.json", "content/time-capsule.json", "content/why-we-chant.json"];
 /* ===== b630 ===== */
 /* b630 (21 Dec 2026). Owner: could not close a stotra after choosing a layout (the layout covered the ✕); did not like A–D;
    wants picture, verse and meaning on one screen with no scrolling. Also: Learn tiles and "Continue" put away (old Learn back),
@@ -14541,13 +14550,13 @@ window.PRE30=["content/arrangement.json", "content/dhyanam.json", "content/fullc
  var W=window;
  function T(e,t,h){return S.lang==='te'&&t?t:S.lang==='hi'&&h?h:e}
  function id(){var a=W.b20At&&b20At();return a?a.c:'tp'}
- function mode(){var v=(S.ly31||{})[id()];return v==='page'||v==='one'?v:id()==='tp'?'page':'one'}
+ function mode(){var v=(S.ly31||{})[id()];return v==='page'||v==='one'?v:'page'}
  var lay30=W.lay28,fit30=W.fit28;
  W.lay28=function(n,p,g,v,h,mn,m,l){if(mode()!=='page')return lay30.apply(this,arguments);
   var gt=(/<p class="g26">([\s\S]*?)<\/p>/.exec(g||'')||[])[1]||'',i=v.indexOf('</div>',v.indexOf('class="t20-n"')),
    nm=(/<\/span>([\s\S]*)$/.exec(v.slice(v.indexOf('<div class="t20-n">'),i))||[])[1]||'',a=v.indexOf('<div class="t20-n">'),v2=a>=0?v.slice(0,a)+v.slice(i+6):v;
-  return '<div class="ly31">'+(p?'<div class="l31-p">'+p+'</div>':'')+'<div class="l31-h"><b>'+nm+'</b>'+(h?'<button class="l3-hw" data-l30="how">🗣 '+T('How to read','ఎలా చదవాలి','कैसे पढ़ें')+'</button>':'')+'</div>'
-   +(gt?'<p class="l31-g">'+gt+'</p>':'')+v2+(mn||'')+'<div class="ly30" hidden><div hidden>'+(h||'')+'</div></div></div>'};
+  return '<div class="ly31">'+(p?'<div class="l31-p"'+pf32(p)+'>'+p+'</div>':'')+'<div class="l31-h"><b>'+nm+'</b>'+(h?'<button class="l3-hw" data-l30="how">🗣 '+T('How to read','ఎలా చదవాలి','कैसे पढ़ें')+'</button>':'')+'</div>'
+   +(gt?'<div class="l31-g">'+gt+(m&&(m[l]||m.en)?'<button data-m32="1">📖 '+T('Full meaning','పూర్తి భావం','पूरा अर्थ')+' ↓</button>':'')+'</div>':'')+v2+(mn||'')+'<div class="ly30" hidden><div hidden>'+(h||'')+'</div></div></div>'};
  W.fit28=function(O){if(!O||O.querySelector('.ly31'))return;return fit30.apply(this,arguments)};
  W.aa29=function(){var o=mode(),b=function(k,t){return '<button data-a28p="ly:'+k+'"'+(o===k?' aria-pressed="true"':'')+'>'+t+'</button>'};
   return '<div class="aa-s"><small>'+T('Layout of this stotra','ఈ స్తోత్రం అమరిక','इस स्तोत्र का रूप')+'</small><div class="aa-g">'+b('page',T('Reading page','చదివే పేజీ','पढ़ने का पेज'))+b('one',T('One screen','ఒకే స్క్రీన్','एक स्क्रीन'))+'</div></div>'};
@@ -14585,8 +14594,16 @@ window.PRE30=["content/arrangement.json", "content/dhyanam.json", "content/fullc
    text: {parts:[{k,lb,chip,l:[lines],t:[Telugu lines]}]}, script 'sa' (Devanagari l) or 'te' (Telugu l).
    mean: {m:{"1":{c,ct,ch,en,te,hi}}} by position (1 = first part). audio: {"1":[start of each line in seconds]} + audio/<id>/p01.m4a.
    No recording: a silent clip of the right length keeps every screen, turn and highlight working ("read along"). */
+/* b632: all four stotras learn with the Sahasranamam screens. mk in the text file = number used by the meanings, pictures and recordings
+   of the reader, so one recording serves both. pv = keep the own name of each part (Pāśuram 6). home = picture for the top of Today. */
 var ST31={hc:{id:'hc',st:1,b:6000,p:0,c:43,name:'Hanuman Chalisa',te:'హనుమాన్ చాలీసా',hi:'हनुमान चालीसा',ic:'🙏',im:'img/hc/c1.webp',sub:'40 verses and 3 dohās · Tulasīdās',script:'sa',
- text:'content/hanuman-chalisa.json',mean:'content/stotras/hanuman-chalisa-meanings.json',audio:'content/stotras/hanuman-chalisa-audio.json',dir:'audio/hc',pic:function(k){return 'img/hc/'+k+'.webp'},nopic:{d2:1}}};
+ text:'content/hanuman-chalisa.json',mean:'content/stotras/hanuman-chalisa-meanings.json',audio:'content/stotras/hanuman-chalisa-audio.json',dir:'audio/hc',pic:function(k){return 'img/hc/'+k+'.webp'},nopic:{d2:1}},
+tp:{id:'tp',st:1,b:7000,p:0,c:33,pv:1,name:'Tiruppavai',te:'తిరుప్పావై',hi:'तिरुप्पावै',ic:'🪔',im:'img/tp3/p0b.webp',sub:'Taniyan and 30 pāśurams · Śrī Āṇḍāḷ',script:'te',
+ text:'content/stotras/tiruppavai-learn.json',mean:'content/stotras/tiruppavai-meanings.json',audio:'content/stotras/tiruppavai-audio.json',dir:'audio/tp',pic:function(k){return 'img/tp3/p'+k+({12:'b',17:'b'}[k]||'')+'.webp'}},
+nk:{id:'nk',st:1,b:8000,p:0,c:43,name:'Narayana Kavacham',te:'నారాయణ కవచం',hi:'नारायण कवचम्',ic:'🛡',im:'img/nk/v12.webp',sub:'Dhyānam and 42 verses · Śrīmad Bhāgavatam',script:'te',
+ text:'content/stotras/narayana-kavacham-learn.json',mean:'content/stotras/narayana-kavacham-meanings.json',audio:'content/stotras/narayana-kavacham-audio.json',dir:'audio/nk',pic:function(k){return 'img/nk/v'+k+({1:'b',5:'b',7:'b',30:'b',33:'b'}[k]||'')+'.webp'}},
+lk:{id:'lk',st:1,b:9000,p:0,c:30,name:'Lakshmi Ashtottaram',te:'లక్ష్మీ అష్టోత్తరం',hi:'लक्ष्मी अष्टोत्तरम्',ic:'🪷',im:'img/lk/v0.webp',sub:'108 names in 14 verses, with opening and prayer',script:'te',
+ text:'content/stotras/lakshmi-verses.json',mean:'content/stotras/lakshmi-verses-meanings.json',audio:'content/stotras/lakshmi-verses-audio.json',dir:'audio/lk',pic:function(){return 'img/lk/v0.webp'}}};
 var ST31D={},ST31S={};
 function st31O(id){return (ST31&&ST31[id])||null}
 function st31On(){return !!(typeof ST31!=='undefined'&&ST31&&ST31[TRK])}
@@ -14599,19 +14616,20 @@ function st31Lbl(n){var t=trkO(TRK);return '<div class="g7-lbl"><span class="g7-
 function st31Wav(sec){var k=Math.round(sec*4)/4;if(ST31S[k])return ST31S[k];var sr=8000,n=Math.round(sr*k),ab=new ArrayBuffer(44+n),v=new DataView(ab),u=new Uint8Array(ab),w=function(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);u.fill(128,44);
  return ST31S[k]=URL.createObjectURL(new Blob([ab],{type:'audio/wav'}))}
-function st31Build(id){var o=ST31[id],d=ST31D[id],P=d.text.parts,mx=0,V2=[],C2={},D2={te:{},sa:{}},M2={},MP={},MC={},K=0,mm=(d.mean||{}).m||{};
+function st31Build(id){var o=ST31[id],d=ST31D[id],P=d.text.parts,mx=0,V2=[],C2={},D2={te:{},sa:{}},M2={},MP={},MC={},PA={},K=0,mm=(d.mean||{}).m||{};
  P.forEach(function(p){if(/^\d+$/.test(p.chip||''))mx=Math.max(mx,+p.chip)});
  var up=function(l){return l.replace(/ड़|ड़/g,'ౚ').replace(/ढ़|ढ़/g,'ౙ').replace(/[\u0900-\u0963]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0x300)})},dn=function(l){return l.replace(/ౚ/g,'ड़').replace(/ౙ/g,'ढ़')},
   cl=function(l){return trkCl(l).replace(/(\S)-(\S)/g,'$1 $2')};
- P.forEach(function(p,i){var n=/^\d+$/.test(p.chip||'')?+p.chip:p.chip||mx?mx+(++K):i+1,L=p.l.filter(function(x){return x!=='~'&&x.charAt(0)!=='@'}),te=(o.script==='te'?L:p.t||L.map(up)).map(cl),sa=(o.script==='sa'?L:L.map(function(x){return b10Sc.d(x)})).map(cl),
+ P.forEach(function(p,i){var mk=p.mk!=null?p.mk:i+1;var n=/^\d+$/.test(p.chip||'')?+p.chip:p.chip||mx?mx+(++K):i+1,L=p.l.filter(function(x){return x!=='~'&&x.charAt(0)!=='@'}),te=(o.script==='te'?L:p.t||L.map(up)).map(cl),sa=(o.script==='sa'?L:L.map(function(x){return b10Sc.d(x)})).map(cl),
    h=Math.ceil(L.length/2)||1,two=function(a){return [a.slice(0,h).join(' '),a.slice(h).join(' ')]},syl=function(l){return l.split(/[\s-]+/).filter(Boolean).length};
-  te=two(te);sa=two(sa);var pr=te.map(function(l){return b20Ez(l,'l',1)}),a=(d.audio||{})[i+1],t1=syl(pr[0])*.3+.5,t2=syl(pr[1])*.3+.4;
-  var v={n:n,sa:sa,te:te,pr:pr,en:te.map(function(l){return b20L(l)}),tip:'',trk:id,key:id+':'+(i+1),lb:/^\d+$/.test(p.chip||'')||!p.lb?'Verse '+n:p.lb,chip:p.chip||String(n),pi:o.pic&&!(o.nopic||{})[p.k]?o.pic(p.k||n):'',pos:i+1};
-  if(a){v.au=o.dir+'/p'+('0'+(i+1)).slice(-2)+'.m4a';C2[n]=a[h]||0}else{v.sil=1;Object.defineProperty(v,'au',{get:function(){return st31Wav(t1+t2)},enumerable:true});C2[n]=t1}
+  te=two(te);sa=two(sa);var pr=te.map(function(l){return b20Ez(l,'l',1)}),a=/^T/.test(p.chip||'')?null:(d.audio||{})[mk],t1=syl(pr[0])*.3+.5,t2=syl(pr[1])*.3+.4;
+  var v={n:n,sa:sa,te:te,pr:pr,en:te.map(function(l){return b20L(l)}),tip:'',trk:id,key:id+':'+(i+1),lb:(/^\d+$/.test(p.chip||'')&&!o.pv)||!p.lb?'Verse '+n:p.lb,chip:p.chip||String(n),pi:o.pic&&!(o.nopic||{})[p.k]?o.pic(p.k||n):'',pos:i+1};
+  if(a){v.au=o.dir+'/p'+('0'+mk).slice(-2)+'.m4a';C2[n]=a[h]||0}else{v.sil=1;Object.defineProperty(v,'au',{get:function(){return st31Wav(t1+t2)},enumerable:true});C2[n]=t1}
   V2.push(v);D2.te[n]=te.map(function(l){return b20Ez(l,'t',1)});D2.sa[n]=sa.map(function(l){return dn(b20Ez(up(l),'d',1))});
-  var m=mm[i+1],j=function(c,x){return (c?String(c).replace(/[.।!?]?$/,function(z){return z||'.'})+' ':'')+(x||'')};if(m){M2[n]={w:[],v:[j(m.c,m.en),j(m.ct,m.te),j(m.ch||m.c,m.hi||m.en)]};MC[n]=st31T(m.c,m.ct,m.ch)}
+  if(L.length>2)v.lw=[0,1].map(function(z){var A=z?L.slice(h):L.slice(0,h),c=0;return A.map(function(x){var q=c;c+=cl(x).split(/\s+/).filter(Boolean).length;return q})});if(L.length>3){var fh=v.lw?v.lw.map(function(a){return a[a.length>>1]}):[0,1].map(function(z){return cl(L[z?h:0]).split(/\s+/).filter(Boolean).length});if(!a&&fh[0]&&fh[1]){var wn=function(z){return pr[z].split(/\s+/).filter(Boolean)},sy=function(z){return syl(wn(z).slice(0,fh[z]).join(' '))*.3+.25};PA[n]={w:fh,t:[sy(0),t1+sy(1)]}}}
+  var m=mm[mk],j=function(c,x){return (c?String(c).replace(/[.।!?]?$/,function(z){return z||'.'})+' ':'')+(x||'')};if(m){M2[n]={w:[],v:[j(m.c,m.en),j(m.ct,m.te),j(m.ch||m.c,m.hi||m.en)]};MC[n]=st31T(m.c,m.ct,m.ch)}
   if(v.pi)MP[n]=1});
- return {V:V2,CUTS:C2,CUTJ:{},DASH:D2,M:M2,PADA:{},BEN:{},GX:{},MPIC:MP,MCAP:MC}}
+ return {V:V2,CUTS:C2,CUTJ:{},DASH:D2,M:M2,PADA:PA,BEN:{},GX:{},MPIC:MP,MCAP:MC}}
 /* the text is kept on the phone, so the stotra opens at once and offline */
 function st31Load(id,cb){var o=ST31[id];if(!o)return;if(ST31D[id]){cb&&cb();return}var ck='sg_st31_'+id,c=null;try{c=JSON.parse(localStorage.getItem(ck)||'null')}catch(e){}
  var get=function(u){return fetch(u).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})};
@@ -14643,7 +14661,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
    .replace(/(<div class="mvcf">)([\s\S]*?)(<\/div>)/g,function(m,a,b,c){return a+b.replace(/<span>(\d+)<\/span>/g,function(q,n){return '<span>'+(st31V(n).chip||n)+'</span>'})+c})
    .replace(/Guru chants it/g,RP&&RP.on&&st31Sil(RP.n)?st31T('No recording yet · read along','రికార్డింగ్ లేదు · కలిసి చదవండి','रिकॉर्डिंग नहीं · साथ पढ़ें'):'$&')
    .replace(/The guru chants, you listen/g,RP&&RP.on&&st31Sil(RP.n)?st31T('No recording yet · read along','రికార్డింగ్ లేదు · కలిసి చదవండి','रिकॉर्डिंग नहीं · साथ पढ़ें'):'$&')}
- var _as=appSet;appSet=function(h,t){return _as(fix(h),t)};
+ var _as=appSet;appSet=function(h,t){h=fix(h);return _as(window.ln32?ln32(h):h,t)};
  var _rt=rngTxt;rngTxt=function(L){if(!st31On())return _rt(L);var x=L.filter(function(n){return st31V(n).chip!==String(n)});return [_rt(L.filter(function(n){return x.indexOf(n)<0}))].concat(x.map(function(n){return st31V(n).chip})).filter(Boolean).join(', ')};
  var _vp=vPicF;vPicF=function(n){if(st31On()){var v=st31V(n);return v.pi?v.pi+'#':''}return _vp(n)};
  var N=43,U={"Dohā 1":["దోహా 1","दोहा 1"],"Dohā 2":["దోహా 2","दोहा 2"],"Dohā 3":["దోహా 3","दोहा 3"],"Hanuman Chalisa":["హనుమాన్ చాలీసా","हनुमान चालीसा"],"learned":["నేర్చుకున్నవి","सीखे"],
@@ -14699,6 +14717,65 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  var _r=render;render=function(){var x=_r.apply(this,arguments);try{row()}catch(e){}return x};
  var c=document.createElement('style');c.textContent='#of31{position:fixed;inset:0;z-index:100160;background:rgba(30,20,10,.45);display:flex;align-items:flex-end;justify-content:center}#of31 .s3-w{width:100%;max-width:560px;max-height:86vh;overflow-y:auto;background:#fbf6ec;border-radius:24px 24px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box;font:16px/1.5 system-ui,sans-serif;color:#2e2220}#of31 .s3-t{display:flex;align-items:center}#of31 .s3-t b{flex:1;font:700 1.2rem Georgia,serif;color:#7a1f2b}#of31 .s3-t button{width:44px;height:44px;border-radius:50%;border:1.5px solid #d9b56a;background:#fff}#of31 p{margin:8px 0}#of31 .of-r{background:#fff;border:1.5px solid #ecdcb8;border-radius:16px;padding:12px 14px;margin:10px 0}#of31 .of-r b,#of31 .of-r small{display:block}#of31 .of-r small{color:#6b5443}#of31 .of-b{height:7px;border-radius:9px;background:#efdcb4;overflow:hidden;margin:9px 0}#of31 .of-b i{display:block;height:100%;background:#0f6b6b}#of31 .of-r button{min-height:46px;padding:0 18px;border:0;border-radius:99px;background:#0f6b6b;color:#fff;font:700 1rem system-ui}#of31 .of-r button:disabled{opacity:.4}#of31 .of-ok{font-weight:700;color:#2f6d2b}#of31 .of-e{color:#a02c1c;font-weight:600}#of31 .of-m{font-size:.86rem;color:#6b5443}';document.head.appendChild(c);
 })();
+
+/* ===== b632 ===== */
+/* b632 (22 Dec 2026, afternoon). Owner's list: one layout for all stotras (Reading page), even header, "In short" label with a
+   button down to the full meaning, coloured Easy words, wide pictures, Chant along that goes on to the end, the stotra's own picture
+   on top of Today while it is being learned. The frozen Standard styles are untouched: everything here needs a stotra (data-st31) or the reader. */
+(function(){
+ var W=window;
+ /* tall pictures: the whole painting on a soft wide background, so every page has the same wide picture */
+ W.pf32=function(p){var a=/--ar:([\d.]+)\/([\d.]+)/.exec(p),s=/src="([^"]+)"/.exec(p);return a&&s&&a[1]/a[2]<1.35?' data-t32="1" style="--p32:url(\''+s[1]+'\')"':''};
+ /* once: every stotra opens in the common layout */
+ if(!S.m632){S.m632=1;delete S.ly31;if(S.ez22==='')S.ez22=null;sv()}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-m32]');if(!b)return;e.preventDefault();e.stopPropagation();
+  var O=document.getElementById('b20tp'),d=O&&O.querySelector('.ly31>details.t20-m:not(.t23-h)');if(!d)return;d.open=true;var h=O.querySelector('.t20-h');
+  O.scrollTo({top:d.getBoundingClientRect().top-O.getBoundingClientRect().top+O.scrollTop-(h?h.offsetHeight:0)-10,behavior:'smooth'});d.classList.add('gl32');setTimeout(function(){d.classList.remove('gl32')},1800)},true);
+ /* Today: the picture of the stotra being learned */
+ function hero(){if(typeof st31On!=='function')return;var dh=document.querySelector('#app .dh');if(!dh)return;var on=st31On(),o=on?trkO(TRK):null,x=dh.querySelector('.gx-x.fr16,.gx-x.fr14'),q=dh.querySelector('.h32h');
+  if(!on){if(q)q.remove();return}
+  var c=dh.querySelector('.dh-c');if(c&&c.getAttribute('data-h32')!==o.id){c.setAttribute('data-h32',o.id);c.style.setProperty('--h32','url('+o.im+')')}
+  if(!x){if(q)q.remove();return}
+  if(q&&q.previousElementSibling===x&&q.getAttribute('data-v')===o.id&&q.style.height===x.style.height)return;if(q)q.remove();
+  q=document.createElement('span');q.className='h32h';q.setAttribute('data-v',o.id);q.style.cssText='left:'+x.style.left+';width:'+x.style.width+';height:'+x.style.height+';--h32:url('+o.im+')';q.innerHTML='<i></i><img src="'+o.im+'" alt="">';if(S.hds==='gxN')q.classList.add('n');x.after(q)}
+ var _r=render;render=function(){var x=_r.apply(this,arguments);try{hero()}catch(e){}[60,250,900].forEach(function(t){setTimeout(function(){try{hero()}catch(e){}},t)});return x};
+ /* long verses (3 to 8 text lines): the two halves are named by their real lines, and the script breaks where the text breaks */
+ function lw(){try{return RP&&RP.on&&st31On()&&st31V(RP.n).lw||null}catch(e){return null}}
+ W.ln32=function(h){var w=lw();document.documentElement.toggleAttribute('data-lw32',!!w);document.documentElement.toggleAttribute('data-lw8',!!w&&w[0].length+w[1].length>4);if(!w)return h;var a=w[0].length,b=w[1].length,N=function(x,y){return x===y?'Line '+x:'Lines '+x+'–'+y},A=a>>1,B=b>>1;
+  var M={};if(A&&B){M['Line 1 · first half']=N(1,A);M['Line 1 · second half']=N(A+1,a);M['Line 2 · first half']=N(a+1,a+B);M['Line 2 · second half']=N(a+B+1,a+b)}M['Line 1']=N(1,a);M['Line 2']=N(a+1,a+b);
+  return h.replace(/\bLine [12](?: · (?:first|second) half)?(?![\d–])/g,function(x){return M[x]||x})};
+ var bf=W.b17Fill;W.b17Fill=function(){var w=lw();if(w)document.querySelectorAll('#app .rpverse>:is(.te,.sa,.enb) .ln').forEach(function(l){var L=l.classList.contains('l2')?1:0,q=l.querySelectorAll('.vw');if(l.querySelector('br'))return;w[L].forEach(function(i){if(i&&q[i])q[i].before(document.createElement('br'))})});return bf.apply(this,arguments)};
+ for(var i1=1;i1<9;i1++)for(var i2=i1;i2<9;i2++){var k1=i1===i2?'Line '+i1:'Lines '+i1+'–'+i2,z=i1===i2?i1:i1+'–'+i2;if(!UIT[k1])UIT[k1]=['వరుస '+z,'पंक्ति '+z]}
+ try{UIP.push([/^Listen · Lines? ([\d–]+)$/,'వినండి · వరుస $1','सुनें · पंक्ति $1'])}catch(e){}
+ var c=document.createElement('style');c.id='b632css';c.textContent=
+  /* header: three even rows, same height, edge to edge */
+  '#b20tp .t20-h .t32-fs{display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid #d9b56a;background:#fff;font-size:18px;color:#5a3a12}#b20tp .t20-h .t20-aa{margin-left:0}'
+  +'#b20tp .t20-h .t20-r{gap:8px!important;margin-bottom:7px}#b20tp .t20-h .t20-r>b{flex:1;min-width:0}'
+  +'#b20tp .t20-h .t20-r:nth-child(2)>.t20-sg:not(.s){display:flex;flex:1}#b20tp .t20-h .t20-sg:not(.s) button{flex:1;min-height:40px;padding:0 6px}'
+  +'#b20tp .tb31{margin:0 auto 3px!important;padding:0!important}#b20tp .tb31>.t20-sg{flex:1.35;display:flex!important}#b20tp .tb31>.tb31-b{flex:1;min-height:43px}'
+  +'#b20tp .tb31 .t20-sg button[aria-pressed="true"],#b20tp .tb31-b[aria-pressed="true"]{background:#e2f1ee!important;color:#0b5050!important;border-color:#0f6b6b!important}'
+  /* in short + full meaning */
+  +'.sh32{display:inline-block;margin-right:4px;padding:1px 9px;border-radius:99px;background:#7a1f2b;color:#fff;font:700 12.5px/1.6 system-ui,-apple-system,sans-serif;vertical-align:1px}'
+  +'#b20tp .l31-g button{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;margin-top:8px;border:1.5px solid #d9b56a;border-radius:99px;background:#fffdf8;color:#0b5050;font:700 14.5px system-ui,-apple-system,sans-serif}'
+  +'#b20tp details.gl32{box-shadow:0 0 0 3px #d9a62e;transition:box-shadow .3s}'
+  /* wide frame for tall pictures */
+  +'#b20tp .l31-p[data-t32]{position:relative;overflow:hidden;border-radius:14px;background:#f3e6c8}#b20tp .l31-p[data-t32]::before{content:"";position:absolute;inset:-24px;background:var(--p32) center/cover;filter:blur(16px) saturate(.9);opacity:.55}#b20tp .l31-p[data-t32] img.t20-i{position:relative;border-radius:0!important}'
+  /* coloured Easy words */
+  +'#b20tp.cw32 .t20-l .t22-w,#b20tp.cw32 .t20-k p.c .t22-w,#b20tp.cw32 .o31-a .t22-w{font-weight:650}'
+  +[['4n+1','#0b5c5c'],['4n+2','#9a1f2e'],['4n+3','#3a3f8f'],['4n','#8a4a00']].map(function(x){return '#b20tp.cw32 .t20-l .t22-w:nth-of-type('+x[0]+'),#b20tp.cw32 .t20-k p.c .t22-w:nth-of-type('+x[0]+'),#b20tp.cw32 .o31-a .t22-w:nth-of-type('+x[0]+'){color:'+x[1]+'}'}).join('')
+  /* chant along */
+  +'#b20tp.chant .t20-k{min-height:150px;justify-content:flex-start}#b20tp .h32{margin-bottom:6px;min-height:30px}#b20tp .h32 i{font:700 14px system-ui,sans-serif;color:#6b5443}#b20tp .t20-b .c32{display:flex;justify-content:center!important;gap:10px;margin:8px auto 2px}#b20tp .c32 button{min-height:38px;padding:0 14px;border:1.5px solid #d9b56a;border-radius:99px;background:#fff}#b20tp .c32 button[aria-pressed="true"]{background:#e2f1ee;border-color:#0f6b6b;color:#0b5050}'
+  /* practice */
+  +'html[data-st31] body .rpverse.rpverse .prb .pd.b14w .wd{white-space:normal!important;overflow-wrap:anywhere;max-width:100%}html[data-lw32] #app .g3-path>span:not(.on):not(.on+em+span),html[data-lw32] #app .g3-path>em:not(.on+em){display:none!important}'
+  /* 5 to 8 lines: one half at a time; the whole verse shows the Read aloud only, so nothing goes under the buttons */
+  +'html[data-lw8] body .rpsheet .rpverse:has(.ln.lcur)>:is(.te,.sa,.enb) .ln:not(.lcur){display:none!important}html[data-lw8]'+[1,2,3,4,5,6,7,8,9,10,11].map(function(i){return ':not(#z'+i+')'}).join('')+' body .rpsheet .rpverse.shboth:not(:has(.ln.lcur))>:is(.te,.sa,.enb){display:none!important}'
+  /* Today */
+  +'html[data-st31] #app .dh .dh-c[data-h32]{background-image:var(--h32)!important;background-size:cover!important;background-position:50% 12%!important}'
+  +'.h32h{position:absolute;top:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}.h32h i{position:absolute;inset:-30px;background:var(--h32) center/cover;filter:blur(18px) saturate(.95);opacity:.9}.h32h img{position:absolute;left:50%;transform:translateX(-50%);top:92px;height:calc(100% - 98px);width:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}.h32h.n{clip-path:inset(82px 5.5% 0 5.5%)}';
+ document.head.appendChild(c);
+ render(1);
+})();
+
 </script>
 </body>
 </html>

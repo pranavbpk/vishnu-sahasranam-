@@ -1,0 +1,302 @@
+{
+ "note": "Simple meanings of Lakshmi Ashtottaram. Own words, drafts for guru review (22 Dec 2026).",
+ "about": {
+  "en": "Devī (Pārvatī) asks Īśvara (Śiva) for the 108 names of Mahālakṣmī. He tells them in fourteen verses. Each name shows one side of the Mother: knowledge, patience, kindness, plenty. She lives on Viṣṇu’s chest, and through Her we reach Him.",
+  "te": "దేవి (పార్వతి) మహాలక్ష్మి 108 నామాలు చెప్పమని ఈశ్వరుణ్ణి అడుగుతుంది. ఆయన పద్నాలుగు శ్లోకాలలో చెబుతాడు. ఒక్కో నామం అమ్మ ఒక్కో గుణాన్ని చూపుతుంది: విద్య, ఓర్పు, దయ, సమృద్ధి. ఆమె విష్ణువు వక్షస్థలంలో ఉంటుంది. ఆమె ద్వారానే మనం ఆయనను చేరతాం.",
+  "hi": "देवी (पार्वती) ईश्वर (शिव) से महालक्ष्मी के 108 नाम पूछती हैं। वे चौदह श्लोकों में बताते हैं। हर नाम माता का एक गुण दिखाता है: विद्या, क्षमा, दया, समृद्धि। वे विष्णु के वक्ष पर रहती हैं और उन्हीं के द्वारा हम उन तक पहुँचते हैं।"
+ },
+ "groups": [
+  [
+   1,
+   7,
+   "The question",
+   "ప్రశ్న",
+   "Devī asks, Īśvara agrees to tell.",
+   "దేవి అడుగుతుంది, ఈశ్వరుడు చెబుతాడు.",
+   "प्रश्न",
+   "देवी पूछती हैं, ईश्वर बताते हैं।"
+  ],
+  [
+   8,
+   9,
+   "Dhyānam",
+   "ధ్యానం",
+   "See the Mother in your mind.",
+   "మనసులో అమ్మను చూడండి.",
+   "ध्यानम्",
+   "मन में माता को देखें।"
+  ],
+  [
+   10,
+   23,
+   "The 108 names",
+   "108 నామాలు",
+   "Fourteen verses. This is the heart of the hymn.",
+   "పద్నాలుగు శ్లోకాలు. ఇదే స్తోత్రం ముఖ్య భాగం.",
+   "108 नाम",
+   "चौदह श्लोक। यही स्तोत्र का मुख्य भाग है।"
+  ],
+  [
+   24,
+   25,
+   "Prayer",
+   "ప్రార్థన",
+   "Mother, be kind to us always.",
+   "అమ్మా, ఎప్పుడూ దయ చూపు.",
+   "प्रार्थना",
+   "माँ, सदा कृपा करें।"
+  ],
+  [
+   26,
+   30,
+   "Phala-śruti",
+   "ఫలశ్రుతి",
+   "What chanting it gives.",
+   "చదివితే కలిగే ఫలం.",
+   "फलश्रुति",
+   "पढ़ने का फल।"
+  ]
+ ],
+ "m": {
+  "1": {
+   "c": "Devī asks Īśvara",
+   "ct": "దేవి ఈశ్వరుణ్ణి అడుగుతుంది",
+   "ch": "देवी ईश्वर से पूछती हैं",
+   "en": "Devī says: O God of gods, great Lord, You know past, present and future. You are full of kindness and always help Your devotees.",
+   "te": "దేవి అంటోంది: ఓ దేవదేవా! మహేశ్వరా! నీకు భూత, భవిష్యత్, వర్తమానాలు తెలుసు. నీవు దయామయుడవు, భక్తులను ఎప్పుడూ అనుగ్రహిస్తావు.",
+   "hi": "देवी कहती हैं: हे देवों के देव, महेश्वर! आप भूत, वर्तमान और भविष्य जानते हैं। आप दयालु हैं और भक्तों पर सदा कृपा करते हैं।"
+  },
+  "2": {
+   "c": "Please tell me the 108 names",
+   "ct": "108 నామాలు చెప్పమని కోరుతుంది",
+   "ch": "मुझे 108 नाम बताइए",
+   "en": "“I want to hear the 108 names of Lakṣmī as they truly are.” Īśvara is pleased and says: “Well asked, noble Devī! This gives great good fortune.”",
+   "te": "“లక్ష్మీదేవి 108 నామాలను ఉన్నది ఉన్నట్టు వినాలని ఉంది.” ఈశ్వరుడు సంతోషించి అంటాడు: “బాగా అడిగావు దేవీ! ఇది గొప్ప భాగ్యాన్ని ఇస్తుంది.”",
+   "hi": "“मैं लक्ष्मी जी के 108 नाम ठीक-ठीक सुनना चाहती हूँ।” ईश्वर प्रसन्न होकर कहते हैं: “बहुत अच्छा पूछा, देवी! यह महान सौभाग्य देने वाला है।”"
+  },
+  "3": {
+   "c": "What hearing it gives",
+   "ct": "వింటే కలిగే ఫలం",
+   "ch": "सुनने का फल",
+   "en": "It brings every kind of plenty, takes away wrongs and ends poverty. Just by hearing it, one gets a good life here and freedom in the end.",
+   "te": "ఇది అన్ని ఐశ్వర్యాలనూ ఇస్తుంది, పాపాలను పోగొడుతుంది, దారిద్ర్యాన్ని తొలగిస్తుంది. వింటేనే ఇక్కడ సుఖం, చివరికి మోక్షం కలుగుతాయి.",
+   "hi": "यह हर प्रकार का ऐश्वर्य देता है, पाप मिटाता है और दरिद्रता दूर करता है। केवल सुनने से ही यहाँ सुख और अंत में मुक्ति मिलती है।"
+  },
+  "4": {
+   "c": "A rare and secret hymn",
+   "ct": "అరుదైన, రహస్యమైన స్తోత్రం",
+   "ch": "दुर्लभ और गोपनीय स्तोत्र",
+   "en": "This holy hymn wins respect even from kings. It is a deep secret, hard to get even for the gods, and the home of all the sixty-four arts.",
+   "te": "ఈ దివ్య స్తోత్రం రాజుల ఆదరణను కూడా తెస్తుంది. ఇది చాలా రహస్యమైనది, దేవతలకు కూడా సులభంగా దొరకనిది, అరవై నాలుగు కళలకు నిలయం.",
+   "hi": "यह दिव्य स्तोत्र राजाओं का भी आदर दिलाता है। यह अत्यंत गोपनीय है, देवताओं को भी दुर्लभ है और चौंसठ कलाओं का घर है।"
+  },
+  "5": {
+   "c": "It gives the great treasures",
+   "ct": "గొప్ప నిధులను ఇస్తుంది",
+   "ch": "महान निधियाँ देता है",
+   "en": "It always gives the great treasures, beginning with Padma. All the gods honour it. It gives the eight special powers, beginning with becoming very small.",
+   "te": "పద్మం మొదలైన గొప్ప నిధులను ఎప్పుడూ ఇస్తుంది. దేవతలందరూ దీన్ని సేవిస్తారు. అణిమ మొదలైన ఎనిమిది సిద్ధులను ఇస్తుంది.",
+   "hi": "यह पद्म आदि महान निधियाँ सदा देता है। सभी देवता इसका आदर करते हैं। यह अणिमा आदि आठ सिद्धियाँ देता है।"
+  },
+  "6": {
+   "c": "Listen with a calm mind",
+   "ct": "ప్రశాంతమైన మనసుతో విను",
+   "ch": "शांत मन से सुनो",
+   "en": "“Why say more? It brings the Devī herself before you. Because I love you, I will tell it now. Listen with a calm mind.”",
+   "te": "“ఎక్కువ చెప్పడం ఎందుకు? ఇది దేవిని ప్రత్యక్షం చేస్తుంది. నీ మీద ప్రేమతో ఇప్పుడు చెబుతాను. ప్రశాంతమైన మనసుతో విను.”",
+   "hi": "“अधिक क्या कहूँ? यह देवी के साक्षात दर्शन कराता है। तुम्हारे प्रेम के कारण अब कहता हूँ। शांत मन से सुनो।”"
+  },
+  "7": {
+   "c": "Mahālakṣmī is the deity",
+   "ct": "మహాలక్ష్మి దీనికి దేవత",
+   "ch": "महालक्ष्मी इसकी देवता हैं",
+   "en": "Mahālakṣmī is the deity of these 108 names. The verse also tells the seed sound, the power and the nyāsa. Learn those from your guru.",
+   "te": "ఈ 108 నామాలకు మహాలక్ష్మి దేవత. బీజం, శక్తి, న్యాసం కూడా ఇక్కడ చెప్పారు. వాటిని గురువు దగ్గర నేర్చుకోండి.",
+   "hi": "इन 108 नामों की देवता महालक्ष्मी हैं। यहाँ बीज, शक्ति और न्यास भी बताए गए हैं। उन्हें अपने गुरु से सीखें।"
+  },
+  "8": {
+   "c": "See Her: lotus in hand, smiling",
+   "ct": "ధ్యానం: చేతిలో పద్మం, చిరునవ్వు",
+   "ch": "ध्यान: हाथ में कमल, प्रसन्न मुख",
+   "en": "I bow to the Mother with a lotus in Her hand and a happy face. She gives good fortune and Her hands say “do not fear”. She wears many jewels, gives devotees what they wish, and Hari, Hara and Brahmā serve Her. The treasures and powers stand beside Her.",
+   "te": "చేతిలో పద్మం, ప్రసన్నమైన ముఖం ఉన్న అమ్మకు నమస్కారం. ఆమె సౌభాగ్యాన్ని ఇస్తుంది, చేతులతో అభయం ఇస్తుంది. ఎన్నో మణుల నగలు ధరించి, భక్తుల కోరికలు తీరుస్తుంది. హరి, హరుడు, బ్రహ్మ ఆమెను సేవిస్తారు. పక్కన నిధులు, శక్తులు ఉంటాయి.",
+   "hi": "हाथ में कमल और प्रसन्न मुख वाली माता को प्रणाम। वे सौभाग्य देती हैं और हाथों से अभय देती हैं। अनेक रत्नों से सजी हैं और भक्तों की इच्छा पूरी करती हैं। हरि, हर और ब्रह्मा उनकी सेवा करते हैं। पास में निधियाँ और शक्तियाँ हैं।"
+  },
+  "9": {
+   "c": "O beloved of Hari, be kind to me",
+   "ct": "హరివల్లభా, నన్ను అనుగ్రహించు",
+   "ch": "हे हरिप्रिया, मुझ पर कृपा करें",
+   "en": "O lotus-eyed Mother with a lotus in Your hand, in shining white clothes, sandal paste and flowers! O beloved of Hari, You bring good to the three worlds. Be kind to me.",
+   "te": "పద్మాల వంటి కళ్ళు, చేతిలో పద్మం, తెల్లని వస్త్రాలు, గంధం, పూలమాలలతో ప్రకాశించే అమ్మా! హరికి ప్రియమైనదానా! మూడు లోకాలకు సంపద ఇచ్చే తల్లీ, నన్ను అనుగ్రహించు.",
+   "hi": "कमल जैसे नेत्रों वाली, हाथ में कमल लिए, उजले वस्त्र, चंदन और माला से शोभित माता! हे हरि की प्रिया, तीनों लोकों का कल्याण करने वाली, मुझ पर प्रसन्न हों।"
+  },
+  "10": {
+   "c": "She is Nature, knowledge and faith",
+   "ct": "ఆమే ప్రకృతి, విద్య, శ్రద్ధ",
+   "ch": "वे ही प्रकृति, विद्या और श्रद्धा हैं",
+   "en": "She is Nature and all that comes from it. She is knowledge, and does good to every being. She is faith, greatness and sweet fragrance. I bow to Her, whose very self is the Supreme.",
+   "te": "ఆమె ప్రకృతి, దాని నుండి వచ్చే అన్ని రూపాలు. ఆమె విద్య, అన్ని ప్రాణులకూ మేలు చేస్తుంది. ఆమే శ్రద్ధ, ఐశ్వర్యం, సుగంధం. పరమాత్మ స్వరూపిణి అయిన ఆమెకు నమస్కారం.",
+   "hi": "वे प्रकृति हैं और उससे बने सब रूप भी। वे विद्या हैं और सब प्राणियों का हित करती हैं। वे श्रद्धा, वैभव और सुगंध हैं। परमात्म-स्वरूपा माता को प्रणाम।"
+  },
+  "11": {
+   "c": "She is speech, purity and nectar",
+   "ct": "ఆమే వాక్కు, పవిత్రత, అమృతం",
+   "ch": "वे ही वाणी, पवित्रता और अमृत हैं",
+   "en": "She is speech. She lives in the lotus and is pure. She is svāhā and svadhā, the words said when we make offerings. She is nectar, blessed and golden, always giving strength, and shining.",
+   "te": "ఆమే వాక్కు. పద్మంలో నివసించే పవిత్రురాలు. యజ్ఞాలలో పలికే స్వాహా, స్వధా ఆమే. ఆమే అమృతం, ధన్యురాలు, బంగారు కాంతి గలది, ఎప్పుడూ పోషించేది, ప్రకాశించేది.",
+   "hi": "वे वाणी हैं। कमल में रहने वाली, पवित्र हैं। आहुति के समय बोले जाने वाले स्वाहा और स्वधा वे ही हैं। वे अमृत, धन्य, स्वर्णमयी, सदा पोषण देने वाली और प्रकाशमयी हैं।"
+  },
+  "12": {
+   "c": "She is the patient Earth, born of the milk ocean",
+   "ct": "ఓర్పు గల భూమి, పాల సముద్రంలో పుట్టినది",
+   "ch": "वे क्षमाशील पृथ्वी हैं, क्षीरसागर से प्रकट हुईं",
+   "en": "She is Aditi and Diti, the first mothers. She is bright. She is the earth, and She holds the earth. I bow to the lovely one of the lotus, who is patience itself and was born from the milk ocean.",
+   "te": "ఆమె అదితి, దితి అనే ఆది తల్లులు. ప్రకాశించేది, భూమి, భూమిని మోసేది. పద్మంలో ఉండే అందమైన తల్లికి, ఓర్పు రూపమైన, పాల సముద్రంలో పుట్టిన ఆమెకు నమస్కారం.",
+   "hi": "वे अदिति और दिति, आदि माताएँ हैं। वे दीप्त हैं, पृथ्वी हैं और पृथ्वी को धारण करती हैं। कमल वाली सुंदर माता, जो स्वयं क्षमा हैं और क्षीरसागर से प्रकट हुईं, उन्हें प्रणाम।"
+  },
+  "13": {
+   "c": "She is grace, and She ends sorrow",
+   "ct": "ఆమే అనుగ్రహం, దుఃఖాన్ని పోగొట్టేది",
+   "ch": "वे कृपा हैं और शोक मिटाती हैं",
+   "en": "She is always ready to give grace. She is good understanding, without any fault, and dear to Hari. She has no sorrow, She is deathless and bright, and She takes away the sorrow of the world.",
+   "te": "ఆమె ఎప్పుడూ అనుగ్రహించడానికి సిద్ధంగా ఉంటుంది. ఆమే మంచి బుద్ధి, దోషం లేనిది, హరికి ప్రియమైనది. ఆమెకు శోకం లేదు, మరణం లేదు. ప్రకాశిస్తూ లోకంలోని దుఃఖాన్ని పోగొడుతుంది.",
+   "hi": "वे सदा कृपा करने को तैयार हैं। वे सद्बुद्धि हैं, निर्दोष हैं और हरि की प्रिय हैं। उन्हें शोक नहीं, मृत्यु नहीं। वे प्रकाशमयी हैं और संसार का शोक मिटाती हैं।"
+  },
+  "14": {
+   "c": "She is the home of dharma and compassion",
+   "ct": "ధర్మానికి నిలయం, కరుణ రూపం",
+   "ch": "वे धर्म का घर और करुणा हैं",
+   "en": "I bow to the home of dharma, compassion itself, the Mother of the world. She loves the lotus, holds the lotus, has eyes like the lotus and is as beautiful as the lotus.",
+   "te": "ధర్మానికి నిలయమైన, కరుణ స్వరూపమైన, లోకానికి తల్లి అయిన ఆమెకు నమస్కారం. ఆమెకు పద్మం ఇష్టం, చేతిలో పద్మం ఉంటుంది, కళ్ళు పద్మాల వంటివి, అందం కూడా పద్మం వంటిదే.",
+   "hi": "धर्म का घर, करुणा-स्वरूपा, जगत की माता को प्रणाम। उन्हें कमल प्रिय है, हाथ में कमल है, नेत्र कमल जैसे हैं और सौंदर्य भी कमल जैसा है।"
+  },
+  "15": {
+   "c": "Beloved of Padmanābha",
+   "ct": "పద్మనాభునికి ప్రియమైనది",
+   "ch": "पद्मनाभ की प्रिया",
+   "en": "She was born from the lotus and has a face like one. She is dear to Padmanābha, the Lord with the lotus at His navel, and She is Ramā, who gives joy. The goddess wears a garland of lotuses and smells of lotus.",
+   "te": "ఆమె పద్మంలో పుట్టింది, ముఖం పద్మం వంటిది. పద్మనాభునికి ప్రియమైనది. ఆనందం ఇచ్చే రమ ఆమే. పద్మాల మాల ధరించిన, పద్మాల సువాసన గల దేవి.",
+   "hi": "वे कमल से प्रकट हुईं, मुख कमल जैसा है। वे पद्मनाभ की प्रिया हैं, आनंद देने वाली रमा हैं। वे देवी कमलों की माला पहनती हैं और उनसे कमल की सुगंध आती है।"
+  },
+  "16": {
+   "c": "Her face is like the moon",
+   "ct": "చంద్రుని వంటి ముఖం",
+   "ch": "चंद्रमा जैसा मुख",
+   "en": "Her fragrance is holy. She is very pleased, always turned towards us to bless, and full of light. I bow to Her whose face is like the moon. She is cool like the moon, and the moon is Her brother.",
+   "te": "ఆమె సువాసన పవిత్రమైనది. ఎంతో ప్రసన్నంగా, అనుగ్రహించడానికి మన వైపే చూస్తూ, కాంతితో ఉంటుంది. చంద్రుని వంటి ముఖం గల ఆమెకు నమస్కారం. చంద్రుడు ఆమె సోదరుడు.",
+   "hi": "उनकी सुगंध पवित्र है। वे अत्यंत प्रसन्न हैं, कृपा करने को हमारी ओर मुख किए हैं और प्रकाशमयी हैं। चंद्रमा जैसे मुख वाली माता को प्रणाम। चंद्रमा उनके भाई हैं।"
+  },
+  "17": {
+   "c": "Cool as the moon, She gives joy",
+   "ct": "చంద్రునిలా చల్లగా, ఆనందం ఇస్తుంది",
+   "ch": "चंद्रमा सी शीतल, आनंद देने वाली",
+   "en": "She has four arms and a form like the moon. She is Indirā, cool as moonlight. She creates joy, gives strength, is good itself, does good to us, and is always true.",
+   "te": "ఆమెకు నాలుగు చేతులు, చంద్రుని వంటి రూపం. ఆమే ఇందిర, వెన్నెలలా చల్లనిది. ఆనందాన్ని కలిగిస్తుంది, పోషిస్తుంది. ఆమే మంగళం, మనకు మంగళం చేస్తుంది, పతివ్రత.",
+   "hi": "उनकी चार भुजाएँ और चंद्रमा जैसा रूप है। वे इंदिरा हैं, चाँदनी सी शीतल। वे आनंद देती हैं, पोषण देती हैं, स्वयं मंगल हैं, हमारा मंगल करती हैं और सती हैं।"
+  },
+  "18": {
+   "c": "Mother of all, She ends poverty",
+   "ct": "జగన్మాత, దారిద్ర్యాన్ని పోగొట్టేది",
+   "ch": "सबकी माता, दरिद्रता मिटाने वाली",
+   "en": "She is spotless, the mother of the universe. She is contentment, and She destroys poverty. She is a lake full of love, peaceful, dressed in white with white garlands. She is Śrī.",
+   "te": "ఆమె నిర్మలమైనది, విశ్వానికి తల్లి. తృప్తి ఆమే, దారిద్ర్యాన్ని నాశనం చేస్తుంది. ప్రేమతో నిండిన కొలను వంటిది, శాంతమైనది, తెల్లని మాలలు, వస్త్రాలు ధరించేది. ఆమే శ్రీదేవి.",
+   "hi": "वे निर्मल हैं, विश्व की माता हैं। वे संतोष हैं और दरिद्रता मिटाती हैं। वे प्रेम से भरा सरोवर हैं, शांत हैं, श्वेत वस्त्र और माला पहनती हैं। वे ही श्री हैं।"
+  },
+  "19": {
+   "c": "Bright as the sun, She lives in the bilva tree",
+   "ct": "సూర్యునిలా వెలుగు, బిల్వ వృక్షంలో నివాసం",
+   "ch": "सूर्य सी तेजस्वी, बिल्व में रहने वाली",
+   "en": "She shines like the sun and lives in the bilva tree. She is graceful and famous. She is the earth that holds all wealth. Her form is noble, golden like a deer, and She wears golden garlands.",
+   "te": "సూర్యునిలా ప్రకాశిస్తుంది, బిల్వ వృక్షంలో నివసిస్తుంది. అందమైనది, కీర్తి గలది. సంపదను మోసే భూమి ఆమే. ఉదారమైన రూపం, లేడి వంటి బంగారు వన్నె, బంగారు మాలలు గలది.",
+   "hi": "वे सूर्य सी चमकती हैं और बिल्व वृक्ष में रहती हैं। वे सुंदर और यशस्विनी हैं। सारा धन धारण करने वाली पृथ्वी वे ही हैं। उनका रूप उदार है, हिरनी सा सुनहरा है और वे सोने की मालाएँ पहनती हैं।"
+  },
+  "20": {
+   "c": "She gives wealth, grain and success",
+   "ct": "ధనం, ధాన్యం, సిద్ధి ఇస్తుంది",
+   "ch": "धन, धान्य और सफलता देने वाली",
+   "en": "She gives wealth and grain. She is success itself, gentle and kind, and gives what is good. She lives in the homes of kings. She is joy. She is Varalakṣmī, who gives boons and riches.",
+   "te": "ధనం, ధాన్యం ఇస్తుంది. ఆమే సిద్ధి, సౌమ్యమైనది, శుభాలను ఇస్తుంది. రాజుల ఇళ్ళలో ఉంటుంది. ఆమే ఆనందం. వరాలు, సంపదలు ఇచ్చే వరలక్ష్మి ఆమే.",
+   "hi": "वे धन और धान्य देती हैं। वे सिद्धि हैं, सौम्य हैं और शुभ देती हैं। वे राजमहलों में रहती हैं। वे आनंद हैं। वर और धन देने वाली वरलक्ष्मी वे ही हैं।"
+  },
+  "21": {
+   "c": "She lives on Viṣṇu’s chest",
+   "ct": "విష్ణువు వక్షస్థలంలో నివసిస్తుంది",
+   "ch": "विष्णु के वक्ष पर विराजमान",
+   "en": "She is auspicious, with walls of gold around Her. She is the daughter of the ocean, and victory itself. I bow to the blessed goddess who lives on the chest of Viṣṇu.",
+   "te": "ఆమె శుభమైనది, బంగారు ప్రాకారాల మధ్య ఉంటుంది. సముద్రుని కూతురు, జయం ఆమే. విష్ణువు వక్షస్థలంలో ఉండే మంగళ దేవికి నమస్కారం.",
+   "hi": "वे शुभ हैं, सोने के परकोटे में रहती हैं। वे समुद्र की पुत्री हैं और स्वयं विजय हैं। विष्णु के वक्षःस्थल पर रहने वाली मंगलमयी देवी को प्रणाम।"
+  },
+  "22": {
+   "c": "Viṣṇu’s wife, She stops every trouble",
+   "ct": "విష్ణుపత్ని, అన్ని కష్టాలను ఆపుతుంది",
+   "ch": "विष्णुपत्नी, हर संकट रोकने वाली",
+   "en": "She is Viṣṇu’s wife, with kind and clear eyes. She rests in Nārāyaṇa alone. This goddess breaks poverty and keeps away every kind of trouble.",
+   "te": "ఆమె విష్ణుపత్ని, ప్రసన్నమైన కళ్ళు గలది. నారాయణుణ్ణే ఆశ్రయించి ఉంటుంది. ఈ దేవి దారిద్ర్యాన్ని ధ్వంసం చేస్తుంది, అన్ని ఉపద్రవాలను ఆపుతుంది.",
+   "hi": "वे विष्णु की पत्नी हैं, उनके नेत्र प्रसन्न हैं। वे नारायण में ही आश्रय लेती हैं। ये देवी दरिद्रता का नाश करती हैं और हर संकट को रोकती हैं।"
+  },
+  "23": {
+   "c": "She rules all the worlds",
+   "ct": "అన్ని లోకాలనూ పాలించేది",
+   "ch": "सभी लोकों की स्वामिनी",
+   "en": "She is the nine Durgās and Mahākālī. She is the soul within Brahmā, Viṣṇu and Śiva. She knows the past, present and future. I bow to the ruler of all the worlds.",
+   "te": "ఆమె నవదుర్గలు, మహాకాళి. బ్రహ్మ, విష్ణు, శివులలో ఉండే ఆత్మ. భూత, భవిష్యత్, వర్తమానాలు తెలిసినది. లోకాలన్నిటినీ పాలించే భువనేశ్వరికి నమస్కారం.",
+   "hi": "वे नवदुर्गा और महाकाली हैं। वे ब्रह्मा, विष्णु और शिव की आत्मा हैं। वे भूत, वर्तमान और भविष्य जानती हैं। सब लोकों की स्वामिनी भुवनेश्वरी को प्रणाम।"
+  },
+  "24": {
+   "c": "Queen of Śrīraṅgam, light of the world",
+   "ct": "శ్రీరంగ నాయకి, లోకానికి దీపం",
+   "ch": "श्रीरंगम की स्वामिनी, जगत का दीपक",
+   "en": "I bow to Lakṣmī, daughter of the king of the milk ocean and Lady of Śrīraṅgam. All the wives of the gods serve Her. She is the one lamp of the world. Brahmā, Indra and Śiva got their greatness from Her gentle glance. The three worlds are Her family, and She is dear to Mukunda.",
+   "te": "పాల సముద్ర రాజు కూతురు, శ్రీరంగ నాయకి అయిన లక్ష్మికి నమస్కారం. దేవతా స్త్రీలందరూ ఆమెకు సేవ చేస్తారు. లోకానికి ఆమె ఒక్కటే దీపం. ఆమె కటాక్షంతోనే బ్రహ్మ, ఇంద్రుడు, శివుడు వైభవం పొందారు. మూడు లోకాలు ఆమె కుటుంబం. ఆమె ముకుందునికి ప్రియమైనది.",
+   "hi": "क्षीरसागर के राजा की पुत्री, श्रीरंगम की स्वामिनी लक्ष्मी को प्रणाम। सभी देव-पत्नियाँ उनकी सेवा करती हैं। वे जगत का एकमात्र दीपक हैं। उनकी कोमल दृष्टि से ही ब्रह्मा, इंद्र और शिव को वैभव मिला। तीनों लोक उनका परिवार हैं और वे मुकुंद की प्रिया हैं।"
+  },
+  "25": {
+   "c": "Mother, I bow to You. Always be kind",
+   "ct": "అమ్మా, నమస్కారం. ఎప్పుడూ దయ చూపు",
+   "ch": "माँ, आपको प्रणाम। सदा कृपा करें",
+   "en": "Mother Kamalā, I bow to You. Your eyes are like lotus petals and You live in the lotus of Śrī Viṣṇu’s heart. Mother of all, born of the milk ocean, soft and fair as a lotus: be kind always. You are the shelter of all who bow to You.",
+   "te": "అమ్మా కమలా! నీకు నమస్కారం. నీ కళ్ళు పద్మ దళాల వంటివి. శ్రీ విష్ణువు హృదయ కమలంలో నివసిస్తావు. విశ్వానికి తల్లివి, పాల సముద్రంలో పుట్టావు, పద్మంలా కోమలమైనదానివి. నమస్కరించేవారికి శరణు ఇచ్చే తల్లీ, ఎప్పుడూ దయ చూపు.",
+   "hi": "माँ कमला, आपको प्रणाम। आपके नेत्र कमल की पंखुड़ियों जैसे हैं और आप श्री विष्णु के हृदय-कमल में रहती हैं। विश्व की माता, क्षीरसागर से प्रकट, कमल सी कोमल! प्रणाम करने वालों की शरण, सदा प्रसन्न रहें।"
+  },
+  "26": {
+   "c": "Three times a day, for six months",
+   "ct": "రోజుకు మూడుసార్లు, ఆరు నెలలు",
+   "ch": "दिन में तीन बार, छह महीने",
+   "en": "The verse says: one who chants it morning, noon and evening for six months, with self-control, breaks poverty and gets everything without strain.",
+   "te": "ఇంద్రియ నిగ్రహంతో ఆరు నెలలు, రోజుకు మూడు వేళలా జపించేవారు దారిద్ర్యాన్ని పోగొట్టుకుని అన్నీ సులభంగా పొందుతారని శ్లోకం చెబుతుంది.",
+   "hi": "श्लोक कहता है: जो संयम के साथ छह महीने तक तीनों समय जप करता है, वह दरिद्रता मिटाकर सब कुछ सहज पा लेता है।"
+  },
+  "27": {
+   "c": "These 108 are very special",
+   "ct": "ఈ 108 ఎంతో విశేషమైనవి",
+   "ch": "ये 108 नाम अति विशेष हैं",
+   "en": "Among the thousands of names of the Devī, these 108 are especially holy. Through them one gains Śrī, even after being poor for countless births.",
+   "te": "దేవి వేల నామాలలో ఈ 108 ఎంతో పుణ్యమైనవి. కోటి జన్మల దరిద్రుడైనా వీటితో శ్రీని (సంపదను) పొందుతాడు.",
+   "hi": "देवी के हज़ारों नामों में ये 108 विशेष पुण्य वाले हैं। करोड़ों जन्मों का दरिद्र भी इनसे श्री को पा लेता है।"
+  },
+  "28": {
+   "c": "On Fridays, for one year",
+   "ct": "శుక్రవారాలు, ఒక సంవత్సరం",
+   "ch": "शुक्रवार को, एक वर्ष",
+   "en": "A wise person who chants it a hundred times on Fridays for a year gains the eight kinds of plenty, like Kubera on this earth.",
+   "te": "ఒక సంవత్సరం పాటు శుక్రవారాలలో వందసార్లు చదివిన బుద్ధిమంతుడు భూమి మీద కుబేరునిలా అష్టైశ్వర్యాలు పొందుతాడు.",
+   "hi": "जो बुद्धिमान एक वर्ष तक शुक्रवार को सौ बार पढ़ता है, वह पृथ्वी पर कुबेर की तरह आठों ऐश्वर्य पाता है।"
+  },
+  "29": {
+   "c": "The hymn that frees from poverty",
+   "ct": "దారిద్ర్యం నుండి విడిపించే స్తోత్రం",
+   "ch": "दरिद्रता से छुड़ाने वाला स्तोत्र",
+   "en": "This hymn of the Mother’s hundred names is called “the one that frees from poverty”. Through it one gains Śrī, even after being poor for countless births.",
+   "te": "అమ్మ శతనామాల ఈ స్తోత్రం పేరు “దారిద్ర్య మోచనం”. కోటి జన్మల దరిద్రుడైనా దీనితో శ్రీని పొందుతాడు.",
+   "hi": "माता के सौ नामों का यह स्तोत्र “दारिद्र्य मोचन” कहलाता है। करोड़ों जन्मों का दरिद्र भी इससे श्री को पा लेता है।"
+  },
+  "30": {
+   "c": "Chant each morning, thinking of Her",
+   "ct": "రోజూ ఉదయం, ఆమెను తలుస్తూ చదవండి",
+   "ch": "रोज़ सुबह, उनका ध्यान करते हुए पढ़ें",
+   "en": "One enjoys a full life and in the end is united with the Lord. Chant it every morning to calm all sorrows. While chanting, think of the Devī wearing all Her ornaments.",
+   "te": "అన్ని సుఖాలు అనుభవించి, చివరికి భగవంతునితో సాయుజ్యం పొందుతారు. దుఃఖాలన్నీ పోవడానికి రోజూ ఉదయం చదవాలి. చదివేటప్పుడు అన్ని ఆభరణాలు ధరించిన దేవిని తలచుకోవాలి.",
+   "hi": "मनुष्य सब सुख भोगकर अंत में प्रभु से एक होता है। सब दुखों की शांति के लिए रोज़ सुबह पढ़ें। पढ़ते समय सब आभूषणों से सजी देवी का ध्यान करें।"
+  }
+ }
+}
