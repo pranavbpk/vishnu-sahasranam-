@@ -38,6 +38,15 @@ function ranged(req,resp){
   });
 }
 
+function sliced(req,resp){
+  return resp.blob().then(function(b){
+    var m=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||''),n=b.size,ty=resp.headers.get('Content-Type')||'audio/mp4';
+    if(!m)return new Response(b,{status:200,headers:{'Content-Type':ty,'Content-Length':String(n),'Accept-Ranges':'bytes'}});
+    var st=m[1]?+m[1]:Math.max(0,n-+m[2]),en=m[1]&&m[2]?Math.min(+m[2],n-1):n-1;
+    return new Response(b.slice(st,en+1,ty),{status:206,statusText:'Partial Content',headers:{'Content-Type':ty,'Content-Range':'bytes '+st+'-'+en+'/'+n,'Content-Length':String(en-st+1),'Accept-Ranges':'bytes'}});
+  });
+}
+
 self.addEventListener('fetch',function(e){
   var req=e.request;
   /* b619: Guru Dev page: always ask the server (a quick "has it changed?"), so a phone can never bring back an old build; saved copy only when offline */
@@ -61,7 +70,12 @@ self.addEventListener('fetch',function(e){
   }
   /* audio: saved copy first, then network (and save it) */
   /* the big 108 file streams straight from the internet (never stored here) */
-  if(/^audio\/(v2\/)?(all108|full[23]?)\./.test(p))return;
+  if(/^audio\/(v2\/)?(all108|full[23]?)\./.test(p)){
+    /* b631: Guru Dev only: when the user saved the Parayanam for offline use, answer from that copy (in slices, never the whole file at once) */
+    if(!/\/index-dev\.html/.test(req.referrer||'')||!/\.m4a$/.test(p))return;
+    e.respondWith(caches.open(AUD).then(function(c){return c.match(p)}).then(function(hit){return hit?sliced(req,hit):fetch(req)}).catch(function(){return fetch(req)}));
+    return;
+  }
   if(/^audio\/.*\.(m4a|mp3)$/.test(p)){
     e.respondWith(caches.open(AUD).then(function(c){
       return c.match(p).then(function(hit){
