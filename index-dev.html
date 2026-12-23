@@ -6252,7 +6252,7 @@ function vidCard(){var t=HVT[hvL()];return HOWVID?'<div class="hv-vid"><video id
 /* b421: once, after setup, a small card on Today offers the guide video; gone after Watch or Not now */
 function hv1Card(){if(!HOWVID||!S.setupDone||S.vidSeen)return '';var t=HVT[hvL()];return '<div class="hv1"><span class="hv1i">🎬</span><div class="hv1t"><b>'+t[2]+'</b><small>'+t[3]+'</small></div><div class="hv1b"><button class="hv1w" data-act="hv1go">'+t[4]+'</button><button class="hv1x" data-act="hv1x">'+t[5]+'</button></div></div>'}
 /* b452: "How the app works" — the rules in plain words, for users (owner 21 Nov: keep one place that explains every rule and update it with each change). Same content as claude/app-rules.md in the project. RULESV = build these rules were last checked. English for now; Telugu/Hindi after guru review. */
-var APPRULESV='Build 626 · 20 Dec 2026';
+var APPRULESV='Build 634 · 23 Dec 2026';
 var APPRULES=[
 ['🌅','Your daily practice',[
  'One practice a day, about 10 minutes. Tap <b>Start today’s practice</b> on Today.',
@@ -6274,6 +6274,8 @@ var APPRULES=[
  'The guide’s chanting is always shown.',
  'Change it any time with the level button: on the Today card, the Revise tab, and under the verse title while practising. Works even in the middle of practice.']],
 ['🔁','Revision',[
+ 'Away for 3 days or more? You come back gently: one verse you know on days 1 and 2, a short revision on day 3, then your normal practice. <b>Do my full practice</b> skips this. Old revisions are spread out, at most 3 a day.',
+ 'Today shows only <b>My stotras</b> (1 to 3). Change them in Learn › Choose my stotras. The others keep their progress.',
  'Each verse you learn comes back after <b>1 day</b>, then <b>3 days</b>, then <b>7 days</b>. After that it is <b>Kaṇṭhastham 🌿</b> (known by heart).',
  'In a revision the guide chants the whole verse and you chant it back.',
  'At the end: <b>How did it go?</b> 👍 <b>Good</b> moves it to the next step. 🔁 <b>Not yet</b> keeps it at the same step and brings it back tomorrow. The screen waits for your answer.',
@@ -8481,7 +8483,7 @@ if(panel==='again'){h+='<button class="agrst" data-act="mesub" data-v="bk"><span
  if(notice){h+='<div class="plain">'+notice+'</div>';notice=''}
  
  h+=hv1Card();h+=(S.setupDone&&!S.rdSeen?rd4(1):'');h+='<!--#TODAY-->';var rvL=mkList().filter(function(x){return x.r}),nwL=mkList().filter(function(x){return !x.r});
- h+=S.doneDay===tdy()?'<div class="tcard tdone">'+(tdL()==='D'?tdDone():true?(function(sk){return '<div class="tdn gemr"><span class="lf">🪴</span><b class="tt">Practice done<br>for today</b><span class="ring" style="--p:'+Math.min(100,sk/7*100)+'%"><i><b>'+sk+'</b><small>'+(sk===1?'DAY':'DAYS')+'</small></i></span></div>'})(streak()):'<div class="tdn">\u2705 <b>Practice done for today</b><span>\ud83d\udd25 '+streak()+' day'+(streak()===1?'':'s')+'</span></div>')+(tdL()==='D'?'':tdMsg()):'<div class="tcard"><div class="thead th2"><span class="thl2"><h2>Today\'s practice</h2>'+lvlChip('thl')+'</span>'+(tdL()==='D'&&S.doneDay!==tdy()?tckHead(rvL,nwL):tdL()==='D'&&!(rvL.length+nwL.length)?'':'<span class="mins">\u23f1 '+(tdL()==='D'?(rvL.length*2+nwL.length*6):10)+' min</span>')+'</div>';
+ h+=S.doneDay===tdy()?'<div class="tcard tdone">'+(tdL()==='D'?tdDone():true?(function(sk){return '<div class="tdn gemr"><span class="lf">🪴</span><b class="tt">Practice done<br>for today</b><span class="ring" style="--p:'+Math.min(100,sk/7*100)+'%"><i><b>'+sk+'</b><small>'+(sk===1?'DAY':'DAYS')+'</small></i></span></div>'})(streak()):'<div class="tdn">\u2705 <b>Practice done for today</b><span>\ud83d\udd25 '+streak()+' day'+(streak()===1?'':'s')+'</span></div>')+(tdL()==='D'?'':tdMsg()):'<div class="tcard"><div class="thead th2"><span class="thl2"><h2>Today\'s practice</h2>'+lvlChip('thl')+'</span>'+(tdL()==='D'&&S.doneDay!==tdy()?tckHead(rvL,nwL):tdL()==='D'&&!(rvL.length+nwL.length)?'':'<span class="mins">\u23f1 '+(tdL()==='D'?(rvL.length*2+nwL.length*6):erOn()?3:10)+' min</span>')+'</div>';
  if(fin)h+='<div class="mute">All added verses are finished</div>';
  else if(S.doneDay!==tdy()&&tdL()==='D'){h+=tdCheck(rvL,nwL)}
  else if(S.doneDay!==tdy()&&(tdL()==='C'||tdL()==='D')){var vfl=function(n){var x=V[vIdx(n)],fm=S.main||'sa';return x&&x[fm]?x[fm][0]:''},zr=function(n,r){return '<div class="zq '+(r?'r':'n')+'"><span class="zqn">'+n+'</span><span class="zqt"><b>'+(r?'\ud83d\udd01 Revise':'\u2728 New verse')+'</b><span class="'+((S.main||'sa')==='te'?'te':(S.main||'sa')==='en'?'enb':'sa')+'">'+vfl(n)+'</span></span><span class="zqk">'+(r?'2':'6')+' min</span></div>'},rn=rvL.map(function(x){return V[x.i].n}),sh=rn.length>4?rn.slice(0,3):rn;h+='<div class="zql">'+sh.map(function(n){return zr(n,1)}).join('')+(rn.length>sh.length?'<div class="zq zqm">+ '+(rn.length-sh.length)+' more to revise: '+rn.slice(3).join(', ')+'</div>':'')+nwL.map(function(x){return zr(V[x.i].n,0)}).join('')+'</div>'}
@@ -9614,7 +9616,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=633,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=634,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -9946,7 +9948,7 @@ function goNext(){mgStop();rpHalt();DVS=false;MGD={};
   sv();
   if(nextIsNew){transMsg='\ud83d\ude4f Wonderful! You have revised what you learned. Now, let us learn something new.';trcStart();render(1);return}
   stopRecIfActive();if(vi<LST.length-1){vi++;tab='say';selW=0;render(1);if(GS.on)rpStart()}
-  else{GS.on=false;GS.afterRec=false;addDay();setStep(0,1);setStep(1,1);setStep(2,1);setStep(4,1);var wasRecap=LST.length&&LST[0].rt==='recap',rv1=!!LST.rv1,single=!!LST.single||rv1,rvn=rv1?V[LST[0].i].n:0;if(!wasRecap&&!single){S.pos=Math.min(S.pos+S.pace,V.length);while(S.pos<V.length&&S.learned.indexOf(V[S.pos].n)>=0)S.pos++}if(!single){S.doneDay=tdy();S.doneAt=Date.now();S.extraOpen='';try{S.dayv=S.dayv||{};(S.dayv[tdy()]=S.dayv[tdy()]||{l:[],r:[],k:[]}).f=1}catch(e){}}skipN=false;nudge=false;sv();view='home';notice='';END={more:!single&&!wasRecap&&S.pos<V.length,msg:rv1?(RVNY[rvn]?'Verse '+rvn+' comes back tomorrow for another go.':S.rev[rvn]?'✓ Verse '+rvn+' revised · back in '+Math.round((dnum2(S.rev[rvn].due)-dnum2(tdy()))/864e5)+' days.':'✓ Verse '+rvn+' revised · now Kaṇṭhastham 🌿'):single?'You practised verse '+V[LST[0].i].n+' again.':wasRecap?'You chanted everything you have learned so far.':'Today\'s practice is complete. You learned '+(nwCount())+' new verse'+(nwCount()===1?'':'s')+' today.'};render(1)}}
+  else{GS.on=false;GS.afterRec=false;addDay();setStep(0,1);setStep(1,1);setStep(2,1);setStep(4,1);var wasRecap=LST.length&&LST[0].rt==='recap',rv1=!!LST.rv1,single=!!LST.single||rv1,rvn=rv1?V[LST[0].i].n:0;if(!wasRecap&&!single&&!LST.er){S.pos=Math.min(S.pos+S.pace,V.length);while(S.pos<V.length&&S.learned.indexOf(V[S.pos].n)>=0)S.pos++}if(!single){var er34=LST.er?erDone():'';S.doneDay=tdy();S.doneAt=Date.now();S.extraOpen='';try{S.dayv=S.dayv||{};(S.dayv[tdy()]=S.dayv[tdy()]||{l:[],r:[],k:[]}).f=1}catch(e){}}skipN=false;nudge=false;sv();view='home';notice='';END={more:!single&&!wasRecap&&S.pos<V.length,msg:rv1?(RVNY[rvn]?'Verse '+rvn+' comes back tomorrow for another go.':S.rev[rvn]?'✓ Verse '+rvn+' revised · back in '+Math.round((dnum2(S.rev[rvn].due)-dnum2(tdy()))/864e5)+' days.':'✓ Verse '+rvn+' revised · now Kaṇṭhastham 🌿'):single?'You practised verse '+V[LST[0].i].n+' again.':wasRecap?'You chanted everything you have learned so far.':er34?er34:'Today\'s practice is complete. You learned '+(nwCount())+' new verse'+(nwCount()===1?'':'s')+' today.'};render(1)}}
 app.addEventListener('toggle',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('rlc'))RLOPEN=t.open;if(t&&t.classList&&t.classList.contains('opts'))optsOpen=t.open},true);
 app.addEventListener('click',function(e){
  var t=e.target.closest('[data-act]');if(!t)return;var a=t.dataset.act,v=t.dataset.v;
@@ -11153,7 +11155,7 @@ var _raf585=raFit;raFit=function(){var r=_raf585.apply(this,arguments);try{b85Ra
 function b85Cls(){document.documentElement.classList.toggle('b85ra',S.ral!=='f')}
 
 /* ---- 7: small pieces from their own files ---- */
-var B85PC=null;fetch('audio/v2/pc/pieces.json').then(function(r){return r.ok?r.json():null}).then(function(j){B85PC=j}).catch(function(){});
+var B85PC=null;
 function b85PcUrl(n,sg){if(!B85PC||TRK!=='vsn'||+n>108||sg<5||sg>8||!B85PC[n])return '';return 'audio/v2/pc/v'+('00'+n).slice(-3)+'abcd'.charAt(sg-5)+'.m4a'}
 function segBL(sg){return RP.pcf?[0,null]:segB(sg)}
 
@@ -14517,7 +14519,7 @@ render(1)})();
   +'#b20tp .ly28 .g26{display:none}#aa28 .aa-ly{margin:6px 2px 0;font-size:.82rem;color:#6b5443;text-align:center}';
  document.head.appendChild(c);
 })();
-window.PRE30=["content/arrangement.json", "content/dhyanam.json", "content/fullchant.json", "content/guru-explains.json", "content/hanuman-chalisa.json", "content/oneline.json", "content/parts-meanings.json", "content/stories.json", "content/stotras/hanuman-chalisa-meanings.json", "content/stotras/intro.json", "content/stotras/lakshmi-ashtottaram.json", "content/stotras/lakshmi-verses.json", "content/stotras/lakshmi-verses-meanings.json", "content/stotras/tiruppavai-learn.json", "content/stotras/narayana-kavacham-learn.json", "content/stotras/narayana-kavacham-audio.json", "content/stotras/narayana-kavacham-meanings.json", "content/stotras/narayana-kavacham.json", "content/stotras/tiruppavai-audio.json", "content/stotras/tiruppavai-meanings.json", "content/stotras/tiruppavai.json", "content/students.json", "content/time-capsule.json", "content/why-we-chant.json"];
+window.PRE30=["content/privacy.json", "content/arrangement.json", "content/dhyanam.json", "content/fullchant.json", "content/guru-explains.json", "content/hanuman-chalisa.json", "content/oneline.json", "content/parts-meanings.json", "content/stories.json", "content/stotras/hanuman-chalisa-meanings.json", "content/stotras/intro.json", "content/stotras/lakshmi-ashtottaram.json", "content/stotras/lakshmi-verses.json", "content/stotras/lakshmi-verses-meanings.json", "content/stotras/tiruppavai-learn.json", "content/stotras/narayana-kavacham-learn.json", "content/stotras/narayana-kavacham-audio.json", "content/stotras/narayana-kavacham-meanings.json", "content/stotras/narayana-kavacham.json", "content/stotras/tiruppavai-audio.json", "content/stotras/tiruppavai-meanings.json", "content/stotras/tiruppavai.json", "content/students.json", "content/time-capsule.json", "content/why-we-chant.json"];
 /* ===== b630 ===== */
 /* b630 (21 Dec 2026). Owner: could not close a stotra after choosing a layout (the layout covered the ✕); did not like A–D;
    wants picture, verse and meaning on one screen with no scrolling. Also: Learn tiles and "Continue" put away (old Learn back),
@@ -14634,6 +14636,34 @@ nk:{id:'nk',st:1,b:8000,p:0,c:43,name:'Narayana Kavacham',te:'నారాయణ
  text:'content/stotras/narayana-kavacham-learn.json',mean:'content/stotras/narayana-kavacham-meanings.json',audio:'content/stotras/narayana-kavacham-audio.json',dir:'audio/nk',pic:function(k){return 'img/nk/v'+k+({1:'b',5:'b',7:'b',30:'b',33:'b'}[k]||'')+'.webp'}},
 lk:{id:'lk',st:1,b:9000,p:0,c:30,name:'Lakshmi Ashtottaram',te:'లక్ష్మీ అష్టోత్తరం',hi:'लक्ष्मी अष्टोत्तरम्',ic:'🪷',im:'img/lk/v0.webp',sub:'108 names in 14 verses, with opening and prayer',script:'te',
  text:'content/stotras/lakshmi-verses.json',mean:'content/stotras/lakshmi-verses-meanings.json',audio:'content/stotras/lakshmi-verses-audio.json',dir:'audio/lk',pic:function(){return 'img/lk/v0.webp'}}};
+/* ===== b634 ===== */
+/* b634 (23 Dec 2026). Owner said yes to: a short return after missed days, Home with only my stotras, a privacy page.
+   1 Easy return (S.er): last practice 3 or more days ago → day 1 and 2 one known verse, day 3 up to 3 revisions, then normal.
+     Overdue revisions are spread out (at most 3 a day per stotra) so no pile waits; the real dates are kept in S.er.o and come
+     back when he taps "Do my full practice" (S.erX = that day). An easy day never moves S.pos (LST.er).
+   2 My stotras (S.my34, 1 to 3 of vsn/hc/tp/nk/lk): only these show in Today's practice. Progress of the others is kept.
+   3 Privacy: content/privacy.json → You › Privacy and privacy.html (tools/make-privacy.py). */
+function t34(e,t,h){return S.lang==='te'&&t?t:S.lang==='hi'&&h?h:e}
+/* ---- 1 easy return ---- */
+function erPlan(){return !!(S.er&&S.learned.length)}
+function erOn(){return erPlan()&&S.er.l!==tdy()&&S.doneDay!==tdy()}
+function erRevs(){var o={};for(var k in (S.trk||{}))if(k!==TRK&&S.trk[k]&&S.trk[k].rev)o[k]=S.trk[k].rev;o[TRK]=S.rev;return o}
+function erBack(){var o=S.er&&S.er.o||{},R=erRevs();for(var k in o)for(var n in o[k]){var r=R[k]&&R[k][n];if(r&&r.due===o[k][n][1])r.due=o[k][n][0]}}
+function erStart(){var R=erRevs(),td=dnum(tdy()),o={};for(var k in R){var L=Object.keys(R[k]).filter(function(n){var r=R[k][n];return r&&r.due&&dnum(r.due)<=td}).sort(function(a,b){return (R[k][b].stage||0)-(R[k][a].stage||0)||a-b});
+  o[k]={};L.forEach(function(n,i){var d=k!==TRK?3+Math.floor(i/3):i<2?i:2+Math.floor((i-2)/3),nd=addDays(d);o[k][n]=[R[k][n].due,nd];R[k][n].due=nd})}
+ S.er={n:0,d:tdy(),l:'',o:o};sv()}
+function erTick(){if(typeof PVW!=='undefined'&&PVW||S.erX===tdy()||S.doneDay===tdy()||!S.learned.length||lastGap()<3)return;if(S.er){if(S.er.d===tdy())return;erBack()}erStart()}
+function erDone(){if(!S.er)return '';S.er.n++;S.er.l=tdy();if(S.er.n>=3){S.er=null;return t34('Welcome back. From tomorrow, your normal practice.','మళ్ళీ స్వాగతం. రేపటి నుండి మీ మామూలు ప్రాక్టీస్.','फिर से स्वागत है। कल से आपका सामान्य अभ्यास।')}return t34('Good start. Tomorrow is short too.','మంచి ఆరంభం. రేపు కూడా చిన్నదే.','अच्छी शुरुआत। कल भी छोटा अभ्यास।')}
+function erFull(){erBack();S.er=null;S.erX=tdy();sv()}
+var _mk34=mkList;mkList=function(){var L=_mk34();if(!erOn())return L;L=L.filter(function(x){return x.r}).slice(0,[1,1,3][S.er.n]||3);
+ if(!L.length)for(var i=S.learned.length-1;i>=0;i--){var q=vIdx(S.learned[i]);if(q>=0){L=[{i:q,r:1,rt:'free'}];break}}L.er=1;return L};
+/* ---- 2 my stotras ---- */
+function fam34(){return ST31[TRK]?TRK:'vsn'}
+function my34(){if(!Array.isArray(S.my34)||!S.my34.length){var L=[fam34()],P=function(k){return trkProg(k)};['vsn'].concat(Object.keys(ST31)).filter(function(k){return L.indexOf(k)<0&&P(k)>0&&!(S.off31||{})[k]}).sort(function(a,b){return P(b)-P(a)}).forEach(function(k){if(L.length<3)L.push(k)});S.my34=L}return S.my34}
+/* learning a stotra adds it; with 3 already chosen, ask which one should rest */
+function my34Add(id){var k=ST31[id]?id:'vsn',L=my34();if(L.indexOf(k)>=0)return true;if(L.length<3){L.push(k);sv();return true}my34Open(k);return false}
+function my34Btn(){return '<button class="my34b" data-my34="open">🪷 '+t34('Choose my stotras','నా స్తోత్రాలు ఎంచుకోండి','मेरे स्तोत्र चुनें')+' <small>'+my34().length+' '+t34('of 3','/ 3','/ 3')+'</small></button>'}
+
 var ST31D={},ST31S={};
 function st31O(id){return (ST31&&ST31[id])||null}
 function st31On(){return !!(typeof ST31!=='undefined'&&ST31&&ST31[TRK])}
@@ -14666,7 +14696,7 @@ function st31Load(id,cb){var o=ST31[id];if(!o)return;if(ST31D[id]){cb&&cb();retu
  var net=Promise.all([get(o.text),get(o.mean),get(o.audio)]).then(function(r){if(!r[0].parts)return;var d={text:{parts:r[0].parts},mean:{m:r[1].m||{}},audio:r[2]||{}};try{localStorage.setItem(ck,JSON.stringify(d))}catch(e){}
   if(!ST31D[id]){ST31D[id]=d;cb&&cb()}});
  if(c&&c.text&&c.text.parts){ST31D[id]=c;cb&&cb()}return net}
-function st31Go(id){var go=function(){if(TRK!==id){if(!st31On())S.vtrk31=TRK;trkUse(id)}S.off31=S.off31||{};delete S.off31[id];LP='';HP='';HMS='';panel='';OWNP=null;view='home';HT='today';RVM.br=0;RVM.sel=[];RVM.rng=-1;RVM.flt='';sv();render(1);scrollTo(0,0);
+function st31Go(id){if(!my34Add(id))return;var go=function(){if(TRK!==id){if(!st31On())S.vtrk31=TRK;trkUse(id)}S.off31=S.off31||{};delete S.off31[id];LP='';HP='';HMS='';panel='';OWNP=null;view='home';HT='today';RVM.br=0;RVM.sel=[];RVM.rng=-1;RVM.flt='';sv();render(1);scrollTo(0,0);
   var t=trkO(TRK),x=document.createElement('div');x.className='mvtoast t31 notr';x.textContent=st31T('Learning now: ','ఇప్పుడు నేర్చుకుంటున్నది: ','अभी सीख रहे हैं: ')+(st31On()?st31T(t.name,t.te,t.hi):st31T('Vishnu Sahasranamam','విష్ణు సహస్రనామం','विष्णु सहस्रनाम'));document.body.appendChild(x);setTimeout(function(){x.remove()},2600)};
  if(id==='vsn')id=st31On()?S.vtrk31||'vsn':'vsn';if(!ST31[id])return go();st31Load(id,go)}
 /* Today's practice: rows for the stotras that are not on screen now, from their saved progress */
@@ -14674,11 +14704,11 @@ function st31Day(id){var p=(S.trk||{})[id]||{},t=parseD(tdy()),dv=(p.dayv||{})[t
  var due=Object.keys(p.rev||{}).map(Number).filter(function(n){var r=p.rev[n];return (p.learned||[]).indexOf(n)>=0&&r&&r.due&&parseD(r.due)<=t&&L.indexOf(n)<0&&R.indexOf(n)<0}).sort(function(a,b){return a-b}),nw=[];
  if(VV&&p.doneDay!==tdy())for(var i=p.pos||0;i<VV.length&&nw.length+L.length<(S.pace||1);i++)if((p.learned||[]).indexOf(VV[i].n)<0)nw.push(VV[i].n);
  var ok=function(n){return {n:n,d:nm(n),ok:1}},no=function(n){return {n:n,d:nm(n)}};return {rv:R.map(ok).concat(due.map(no)),nw:L.map(ok).concat(nw.map(no))}}
-function st31Src(id,o){todaySrc({id:'st_'+id,kind:'learn',name:o.name,ic:o.ic,img:function(){return o.im||IMG},zoom:o.im?'cover':'190%',act:'st31go',v:id,who:function(){if(id==='vsn')return st31On();return TRK!==id&&!!(S.trk&&S.trk[id])&&!(S.off31||{})[id]&&!!TRKD[id]},rev:function(){return st31Day(id).rv},nw:function(){return st31Day(id).nw}})}
+function st31Src(id,o){todaySrc({id:'st_'+id,kind:'learn',name:o.name,ic:o.ic,img:function(){return o.im||IMG},zoom:o.im?'cover':'190%',act:'st31go',v:id,who:function(){if(erPlan()||my34().indexOf(id)<0)return false;if(id==='vsn')return st31On();return TRK!==id&&!!TRKD[id]},rev:function(){return st31Day(id).rv},nw:function(){return st31Day(id).nw}})}
 /* Learn and "Change": cards */
 function st31Rows(){return Object.keys(ST31).map(function(k){var o=ST31[k],l=trkProg(k),on=TRK===k||(S.trk&&S.trk[k]);return '<button class="rli lrow" data-act="st31go" data-v="'+k+'"><span class="lci lci-im" style="background-image:url(\''+o.im+'\');background-size:cover;background-position:50% 20%"></span><span class="rlt"><b>'+o.name+'</b><small>'+(on?l+' of '+o.c+' learned':'Not started')+'</small></span><span class="rla">›</span></button>'}).join('')}
-function st31Lib(){return '<div class="rlh">MORE STOTRAS</div><div class="vpl">'+Object.keys(ST31).map(function(k){var o=ST31[k],l=trkProg(k),on=TRK===k,en=on||(S.trk&&S.trk[k]);
- return '<button class="vpr'+(on?' on':'')+'" data-act="st31go" data-v="'+k+'"><i style="background:url(\''+o.im+'\') 50% 15%/cover"></i><span><b>'+o.name+'</b><small>'+o.sub+' · '+l+' of '+o.c+' learned</small></span>'+(on?'<u>Learning</u>':'<s>›</s>')+'</button>'+(en&&!on?'<button class="off31" data-act="st31off" data-v="'+k+'">'+((S.off31||{})[k]?'＋ Show on Today again':'✕ Do not show on Today')+'</button>':'')}).join('')+'</div><div class="mute" style="padding:4px 6px 14px;font-size:.86rem">Every stotra has the same daily practice, revision and recording, and keeps its own progress.</div>'}
+function st31Lib(){return my34Btn()+'<div class="rlh">MORE STOTRAS</div><div class="vpl">'+Object.keys(ST31).map(function(k){var o=ST31[k],l=trkProg(k),on=TRK===k,en=on||(S.trk&&S.trk[k]);
+ return '<button class="vpr'+(on?' on':'')+'" data-act="st31go" data-v="'+k+'"><i style="background:url(\''+o.im+'\') 50% 15%/cover"></i><span><b>'+o.name+'</b><small>'+o.sub+' · '+l+' of '+o.c+' learned</small></span>'+(on?'<u>Learning</u>':'<s>›</s>')+'</button>'}).join('')+'</div><div class="mute" style="padding:4px 6px 14px;font-size:.86rem">Every stotra has the same daily practice, revision and recording, and keeps its own progress.</div>'}
 function st31Now(){if(!st31On())return '';var o=trkO(TRK);return '<div class="rlh">LEARNING NOW</div><div class="vpl"><button class="vpr on" data-act="slkgo"><i style="background:url(\''+o.im+'\') 50% 15%/cover"></i><span><b>'+o.name+'</b><small>'+S.learned.length+' of '+V.length+' learned</small></span><u>Learning</u></button></div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-act="st31off"]');if(!b)return;e.stopPropagation();e.preventDefault();var k=b.getAttribute('data-v');S.off31=S.off31||{};if(S.off31[k])delete S.off31[k];else S.off31[k]=1;sv();render()},true);
 (function(){
@@ -14707,7 +14737,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   Object.keys(h.lr||{}).forEach(function(i){if(!n(i))return;p.learned.push(n(i));p.hist[n(i)]={l:h.lr[i],p:h.lr[i]};var r=(h.rv||{})[i];if(r&&(r.st||0)<3&&r.due)p.rev[n(i)]={stage:r.st||0,due:r.due}});
   Object.keys(h.day||{}).forEach(function(d){p.dayv[d]={l:(h.day[d].l||[]).map(n),r:(h.day[d].r||[]).map(n)}});while(VV[p.pos]&&p.learned.indexOf(VV[p.pos].n)>=0)p.pos++;S.trk=S.trk||{};S.trk.hc=p;h.on=0;h.mig31=1;sv()}
  function ready(k){try{if(!TRKD[k]||TRK!==k)TRKD[k]=st31Build(k)}catch(e){return}if(k==='hc')mig();if(window.ST31W===k){window.ST31W='';if(TRK==='vsn'){trkUse(k)}}render(1)}
- Object.keys(ST31).forEach(function(k){if((S.trk&&S.trk[k])||window.ST31W===k||(k==='hc'&&S.hc&&!S.hc.mig31))st31Load(k,function(){ready(k)})});
+ Object.keys(ST31).forEach(function(k){if((S.trk&&S.trk[k])||(S.my34||[]).indexOf(k)>=0||window.ST31W===k||(k==='hc'&&S.hc&&!S.hc.mig31))st31Load(k,function(){ready(k)})});
  var _r=render;render=function(){var x=_r.apply(this,arguments);try{document.documentElement.toggleAttribute('data-st31',st31On());var q=document.getElementById('b631bg');if(!q){q=document.createElement('style');q.id='b631bg';document.head.appendChild(q)}var t=st31On()?'html[data-st31]{--vimg:url('+trkO(TRK).im+')!important}':'';if(q.textContent!==t)q.textContent=t}catch(e){}return x};
  if(HT==='hc')HT='today';
  var c=document.createElement('style');c.id='b631css2';c.textContent='html[data-st31] .b10-big[data-b10="all"],html[data-st31] .b10-big[data-b10="cab"]{display:none!important}'
@@ -14837,6 +14867,57 @@ var FY33={hc:{d1:4,d3:11,c1:16,c2:6,c3:5,c4:17,c5:1,c6:4,c7:8,c8:3,c9:10,c10:5,c
   /* Revise: one line */
   +'#app .b14rv.lg{white-space:nowrap;flex-wrap:nowrap}#app .b14rv.lg>span:last-child{overflow:hidden;text-overflow:ellipsis}';
  document.head.appendChild(c);
+})();
+
+
+
+/* ===== b634 (screens) ===== */
+(function(){
+ var W=window,T=t34,NM={vsn:['Vishnu Sahasranamam','విష్ణు సహస్రనామం','विष्णु सहस्रनाम']},want='';
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function sheet(id,t,h){var o=document.getElementById(id);if(!o){o=document.createElement('div');o.id=id;o.className='notr sh34';document.body.appendChild(o)}var b=o.querySelector('.s34-b'),y=b?b.scrollTop:0;
+  o.innerHTML='<div class="s34-w" role="dialog" aria-modal="true"><div class="s34-t"><b>'+t+'</b><button data-s34="x" aria-label="'+T('Close','మూసివేయండి','बंद करें')+'">✕</button></div><div class="s34-b">'+h+'</div></div>';o.querySelector('.s34-b').scrollTop=y;return o}
+ function shut(o){if(!o)return;var my=o.id==='my34';o.remove();if(my){want='';if(my34().indexOf(fam34())<0)st31Go(my34()[0]);else render(1)}}
+ /* ---- my stotras ---- */
+ function prog(k){if(k!=='vsn')return [trkProg(k),ST31[k].c];return [trkProg('vsn'),108]}
+ function myDraw(){var L=my34(),full=L.length>=3;
+  sheet('my34','🪷 '+T('My stotras','నా స్తోత్రాలు','मेरे स्तोत्र'),'<p>'+(want&&full?T('You already have 3. Tap one to rest it, then add the new one.','ఇప్పటికే 3 ఉన్నాయి. ఒకదాన్ని ఆపి, కొత్తది చేర్చండి.','पहले से 3 हैं। एक को विराम दें, फिर नया जोड़ें।'):T('Choose 1 to 3 for Today’s practice. One is best to begin with.','ఈరోజు ప్రాక్టీస్ కోసం 1 నుండి 3 ఎంచుకోండి. మొదట ఒకటే మంచిది.','आज के अभ्यास के लिए 1 से 3 चुनें। शुरुआत में एक ही अच्छा है।'))+'</p>'
+   +['vsn'].concat(Object.keys(ST31)).map(function(k){var o=k==='vsn'?null:ST31[k],on=L.indexOf(k)>=0,p=prog(k),off=on?L.length<2:full;return '<button class="m34'+(on?' on':'')+(k===want?' w':'')+'" data-my34="'+k+'" aria-pressed="'+on+'"'+(off?' aria-disabled="true"':'')+'><i style="background-image:url(\''+(o?o.im:IMG)+'\');background-size:'+(o?'cover':'190%')+'"></i><span><b>'+(o?T(o.name,o.te,o.hi):T.apply(null,NM.vsn))+'</b><small>'+p[0]+' / '+p[1]+' '+T('learned','నేర్చుకున్నవి','सीखे')+'</small></span><em>'+(on?'✓':'＋')+'</em></button>'}).join('')
+   +'<p class="s34-m" role="status">'+T('Resting one keeps all its progress. Every stotra is always in Learn.','ఆపినా ప్రగతి అంతా భద్రం. అన్ని స్తోత్రాలు ఎప్పుడూ “నేర్చుకోండి”లో ఉంటాయి.','विराम देने पर भी प्रगति सुरक्षित है। सारे स्तोत्र हमेशा “सीखें” में हैं।')+'</p><button class="s34-go" data-s34="x">'+T('Done','సరే','हो गया')+'</button>')}
+ W.my34Open=function(k){want=k||'';myDraw()};
+ function myTap(k){var L=my34(),i=L.indexOf(k),say=function(t){var m=document.querySelector('#my34 .s34-m');if(m){m.textContent=t;m.classList.add('hot')}};
+  if(i>=0){if(L.length<2)return say(T('Keep at least one.','కనీసం ఒకటి ఉండాలి.','कम से कम एक रखें।'));L.splice(i,1);if(want&&want!==k){var w=want;want='';L.push(w);load(w)}sv();return myDraw()}
+  if(L.length>=3)return say(T('Three at most. Tap one with ✓ to rest it first.','గరిష్ఠంగా మూడు. ముందు ✓ ఉన్న ఒకదాన్ని ఆపండి.','ज़्यादा से ज़्यादा तीन। पहले ✓ वाले एक को विराम दें।'));L.push(k);load(k);sv();myDraw()}
+ function load(k){if(ST31[k])st31Load(k,function(){try{if(!TRKD[k])TRKD[k]=st31Build(k)}catch(e){}if(!document.getElementById('my34'))render(1)})}
+ /* ---- easy return card, my stotras link ---- */
+ function today(){document.querySelectorAll('#app .er34,#app .my34l').forEach(function(x){x.remove()});if(view!=='home'||HT!=='today'||OWNP||LP)return;var c=document.querySelector('#app .tcard');if(!c)return;
+  if(erPlan()){var dn=!erOn(),n=dn?S.er.n:S.er.n+1,h=c.querySelector('.thead'),x='<div class="er34 notr"><div><b>🌱 '+(dn?T('Short day ','చిన్న రోజు ','छोटा दिन ')+n+T(' of 3 done',' / 3 పూర్తయింది',' / 3 पूरा'):T('Easy return · day ','తేలికగా మళ్ళీ మొదలు · రోజు ','आसान वापसी · दिन ')+n+T(' of 3',' / 3',' / 3'))+'</b><small>'+(dn?(n<2?T('Tomorrow: one more verse you know.','రేపు: మీకు వచ్చిన ఇంకో శ్లోకం.','कल: एक और श्लोक जो आपको आता है।'):T('Tomorrow: a short revision.','రేపు: చిన్న రివిజన్.','कल: छोटा रिवीज़न।')):n<3?T('Just one verse you know, about 3 minutes.','మీకు వచ్చిన ఒక్క శ్లోకం, సుమారు 3 నిమిషాలు.','बस एक श्लोक जो आपको आता है, लगभग 3 मिनट।'):T('A short revision. Tomorrow, back to normal.','చిన్న రివిజన్. రేపటి నుండి మామూలుగా.','छोटा रिवीज़न। कल से सामान्य।'))+'</small></div>'+(dn?'':'<button data-er34="full">'+T('Do my full practice','పూర్తి ప్రాక్టీస్ చేస్తాను','पूरा अभ्यास करूँगा')+'</button>')+'</div>';
+   if(h)h.insertAdjacentHTML('afterend',x);else c.insertAdjacentHTML('afterbegin',x)}
+  if(!erPlan()&&my34().length>1){var k=c.querySelector('.tck,.tts');if(k)k.insertAdjacentHTML('afterend','<button class="my34l notr" data-my34="open">🪷 '+T('My stotras','నా స్తోత్రాలు','मेरे स्तोत्र')+': '+my34().length+' · '+T('Change','మార్చండి','बदलें')+' ›</button>')}}
+ function learn(){if(view!=='home'||HT!=='lib'||OWNP||LP||document.querySelector('#app .my34b'))return;var a=document.querySelector('#app .rlist [data-act="st31go"][data-v="lk"]'),l=a&&a.closest('.rlist');if(l)l.insertAdjacentHTML('beforebegin',my34Btn())}
+ /* ---- privacy ---- */
+ var PV=null,ask=0,msg='';
+ function pvDraw(){var l=S.lang==='te'||S.lang==='hi'?S.lang:'en',on=typeof b97On==='function'&&b97On()&&B97ME;
+  sheet('pv34','🔒 '+esc(PV.title[l]),'<p class="pv-l">'+esc(PV.lead[l])+'</p>'+PV.parts.map(function(p){return '<h3>'+p.ic+' '+esc(p[l][0])+'</h3><ul>'+p[l][1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}).join('')
+   +(on?'<button class="pv-d" data-pv34="del">🗑 '+(ask?T('Tap again to delete it for good','శాశ్వతంగా తొలగించడానికి మళ్ళీ నొక్కండి','हमेशा के लिए मिटाने को फिर दबाएँ'):T('Delete my online backup','నా ఆన్‌లైన్ బ్యాకప్ తొలగించు','मेरा ऑनलाइन बैकअप मिटाएँ'))+'</button>':'')+'<p class="s34-m" role="status">'+esc(msg)+'</p>')}
+ W.pv34=function(){ask=0;msg='';if(typeof b97On==='function'&&b97On()&&B97ME===null)b97Me().then(function(){if(document.getElementById('pv34')&&PV)pvDraw()});if(PV)return pvDraw();
+  fetch('content/privacy.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){PV=j;pvDraw()}).catch(function(){sheet('pv34','🔒 '+T('Your privacy','మీ గోప్యత','आपकी निजता'),'<p>'+T('Could not open it. Please try again when online.','తెరవలేకపోయాం. ఇంటర్నెట్ ఉన్నప్పుడు మళ్ళీ ప్రయత్నించండి.','खुल नहीं सका। इंटरनेट होने पर फिर कोशिश करें।')+'</p>')})};
+ function del(){if(!ask){ask=1;return pvDraw()}ask=0;fetch('/api/progress',{method:'DELETE',credentials:'same-origin'}).then(b97Err).then(function(){S.b93auto='0';S.b93bk=0;sv();msg=T('✓ Deleted. Automatic backup is off. Your progress on this phone is unchanged.','✓ తొలగించాం. ఆటో బ్యాకప్ ఆఫ్. ఈ ఫోన్‌లో ప్రగతి అలాగే ఉంది.','✓ मिट गया। अपने-आप बैकअप बंद है। इस फ़ोन की प्रगति वैसी ही है।')}).catch(function(){msg=T('Could not delete it. Sign in again under Back up my progress, then try once more.','తొలగించలేకపోయాం. మళ్ళీ సైన్ ఇన్ చేసి ప్రయత్నించండి.','मिटा नहीं सके। फिर साइन इन करके कोशिश करें।')}).then(function(){if(document.getElementById('pv34'))pvDraw()})}
+ function row(){if(view!=='home'||HT!=='me'||OWNP||document.querySelector('#app [data-pv34]'))return;var a=document.querySelector('#app [data-act="tc27"]');if(!a)return;var c=a.cloneNode(true);c.removeAttribute('data-act');c.setAttribute('data-pv34','open');var b=c.querySelector('b'),m=c.querySelector('small'),f=c.firstElementChild;
+  if(b)b.textContent=T('Privacy','గోప్యత','निजता');if(m)m.textContent=T('What the app keeps, and how to delete it','యాప్ ఏమి ఉంచుతుంది, ఎలా తొలగించాలి','ऐप क्या रखता है, और कैसे मिटाएँ');if(f&&f!==b&&!f.contains(b))f.textContent='🔒';a.insertAdjacentElement('afterend',c)}
+ W.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var o=t.closest('.sh34');if(o&&(t===o||t.closest('[data-s34]'))){e.preventDefault();e.stopPropagation();return shut(o)}
+  var b=t.closest('[data-my34],[data-er34],[data-pv34]');if(!b)return;e.preventDefault();e.stopPropagation();var m=b.getAttribute('data-my34');
+  if(m)return m==='open'?my34Open(''):myTap(m);if(b.hasAttribute('data-er34')){erFull();render(1);return}if(b.getAttribute('data-pv34')==='del')del();else pv34()},true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')shut(document.querySelector('.sh34'))});
+ var _r=render;render=function(){try{if(view==='home')erTick()}catch(e){}var x=_r.apply(this,arguments);try{today()}catch(e){}try{learn()}catch(e){}try{row()}catch(e){}return x};
+ var c=document.createElement('style');c.id='b634css';c.textContent=
+  '.sh34{position:fixed;inset:0;z-index:100170;background:rgba(30,20,10,.45);display:flex;align-items:flex-end;justify-content:center}.s34-w{width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;background:#fbf6ec;border-radius:24px 24px 0 0;padding:14px 18px 0;box-sizing:border-box;font:16px/1.5 system-ui,-apple-system,sans-serif;color:#2e2220}.s34-t{display:flex;align-items:center;margin-bottom:4px}.s34-t b{flex:1;font:700 1.25rem Georgia,serif;color:#7a1f2b}.s34-t button{width:44px;height:44px;border-radius:50%;border:1.5px solid #d9b56a;background:#fff;color:#5a3a12;font-size:17px}.s34-b{overflow-y:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}.s34-b p{margin:4px 0 12px}'
+  +'.m34{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0 0 8px;padding:8px 12px;border:1.5px solid #e6d3a6;border-radius:16px;background:#fff;color:#2e2220;text-align:left;font:inherit}.m34 i{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #d9a62e;background-position:50% 18%}.m34 span{flex:1;min-width:0}.m34 b,.m34 small{display:block}.m34 small{color:#6b5443;font-size:.86rem}.m34 em{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid #d9b56a;font:700 17px/30px system-ui;text-align:center;color:#5a3a12;box-sizing:border-box}.m34.on{background:#e2f1ee;border-color:#0f6b6b}.m34.on em{background:#0f6b6b;border-color:#0f6b6b;color:#fff}.m34.w{box-shadow:0 0 0 3px #f0c766}'
+  +'.s34-m{color:#6b5443;font-size:.9rem}.s34-m.hot{color:#9a1f2e;font-weight:700}.s34-go{width:100%;min-height:50px;border:0;border-radius:99px;background:#0f6b6b;color:#fff;font:700 16px system-ui,sans-serif}'
+  +'.sh34 h3{margin:16px 0 2px;font-size:1.05rem;color:#7a1f2b}.sh34 ul{margin:0;padding-left:20px}.sh34 li{margin:5px 0}.pv-l{font-weight:600}.pv-d{width:100%;min-height:48px;margin-top:16px;border:1.5px solid #9a1f2e;border-radius:99px;background:#fff;color:#9a1f2e;font:700 15px system-ui,sans-serif}'
+  +'#app .tcard>.er34{order:0}#app .er34{margin:8px 0;padding:11px 14px;border-radius:16px;background:#e6f1dc;border:1.5px solid #a9cf8a;color:#23421a;text-align:left}#app .er34 b{display:block;font-size:1.02rem}#app .er34 small{display:block;color:#35532a!important;font-size:.92rem;line-height:1.4}#app .er34 button{margin:4px 0 -6px;padding:0;min-height:40px;width:auto;border:0;background:none;box-shadow:none;color:#23421a;font:700 .92rem system-ui,sans-serif;text-decoration:underline}'
+  +'#app .tcard>.my34l{order:2}#app .my34l{display:block;width:100%;min-height:40px;margin:-6px 0 6px;padding:0;border:0;background:none;box-shadow:none;color:var(--acc,#0f6b6b);font:700 .92rem system-ui,sans-serif;text-align:center}#app .my34b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:6px 0 10px;border:1.5px solid #d9b56a;border-radius:99px;background:#fff;color:#5a3a12;font:700 15px system-ui,sans-serif}#app .my34b small{font-weight:600}';
+ document.head.appendChild(c);render(1);
 })();
 
 </script>

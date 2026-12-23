@@ -1,0 +1,169 @@
+{
+ "updated": "2026-12-23",
+ "note": "Privacy text for the app (You › Privacy) and privacy.html (made by tools/make-privacy.py). Change it whenever the app starts keeping or sending something new. Telugu and Hindi are drafts.",
+ "title": {
+  "en": "Your privacy",
+  "te": "మీ గోప్యత",
+  "hi": "आपकी निजता"
+ },
+ "lead": {
+  "en": "Your practice stays on your phone. No ads, no tracking, and nothing is sold. You don’t need an account.",
+  "te": "మీ ప్రాక్టీస్ మీ ఫోన్‌లోనే ఉంటుంది. ప్రకటనలు లేవు, ట్రాకింగ్ లేదు, ఏదీ అమ్మము. అకౌంట్ అవసరం లేదు.",
+  "hi": "आपका अभ्यास आपके फ़ोन में ही रहता है। न विज्ञापन, न ट्रैकिंग, और कुछ भी बेचा नहीं जाता। खाते की ज़रूरत नहीं।"
+ },
+ "parts": [
+  {
+   "ic": "📱",
+   "en": [
+    "Kept only on your phone",
+    [
+     "Verses learned, streak, calendar and settings",
+     "Your voice recordings",
+     "Your notes and any slokas you add yourself"
+    ]
+   ],
+   "te": [
+    "మీ ఫోన్‌లోనే ఉండేవి",
+    [
+     "నేర్చుకున్న శ్లోకాలు, స్ట్రీక్, క్యాలెండర్, సెట్టింగ్స్",
+     "మీ గొంతు రికార్డింగ్‌లు",
+     "మీ నోట్స్, మీరు చేర్చిన శ్లోకాలు"
+    ]
+   ],
+   "hi": [
+    "सिर्फ़ आपके फ़ोन में",
+    [
+     "सीखे हुए श्लोक, स्ट्रीक, कैलेंडर और सेटिंग",
+     "आपकी आवाज़ की रिकॉर्डिंग",
+     "आपके नोट्स और आपके जोड़े हुए श्लोक"
+    ]
+   ]
+  },
+  {
+   "ic": "☁️",
+   "en": [
+    "Kept on our server only if you turn it on",
+    [
+     "Phone reminders: your phone’s notification address, time zone, reminder choices, and a short summary (last practice day, streak, revision dates). Turning reminders off deletes it.",
+     "Online backup: your Microsoft email and account number, and a copy of your progress, settings, notes and the words of slokas you added. Your recordings are not in it.",
+     "The server is Microsoft Azure, in Australia."
+    ]
+   ],
+   "te": [
+    "మీరు ఆన్ చేస్తేనే మా సర్వర్‌లో ఉండేవి",
+    [
+     "ఫోన్ రిమైండర్లు: మీ ఫోన్ నోటిఫికేషన్ చిరునామా, టైమ్ జోన్, మీ ఎంపికలు, చిన్న సారాంశం (చివరి ప్రాక్టీస్ రోజు, స్ట్రీక్, రివిజన్ తేదీలు). ఆఫ్ చేస్తే అది తొలగిపోతుంది.",
+     "ఆన్‌లైన్ బ్యాకప్: మీ Microsoft ఇమెయిల్, అకౌంట్ నంబర్, మీ ప్రగతి, సెట్టింగ్స్, నోట్స్, మీరు చేర్చిన శ్లోకాల పదాల కాపీ. రికార్డింగ్‌లు ఇందులో ఉండవు.",
+     "సర్వర్: ఆస్ట్రేలియాలోని Microsoft Azure."
+    ]
+   ],
+   "hi": [
+    "आप चालू करें तभी हमारे सर्वर पर",
+    [
+     "फ़ोन रिमाइंडर: आपके फ़ोन का नोटिफ़िकेशन पता, समय क्षेत्र, आपकी पसंद और छोटा सार (पिछला अभ्यास दिन, स्ट्रीक, रिवीज़न की तारीखें)। बंद करने पर यह मिट जाता है।",
+     "ऑनलाइन बैकअप: आपका Microsoft ईमेल और खाता संख्या, तथा आपकी प्रगति, सेटिंग, नोट्स और जोड़े हुए श्लोकों के शब्दों की कॉपी। रिकॉर्डिंग इसमें नहीं होती।",
+     "सर्वर Microsoft Azure है, ऑस्ट्रेलिया में।"
+    ]
+   ]
+  },
+  {
+   "ic": "🌐",
+   "en": [
+    "Other services the app uses",
+    [
+     "The app is hosted by Microsoft Azure and GitHub, and some letters (fonts) come from Google. Like any website, they see your internet address.",
+     "If you open a video, YouTube shows it. If you search by voice, your phone’s own speech service (Apple or Google) hears it.",
+     "Recordings and messages go to your guru or WhatsApp only when you tap to send them.",
+     "Class students sign in with Microsoft so the app can open the guru’s class folder. That sign-in stays on the phone."
+    ]
+   ],
+   "te": [
+    "యాప్ వాడే ఇతర సేవలు",
+    [
+     "యాప్ Microsoft Azure, GitHub లో ఉంది; కొన్ని అక్షరాలు (ఫాంట్లు) Google నుండి వస్తాయి. ఏ వెబ్‌సైట్‌కైనా లాగే వాటికి మీ ఇంటర్నెట్ చిరునామా తెలుస్తుంది.",
+     "వీడియో తెరిస్తే YouTube చూపిస్తుంది. గొంతుతో వెతికితే మీ ఫోన్ సొంత సేవ (Apple లేదా Google) వింటుంది.",
+     "మీరు పంపితేనే రికార్డింగ్‌లు, సందేశాలు గురువుకు లేదా WhatsApp కు వెళ్తాయి.",
+     "క్లాసు విద్యార్థులు Microsoft తో సైన్ ఇన్ చేస్తారు, గురువుగారి క్లాసు ఫోల్డర్ తెరవడానికి. ఆ సైన్ ఇన్ ఫోన్‌లోనే ఉంటుంది."
+    ]
+   ],
+   "hi": [
+    "ऐप की दूसरी सेवाएँ",
+    [
+     "ऐप Microsoft Azure और GitHub पर है, और कुछ अक्षर (फ़ॉन्ट) Google से आते हैं। हर वेबसाइट की तरह उन्हें आपका इंटरनेट पता दिखता है।",
+     "वीडियो खोलने पर YouTube दिखाता है। आवाज़ से खोजने पर आपके फ़ोन की अपनी सेवा (Apple या Google) सुनती है।",
+     "रिकॉर्डिंग और संदेश गुरु या WhatsApp को तभी जाते हैं जब आप भेजें।",
+     "कक्षा के छात्र Microsoft से साइन इन करते हैं ताकि ऐप गुरु का कक्षा फ़ोल्डर खोल सके। वह साइन इन फ़ोन में ही रहता है।"
+    ]
+   ]
+  },
+  {
+   "ic": "🗑",
+   "en": [
+    "How to delete everything",
+    [
+     "On the phone: delete the app, or clear this website’s data in your browser. Recordings can also be deleted one by one.",
+     "Reminders: You › Reminders › turn off.",
+     "Online backup: in the app, You › Privacy › Delete my online backup."
+    ]
+   ],
+   "te": [
+    "అన్నీ తొలగించడం ఎలా",
+    [
+     "ఫోన్‌లో: యాప్‌ను తీసేయండి, లేదా బ్రౌజర్‌లో ఈ వెబ్‌సైట్ డేటా తొలగించండి. రికార్డింగ్‌లు ఒక్కొక్కటిగా కూడా తొలగించవచ్చు.",
+     "రిమైండర్లు: మీరు › రిమైండర్లు › ఆఫ్.",
+     "ఆన్‌లైన్ బ్యాకప్: యాప్‌లో మీరు › గోప్యత › నా ఆన్‌లైన్ బ్యాకప్ తొలగించు."
+    ]
+   ],
+   "hi": [
+    "सब कुछ कैसे मिटाएँ",
+    [
+     "फ़ोन में: ऐप हटाएँ, या ब्राउज़र में इस वेबसाइट का डेटा मिटाएँ। रिकॉर्डिंग एक-एक करके भी मिटा सकते हैं।",
+     "रिमाइंडर: आप › रिमाइंडर › बंद करें।",
+     "ऑनलाइन बैकअप: ऐप में आप › निजता › मेरा ऑनलाइन बैकअप मिटाएँ।"
+    ]
+   ]
+  },
+  {
+   "ic": "👧",
+   "en": [
+    "Children",
+    [
+     "Children can learn without an account. A parent should turn on reminders or online backup for them."
+    ]
+   ],
+   "te": [
+    "పిల్లలు",
+    [
+     "పిల్లలు అకౌంట్ లేకుండా నేర్చుకోవచ్చు. రిమైండర్లు, ఆన్‌లైన్ బ్యాకప్ తల్లిదండ్రులే ఆన్ చేయాలి."
+    ]
+   ],
+   "hi": [
+    "बच्चे",
+    [
+     "बच्चे बिना खाते के सीख सकते हैं। रिमाइंडर या ऑनलाइन बैकअप माता-पिता चालू करें।"
+    ]
+   ]
+  },
+  {
+   "ic": "✉️",
+   "en": [
+    "Questions",
+    [
+     "Ask Pranav, who makes this app, or the person who shared it with you."
+    ]
+   ],
+   "te": [
+    "ప్రశ్నలు",
+    [
+     "ఈ యాప్ తయారు చేసిన ప్రణవ్‌ను, లేదా మీకు పంపిన వారిని అడగండి."
+    ]
+   ],
+   "hi": [
+    "सवाल",
+    [
+     "यह ऐप बनाने वाले प्रणव से, या जिसने आपको भेजा उनसे पूछें।"
+    ]
+   ]
+  }
+ ]
+}

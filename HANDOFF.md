@@ -1791,3 +1791,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Revise legend is one short line.
 - Tests: node --check; smoke 13 clean; check-standard 19 same (S.pl27='off'); 1,788 reader pages at 360 px in 3 scripts, Easy and Text, nothing cut. Not tested on an iPhone.
 - audio/v2/pc (15 MB, old small pieces) is not played by any copy since build 598 (pc2 is used); only pieces.json is still fetched.
+
+## Build 634 (23 Dec 2026) — Guru Dev — tools/patches/p634.py + p634.js, tools/make-privacy.py
+- Easy return (S.er {n steps done, d start, l last done day, o real dates}): last practice 3+ days ago → days 1 and 2 one known verse, day 3 up to 3 revisions, then normal. mkList is wrapped (LST.er=1 → S.pos does not move). Overdue revisions are spread (2 on days 1–2, then 3 a day; other stotras from day 4); erFull() ("Do my full practice") puts the real dates back. Other stotras are hidden on Today during the plan.
+- My stotras (S.my34, 1–3): only these are in Today's practice. Chooser my34Open(); a 4th asks which one to rest; progress always kept. Replaces S.off31. A new stotra must be in ST31 only.
+- Privacy: content/privacy.json is the one source → You › Privacy (pv34) and privacy.html (run tools/make-privacy.py; copied by build-site.sh). RULE: change it whenever the app keeps or sends something new. "Delete my online backup" = DELETE /api/progress, shown only when signed in on Azure; not tested against the real server.
+- Removed audio/v2/pc/*.m4a (15 MB, unused since 598); pieces.json stays for tools/make-pieces2.py. Azure site now about 228 MiB.
+- Tests: node --check; smoke 13 clean; check-standard 19 same (S.pl27='off'); five simulated days of the easy return; chooser and privacy in en/te. Not tested on an iPhone.
