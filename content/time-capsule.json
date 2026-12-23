@@ -2,6 +2,12 @@
  "note": "Time capsule: what the app looked like before, newest first. Every entry is also kept on GitHub (benchmark branches, backups branch, commit history). Add a new entry each time something is removed from the app (build 627, 21 Dec 2026).",
  "items": [
   {
+   "d": "23 Dec 2026",
+   "b": "Guru Dev 632",
+   "t": "Stotras: Chant along with three moving lines put away",
+   "s": "One line big in the middle, the line before and after small. Replaced by the whole verse on the screen with a marker on the line being chanted. The four coloured words are off too (Aa › Easy words brings them back)."
+  },
+  {
    "d": "21 Dec 2026",
    "b": "Guru Dev 628–629",
    "t": "Learn stotra tiles and reader layouts A–D put away",

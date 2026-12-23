@@ -1782,3 +1782,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Today with a stotra: its picture replaces the Lord's picture in every Home design (.dh-c var --h32, .h32h over the hero art). Standard styles unchanged when the Sahasranamam is being learned (check-standard: 19 same with S.pl27='off').
 - Not done, waiting for owner: Today's name card for a stotra (suggested: "Today's verse").
 - Tests: node --check; smoke 13 clean; reader 360 px in 3 languages, nothing cut; practice boxes of all Tiruppāvai, Kavacham (every 3rd) and Lakṣmī parts in English and Telugu; Sahasranamam progress unchanged. Not tested on an iPhone.
+
+## Build 633 (23 Dec 2026) — Guru Dev — tools/patches/p633.py + p633.js (edits in b620, Revise legend, Aa sheet; block b633) + tools/nk-strips.py
+- Owner's list of 23 Dec, stotra reader. Pictures: Hanuman Chalisa, Nārāyaṇa Kavacham, Lakṣmī fill the width at 16:9 (w33(), object-position from FY33, chosen picture by picture); tap = the whole painting (data-zv). Kavacham 17, 20, 21, 22 (several small paintings) are wide strips img/nk/vNw.webp. No blurred frame any more. To add a new wide picture: replace the file and set FY33 to 50, or give it its own ratio in w33.
+- Lines: every line has a number (.n33) and its end mark (.e33: । or ॥ 6 ॥, end33()); one text colour by default (S.cw32 '1' = colours, reset once by S.m633). Same in Read, Chant along and All › One page. The mark is put inside the last word (in33) so it never stands alone.
+- Chant along: whole verse on the screen, only classes change per line (mk33), the page is not drawn again; "Line 2 of 4"; tap a line = go there (kl); ⏮ From the start (st0); heading glows on a new verse; fit33() makes picture and letters smaller until it fits, else follows the line (see33).
+- Nārāyaṇa Kavacham: page order is ps() = 0 (dhyānam), 43 (opening, "atha…"), 1–42, 44 (closing, "iti…" + sarvaṁ śrīkṛṣṇārpaṇamastu). Always move with mv(±1), never n+1. who33() = who is speaking when the ribbon is on an earlier page. Learning (ST31) unchanged: opening and closing are read, not learned.
+- Revise legend is one short line.
+- Tests: node --check; smoke 13 clean; check-standard 19 same (S.pl27='off'); 1,788 reader pages at 360 px in 3 scripts, Easy and Text, nothing cut. Not tested on an iPhone.
+- audio/v2/pc (15 MB, old small pieces) is not played by any copy since build 598 (pc2 is used); only pieces.json is still fetched.
