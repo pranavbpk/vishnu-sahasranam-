@@ -1,0 +1,51 @@
+/* ===== b635 ===== */
+/* b635 (24 Dec 2026). Owner's list of 24 Dec:
+   4 Dhanurmāsam: the day card says both names of the month and what people do. 6 Language & display: Compact only.
+   12-13 the whole painting in a wide frame (soft sides made from the same painting), a label on every picture (who, or what is
+   happening; Nārāyaṇa Kavacham 20-22 also the time word of the verse, "doṣe"); fuller "In short"; everything on the verse follows the letters.
+   14 a picture opened while chanting makes it wait. 15 One page: what to show always in view; PDF. 16 full meaning in Chant along, whole story on
+   the last page. 17 no line numbers: a gold bar from the start of a line to its end. 19-20 first / last / any verse in Read and Chant along;
+   How to read = 📖 at the top; even rows of buttons. Code inside b620, pictures and names in *-meanings.json (tools/content635). */
+var NKH35=[1174,930,927,903,878,991,918,961,963,933,978,957,836,963,957,942,957,951,951,848,972,960,951,911,955,972,993,906,978,882,955,896,966,1049,957,909,957,909,936,938,851,927,966];
+/* the Dhanurmāsam card in the day sheet (i = 0 English, 1 Telugu, 2 Hindi); draft for Swamy */
+function dhm35(n,i,btn,main){var L=[
+ [['🌅','Get up before sunrise, bathe and light a lamp.'],['🎶','Sing the day’s pāśuram of Tiruppāvai, one each day, 30 in all.'],['🌿','Offer tulasī and hot pongal to the Lord, then share the prasādam.'],['🛕','Go to a Viṣṇu temple early. In many of them Tiruppāvai is sung in place of Suprabhātam.'],['🤲','Eat simply, speak kindly and give to others (pāśuram 2).']],
+ [['🌅','సూర్యోదయానికి ముందే లేచి, స్నానం చేసి, దీపం వెలిగిస్తారు.'],['🎶','రోజుకో తిరుప్పావై పాశురం పాడతారు, మొత్తం 30.'],['🌿','స్వామికి తులసి, వేడి పొంగలి సమర్పించి, ప్రసాదం పంచుతారు.'],['🛕','ఉదయాన్నే విష్ణు ఆలయానికి వెళ్తారు. చాలా ఆలయాల్లో సుప్రభాతం బదులు తిరుప్పావై పాడతారు.'],['🤲','సాదాగా తిని, మంచిగా మాట్లాడి, ఇతరులకు ఇస్తారు (పాశురం 2).']],
+ [['🌅','सूर्योदय से पहले उठकर, स्नान करके दीप जलाते हैं।'],['🎶','रोज़ तिरुप्पावै का एक पाशुरम गाते हैं, कुल 30।'],['🌿','भगवान को तुलसी और गरम पोंगल चढ़ाकर प्रसाद बाँटते हैं।'],['🛕','सुबह जल्दी विष्णु मंदिर जाते हैं। कई मंदिरों में सुप्रभातम् की जगह तिरुप्पावै गाई जाती है।'],['🤲','सादा खाते हैं, मीठा बोलते हैं और दान करते हैं (पाशुरम 2)।']]][i];
+ return '<div class="s26-c dh35"><b>'+['Dhanurmāsam · day ','ధనుర్మాసం · రోజు ','धनुर्मास · दिन '][i]+n+['  of 30',' / 30',' / 30'][i]+'</b><small>'+['Tamil name: Mārgaḻi','తమిళంలో: మార్గళి','तमिल नाम: मार्गऴि'][i]+'</small><img src="img/tp3/p'+n+(n===12||n===17?'b':'')+'.webp" alt="" onerror="this.remove()"><p>'
+  +['The holiest month for Śrī Vaiṣṇavas. Āṇḍāḷ sang the 30 pāśurams of Tiruppāvai for it.','శ్రీవైష్ణవులకు అత్యంత పవిత్రమైన మాసం. దీని కోసమే ఆండాళ్ 30 పాశురాల తిరుప్పావై పాడింది.','श्रीवैष्णवों का सबसे पवित्र मास। आण्डाळ् ने इसी के लिए तिरुप्पावै के 30 पाशुरम गाए।'][i]+'</p><details'+(main?' open':'')+'><summary>'+['What people do','ఏమి చేస్తారు','लोग क्या करते हैं'][i]+'</summary>'
+  +L.map(function(x){return '<div><i>'+x[0]+'</i><span>'+x[1]+'</span></div>'}).join('')+'</details>'+btn+'</div>'}
+(function(){
+ var c=document.createElement('style');c.id='b635css';c.textContent=
+  /* the frame: --r = width/height of the painting, --ph = most height it may take (Chant along) */
+  '#b20tp .f35{width:100%;border-radius:14px;overflow:hidden;background:#f3e6c8;border:1.5px solid #e3c98c}#b20tp .f35-b{position:relative;overflow:hidden;width:100%;aspect-ratio:var(--r);max-height:var(--ph,none);display:flex;justify-content:center}'
+  +'#b20tp .f35.sq .f35-b{aspect-ratio:1.42}#b20tp .f35.sq .f35-b::before{content:"";position:absolute;inset:-22px;background:var(--bg) center/cover;filter:blur(14px) brightness(.82) saturate(1.1)}'
+  +'#b20tp .f35-i{position:relative;height:100%;aspect-ratio:var(--r);flex:none}#b20tp img.t35-i{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}#b20tp .f35.sq img.t35-i{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}'
+  +'#b20tp .f35:not(.sq){width:min(100%,calc(var(--ph,9999px)*var(--r)));margin-inline:auto}'
+  /* labels */
+  +'#b20tp .f35-c{padding:7px 12px;background:#5a1520;color:#ffe9b8;font:650 14.5px/1.35 system-ui,-apple-system,"Noto Sans Telugu","Noto Sans Devanagari",sans-serif;text-align:center}'
+  +'#b20tp .f35-n{display:flex;background:#5a1520;color:#fff6df}#b20tp .f35-n span{flex:none;padding:6px 1px 7px;text-align:center;border-left:1px solid #a9762a;overflow-wrap:anywhere;line-height:1.25}#b20tp .f35-n span:first-child{border-left:0}#b20tp .f35-n b,#b20tp .f35-n small{display:block}#b20tp .f35-n b{font:700 11.6px/1.35 system-ui,sans-serif;letter-spacing:-.1px;color:#ffe08a}#b20tp .f35-n small{font:600 11.5px/1.3 system-ui,sans-serif}#b20tp .f35-n u{text-decoration:none;font-style:italic;color:#ffd0a0}'
+  +'#b20tp .f35-t{position:absolute;transform:translateX(-50%);padding:2px 7px 3px;border-radius:8px;background:rgba(74,14,24,.88);color:#fff6df;text-align:center;pointer-events:none;width:max-content;max-width:104px;line-height:1.2;box-shadow:0 0 0 1px #d9a62e}#b20tp .f35-t b,#b20tp .f35-t small{display:block}#b20tp .f35-t b{font:700 12.5px/1.25 system-ui,sans-serif;color:#ffe08a}#b20tp .f35-t small{font:600 11px/1.25 system-ui,sans-serif}#b20tp .f35-t u{text-decoration:none;font-style:italic;color:#ffd0a0}'
+  +'#b20tp.chant .f35-t small{display:none}'
+  +'#b20tp .t20-g img.t20-i.g35,#b20hm img.g35{width:100%!important;height:auto!important;aspect-ratio:var(--a35)!important;object-fit:contain!important;border-radius:0!important}'
+  +'#b20tp .o31-im{display:block}#b20tp .c33p{overflow:visible;border-radius:0}'
+  /* a line = one gold bar */
+  +'#b20tp .r33 .n33{width:5px;height:auto;align-self:stretch;margin:.3em 0 .25em;border:0;border-radius:5px;background:#e3b23c;font-size:0;line-height:0}#b20tp .t20-v .t20-l.r33+.t20-l.r33{border-top:0!important}#b20tp .t20-v .t20-l.r33{gap:11px}#b20tp .l33{border-left:0;padding-left:10px;gap:11px}#b20tp .l33.on .n33{background:#c2410c}#b20tp .l33.od .n33{background:#0f6b6b}#b20tp .o31-ls .r33+.r33{border-top:0;margin-top:2px}#b20tp .o31-ls .n33{margin-top:9px}'
+  +'#b20tp .t22-n{display:none!important}'
+  /* top */
+  +'#b20tp .t20-h .t20-x,#b20tp .t20-h .hwb35,#b20tp .t20-h .t20-aa{flex:none;width:44px;min-width:44px;height:44px;padding:0;border-radius:50%}#b20tp .t20-h .hwb35{font-size:20px;margin-left:0}#b20tp .t20-h .t20-r:first-child>b{font-size:1.14rem!important}'
+  +'#b20tp .tb31>.tb31-b.fs35{flex:none;width:44px;padding:0;font-size:18px}#b20tp .t20-h .t20-r:nth-child(2) .t20-sg button[aria-pressed="true"]{background:#0f6b6b!important;color:#fff!important}'
+  /* bottom */
+  +'#b20tp .t20-b .b35{display:grid!important;grid-template-columns:44px 1fr 1.15fr 1fr 44px;gap:7px;align-items:center}#b20tp .t20-b .b35>button{width:100%;min-width:0;height:46px;min-height:46px;padding:0 4px;white-space:nowrap}#b20tp .t20-b .b35 .e35{border-radius:50%;width:44px;height:44px;min-height:44px;padding:0;font-size:16px}#b20tp .t20-b .b35.c{grid-template-columns:1fr 1.35fr 1fr}#b20tp .t20-b .b35 .go{height:50px}'
+  +'#b20tp .t20-b .d35{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;margin-top:7px!important}#b20tp .t20-b .d35 button{min-height:48px;padding:3px 2px;border:1.5px solid #e6d3a6;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}#b20tp .t20-b .d35 b{font:700 14.5px/1.3 system-ui,sans-serif;color:#5a3a12;white-space:nowrap}#b20tp .t20-b .d35 small{font:600 11.5px/1.2 system-ui,sans-serif;color:#6b5443;text-align:center}#b20tp .t20-b .d35 [aria-pressed="true"]{background:#e2f1ee;border-color:#0f6b6b}#b20tp .t20-b .d35 [aria-pressed="true"] :is(b,small){color:#0b5050}#b20tp.chant .t20-w{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}'
+  /* meaning */
+  +'#b20tp .l31-g button{display:flex;width:fit-content;min-height:38px;margin:7px 0 0;padding:0 14px}#b20tp.chant .g26{display:block!important;margin:0 0 8px;padding:7px 12px;font-size:15px;line-height:1.4}'
+  +'#b20tp .m35{margin-bottom:10px}#b20tp .m35 summary i{font-style:normal;font-size:18px;color:#a8720c}#b20tp .m35[open] summary i{transform:rotate(180deg)}#b20tp .m35 p{margin:0;padding:0 14px 14px;font-size:calc(var(--f) - 1px);line-height:1.6}'
+  /* how to read, PDF */
+  +'#sh30 .hw35>div{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #ecdcb8}#sh30 .hw35 b{flex:none;width:44px;min-height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#fff3d6;color:#7a1f2b;font-size:16px}#sh30 .hb35{width:5px;height:22px;border-radius:5px;background:#e3b23c}#sh30 h4{margin:14px 0 6px;color:#7a1f2b}#sh30 .t23-r{display:flex;gap:10px;margin:0 0 10px;line-height:1.45}#sh30 .t23-r>b{flex:0 0 92px;align-self:flex-start;text-align:center;padding:5px 2px;border-radius:10px;background:#fff3d6;color:#7a1f2b;font-size:15px}#sh30 .t23-r em{display:block;font-style:normal;font-weight:600;color:#0f5c5c}#sh30 .t23-g{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}#sh30 .t23-g span{padding:5px 12px;border-radius:10px;border:1.5px solid #d9b56a;background:#fff;font-weight:600;color:#5a3a12}#sh30 .t23-g .j{background:#dff0ee;border-color:#0f6b6b;color:#0f5c5c}'
+  +'#sh30 .hw35-a,#sh30 .pd35 button{width:100%;min-height:48px;margin-top:10px;border-radius:99px;border:1.5px solid #0f6b6b;background:#fff;color:#0b5050;font:700 15.5px system-ui,sans-serif}#sh30 .pd35 button:first-child{background:#0f6b6b;color:#fff}'
+  +'#b20tp .w35{margin-bottom:8px!important}#b20tp .w35 .o31-c{flex:1 1 auto;padding:0 10px}'
+  /* Dhanurmāsam */
+  +'#b85sh .dh35>small{display:block;color:#6b5443;font-size:.88rem;margin:1px 0 7px}#b85sh .dh35 img{display:block;width:100%;border-radius:10px;margin:0 0 8px}#b85sh .dh35 details{margin:0 0 10px}#b85sh .dh35 summary{font-weight:700;color:#0b5050;min-height:36px;display:flex;align-items:center;cursor:pointer}#b85sh .dh35 details>div{display:flex;gap:9px;padding:5px 0;font-size:.95rem;line-height:1.42;color:#3f2d1c}#b85sh .dh35 details i{font-style:normal;flex:none}';
+ document.head.appendChild(c);
+})();

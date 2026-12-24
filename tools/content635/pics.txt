@@ -1,0 +1,44 @@
+tp|0|Āṇḍāḷ with Her parrot, Periyāḻvār and Śrī Raṅganātha|చిలుకతో ఆండాళ్, పెరియాళ్వార్, శ్రీరంగనాథుడు|तोते के साथ आण्डाळ्, पेरियाऴ्वार और श्री रंगनाथ
+tp|1|A full-moon morning: Āṇḍāḷ calls everyone|పౌర్ణమి ఉదయం: ఆండాళ్ అందరినీ పిలుస్తోంది|पूर्णिमा की भोर: आण्डाळ् सबको बुलाती हैं
+tp|2|The Lord resting on the milk ocean|పాలకడలిపై శయనించిన స్వామి|क्षीरसागर पर शयन करते प्रभु
+tp|3|Trivikrama, rain, green fields and full pails|త్రివిక్రముడు, వాన, పచ్చని పొలాలు, పాలకుండలు|त्रिविक्रम, वर्षा, हरे खेत और दूध से भरे घड़े
+tp|4|Clouds dark like Him, rain like His arrows|ఆయనలా నల్లని మేఘం, బాణాల్లా వాన|उन जैसा श्याम मेघ, बाणों जैसी वर्षा
+tp|5|Dāmodara, tied by Mother Yaśodā|యశోదమ్మ కట్టిన దామోదరుడు|माता यशोदा से बँधे दामोदर
+tp|6|Birds, the temple conch, and a friend still asleep|పక్షులు, గుడి శంఖం, ఇంకా నిద్రలో చెలి|पक्षी, मंदिर का शंख और सोई हुई सखी
+tp|7|The sound of churning curds at dawn|తెల్లవారుజామున పెరుగు చిలికే శబ్దం|भोर में दही मथने की ध्वनि
+tp|8|Buffaloes go out to graze; Kṛṣṇa defeats Keśī|మేతకు గేదెలు; కేశిని ఓడించిన కృష్ణుడు|चरने निकली भैंसें; केशी को हराते कृष्ण
+tp|9|A lamp-lit jewelled room, and a friend fast asleep|దీపాల మణిమందిరం, గాఢనిద్రలో చెలి|दीपों से सजा मणि-भवन और गहरी नींद में सखी
+tp|10|Friends waiting outside a closed door|మూసిన తలుపు బయట వేచి ఉన్న చెలులు|बंद द्वार के बाहर प्रतीक्षा करती सखियाँ
+tp|11|A cowherd home with many cows|ఎన్నో ఆవులున్న గొల్లవారి ఇల్లు|बहुत-सी गायों वाला ग्वाल-घर
+tp|12|Buffaloes let down milk for their calves; the floor is wet|దూడల కోసం పాలు కార్చే గేదెలు; తడిసిన నేల|बछड़ों के लिए दूध बहाती भैंसें; भीगा आँगन
+tp|13|Kṛṣṇa opens the beak of Baka, the crane demon|బకాసురుని ముక్కు చీల్చిన కృష్ణుడు|बकासुर की चोंच चीरते कृष्ण
+tp|14|Lotuses open; monks walk to the temple|విరిసిన తామరలు; గుడికి వెళ్తున్న సన్యాసులు|खिले कमल; मंदिर जाते संन्यासी
+tp|15|Friends talk at the door|వాకిట్లో చెలుల సంభాషణ|द्वार पर सखियों की बातचीत
+tp|16|At the gate of Nandagopa's house|నందగోపుని ఇంటి ద్వారం దగ్గర|नंदगोप के घर के द्वार पर
+tp|17|Nandagopa, Yaśodā, Kṛṣṇa and Balarāma|నందగోపుడు, యశోద, కృష్ణుడు, బలరాముడు|नंदगोप, यशोदा, कृष्ण और बलराम
+tp|18|Nappinnai opens the door|నప్పిన్నై తలుపు తెరుస్తోంది|नप्पिन्नै द्वार खोलती हैं
+tp|19|Kṛṣṇa and Nappinnai, by lamplight|దీపకాంతిలో కృష్ణుడు, నప్పిన్నై|दीपों के प्रकाश में कृष्ण और नप्पिन्नै
+tp|20|A mirror and a fan, asked for the vow|వ్రతం కోసం అద్దం, విసనకర్ర|व्रत के लिए दर्पण और पंखा
+tp|21|Pails overflow with milk in Nandagopa's home|పొంగిపొర్లే పాలకుండలు, నందగోపుని ఇల్లు|दूध से छलकते घड़े, नंदगोप का घर
+tp|22|Kings bow at His seat|ఆయన సింహాసనం దగ్గర రాజుల నమస్కారం|उनके सिंहासन के पास झुके राजा
+tp|23|A lion walks out of its mountain cave|కొండగుహ నుండి బయటికి వస్తున్న సింహం|पर्वत की गुफा से निकलता सिंह
+tp|24|He lifted the hill Govardhana like an umbrella|గోవర్ధన గిరిని గొడుగులా ఎత్తిన స్వామి|गोवर्धन को छाते की तरह उठाने वाले प्रभु
+tp|25|Born to Devakī, raised by Yaśodā|దేవకికి పుట్టి, యశోద దగ్గర పెరిగినవాడు|देवकी से जन्मे, यशोदा के घर पले
+tp|26|Conches, drum, lamps, flags and canopy for the vow|వ్రతానికి శంఖాలు, పఱ, దీపాలు, ధ్వజం, మేల్కట్టు|व्रत के लिए शंख, ढोल, दीप, ध्वजा और चँदोवा
+tp|27|Sweet rice with ghee, eaten together|నెయ్యితో పాయసం, అందరూ కలిసి|घी वाली मीठी खीर, सब साथ मिलकर
+tp|28|Simple cowherds, always with Govinda|గోవిందునితో ఎప్పుడూ ఉండే గొల్లవారు|सरल ग्वाले, सदा गोविंद के साथ
+tp|29|At dawn, bowing at His golden feet|తెల్లవారుజామున ఆయన బంగారు పాదాలకు నమస్కారం|भोर में उनके स्वर्णिम चरणों में प्रणाम
+tp|30|The churning of the ocean; Āṇḍāḷ's garland for the Lord|సముద్ర మథనం; స్వామికి ఆండాళ్ పూలమాల|समुद्र-मंथन; प्रभु को आण्डाळ् की माला
+nk|0|Nārāyaṇa on Garuḍa, with His many forms around|గరుడునిపై నారాయణుడు, చుట్టూ ఆయన రూపాలు|गरुड पर नारायण, चारों ओर उनके रूप
+nk|12|Hari on Garuḍa, with eight arms|గరుడునిపై హరి, ఎనిమిది చేతులతో|गरुड पर हरि, आठ भुजाओं के साथ
+nk|14|Narasiṁha, in hard and dangerous places|నరసింహుడు, ప్రమాదకరమైన చోట (దుర్గేషు)|नरसिंह, कठिन और संकट के स्थानों में
+nk|23|Sudarśana, the Lord's discus|సుదర్శన చక్రం|सुदर्शन, प्रभु का चक्र
+nk|24|Kaumodakī, the Lord's mace|కౌమోదకీ గద|कौमोदकी, प्रभु की गदा
+nk|25|Pāñcajanya, the conch, blown by Kṛṣṇa|కృష్ణుడు ఊదుతున్న పాంచజన్య శంఖం|कृष्ण द्वारा बजाया गया पाञ्चजन्य शंख
+nk|26|Nandaka, the sword, and the shield of a hundred moons|నందక ఖడ్గం, నూరు చంద్రుల డాలు|नन्दक खड्ग और सौ चंद्रों वाली ढाल
+nk|34|Narasiṁha, on every side|అన్ని వైపులా నరసింహుడు|नरसिंह, हर ओर
+nk|38|Kauśika, seated in yoga|యోగంలో కూర్చున్న కౌశికుడు|योग में बैठे कौशिक
+nk|39|King Citraratha in his vimāna|విమానంలో చిత్రరథుడు|विमान में राजा चित्ररथ
+nk|42|Indra, king of the three worlds again|మళ్లీ మూడు లోకాల రాజైన ఇంద్రుడు|फिर से तीनों लोकों के राजा इंद्र
+nk|43|Śrī Śuka tells the story|శ్రీశుకుడు కథ చెబుతున్నాడు|श्रीशुक कथा सुना रहे हैं
+nk|44|Everything is offered to the Lord|అంతా స్వామికి అర్పణం|सब कुछ प्रभु को अर्पण

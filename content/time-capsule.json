@@ -2,6 +2,13 @@
  "note": "Time capsule: what the app looked like before, newest first. Every entry is also kept on GitHub (benchmark branches, backups branch, commit history). Add a new entry each time something is removed from the app (build 627, 21 Dec 2026).",
  "items": [
   {
+   "d": "24 Dec 2026",
+   "b": "Guru Dev 634",
+   "t": "Language & display: Open and Old page put away; numbers on stotra lines",
+   "s": "Only the Compact page look stays. In the stotras, each line had a number in a circle and the picture filled the width with its edges cut. Now a gold bar shows where a line starts and ends, and the whole painting is seen.",
+   "img": "img/tc/settings-open-old-lines.webp"
+  },
+  {
    "d": "23 Dec 2026",
    "b": "Guru Dev 632",
    "t": "Stotras: Chant along with three moving lines put away",

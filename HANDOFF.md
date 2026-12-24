@@ -1798,3 +1798,17 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Privacy: content/privacy.json is the one source → You › Privacy (pv34) and privacy.html (run tools/make-privacy.py; copied by build-site.sh). RULE: change it whenever the app keeps or sends something new. "Delete my online backup" = DELETE /api/progress, shown only when signed in on Azure; not tested against the real server.
 - Removed audio/v2/pc/*.m4a (15 MB, unused since 598); pieces.json stays for tools/make-pieces2.py. Azure site now about 228 MiB.
 - Tests: node --check; smoke 13 clean; check-standard 19 same (S.pl27='off'); five simulated days of the easy return; chooser and privacy in en/te. Not tested on an iPhone.
+
+## Build 635 (24 Dec 2026) — Guru Dev — tools/patches/p635.py + p635.js (edits in b620, settings page, day sheet; block b635), tools/content635, tools/make-stotra-pdfs.py
+- Owner's list of 24 Dec. His points 2, 3, 5, 7-11 were questions: previews and advice only, nothing built.
+- Stotra pictures: pic(n) = the whole painting in a wide frame (.f35; tall ones .sq get soft sides from the same painting), class t35-i (not t20-i, so old picture CSS does not touch it). src35(n) = file, file to open, ratio. Label under each picture (p/pt/ph or the title c/ct/ch in *-meanings.json); names on the figures from f; wide strips (fw) have the names under the panels. Kavacham 20-22 also show the time word of the verse (doṣe = nightfall). FY33 / w33 are no longer used by the reader.
+- 22: panel 3 is labelled anusandhyam = Viśveśvara and panel 4 prabhāte = Dāmodara, as in our meaning text. For the guru.
+- "In short" = new field g/gt/gh (full sentence). c/ct/ch stay as headings.
+- Everything on the verse (name, speaker, labels, line count) uses TS() = the letters chosen; tapping తె · हि · En also sets the meaning language (S.mn20). It can still be changed alone with EN · తె · हि.
+- Lines: no numbers; .n33 is an empty gold bar from the start to the end of the line.
+- Chant along: In short above the verse, Full meaning folded below (st.fm), whole story on the last page (ws35, also in Read). A picture, 📖 or meaning opened while it runs makes it wait: W.zv35(1) wait, (0) go on, (2) stop.
+- Buttons: ✕ title 📖 Aa · Read/Chant/All · letters Easy Scroll ⛶. Bottom: ⏮ Back n/max Next ⏭ (Read); Back Start Next + four even buttons (Chant along, with the verse picker). How to read = 📖 for every stotra (how35()).
+- All: Pictures · One page · PDF; the five "what to show" buttons always in view. PDFs: docs/pdf/stotras/<stotra>-<en|te|hi>.pdf (3.6 MB in all), made from One page. Run make-stotra-pdfs.py after a text or meaning changes.
+- IAST: ē/ō of the Telugu converter are shown as e/o except in Tiruppāvai (Tamil).
+- Language & display: only Compact (S.setlk ignored). Day card: dhm35() Dhanurmāsam with both names and what people do.
+- Tests: node --check; smoke 13 clean; 894 reader pages at 360 px in 3 letters, Read and Chant along, nothing cut; all 118 pictures shown whole; check-standard 18 same, As now differs only in the words of the day strip (asked for). Not tested on an iPhone.
