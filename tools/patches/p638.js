@@ -20,7 +20,7 @@
   /* eight-line pāśurams on a small phone: smaller gaps, then smaller letters, then a smaller picture */
   if(left<104&&k2<=0){v.classList.add('ti38');lh=lat?1.34:1.46;var fl=v.classList.contains('fl38'),lf=function(){return Z-(v.getBoundingClientRect().bottom+y)+P.getBoundingClientRect().height};for(;f>=lo;f-=.5){set(f,fl);left=lf();if(left>=104)break}}
   ph=Math.max(v.classList.contains('k33')?64:84,Math.min(mx,left));
-  p.style.setProperty('--ph',Math.floor(ph)+'px');p.classList.toggle('sm38',ph<205);p.classList.toggle('xs38',ph<150)};
+  p.style.setProperty('--ph',Math.floor(ph)+'px');p.classList.toggle('sm38',ph<205);p.classList.toggle('xs38',ph<185)};
  /* the label of a picture, under the opened picture */
  W.cap38=function(o){var im=document.querySelector('#b20tp .f35[data-cap]:not([data-cap=""])'),t=im&&im.getAttribute('data-cap');if(!t)return;var d=document.createElement('div');d.className='cap38';d.textContent=t;o.appendChild(d)};
  var T0;W.addEventListener('resize',function(){clearTimeout(T0);T0=setTimeout(function(){var O=document.getElementById('b20tp');if(O&&O.querySelector('.f35')&&!O.classList.contains('all')){W.fit38(O,+S.rdfs||0)}},150)});
@@ -38,7 +38,7 @@
   /* name, one line */
   +'#b20tp .l31-h,#b20tp .c33h{margin:0!important;padding:0 2px!important;min-height:28px;border:0!important;background:none!important;display:flex;align-items:center}#b20tp .c33h b{flex:1}#b20tp .c33n{background:none!important;border:0!important;color:#2f7d78!important;font-weight:600!important;padding:0!important}'
   +'#b20tp .l31-g.l36,#b20tp .g26,#b20tp.chant .g26{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 2px!important;margin:0 0 9px!important;min-height:26px!important;color:#5d4c3e!important}#b20tp .l36>span,#b20tp .g26,#b20tp.chant .g26{font-weight:500!important}#b20tp .l31-g.l36::before,#b20tp .g26::before{display:none!important}'
-  +'.cap38{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff6df;font:600 16px/1.4 system-ui,sans-serif;padding:0 20px;pointer-events:none;text-shadow:0 1px 4px #000}';
+  +'#b20tp .ld36{color:#4d3a2c!important}.cap38{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff6df;font:600 16px/1.4 system-ui,sans-serif;padding:0 20px;pointer-events:none;text-shadow:0 1px 4px #000}';
  document.head.appendChild(c);
  var O=document.getElementById('b20tp');if(O&&W.b20Re)b20Re();
 })();
