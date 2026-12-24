@@ -1820,3 +1820,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Line above the verse: field s/st/sh (tools/content635/line.txt), else the title c; one line, 15px down to 13px (W.one36). The fuller sentence (g) opens the Full meaning.
 - PDF: made on the phone (W.mk36: canvas pages as JPEG in a small PDF writer, because the phone joins Telugu and Hindi letters itself). Choose verse, read aloud, short line, full meaning, pictures; letters; all / this one / from-to; then Open, Share, Download. The ready-made PDFs of 635 were removed (docs/pdf/stotras). Text in the PDF is a picture: it cannot be searched or copied.
 - Tests: 447 reader pages at 360 px in 3 letters: the line always fits; every new button; PDF with and without pictures; smoke; check-standard. Not tested on an iPhone (Share sheet, PDF speed).
+
+## Build 638 (24 Dec 2026, night) — Guru Dev — tools/patches/p638.py + p638.js
+- Reader page, all stotras: order is picture, name, one line, verse, in Read and Chant along. W.fit38 sets it on every draw and on resize: letters first (18 to 14.5 px, moved by Aa) so that a line takes at most 2 even rows; then the picture takes the space left above the verse (at least 84 px, 64 in Chant along).
+- Lines with two halves (Kavacham, Lakṣmī, Tiruppāvai taniyan): one half per row; if too long, each half gets its own bar (pd38). ti38 = tighter rows for the eight-line pāśurams.
+- The maroon band on the picture is gone: the label shows when the picture is opened (data-cap, cap38). Names on figures stay, in quiet colours; hidden when the picture is under 150 px.
+- Calm colours: no coloured boxes, highlight in Chant along is pale green.
+- Known: on phones 700 px high or less, Tiruppāvai (8 lines) still needs a short scroll; so does its taniyan on every phone.
