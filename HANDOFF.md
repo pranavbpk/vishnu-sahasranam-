@@ -1827,3 +1827,13 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - The maroon band on the picture is gone: the label shows when the picture is opened (data-cap, cap38). Names on figures stay, in quiet colours; hidden when the picture is under 185 px.
 - Calm colours: no coloured boxes, highlight in Chant along is pale green.
 - Known: on phones 700 px high or less, Tiruppāvai (8 lines) still needs a short scroll; so does its taniyan on every phone.
+
+## Benchmark 5 (24 Dec 2026) = build 639, commit bf966b2, branch benchmark-5-build639 (owner asked, before the trials of 640).
+
+## Build 640 (24 Dec 2026, late) — Guru Dev — tools/patches/p640.py + p640.js (hooks in b636, block b640)
+- Fixes for all: Tiruppāvai taniyan picture = whole painting, page width (fit38 wrapper). Full screen (data-f26) keeps the Back / Next bar in Read. Opened picture (#zv27) has Back / Next and swipe; the page underneath moves along (zn()).
+- Test list #tl40 (🧪 List in the Test bar, row in You): every trial with switch, Try it, Keep / Change / Drop (S.a40), Copy my answers, Switch all trials off. #bk40 = way back to the list.
+- Trials (S.t40): gp Godā wakes the ten friends, pāśurams 6-15 ('a' 🌸 chip, 'b' chip + her words; texts GP in p640.js); day Home A follows the hour (h = pretend time); wk My week (S.wk40, default Tue/Sat hc, Fri lk); st seven steps on the stotra page (S.sp40); who '' / new / stu (Kavacham hidden and found by search / first under "Swamy asked us to do daily"); now Kavacham 20-22 by the clock (NW, hours approximate).
+- First opening #fo40 is a trial only: it stores just S.mt40 (minutes), which decides the lamps on Home A. Progress, language and verses are not touched. It is not shown to real new users yet.
+- Not built: dharma sandehalu, Swamy's short talks, "Questions people ask" (need Swamy's words); "Today's verse" on Today's name card.
+- Tests: node --check; smoke 13 clean; check-standard: 19 same as 639 (As now differs from 617 only in the day strip, as before); every trial tapped through; pāśurams 6-15 and Kavacham 20-22 in en/te/hi at 360, 375, 430 px, nothing cut. Not tested on an iPhone.
