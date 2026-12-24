@@ -9,7 +9,7 @@ open('zz-standard.html','wb').write(subprocess.check_output(['git','show',REF+':
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=os.getcwd()));threading.Thread(target=srv.serve_forever,daemon=True).start()
-SET="()=>{S.uiSet=1;S.setupDone=true;S.rdSeen=1;S.pr=tdy();S.learned=[];for(var q=1;q<=84;q++)S.learned.push(q);S.pos=vIdx(85);S.rev={};OWN=true;S.tdnOpened=1;sv();var s=document.createElement('style');s.textContent='*,*::before,*::after{animation:none!important;transition:none!important}.toast,#tmsg,.ngpill{display:none!important}';document.head.appendChild(s)}"
+SET="()=>{S.uiSet=1;S.setupDone=true;S.rdSeen=1;S.pr=tdy();S.learned=[];for(var q=1;q<=84;q++)S.learned.push(q);S.pos=vIdx(85);S.rev={};OWN=true;S.tdnOpened=1;S.pl27='off';sv();var s=document.createElement('style');s.textContent='*,*::before,*::after{animation:none!important;transition:none!important}.toast,#tmsg,.ngpill,#try36{display:none!important}';document.head.appendChild(s)}"
 async def shots(b,f):
     c=await b.new_context(viewport={'width':393,'height':852},device_scale_factor=2);pg=await c.new_page();o={}
     await pg.goto(f'http://127.0.0.1:{srv.server_port}/{f}');await pg.wait_for_timeout(1500);await pg.evaluate(SET)

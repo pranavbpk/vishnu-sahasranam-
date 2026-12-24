@@ -1,0 +1,90 @@
+hc|1|Guru's grace cleans my mind.|గురుకృప నా మనసు అద్దాన్ని శుభ్రం చేస్తుంది.|गुरु-कृपा मन का दर्पण साफ़ करती है।
+hc|2|Please make me strong and wise.|నాకు తెలిసింది కొంచెం. బలం, బుద్ధి ఇవ్వు.|मैं कम जानता हूँ। बल और बुद्धि दें।
+hc|3|His fame lights all three worlds.|ఆయన కీర్తి మూడు లోకాలకు వెలుగు.|उनका यश तीनों लोकों का उजाला है।
+hc|4|No one's strength equals his.|ఆయన బలానికి సాటి లేదు.|उनके बल की कोई बराबरी नहीं।
+hc|5|He drives bad thoughts out of us.|మనలోని చెడు ఆలోచనలను తరిమేస్తాడు.|वे बुरे विचार दूर करते हैं।
+hc|6|Golden skin, earrings and curly hair.|బంగారు మేను, కుండలాలు, ఉంగరాల జుట్టు.|सुनहरा तन, कुंडल और घुँघराले केश।
+hc|7|Strong hands, a sacred thread.|బలమైన చేతులు, భుజంపై యజ్ఞోపవీతం.|बलवान हाथ, कंधे पर जनेऊ।
+hc|8|Śiva's power and Kesarī's joy.|శివుని అంశ, కేసరి ఆనందం.|शिव के अंश, केसरी के आनंद।
+hc|9|All his learning is for Rāma's work.|ఆయన విద్య అంతా రాముని పనికే.|उनकी सारी विद्या राम के काम की है।
+hc|10|Rāma, Sītā and Lakṣmaṇa live in his heart.|ఆయన హృదయంలో సీతారామలక్ష్మణులు.|हृदय में सीता, राम और लक्ष्मण।
+hc|11|Gentle when needed, fierce when needed.|అవసరమైతే వినయం, అవసరమైతే రౌద్రం.|जब जैसा चाहिए, विनम्र या विकट।
+hc|12|He became mighty and beat the demons.|మహారూపంతో రాక్షసులను ఓడించాడు.|विशाल बनकर राक्षसों को हराया।
+hc|13|Lakṣmaṇa lived, and Rāma hugged him.|లక్ష్మణుడు బతికాడు, రాముడు హత్తుకున్నాడు.|लक्ष्मण जी उठे, राम ने गले लगाया।
+hc|14|Rāma calls him a brother.|రాముడు ఆయనను తమ్ముడు అన్నాడు.|राम ने उन्हें भाई कहा।
+hc|15|Rāma says this and holds him close.|ఇలా అని రాముడు కౌగిలించుకున్నాడు.|यह कहकर राम ने गले लगाया।
+hc|16|Brahmā, Nārada and Sarasvatī sing too.|బ్రహ్మ, నారదుడు, సరస్వతి కూడా పాడతారు.|ब्रह्मा, नारद, सरस्वती भी गाते हैं।
+hc|17|Even the gods cannot describe him fully.|దేవతలు కూడా పూర్తిగా చెప్పలేరు.|देवता भी पूरा नहीं कह सकते।
+hc|18|A lost king got his kingdom back.|రాజ్యం కోల్పోయిన రాజుకు అది తిరిగి వచ్చింది.|खोया हुआ राज्य वापस मिला।
+hc|19|He listened, and became king of Laṅkā.|మాట విన్నాడు, లంకకు రాజయ్యాడు.|बात मानी और लंका के राजा बने।
+hc|20|A child's jump, all the way to the sun.|చిన్ననాటి ఒక్క ఎగురు, సూర్యుని దాకా.|बचपन की एक छलाँग, सूर्य तक।
+hc|21|With the Lord's sign, no ocean is too wide.|స్వామి గుర్తు ఉంటే ఏ సముద్రమూ పెద్దది కాదు.|प्रभु का चिह्न हो तो सागर भी छोटा।
+hc|22|What feels too hard today becomes light.|ఈరోజు కష్టమైనది తేలికవుతుంది.|आज का कठिन काम हल्का हो जाता है।
+hc|23|We go in to Rāma with his permission.|ఆయన అనుమతితో రాముని చేరతాం.|उनकी आज्ञा से राम तक पहुँचते हैं।
+hc|24|He looks after me. Whom should I fear?|ఆయన చూసుకుంటాడు. ఇక భయం ఎందుకు?|वे रक्षक हैं, फिर डर किससे?
+hc|25|His roar shakes the three worlds.|ఆయన గర్జనకు మూడు లోకాలు వణుకుతాయి.|उनकी गर्जना से तीनों लोक काँपते हैं।
+hc|26|Say it in the dark, and fear stays away.|చీకటిలో పలికితే భయం దగ్గరకు రాదు.|अँधेरे में नाम लो, भय दूर रहता है।
+hc|27|In pain, keep repeating his name.|బాధలో ఆయన పేరు జపిస్తూ ఉండు.|पीड़ा में उनका नाम जपते रहो।
+hc|28|Keep him in what you think, do and say.|ఆలోచన, పని, మాటలో ఆయనను ఉంచుకో.|सोच, काम और बात में उन्हें रखो।
+hc|29|He did every work of Rāma's.|రాముని ప్రతి పనీ ఆయనే చేశాడు.|राम का हर काम उन्होंने किया।
+hc|30|He gives more than we ask for.|అడిగినదానికన్నా ఎక్కువే ఇస్తాడు.|वे माँगे से अधिक देते हैं।
+hc|31|His goodness is remembered in every age.|ప్రతి యుగంలో ఆయన మంచిని తలుస్తారు.|हर युग में उनकी अच्छाई याद है।
+hc|32|He guards good people and stops the cruel.|మంచివారిని కాపాడి, క్రూరులను ఆపుతాడు.|भलों की रक्षा, दुष्टों पर रोक।
+hc|33|Eight powers and nine treasures to give.|అష్టసిద్ధులు, నవనిధులు ఇవ్వగల వరం.|आठ सिद्धि, नौ निधि देने का वरदान।
+hc|34|Love for Rāma is the best medicine.|రామభక్తే అన్నిటికన్నా గొప్ప మందు.|राम-प्रेम सबसे मीठी औषधि है।
+hc|35|The sorrow of many lives is forgotten.|ఎన్నో జన్మల దుఃఖం మరచిపోతాం.|जन्मों का दुख भूल जाता है।
+hc|36|There one is known as the Lord's devotee.|అక్కడ హరిభక్తునిగా పేరు పొందుతాం.|वहाँ हरिभक्त कहलाते हैं।
+hc|37|That alone brings every happiness.|అదొక్కటే అన్ని సుఖాలూ ఇస్తుంది.|वही सब सुख देता है।
+hc|38|Think of him, and pain loosens its hold.|తలచుకుంటే బాధ పట్టు సడలుతుంది.|याद करो, पीड़ा ढीली पड़ती है।
+hc|39|Victory to you! Show me the way.|నీకు జయం! నాకు దారి చూపు.|जय हो! मुझे राह दिखाएँ।
+hc|40|Who chants it so is set free, it is said.|అలా పఠిస్తే బంధం వీడుతుందని చెబుతారు.|ऐसा पाठ बंधन से छुड़ाता है, कहा है।
+hc|41|Read it with faith, and it bears fruit.|నమ్మకంతో చదివితే ఫలం ఉంటుంది.|श्रद्धा से पढ़ो, फल मिलता है।
+hc|42|Lord, please live in my heart.|స్వామీ, నా హృదయంలో నివసించు.|हे नाथ, मेरे हृदय में रहिए।
+hc|43|Come with Rāma, Lakṣmaṇa and Sītā.|సీతారామలక్ష్మణులతో కలిసి రా.|सीता, राम, लक्ष्मण सहित आइए।
+nk|2|The king wants to wear it too.|రాజు కూడా దాన్ని ధరించాలనుకున్నాడు.|राजा भी उसे धारण करना चाहते हैं।
+nk|4|Wash, sit down, and let the mind settle.|శుభ్రమై, కూర్చుని, మనసు కుదుటపరచు.|स्वच्छ होकर बैठो, मन शांत करो।
+nk|5|Cover yourself with Him, from the feet up.|పాదాల నుండి ఆయననే కప్పుకో.|पैरों से ऊपर तक उन्हें ओढ़ लो।
+nk|6|Eight letters, placed one by one.|ఎనిమిది అక్షరాలు, ఒక్కొక్కటిగా.|आठ अक्षर, एक-एक करके।
+nk|7|The hands too now belong to Him.|ఇప్పుడు చేతులు కూడా ఆయనవే.|अब हाथ भी उन्हीं के हैं।
+nk|8|The other letters go on the head and brow.|మిగతా అక్షరాలు తల, కనుబొమలపై.|बाकी अक्षर सिर और भौंहों पर।
+nk|9|The eyes and joints are covered too.|కళ్లు, కీళ్లు కూడా రక్షణలో ఉంటాయి.|आँखें और जोड़ भी ढक जाते हैं।
+nk|10|Like a wall of light all around you.|నీ చుట్టూ వెలుగు గోడలా.|चारों ओर प्रकाश की दीवार जैसी।
+nk|11|All knowledge, light and strength is He.|జ్ఞానం, వెలుగు, శక్తి అంతా ఆయనే.|ज्ञान, प्रकाश, शक्ति सब वे ही हैं।
+nk|27|Planets, people, animals, our own wrongs.|గ్రహాలు, మనుషులు, జంతువులు, మన తప్పులు.|ग्रह, लोग, पशु और अपने ही दोष।
+nk|28|Say His name, and the fear goes.|ఆయన పేరు పలుకు, భయం పోతుంది.|उनका नाम लो, भय चला जाता है।
+nk|30|What is His protects what is inside us.|ఆయనవన్నీ మన లోపలిని కాపాడతాయి.|जो उनका है, वह भीतर की रक्षा करे।
+nk|31|By this truth, may trouble end.|ఈ సత్యంతో కష్టాలు తొలగుగాక.|इस सत्य से कष्ट मिटें।
+nk|32|For our sake He takes many names.|మన కోసమే ఎన్నో పేర్లు ధరిస్తాడు.|हमारे लिए वे अनेक नाम धरते हैं।
+nk|33|There is no place without protection.|రక్షణ లేని చోటే లేదు.|कोई स्थान बिना रक्षा के नहीं।
+nk|36|His look and touch take fear away.|ఆయన చూపు, స్పర్శ భయం పోగొడతాయి.|उनकी दृष्टि और स्पर्श भय मिटाते हैं।
+nk|37|Not rulers, robbers, planets or beasts.|రాజులు, దొంగలు, గ్రహాలు, మృగాలు కూడా కాదు.|न राजा, न चोर, न ग्रह, न पशु।
+nk|40|The king bathed, and went home amazed.|రాజు స్నానం చేసి ఆశ్చర్యంతో వెళ్లాడు.|राजा स्नान कर, चकित होकर घर गए।
+nk|41|Honoured by all, and free from fear.|అందరి గౌరవం, భయం నుండి విముక్తి.|सबका सम्मान, और भय से मुक्ति।
+nk|43|From the Śrīmad Bhāgavatam.|శ్రీమద్భాగవతం నుండి.|श्रीमद्भागवत से।
+nk|44|Here the Nārāyaṇa Kavacham ends.|ఇక్కడితో నారాయణ కవచం పూర్తి.|यहाँ नारायण कवच पूरा हुआ।
+tp|0|She gave Him flowers and songs.|ఆమె స్వామికి పూలు, పాటలు ఇచ్చింది.|उन्होंने प्रभु को फूल और गीत दिए।
+tp|1|Come, all of you. Nārāyaṇa will give.|అందరూ రండి. నారాయణుడే ఇస్తాడు.|सब आओ, नारायण स्वयं देंगे।
+tp|2|Less for me, more for others.|నాకు తక్కువ, ఇతరులకు ఎక్కువ.|अपने लिए कम, दूसरों के लिए अधिक।
+tp|4|Dear rain, pour for everyone.|వాన దేవుడా, అందరి కోసం కురువు.|हे मेघ, सबके लिए बरसो।
+tp|5|Think of Him, and old faults burn away.|ఆయనను తలిస్తే పాత తప్పులు కాలిపోతాయి.|उन्हें याद करो, पुराने दोष जलते हैं।
+tp|6|Wake up. The day begins with His name.|లే. ఆయన పేరుతో రోజు మొదలైంది.|उठो, दिन उनके नाम से शुरू हुआ।
+tp|7|You know Him. How can you stay in bed?|ఆయన తెలుసు కదా. ఇంకా పడకలోనేనా?|उन्हें जानती हो, फिर बिस्तर में कैसे?
+tp|8|We all waited, just for you.|నీ కోసమే అందరం వేచి ఉన్నాం.|हम सब तुम्हारे लिए रुके रहे।
+tp|9|She sleeps well, for He looks after her.|ఆయన ఉన్నాడని నిశ్చింతగా నిద్ర.|प्रभु हैं, इसलिए वह निश्चिंत सोती है।
+tp|10|Door shut. Not even one answer?|తలుపు మూసి ఉంది. ఒక మాటైనా చెప్పవా?|द्वार बंद। एक उत्तर भी नहीं?
+tp|11|Do your work well, and come and sing.|నీ పని బాగా చెయ్యి, వచ్చి పాడు.|काम अच्छे से करो, और गाने आओ।
+tp|12|Dew on our heads, we wait at your door.|తలపై మంచు, ఇంకా నీ వాకిట్లోనే.|सिर पर ओस, और हम द्वार पर।
+tp|15|"Let it be my fault." The quarrel ends.|"తప్పు నాదే." గొడవ ముగిసింది.|"दोष मेरा ही सही।" झगड़ा समाप्त।
+tp|16|Please let us in. He gave His word.|లోపలికి పంపు. ఆయన మాట ఇచ్చాడు.|भीतर जाने दें, उन्होंने वचन दिया है।
+tp|19|You love Him. Please share Him with us.|నీ ప్రేమ మాకూ కొంచెం పంచు.|उनका प्रेम हमसे भी बाँटिए।
+tp|20|You run to help the gods. Help us too.|దేవతలకు చేసినట్లే మాకూ సాయం చెయ్యి.|देवों की तरह हमारी भी सहायता करें।
+tp|21|We lost to Your goodness, not Your strength.|నీ బలానికి కాదు, మంచితనానికి ఓడాం.|बल से नहीं, आपकी अच्छाई से हारे।
+tp|23|Come out like a lion, and hear us.|సింహంలా రా, మా మాట విను.|सिंह की तरह आइए, हमारी सुनिए।
+tp|24|Before we ask: may You be well.|అడిగే ముందు: నువ్వు చల్లగా ఉండాలి.|माँगने से पहले: आप कुशल रहें।
+tp|25|Singing of You has taken our sorrow.|నిన్ను పాడితేనే మా బాధ పోయింది.|आपका गान करते ही दुख चला गया।
+tp|28|We know nothing, but we are Yours.|మాకేమీ తెలియదు, కానీ నీవాళ్లం.|कुछ नहीं जानते, पर आपके हैं।
+tp|29|Not the drum. We want to be Yours, always.|పఱ కాదు. ఎప్పటికీ నీవాళ్లమై ఉండాలి.|ढोल नहीं, हम सदा आपके होना चाहते हैं।
+tp|30|Sing these thirty. His grace is with you.|ఈ ముప్పై పాడండి. ఆయన కృప మీతోనే.|ये तीस गाओ, उनकी कृपा साथ है।
+tp|3|Sing His name, and the land does well.|ఆయన పేరు పాడితే ఊరంతా బాగుంటుంది.|उनका नाम गाओ, देश सुखी होता है।
+tp|17|Greet the whole family, one by one.|కుటుంబంలో అందరినీ పలకరిద్దాం.|पूरे परिवार को प्रणाम करो।
+lk|12|The patient Earth, born of the milk ocean.|ఓర్పు గల భూమి, పాలకడలిలో పుట్టినది.|क्षमाशील पृथ्वी, क्षीरसागर से प्रकट।

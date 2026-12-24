@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Build 635: adds to content/stotras/*-meanings.json
 #   g/gt/gh = the "In short" line (a full sentence; the older c/ct/ch titles stay as headings and picture labels)
+#   s/st/sh = one short line above the verse (b636); without it the title c is used. g then opens the full meaning
 #   p/pt/ph = label under the picture, where it differs from c
 #   f       = names on the figures of a picture: [x %, y %, name (Telugu letters), word in the verse or '', English, Telugu, Hindi]
 #   fw      = widths (%) of the panels of a wide strip: then the names stand under the panels
@@ -13,7 +14,7 @@ D={k:rd(v+'-meanings.json') for k,v in FN.items()}
 def rows(f):
     for l in open(os.path.join(H,f),encoding='utf8').read().split('\n'):
         if l: r=l.split('|');assert len(r)==5,l;yield r
-for f,ks in (('short.txt',('g','gt','gh')),('pics.txt',('p','pt','ph'))):
+for f,ks in (('line.txt',('s','st','sh')),('short.txt',('g','gt','gh')),('pics.txt',('p','pt','ph'))):
     for i,n,*t in rows(f):
         m=D[i]['m'].setdefault(n,{})
         for k,x in zip(ks,t): m[k]=x

@@ -1812,3 +1812,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - IAST: ē/ō of the Telugu converter are shown as e/o except in Tiruppāvai (Tamil).
 - Language & display: only Compact (S.setlk ignored). Day card: dhm35() Dhanurmāsam with both names and what people do.
 - Tests: node --check; smoke 13 clean; 894 reader pages at 360 px in 3 letters, Read and Chant along, nothing cut; all 118 pictures shown whole; check-standard 18 same, As now differs only in the words of the day strip (asked for). Not tested on an iPhone.
+
+## Build 636 (24 Dec 2026, evening) — Guru Dev — tools/patches/p636.py + p636.js, tools/content635/line.txt
+- Home and Learn styles to choose from, switched by the Test bar above the tabs (✕ hides it; You › Try the new Home and Learn). S.nh36 '' / a lamps / c all; S.nl36 '' / a doors / b shelf / c I want. The old pages are untouched and hidden while a new one shows; copied rows keep their data-act. When he picks: make it the default, remove #try36 and the others, add a Time capsule entry.
+- Lamps: Learn = S.doneDay, Chant and Reflect = S.nh36d (a tap; not counted in the streak), Swadhyayam (owner and students) = minutes goal.
+- sp36(id): one page for every stotra: learn, chant, read with meaning, revise, one page/PDF.
+- Line above the verse: field s/st/sh (tools/content635/line.txt), else the title c; one line, 15px down to 13px (W.one36). The fuller sentence (g) opens the Full meaning.
+- PDF: made on the phone (W.mk36: canvas pages as JPEG in a small PDF writer, because the phone joins Telugu and Hindi letters itself). Choose verse, read aloud, short line, full meaning, pictures; letters; all / this one / from-to; then Open, Share, Download. The ready-made PDFs of 635 were removed (docs/pdf/stotras). Text in the PDF is a picture: it cannot be searched or copied.
+- Tests: 447 reader pages at 360 px in 3 letters: the line always fits; every new button; PDF with and without pictures; smoke; check-standard. Not tested on an iPhone (Share sheet, PDF speed).
