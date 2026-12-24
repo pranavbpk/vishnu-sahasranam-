@@ -8,7 +8,7 @@ def rep(a,b,n=1):
     c=s.count(a)
     if c!=n: sys.exit('%d× (wanted %d): %s'%(c,n,a[:160]))
     s=s.replace(a,b)
-rep('var APPV=635,','var APPV=636,')
+rep('var APPV=635,','var APPV=637,') # 636 went out first; 637 = the same with two Home A wordings corrected
 rep("var APPRULESV='Build 635 · 24 Dec 2026';","var APPRULESV='Build 636 · 24 Dec 2026';")
 # one short line above the verse; the fuller sentence opens the full meaning
 rep("function gist(){var t=g35(ME[st.n],lg());return t?'<p class=\"g26\"><small class=\"sh32\">'+sh32()+'</small> '+esc(t)+'</p>':''}",
