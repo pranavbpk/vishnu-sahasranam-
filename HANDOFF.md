@@ -1860,3 +1860,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Style 7 (S.nh36 = d7): the owner's own Home, tidied, as a copy: Today's name card (the real .tdnT), verse picture, one progress line, practice card with verse numbers, Swadhyayam, parayanam, other rows. "Now" is not touched.
 - Today's name sheet (.l1sh) opens over the new Homes.
 - check-standard: 18 the same. As now differs by a small strip (227,1507,527,1535); the same difference is there with build 640, so it is older than today's builds. Not looked into.
+
+## Build 645 (25 Dec 2026) — Guru Dev — tools/patches/p645.py + p645.js + p645.css (run on build 642; they contain all of 643 and 644)
+- Style 7 removed (owner did not like the stacked cards); a phone that had 7 opens 8.
+- Style 8 (S.nh36 = d8), for nitya sadhana: 1 one picture card for NOW (now45: satsang from 45 min before to 1 h after, else learn, chant, Swadhyayam, then Feel), 2 "My sadhana today" circles (IT45, chosen in S.sad45 with Change), 3 six doors (Stotras, Parayanam, Swadhyayam or Revise, Satsang, Read, My progress).
+- A new area = a door, plus an entry in IT45 / all45 if it can be a daily item. "Daily life" (prayers, japa, seva) is not shown until there is content from Swamy.
+- Swadhyayam shows only when it shows in the app now (X.sw()).
+- Seen in a test: "Continue" on the streak screen (#b83st) did not close it when tapped early; it closed by itself. Same on the old Home. Not looked into.
+- Tests: all 14 buttons, Read and Change sheets, chant-only choice, en/te/hi, smoke 13 clean. Not tested on an iPhone.
