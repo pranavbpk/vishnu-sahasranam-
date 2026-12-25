@@ -1890,3 +1890,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Owner: the verse name looked as big as Nitya Sadhana. Style 9: the verse name is now 18px, the lines around it 14px.
 - Fixed from 648: the title stayed in English in Telugu and Hindi (html lang is not set by the app; now html[data-l49]).
 - Tests: all 12 tops and the circle looked at, G in te and hi; smoke 13. Not tested on an iPhone.
+
+## Build 650 (25 Dec 2026) — Guru Dev — tools/patches/p650.py + p650.js + p650.css (run on build 642; they contain all of 643 to 649)
+- Owner: two names on Home (Today's name and the verse's name) confuse. Style 9 now shows the verse by its opening words: open50(n), up to 3 words / 30 letters of the first line, in the app language, all stotras. When the day is finished: opening words + the one-line meaning.
+- Styles 1 to 8 still show the verse's name.
+- Tests: all 108 verses and the 4 other stotras' first verse in en/te/hi (a few very long words take two lines); finished day; smoke 13. Not tested on an iPhone.
