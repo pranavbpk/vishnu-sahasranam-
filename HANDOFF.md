@@ -1846,3 +1846,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 
 ## Build 642 (25 Dec 2026) — Guru Dev — tools/patches/p642.py
 - Test list: link at the top to the six clickable app designs (private Claude page, opens only for the owner). Nothing in the app itself uses them yet.
+
+## Build 643 (25 Dec 2026) — Guru Dev — tools/patches/p643.py + p643.js + p643.css + p643-feel.json
+- The six new Homes on real progress (S.nh36 = d1 … d6; '' = as now, untouched). Bar above the tabs: Now, 1 to 6. They only replace Home; every button opens an existing section (start, paray, sp36, reader, ownp sw, ht sat, lpopen sto). They work for the stotra being learned (fam34) and in en/te/hi.
+- Main button follows the day: practice, then chant, then Feel (S.nh36d, S.doneDay). Streak and revision rules are not touched.
+- Feel this verse (#fl43): ten verses have written scenes in English (p643-feel.json, drafts); the rest and te/hi use the one-line meaning and the names. For other stotras Feel opens the reading page.
+- html attribute is data-hm43, NOT data-h43: buttons use data-h43 and closest() would find the html element.
+- Fix for Home A and C too: My progress and For today sheets were hidden with the old page.
+- Not built: new verse, Parayanam and controls screens of the previews. Tests: every button of the six tapped, smoke 13 clean, en/te/hi at 390 px. Not tested on an iPhone.
