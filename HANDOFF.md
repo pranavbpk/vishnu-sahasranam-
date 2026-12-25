@@ -1879,3 +1879,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - When the top becomes visible the app renders once more, because the designs measure themselves.
 - How to read sheet (.rdbg, .rdsh) opens over the new Homes.
 - Tests: all 12 designs after a reload and after switching away and back; top buttons; smoke 13 clean. The standard designs' own code is not touched. Not tested on an iPhone.
+
+## Build 648 (25 Dec 2026) — Guru Dev — tools/patches/p648.py + p648.js + p648.css (run on build 642; they contain all of 643 to 647)
+- Owner: style 9 does not need Sloka Guru and the progress bar; say Nitya Sadhana; space it properly.
+- Style 9 only: the name plate (.gx5) shows the words Nitya Sadhana (en, te, hi) in place of the plate picture and bar. Tapping it still opens My progress. The plain circle has a plain gold ring, no progress.
+- Design N: the words sit below the picture. Spacing evened out in all 12.
+- The old Home and styles 1 to 8 are unchanged. Tests: all 12 plus the circle looked at, G also in Telugu; smoke 13. Not tested on an iPhone.
