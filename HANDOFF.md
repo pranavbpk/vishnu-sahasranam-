@@ -1854,3 +1854,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - html attribute is data-hm43, NOT data-h43: buttons use data-h43 and closest() would find the html element.
 - Fix for Home A and C too: My progress and For today sheets were hidden with the old page.
 - Not built: new verse, Parayanam and controls screens of the previews. Tests: every button of the six tapped, smoke 13 clean, en/te/hi at 390 px. Not tested on an iPhone.
+
+## Build 644 (25 Dec 2026) — Guru Dev — tools/patches/p644.py + p644.js + p644.css (run on build 642; they contain all of 643)
+- Style 1: plan line under the button (Revise 36, 39 · New 40, 41 · Change = popen), Swadhyayam right below it.
+- Style 7 (S.nh36 = d7): the owner's own Home, tidied, as a copy: Today's name card (the real .tdnT), verse picture, one progress line, practice card with verse numbers, Swadhyayam, parayanam, other rows. "Now" is not touched.
+- Today's name sheet (.l1sh) opens over the new Homes.
+- check-standard: 18 the same. As now differs by a small strip (227,1507,527,1535); the same difference is there with build 640, so it is older than today's builds. Not looked into.
