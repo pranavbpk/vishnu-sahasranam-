@@ -1885,3 +1885,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Style 9 only: the name plate (.gx5) shows the words Nitya Sadhana (en, te, hi) in place of the plate picture and bar. Tapping it still opens My progress. The plain circle has a plain gold ring, no progress.
 - Design N: the words sit below the picture. Spacing evened out in all 12.
 - The old Home and styles 1 to 8 are unchanged. Tests: all 12 plus the circle looked at, G also in Telugu; smoke 13. Not tested on an iPhone.
+
+## Build 649 (25 Dec 2026) — Guru Dev — tools/patches/p649.py + p649.js + p649.css (run on build 642; they contain all of 643 to 648)
+- Owner: the verse name looked as big as Nitya Sadhana. Style 9: the verse name is now 18px, the lines around it 14px.
+- Fixed from 648: the title stayed in English in Telugu and Hindi (html lang is not set by the app; now html[data-l49]).
+- Tests: all 12 tops and the circle looked at, G in te and hi; smoke 13. Not tested on an iPhone.
