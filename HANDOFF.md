@@ -1868,3 +1868,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Swadhyayam shows only when it shows in the app now (X.sw()).
 - Seen in a test: "Continue" on the streak screen (#b83st) did not close it when tapped early; it closed by itself. Same on the old Home. Not looked into.
 - Tests: all 14 buttons, Read and Change sheets, chant-only choice, en/te/hi, smoke 13 clean. Not tested on an iPhone.
+
+## Build 646 (25 Dec 2026) — Guru Dev — tools/patches/p646.py + p646.js + p646.css (run on build 642; they contain all of 643 to 645)
+- Style 9 (S.nh36 = d9): one steady picture (icon-512.png, the Vishnu of the owner's Home) in a circle, ring = verses learned; under it the "now" text and button (now45), then the same circles and doors as 8 (low46, shared), in quiet colours. 8 is kept to compare.
+- Tests: 15 buttons, en and te at 390 × 844 (all on one screen without the test bar), smoke 13 clean. Not tested on an iPhone.
