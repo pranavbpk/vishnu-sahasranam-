@@ -1872,3 +1872,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Build 646 (25 Dec 2026) — Guru Dev — tools/patches/p646.py + p646.js + p646.css (run on build 642; they contain all of 643 to 645)
 - Style 9 (S.nh36 = d9): one steady picture (icon-512.png, the Vishnu of the owner's Home) in a circle, ring = verses learned; under it the "now" text and button (now45), then the same circles and doors as 8 (low46, shared), in quiet colours. 8 is kept to compare.
 - Tests: 15 buttons, en and te at 390 × 844 (all on one screen without the test bar), smoke 13 clean. Not tested on an iPhone.
+
+## Build 647 (25 Dec 2026) — Guru Dev — tools/patches/p647.py + p647.js + p647.css (run on build 642; they contain all of 643 to 646)
+- Owner: Home top design did nothing. Cause: styles 1 to 9 hide the old top (.hasrib, .tdnT). Now style 9 shows the real ones when S.hds is set (html[data-top47]); only .dh-slk3 and .dh-ess are hidden. S.hds '' = the plain circle of 646.
+- Styles 1 to 8 keep their own top; a new choice in Home top design opens style 9 (S.hd47 = last choice seen).
+- When the top becomes visible the app renders once more, because the designs measure themselves.
+- How to read sheet (.rdbg, .rdsh) opens over the new Homes.
+- Tests: all 12 designs after a reload and after switching away and back; top buttons; smoke 13 clean. The standard designs' own code is not touched. Not tested on an iPhone.
