@@ -1902,3 +1902,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - One list of boxes: BX(). A new section = one line there; it appears in all four. Swadhyayam and Revise only for students (X.sw()).
 - Daily prayers opens what exists (opening prayers, today's name, verses for needs); morning, food and bedtime prayers wait for the guru.
 - Tests: every button of d10 and d12 tapped, day open and day done; Learn more opens the next verse; en, te, hi; widths 320, 375, 390; all 108 learned; smoke 13. Not tested on an iPhone.
+
+## Build 652 (25 Dec 2026) — Guru Dev — tools/patches/p652.py + p652.js + p652.css + p652-reader.css (run on build 651)
+- Stotra reader, all stotras: every painting is shown whole in a frame of its own shape, in the middle, as in Tiruppāvai (no crop of figures, no blurred sides). CR52 = the part kept, top % to bottom %, set by eye per painting; FY41 is gone. The strips of Kavacham 17, 20-22 use the full width. Full screen: picture up to 46% of the height. A square painting cannot fill a wide frame without cutting: for that a wide (16:9 or 5:2) painting is needed.
+- Gold frames for picture and verse, colours for the names (t52-0..3) and the hours (h52 dawn … mid), speaker chip with the face from v3.webp (av52), lotus card for the short line, warm gold highlight in Chant along.
+- Pace without a recording: 290 / 190 / 105 ms a beat (was 340 / 225 / 125), shorter gaps.
+- Homes d14 to d17 begin with one question (S.wy52, in the order tapped; ask()). IT = the purposes: l c p r g s. s (Swadhyayam) only when X.sw(). Without l the Revise tab is hidden (data-nl52). S.vw52='any' = test switch to see it as a non-student. S.op52 = prayers / reading opened today. Not shown to real new users yet; progress, streak and revision are not touched.
+- Tests: 298 reader pages at 360 and 390 px in en/te/hi (Read and Chant along): whole picture, nothing cut; question, every purpose in the four Homes, reload, Everything sheet; smoke 13. Not tested on an iPhone.
