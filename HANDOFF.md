@@ -1909,3 +1909,8 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Pace without a recording: 290 / 190 / 105 ms a beat (was 340 / 225 / 125), shorter gaps.
 - Homes d14 to d17 begin with one question (S.wy52, in the order tapped; ask()). IT = the purposes: l c p r g s. s (Swadhyayam) only when X.sw(). Without l the Revise tab is hidden (data-nl52). S.vw52='any' = test switch to see it as a non-student. S.op52 = prayers / reading opened today. Not shown to real new users yet; progress, streak and revision are not touched.
 - Tests: 298 reader pages at 360 and 390 px in en/te/hi (Read and Chant along): whole picture, nothing cut; question, every purpose in the four Homes, reload, Everything sheet; smoke 13. Not tested on an iPhone.
+
+## Build 653 (25 Dec 2026) — Guru Dev — tools/patches/p653.py + p653.js + p653.css (run on build 652)
+- Homes d18 to d22: every section of BX() is always on screen; the welcome choice (S.wy52) only sets the order and a gold edge; practice is one slim line "For you today" (line()), which is the next chosen thing. d18 Boxes, d19 Temple doors, d20 Big list, d21 Full lotus, d22 Picture wall.
+- Skipping the question in these five stores S.wy52=['n']: normal order, and the line offers today's name. The Revise tab is never hidden here. W.x52 = what p652 lends to later blocks.
+- Tests: every section tapped in all five, as Anyone and as Student; 320, 360 and 430 px in en/te/hi; question, skip, reload; progress unchanged; smoke clean. check-standard: "As now" differs by one line of text, the same in build 651. Not tested on an iPhone.
