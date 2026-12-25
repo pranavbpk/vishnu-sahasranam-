@@ -1914,3 +1914,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Homes d18 to d22: every section of BX() is always on screen; the welcome choice (S.wy52) only sets the order and a gold edge; practice is one slim line "For you today" (line()), which is the next chosen thing. d18 Boxes, d19 Temple doors, d20 Big list, d21 Full lotus, d22 Picture wall.
 - Skipping the question in these five stores S.wy52=['n']: normal order, and the line offers today's name. The Revise tab is never hidden here. W.x52 = what p652 lends to later blocks.
 - Tests: every section tapped in all five, as Anyone and as Student; 320, 360 and 430 px in en/te/hi; question, skip, reload; progress unchanged; smoke clean. check-standard: "As now" differs by one line of text, the same in build 651. Not tested on an iPhone.
+
+## Build 654 (26 Dec 2026) — Guru Dev — tools/patches/p654.py + p654.js + p654.css (run on build 653)
+- Homes d23 ivory boxes, d24 painting boxes, d25 jewel boxes, d26 gold circles: big boxes, no practice card; the line under each name says what is on today. Sections in SX(): Stotras, Daily prayers, Swadhyayam (students), Satsang, Dharma Sandehalu, Books, Stories, Seva, My journey.
+- Section pages in PG (SEC = the open one), tiles or list (S.lt54). Stotras: Learn / Chant / Meaning / Revise first, then the stotra. Learn opens the standard Today screen unchanged (PRC, html[data-p54]) under a fixed back bar (#bk54, on body so that the standard layout is not touched).
+- Tabs in these four only (hsTabs is wrapped): Home, Practice, Satsang, You. Learn and Revise are reached from the section pages and the back bar. A gold dot on Practice = not done today.
+- Dharma Sandehalu: 12 questions without answers (they wait for the guru), S.dq54 = marked, S.sq54 = own question, sent with the phone's share sheet. Seva: S.sv54 = days. Progress, streak and revision are not touched.
+- The 3-stotra limit (my34Add) still applies when a fourth is chosen in Learn.
+- Tests: every item of every section tapped; 320, 360, 390, 430 px in en/te/hi, Anyone and Student; smoke clean; check-standard: all same, "As now" differs by the one known line. Not tested on an iPhone.
