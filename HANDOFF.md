@@ -1843,3 +1843,6 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Chant along without a recording: time of a line = its beats (bt41: short 1, long 2) × 340 / 225 / 125 ms, gap between verses 1.7 / 1 / 0.5 s (before: fixed 7.5 / 5.5 / 3.8 s a line). A change of speed acts at once. The button shows minutes for the whole stotra. Chālīsā: 10 / 6.4 / 3.5 min.
 - Stotra pictures (class fl41): the square paintings fill the wide frame, not stretched, same size as before; FY41 = middle of what matters in %; 0 = stays whole (Kavacham 7, 9, 10, 16, 18, 30, 33: diagrams and many figures). Tap = whole painting. Names move up into the frame, hidden when their figure is outside.
 - Tests: every part to the end in a browser with real sound (parts 1→7, 108 twice then Blessings), smoke 13 clean, no page errors. Not tested on an iPhone.
+
+## Build 642 (25 Dec 2026) — Guru Dev — tools/patches/p642.py
+- Test list: link at the top to the six clickable app designs (private Claude page, opens only for the owner). Nothing in the app itself uses them yet.
