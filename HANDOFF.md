@@ -1895,3 +1895,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Owner: two names on Home (Today's name and the verse's name) confuse. Style 9 now shows the verse by its opening words: open50(n), up to 3 words / 30 letters of the first line, in the app language, all stotras. When the day is finished: opening words + the one-line meaning.
 - Styles 1 to 8 still show the verse's name.
 - Tests: all 108 verses and the 4 other stotras' first verse in en/te/hi (a few very long words take two lines); finished day; smoke 13. Not tested on an iPhone.
+
+## Build 651 (25 Dec 2026) — Guru Dev — tools/patches/p651.py + p651.js + p651.css (run on build 642; they contain all of 643 to 650)
+- Owner: after the day is done there was no way to go on (the new Homes hid the old "next verse" button). Styles 9 to 13: when the chosen sadhana is done the main button is Learn more (act start = the next new verses); while chanting is pending there is a chip "+ New verses". more51(), now51().
+- Four new styles, picture on top and boxes below: d10 gold drawings, d11 pictures, d12 all on one screen, d13 peacock night. They use data-hm43=d9 (shared look) + data-s51. d10 and d11 have the Home top design; d12 and d13 have their own picture (ban51; d12 follows F, I, V = lotus pond, else Lakshmi Narayana).
+- One list of boxes: BX(). A new section = one line there; it appears in all four. Swadhyayam and Revise only for students (X.sw()).
+- Daily prayers opens what exists (opening prayers, today's name, verses for needs); morning, food and bedtime prayers wait for the guru.
+- Tests: every button of d10 and d12 tapped, day open and day done; Learn more opens the next verse; en, te, hi; widths 320, 375, 390; all 108 learned; smoke 13. Not tested on an iPhone.
