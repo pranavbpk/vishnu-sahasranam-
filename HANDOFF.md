@@ -1969,3 +1969,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Stotra reader fits the screen (`f59`, new Homes only): one header row less, picture takes the space left, letters never under 14.5 px. Too long to fit: Tiruppavai opening verse (taniyan), and long pasurams on very small phones (360 x 640); these scroll with the line.
 - Page "Remember it" (`s:rm`, from Practice): one verse hides its words in four steps, joins to the next verse, the guru's way in 7 steps. Texts are drafts for guru review.
 - Checked in Chrome at phone sizes, not on an iPhone.
+
+## Build 660 (26 Dec 2026) · Guru Dev only · Homes 9+, 23+, 26+
+- Night: the lower half was a brighter purple than the picture. Now one star sky runs behind the whole Home (`--sk`, img/home/sky-*.webp, tiles top to bottom) and the picture melts into it (mask); cards are smoky glass (`--g1 --g2 --gb`).
+- Two more night looks: Milky Way and Nebula (`c8` milky, nebula; `data-g60`). Skies are drawn by code, no photographs: `tools/deep-sky.c`, then `tools/narayana-deep.py` puts the Lord in. Commands are at the top of each file (hero 1200x1070, seeds 5 and 11, tile 0; page 780x1950, seed 21, tile 1).
+- Side tabs are tall again like build 609: Parayanam maroon on the left (shows the coming parayanam's day and time, else the count), Learned green on the right with a progress line. `S.c60` clears the places saved in 659 once.
+- Fixed: with a satsang in the next 2 days "My sadhana" had 3 boxes in one row and the words broke letter by letter.
+- The phone's top strip (theme-color) follows the picture on these Homes.
+- Checked in Chrome at phone sizes, not on an iPhone.
