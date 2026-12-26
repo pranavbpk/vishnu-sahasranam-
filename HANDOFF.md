@@ -1943,3 +1943,13 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Drafts for Swamy: 6 daily prayers (PR), 33 temple lines (p656-dd.json; 75 left), small acts (AC). Temple pictures: put img/dd/N.webp (N = 1..108) and they show by themselves.
 - No regex lookbehind anywhere: iPhones before iOS 16.4 would not start the app.
 - Tests: 25 stotra routes with 3 chosen, all new buttons, 320 / 360 / 390 / 430 px, en te hi, smoke 13 clean, check-standard same (As now: the one known line). Not tested on an iPhone. Videos not tested (no links yet).
+
+## Build 657 (26 Dec 2026, evening) — Guru Dev — tools/patches/p657.py + p657.js + p657.css (run on build 656), tools/box-pics.py, content/dharma.json, content/stotras/par-*.json
+- Only Homes d27, d28, d29 (9+, 23+, 26+). check-standard: 18 same, As now = the one known line.
+- Path of six steps for each stotra (steps(k)): listen or read, learn, meaning, revise, chant the whole, parayanam. Stotra page = the path; Home card = its last line. Nothing is locked. Data S.pt57[k] {h, m, c, p}.
+- Home: peacock learning card (W.pr56 replaced), my sadhana in one panel with the week (W.sp57), Margali band with a quick card (mb57, mq), title with lotus, boxes as cards, a lone last box becomes a wide row. "Explore" is now "Sadhana and knowledge". Box pictures recut: st, pa, dd, bk.
+- Arrange my boxes: Progress = two rings or sliding cards (S.ly55.home.r), Line on top = Srimate Ramanujaya (default), Asmad gurubhyo, Sri gurubhyo (S.ly55.home.g).
+- Practice tab = page pm (only learning). The earlier screen: "Open the earlier practice screen" (OLD flag). Learn from a stotra page also comes here.
+- Parayanam: by myself / with a group. New texts in rd57 (three scripts, letter size, moves line by line without sound, place kept in S.rp57): sr Sankshepa Ramayanam 100 verses (two digital texts compared), gi Gita 15 (two compared), la Lalitha 4 + 183 (one text only, not compared). Not in ST31: no verse-by-verse learning yet. Missing: Lakshmi Sahasranamam, Stotra Ratnam (no reliable text found; ask owner for a book).
+- Satsang: what you can do, how it goes, Swamy's whole channel as one list (videos.json channel = UU… uploads list, 8 videos on 26 Dec). Playback not tested here: YouTube is blocked in this workspace.
+- Dharma Sandehalu: 26 questions with short DRAFT answers in 3 languages; a video with k:q and q:<key> in videos.json replaces the "will come here" box.
