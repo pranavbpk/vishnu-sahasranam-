@@ -40,5 +40,11 @@ A=np.zeros((H,W),np.float32);C=np.zeros((H,W,3),np.float32);h2=min(896,H-DY);A[D
 # only below the waist: above it the painting is untouched
 A*=np.clip((np.arange(H)[:,None]-(DY+470))/30,0,1)
 out=out*(1-A[...,None])+C*A[...,None]
-f=np.clip((Y-(H-78))/74,0,1)[...,None];out=out*(1-f)+hx('#fdf6e6')*f
-cv2.imwrite('img/home/nar-galaxy.webp',np.clip(out,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,88])
+f=np.clip((Y-(H-78))/74,0,1)[...,None]
+# colours of the sky (build 658): the Lord, the lotus and the light keep their own colours
+lord=np.clip(cv2.GaussianBlur(np.maximum(cv2.dilate(np.where(np.pad(al,((DY,0),(DX,W-DX-1000)))[:H]>.5,1,0).astype(np.float32),np.ones((5,5))),LA),(0,0),4),0,1)[...,None]
+lum=(out@np.array([.114,.587,.299],np.float32))[...,None]/255
+def sky(dark,mid):
+    t=np.clip(lum/.55,0,1);ramp=hx(dark)*(1-t)+hx(mid)*t;w=(1-lord)*np.clip((.72-lum)/.45,0,1);return out*(1-w)+ramp*w
+for name,img,bg in [('',out,'#fdf6e6'),('-maroon',sky('#1c0710','#a4515a'),'#fdf6e6'),('-saffron',sky('#2b1108','#c07a45'),'#fdf6e6'),('-night',out,'#0d0f2b')]:
+    cv2.imwrite('img/home/nar-galaxy%s.webp'%name,np.clip(img*(1-f)+hx(bg)*f,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,86])

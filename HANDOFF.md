@@ -1953,3 +1953,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Parayanam: by myself / with a group. New texts in rd57 (three scripts, letter size, moves line by line without sound, place kept in S.rp57): sr Sankshepa Ramayanam 100 verses (two digital texts compared), gi Gita 15 (two compared), la Lalitha 4 + 183 (one text only, not compared). Not in ST31: no verse-by-verse learning yet. Missing: Lakshmi Sahasranamam, Stotra Ratnam (no reliable text found; ask owner for a book).
 - Satsang: what you can do, how it goes, Swamy's whole channel as one list (videos.json channel = UU… uploads list, 8 videos on 26 Dec). Playback not tested here: YouTube is blocked in this workspace.
 - Dharma Sandehalu: 26 questions with short DRAFT answers in 3 languages; a video with k:q and q:<key> in videos.json replaces the "will come here" box.
+
+## Build 658 (26 Dec 2026, night) — Guru Dev — tools/patches/p658.py + p658.js + p658.css (run on build 657), tools/narayana-galaxy.py
+- Homes d27, d28, d29 only. After the owner's three Gemini pictures (maroon, saffron, night): a tighter Home and four colours. Old Homes: 18 same, As now = the one known line.
+- S.ly55.home.c8 = maroon (default of 9+), saffron, peacock (default of 23+ and 26+), night. html[data-c58] = colour, html[data-n58] = night on Home only; section pages stay light. Colours are CSS variables --c1 --c2 --c3 --ti.
+- Skies: nar-galaxy-maroon / -saffron / -night.webp, only the sky is tinted; the Lord is the same painting. Night always uses the galaxy top.
+- Palette button under the streak = "Look" sheet: colours, two rings or sliding cards, full or small learning card, Arrange my boxes.
+- Heights at 390 px: title 117 to 82, learning card 235 to 199, my sadhana 209 to 167, Margali 150 to 118, boxes 172 to 140. The bar in My sadhana is now "✓ 0 / 2" beside Change.
+- Not tested on an iPhone.
