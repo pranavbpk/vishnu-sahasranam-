@@ -1977,3 +1977,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Fixed: with a satsang in the next 2 days "My sadhana" had 3 boxes in one row and the words broke letter by letter.
 - The phone's top strip (theme-color) follows the picture on these Homes.
 - Checked in Chrome at phone sizes, not on an iPhone.
+
+## Build 661 (27 Dec 2026) · Guru Dev only · Homes 9+, 23+, 26+
+- Five looks from the hymns, all drafts for guru review: Wheel of time (Rig Veda 1.155.6), Supreme abode (Rig Veda 1.22.20), Sun beyond darkness (Purusha Suktam), Dark blue cloud with lightning (Narayana Suktam), Milk ocean (the dhyana sloka, not the Vedas). Sources are kept out of the app.
+- Pictures: `tools/deep-sky.c` (modes wheel, padam, aditya, megha, ksheera, seeds 7 and 9; calm-*, seed 23), then `tools/narayana-vedic.py`. The wheel is two layers: `gal-wheel.webp` turns (CSS, 5 minutes a turn, still when the phone asks for less motion) behind `nar-deep-wheel.webp`.
+- Look sheet: hymns, night skies, colours, My progress, learning card.
+- Side tabs take the colour of the look. New second style "Two cards" (`tw61`) under the title. `side(MODE)` makes both.
+- Parayanam shows the next one on any date (`satEv`), or "No date yet". Learned shows the number a day, verses to revise, the date all will be learned at this pace, and Change (same sheet as the learning card).
+- Checked in Chrome at phone sizes, not on an iPhone.
