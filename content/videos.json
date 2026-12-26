@@ -1,0 +1,5 @@
+{
+  "note": "Swamy's videos for the Satsang and Dharma Sandehalu sections (new Homes). Add one line per video, most recent first. u = YouTube link (video or playlist), t = title [English, Telugu, Hindi], k = talk (discourse), kids (short, for children), q (answer to a question). For k=q add q = the question's key: d0-d3 daily life, t0-t3 in the temple, i0-i3 big questions. min = minutes.",
+  "example": {"u": "https://youtu.be/XXXXXXXXXXX", "t": ["Why do we light a lamp?", "దీపం ఎందుకు వెలిగిస్తాం?", "हम दीप क्यों जलाते हैं?"], "k": "q", "q": "d0", "min": 1},
+  "videos": []
+}

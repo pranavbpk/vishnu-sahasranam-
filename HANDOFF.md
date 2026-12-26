@@ -1930,3 +1930,16 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Arrange my boxes: S.ly55[place] {o order, h hidden, c 2-4 in a row, s shape, t top picture, p practice card/line/off, m my sadhana}. Works on Home and in every section page (tiles view). Drag = pointer events, arrow keys too.
 - New sections, only in these three: pa Parayanam, ts 5 minutes a day (S.ts55), dd Divya Deshams (S.dd55 visited; names only, draft for the guru), jo My journey as a page (days, Swadhyayam minutes, verses). Someone who has not started anything sees the four small steps in place of My sadhana.
 - Tests: node --check; smoke 13 clean; check-standard: all same, "As now" differs by the one known line; big letters in 3 stotras, 16 s each: the line was always in view; drag, hide, reset; 320 and 390 px, en and te. Not tested on an iPhone: screen lock, drag by finger.
+
+## Build 656 (26 Dec 2026) — Guru Dev — tools/patches/p656.py + p656.js + p656.css + p656-dd.json (run on build 655), tools/narayana-galaxy.py, content/videos.json
+- Only Homes d27, d28, d29 (9+, 23+, 26+). d23 to d26 and all others keep their pages (def() falls back to the old PG entry).
+- Fixed: with 3 stotras chosen (S.my34) a fourth could not be opened from Learn or Revise; it stayed on the Sahasranamam. go56() opens any stotra and leaves S.my34 as it was. Fixed for every style: the full meaning page of other stotras showed the Sahasranamam one-line meaning with the same number (olOne, mCard).
+- Stotras: stotra first (page sk), then Learn, Chant, Read by myself, Meaning, Revise. Chant (page ch): along, by myself, some verses, parayanam. fv = favourites (S.fv56, the item's own attribute as key).
+- Home: galaxy top (nar-galaxy.webp, default of 9+; the 3 others stay in Arrange my boxes), rings = parayanam (or the sankalpa) and verses learned, arrow on Today's name, ♡, Learning now ▾ and Change = one sheet (stotra, verses a day, verses to revise), numbers on one line (+N), status under each sadhana, ? = what is my sadhana, week in one line, Margali strip only on its 30 days. Streak opens My journey (page jo: month calendar, day details, verse table from hist / dayv / rev of every stotra).
+- Seva box is hidden once by default (S.se56); ＋ in Arrange my boxes brings it back.
+- Parayanam: S.sk56 {k,t,d}; the Sahasranamam ticks itself when S.parc grows (S.pc56).
+- Satsang tab and box open one page (sa); the old dates page is behind "Next satsang". Videos: one line each in content/videos.json (k talk | kids | q, q = question key); they play inside the app.
+- #mc56 = short meaning card for every mvopen in these Homes; "Hear it, story and more" opens the old page.
+- Drafts for Swamy: 6 daily prayers (PR), 33 temple lines (p656-dd.json; 75 left), small acts (AC). Temple pictures: put img/dd/N.webp (N = 1..108) and they show by themselves.
+- No regex lookbehind anywhere: iPhones before iOS 16.4 would not start the app.
+- Tests: 25 stotra routes with 3 chosen, all new buttons, 320 / 360 / 390 / 430 px, en te hi, smoke 13 clean, check-standard same (As now: the one known line). Not tested on an iPhone. Videos not tested (no links yet).
