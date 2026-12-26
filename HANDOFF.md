@@ -1961,3 +1961,11 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Palette button under the streak = "Look" sheet: colours, two rings or sliding cards, full or small learning card, Arrange my boxes.
 - Heights at 390 px: title 117 to 82, learning card 235 to 199, my sadhana 209 to 167, Margali 150 to 118, boxes 172 to 140. The bar in My sadhana is now "✓ 0 / 2" beside Change.
 - Not tested on an iPhone.
+
+## Build 659 (26 Dec 2026) · Guru Dev only · Homes 9+, 23+, 26+
+- Colours: six light Vedic ones (haldi, chandan, kesari, padma, tulasi, neela) with light skies `img/home/nar-sky-*.webp` (`tools/narayana-light.py`). Defaults: 9+ haldi, 23+ tulasi, 26+ padma. The four deep ones stay in Look. A colour picked in 658 is cleared once (`S.c59`).
+- Side tabs (`sd59`): Parayanam on the left, verses learned (green) on the right. Tap or swipe opens; drag up or down, place kept in `S.ly55.home.yl / yr`. Look › My progress: Side tabs (default), Two rings, Sliding cards.
+- Chant along stopping on one verse: `S.co32='1'` stayed saved after one tap of "This one only". It is now cleared each time Chant along opens (all styles, it is a bug fix), and the button says "Goes on ✓" or "Stops here".
+- Stotra reader fits the screen (`f59`, new Homes only): one header row less, picture takes the space left, letters never under 14.5 px. Too long to fit: Tiruppavai opening verse (taniyan), and long pasurams on very small phones (360 x 640); these scroll with the line.
+- Page "Remember it" (`s:rm`, from Practice): one verse hides its words in four steps, joins to the next verse, the guru's way in 7 steps. Texts are drafts for guru review.
+- Checked in Chrome at phone sizes, not on an iPhone.
