@@ -1985,3 +1985,15 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Side tabs take the colour of the look. New second style "Two cards" (`tw61`) under the title. `side(MODE)` makes both.
 - Parayanam shows the next one on any date (`satEv`), or "No date yet". Learned shows the number a day, verses to revise, the date all will be learned at this pace, and Change (same sheet as the learning card).
 - Checked in Chrome at phone sizes, not on an iPhone.
+
+## Build 662 (27 Dec 2026) · Guru Dev only — tools/patches/p662.py + p662.js + p662.css (run on build 661)
+- Fixes, every style: Begin (first tap of the day) opened the prayer screen behind the new Homes: h36 is now empty while PR is on. `st62go` / `fix()`: if the next verses are already learned, S.pos moves to the first one not learned (before: the day was marked done without practice); if all are learned, a sheet offers the whole chant.
+- Parayanam repeats (107, 108, phala 27, 32): counted per verse in `FCA.rd62`; `FCA.j62` waits for a jump to land (iPhone seeks late) and asks again up to 3 times. Reproduced on 661 with currentTime delayed 2.2 s: endless 107; on 662: 1/2, 2/2, then 108 1/2, 2/2. Manual next / previous clears the counts in fcOnePlay.
+- `bit62`: in All verses, Book, or One verse when the letters would get small, only the line being chanted is shown. S.fclong 'whole' switches it off. Checked for all 188 keys in te / sa / en at 700 px.
+- Defaults set once (S.def62): Parayanam Krishna blue, full screen, one verse; reader speed Normal.
+- Hanuman Chalisa reader: page 44 = jayakara (HCEND62). Verses to learn stay 43.
+- Homes 9+, 23+, 26+, Simple: reader opens in Chant along and full screen (S.rf62 = 0 once the person leaves full screen), top bar #fx62; `big()` keeps pictures at least 43% of the height or the full width and shows the role under each name when it fits (sh62). Practice header readable on light colours.
+- New Home d30 "★ Simple" next to Now in the test bar. S.ly55.home is swapped with home62 (`swap()`), so the other Homes keep their own look. Default colour chandan, progress 'one' (one line; also a new choice in Look). st62 = steps as icons. bx62 = four boxes, the rest under More.
+- Daily chanting: page `dc`, S.dq62 {l, i, d, f}; hooks last62 / end62 in the reader and rd57; Sahasranamam always waits for a tap (sound on iPhone needs one).
+- Lists in Simple: boxes / big pictures / list (S.lt54 '' | b | l), Parayanam page too.
+- Tests: node --check; smoke 13 clean; check-standard 18 same, As now = the one known line; every button on 8 pages tapped; Begin on 13 Homes; 320 to 393 px, en te hi. Not tested on an iPhone.
