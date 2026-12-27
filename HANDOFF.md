@@ -2009,3 +2009,13 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Main button (W.lbl64): Start today's practice · N min; when done, "Practice done today" and an outlined "Tomorrow's verse N · learn early"; Continue N if the extra verse was started; Practise again if nothing is left.
 - Another stotra's page says "Learn this now": it switches and stays on that page, where Start today's practice is ready (sound on iPhone needs its own tap).
 - Tests: node --check; smoke 13 clean; check-standard 18 same, As now = the one known line; en 393, te 320, hi 360, day open and done. Not tested on an iPhone.
+
+## Build 665 (28 Dec 2026) · Guru Dev only — tools/patches/p665.py + p665.js + p665.css (run on build 664)
+- Stotra reader, every style: `W.f65` runs last. The verse is fitted first; the picture gets the space that is left. Order: smaller picture (92 px at least), tighter lines, letters down to 14.5 / 15.5 px, one-line plate; an eight-line pāśuram on a short screen gets a small picture beside the title (class n65). The cause of the first page being cut: #fx62 (top bar in full screen) moved the page down 26 px after the fit; it now fits again.
+- Measured at 393 x 852 / 745 / 660 and 360 x 640, en and te, all pages of nk, hc, tp, lk: in full screen only the Tiruppāvai opening verse (short screens) and the Kavacham strips 20 and 22 at 360 x 640 still scroll. Older Homes without full screen have a taller header: more pages scroll on short screens.
+- The full chant page (.fcs-a): framed centred verses, picture on top (#hb65). Same data and buttons.
+- Four new Homes: S.hs65 = 1 Pearl, 2 Moonlight, 3 Lotus, 4 Srirangam night, always with S.nh36 = 'd30', so all rules of Simple apply. html[data-h65] on Home only. swap() in b662 now has three slots (S.ly55.hs65; S.l62 = 0 others, 1 Simple, 2 these four).
+- Home order: night picture, My sadhana (1 and 3 rows, 2 and 4 tiles; third item = Swadhyayam for students, else Parayanam), Today cards (special day or Dhanurmāsam, Gita verse, story), Explore. The big button follows the day: practice, chanting, Swadhyayam, then tomorrow's verse. Add a section = one line in apps(). S.vw65 = i | p | l.
+- New sections: jp Japam (S.jp65, phone only), gp Guru parampara (10 names to Śrī Rāmānuja, draft for Swamy). Gita opens rd57('gi').
+- Muthyala Harathi: docs/pdf/muthyala-harathi-te.pdf (tools/harathi), typed from the owner's photos; opens from Daily prayers and the bookshelf.
+- Tests: node --check; smoke 13 clean; check-standard 18 same, As now = the one known line; all 27 buttons of the new Home tapped; 393 and 320 px, en and te, day open and done. Not tested on an iPhone.
