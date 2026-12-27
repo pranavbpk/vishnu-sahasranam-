@@ -6256,7 +6256,7 @@ function vidCard(){var t=HVT[hvL()];return HOWVID?'<div class="hv-vid"><video id
 /* b421: once, after setup, a small card on Today offers the guide video; gone after Watch or Not now */
 function hv1Card(){if(!HOWVID||!S.setupDone||S.vidSeen)return '';var t=HVT[hvL()];return '<div class="hv1"><span class="hv1i">🎬</span><div class="hv1t"><b>'+t[2]+'</b><small>'+t[3]+'</small></div><div class="hv1b"><button class="hv1w" data-act="hv1go">'+t[4]+'</button><button class="hv1x" data-act="hv1x">'+t[5]+'</button></div></div>'}
 /* b452: "How the app works" — the rules in plain words, for users (owner 21 Nov: keep one place that explains every rule and update it with each change). Same content as claude/app-rules.md in the project. RULESV = build these rules were last checked. English for now; Telugu/Hindi after guru review. */
-var APPRULESV='Build 663 · 27 Dec 2026';
+var APPRULESV='Build 664 · 27 Dec 2026';
 var APPRULES=[
 ['🌅','Your daily practice',[
  'One practice a day, about 10 minutes. Tap <b>Start today’s practice</b> on Today.',
@@ -9621,7 +9621,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* b306: another sound starting (class audio, video, My slokas, players) pauses Repeat after me */
 (function(){var P=HTMLMediaElement.prototype,op=P.play;P.play=function(){try{var t=this,u=t.currentSrc||t.src||'';if(RP&&RP.on&&GS.on&&t!==rpA&&!(typeof gA!=='undefined'&&t===gA)&&!t.muted&&u&&!/^data:audio\/wav/.test(u)&&(t===window.SWA||t===window.MYA||t.tagName==='VIDEO'||(typeof PL!=='undefined'&&PL.on)||/\/audio\/(v\d|all108|gx|story)/.test(u)))setTimeout(rpAway,0)}catch(e){}return op.apply(this,arguments)}})();
 setTimeout(function(){try{offInit()}catch(e){}},1200);
-var APPV=663,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
+var APPV=664,NEWV=0,VCHK=0;VLBL='Guru Dev \u00b7 build '+APPV;
 function verCheck(){var t=Date.now();if(t-VCHK<600000)return;VCHK=t;try{fetch(location.pathname+'?vc='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var m=/var APPV=(\d+)/.exec(x||'');if(m&&+m[1]>APPV){NEWV=+m[1];if(view==='home')render()}}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});setTimeout(verCheck,1500);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!PL.on||!PL.all||PL.paused)return;if(!plA.paused){wlOn();return}if(S.plmute&&sm()){var q=plA.play();if(q&&q.catch)q.catch(function(){PL.paused=true;render()})}});
@@ -16464,13 +16464,41 @@ function dhm35(n,i,btn,main){var L=[
   var row=function(a,ic,t,s){return '<button class="c63" '+a+'><i>'+ic+'</i><span><b>'+t+'</b><small>'+s+'</small></span><u>›</u></button>'};
   g.h=g.h.slice(0,i)
    +'<section class="l63"><div><i>'+K.learn+'</i><span><b>'+T('Learn','నేర్చుకోండి','सीखें')+'</b><small>'+(all?T('You know every verse. Keep them fresh.','అన్ని శ్లోకాలూ వచ్చు. మర్చిపోకుండా చెప్పండి.','हर श्लोक आता है। दोहराते रहें।'):T('Repeat after the guide. The app shows what comes next.','గైడ్ చెప్పింది తిరిగి చెప్పండి. తర్వాత ఏమిటో యాప్ చూపిస్తుంది.','गाइड के बाद दोहराएँ। आगे क्या है, ऐप दिखाता है।'))+'</small></span></div>'
-   +'<button class="go63" '+(cur?'data-act="start"':'data-m56="l:'+k+'"')+'>▶ '+(fin?T('Learn more','ఇంకా నేర్చుకోండి','और सीखें'):T('Begin','మొదలు','शुरू करें'))+(cur?' · '+Y.mins()+' '+T('min','నిమి.','मिनट'):'')+'</button>'
+   +(cur?'<button class="go63'+W.lbl64()[1]+'" data-act="start">'+W.lbl64()[0]+'</button>':'<button class="go63" data-m56="l:'+k+'">'+T('Learn this now','ఇప్పుడు ఇది నేర్చుకోండి','अब इसे सीखें')+'</button>')
    +(d?'<button class="r63" data-m56="r:'+k+'">'+d+' '+T('to revise today','ఈరోజు రివిజన్','आज दोहराने हैं')+' ›</button>':'')+'</section>'
    +row('data-m57="hc:'+k+'"',K.lamp,T('Chant the whole','మొత్తం పఠించండి','पूरा पाठ करें'),T('Listen, read or offer a parayanam.','వినండి, చదవండి, లేదా పారాయణం చేయండి.','सुनें, पढ़ें या पारायण करें।')+(pr?' '+T('Offered ','సమర్పించినవి ','अर्पित ')+pr+'×':''))
    +row('data-m56="m:'+k+'"',K.mean,T('Meaning','భావం','अर्थ'),T('Read it any time.','ఎప్పుడైనా చదవండి.','कभी भी पढ़ें।'))
    +(cur?'<button class="lk56" data-m54="s:rm">'+T('Remember it easily','సులభంగా గుర్తుంచుకోండి','आसानी से याद रखें')+' ›</button>':'');
   return g};
  var c=document.createElement('style');c.id='b663css';c.textContent=".l63,.c63{box-sizing:border-box;width:100%;border:1.5px solid #e3c27a;border-radius:21px;background:#fffdf7;color:#2b2118!important;text-align:left}.l63{margin:0 0 12px;padding:15px;background:linear-gradient(150deg,#fff0c4,#fffdf7 75%)}.l63>div,.c63{display:flex;align-items:center;gap:14px}.c63{min-height:82px;margin:0 0 12px;padding:12px 14px}.l63 i,.c63 i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#f8e8c2;color:#7a4514}.l63 i{background:#0b6e6b;color:#fff}.l63 i svg,.c63 i svg{width:30px;height:30px}.l63 span,.c63 span{flex:1;min-width:0}.l63 b,.c63 b{display:block;font-size:18.5px;line-height:1.3}.l63 small,.c63 small{display:block;margin-top:2px;font-size:14.5px;line-height:1.4;color:#5d4a33}.c63 u{text-decoration:none;font-size:23px;color:#0b6e6b}.go63{display:block;width:100%;min-height:54px;margin-top:13px;border:0;border-radius:99px;background:#0b6e6b;color:#fff!important;font-size:18px!important;font-weight:700!important}.r63{display:block;width:100%;min-height:44px;margin:5px 0 -7px;border:0;background:none;color:#8a4b00!important;font-size:15px;font-weight:650}";document.head.appendChild(c);
+ if(H.on())try{render(1)}catch(e){}
+})();
+
+
+/* ===== b664 ===== */
+/* b664 (27 Dec 2026). Simple Home only: the Practice tab is the earlier Revise page again, unchanged, and is called Revise (dot = a revision is due today).
+   The learning card and stotra pages say "Start today's practice", then "Practice done today" with tomorrow's verse to learn early, as before. */
+(function(){
+ var W=window,H=W.x56;if(!H)return;var T=t34,Y=W.x51,X=Y.X;
+ function me(){return S.nh36==='d30'&&H.on()}
+ /* what the main button says: [words, class] */
+ function lbl(){var n=Y.pv().n,m=' · '+Y.mins()+' '+T('min','నిమి.','मिनट');
+  if(!X.done())return ['▶ '+T('Start today’s practice','ఈరోజు సాధన మొదలు','आज का अभ्यास शुरू करें')+m,''];
+  if(!n.length)return ['▶ '+T('Practise again','మళ్ళీ సాధన','फिर अभ्यास करें'),' e64'];
+  if(S.extraOpen===tdy())return ['▶ '+T('Continue','కొనసాగించండి','जारी रखें')+' <b>'+H.few(n,2)+'</b>',' e64'];
+  return ['▶ '+(n.length>1?T('Tomorrow’s verses','రేపటి శ్లోకాలు','कल के श्लोक'):T('Tomorrow’s verse','రేపటి శ్లోకం','कल का श्लोक'))+' <b>'+H.few(n,2)+'</b><small>'+T('learn early','ముందే నేర్చుకోండి','पहले सीखें')+'</small>',' e64']}
+ W.lbl64=lbl;
+ var pr=W.pr56;W.pr56=function(m){var h=pr(m);if(!h||!me())return h;var L=lbl();
+  if(m!=='line')h=h.replace(/<button class="go" data-act="start">[\s\S]*?<\/button>/,function(){return '<button class="go'+L[1]+'" data-act="start">'+L[0]+'</button>'});
+  if(X.done())h=h.replace(/<div class="nl57">[\s\S]*?<\/div>/,function(){return '<div class="nl57"><span>✅ '+T('Practice done today','ఈరోజు సాధన అయింది','आज का अभ्यास हो गया')+'</span></div>'});return h};
+ /* Practice tab, and every "go to practice" */
+ var pm=W.pm57;W.pm57=function(){if(!me())return pm.apply(this,arguments);var e=W.event,t=e&&e.target,p=t&&t.closest&&t.closest('[data-m54="pr"]');
+  if(!p){H.sk(fam34());view='home';HT='today';LP='';HMS='';OWNP=null;H.sec('sk',1);return true}
+  H.sec('');X.act('ht','prac');scrollTo(0,0);return true};
+ var tb=hsTabs;hsTabs=function(){var h=tb();if(!me())return h;var d=document.createElement('div');d.innerHTML=h;var r=d.querySelector('.htabs [data-m54="pr"]');if(!r)return h;
+  r.lastChild.nodeValue=T('Revise','రివిజన్','दोहराएँ');r.querySelector('svg').innerHTML='<path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/>';
+  var due=0;try{due=H.dueN(fam34())}catch(e){}r.classList.toggle('dot54',due>0&&r.getAttribute('aria-pressed')!=='true');return d.innerHTML};
+ var c=document.createElement('style');c.id='b664css';c.textContent="html[data-s51=d30] #h36#h36 .lc57 .go.e64,.go63.e64{background:#fffdf7!important;color:#6b3410!important;border:1.5px solid #c98f2c!important;box-shadow:none!important}.e64 b{display:inline-block;min-width:22px;padding:1px 7px;margin-left:3px;border-radius:9px;background:#f8e2b4;color:#6b3410;text-align:center}.e64 small{display:inline;margin-left:8px;font-size:12.5px;font-weight:600;opacity:.85}";document.head.appendChild(c);
  if(H.on())try{render(1)}catch(e){}
 })();
 

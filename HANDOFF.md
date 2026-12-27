@@ -2003,3 +2003,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - W.st62 returns '' : no step icons on the learning card. Homes 9+, 23+, 26+ keep the path. Nothing saved changes (S.pt57 still counts).
 - Begin starts practice for the stotra being learned; for another stotra it first switches to it and shows its Practice page.
 - Tests: node --check; smoke 13 clean; check-standard 18 same, As now = the one known line; all buttons; five stotras in en te hi at 320, 360, 393 px. Not tested on an iPhone.
+
+## Build 664 (27 Dec 2026) · Guru Dev only — tools/patches/p664.py + p664.js + p664.css (run on build 663)
+- ★ Simple (d30) only. The Practice tab opens the earlier Revise page (HT 'prac'), unchanged, and is called Revise; dot = a revision is due today. Page `pm` is no longer reached from Simple (W.pm57 wrapped); 9+, 23+, 26+ keep it.
+- Main button (W.lbl64): Start today's practice · N min; when done, "Practice done today" and an outlined "Tomorrow's verse N · learn early"; Continue N if the extra verse was started; Practise again if nothing is left.
+- Another stotra's page says "Learn this now": it switches and stays on that page, where Start today's practice is ready (sound on iPhone needs its own tap).
+- Tests: node --check; smoke 13 clean; check-standard 18 same, As now = the one known line; en 393, te 320, hi 360, day open and done. Not tested on an iPhone.
