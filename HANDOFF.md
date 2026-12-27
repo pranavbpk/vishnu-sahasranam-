@@ -1997,3 +1997,9 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Daily chanting: page `dc`, S.dq62 {l, i, d, f}; hooks last62 / end62 in the reader and rd57; Sahasranamam always waits for a tap (sound on iPhone needs one).
 - Lists in Simple: boxes / big pictures / list (S.lt54 '' | b | l), Parayanam page too.
 - Tests: node --check; smoke 13 clean; check-standard 18 same, As now = the one known line; every button on 8 pages tapped; Begin on 13 Homes; 320 to 393 px, en te hi. Not tested on an iPhone.
+
+## Build 663 (27 Dec 2026) · Guru Dev only — tools/patches/p663.py + p663.js + p663.css (run on build 662)
+- Owner: the six-step path was too much. In ★ Simple (d30) only, every stotra page (PG.sk) now has three plain choices: Learn (one Begin button, "N to revise today" under it when due), Chant the whole (opens page `ch`: listen, read, some verses, parayanam) and Meaning; "Remember it easily" is a small link. No ticks, line or "You are here".
+- W.st62 returns '' : no step icons on the learning card. Homes 9+, 23+, 26+ keep the path. Nothing saved changes (S.pt57 still counts).
+- Begin starts practice for the stotra being learned; for another stotra it first switches to it and shows its Practice page.
+- Tests: node --check; smoke 13 clean; check-standard 18 same, As now = the one known line; all buttons; five stotras in en te hi at 320, 360, 393 px. Not tested on an iPhone.
