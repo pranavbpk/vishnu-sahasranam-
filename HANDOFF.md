@@ -2019,3 +2019,10 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - New sections: jp Japam (S.jp65, phone only), gp Guru parampara (10 names to Śrī Rāmānuja, draft for Swamy). Gita opens rd57('gi').
 - Muthyala Harathi: docs/pdf/muthyala-harathi-te.pdf (tools/harathi), typed from the owner's photos; opens from Daily prayers and the bookshelf.
 - Tests: node --check; smoke 13 clean; check-standard 18 same, As now = the one known line; all 27 buttons of the new Home tapped; 393 and 320 px, en and te, day open and done. Not tested on an iPhone.
+
+## Build 666 (28 Dec 2026) · Guru Dev only — tools/patches/p666.py + p666.js + p666.css (run on build 665)
+- Colour engine `W.paint66`: in the four new Homes (hs65 1..4) every colour rule of all stylesheets is rewritten with that style's palette `PL[n]` into `<style id="g66">`, active under `html[data-g65]` on every page. `KEEP` = selectors that keep their own colours. Older Homes are untouched.
+- Reader fit `W.f65` (every style): verse first, picture full width with the frame cut to the room left (`--fr` ratio, `--fy` focus: .32 square, .42 wide). Extra buttons fold behind "⋯" only when needed.
+- Stotra pages: Learn starts in one tap (`lrn:k`), revise card, coloured tiles, picture button; PDF sheet; sankalpa `S.sk56` + reminder time `S.sr66` (.ics file, Home strip `W.san66`; no push).
+- Tabs: Home, Practice (was Revise), Satsang, You. My sadhana `S.ms65` = r (rows) | c (circles), switch in the test bar.
+- Known: Tiruppavai opening verse still scrolls on short screens. Not tested on an iPhone.
