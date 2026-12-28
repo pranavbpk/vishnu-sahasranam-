@@ -2035,3 +2035,14 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - pickGo(): chosen verses; a due one counts as revision, the others run with rt 'free' and change nothing.
 - --gb clash fixed: the night Home (b660) also uses --gb; sheets and windows set it back.
 - Tests: node --check; smoke 13 clean; check-standard 18 same, As now = the one known line; 221 buttons tapped on 22 pages; en 393, te 320, hi 360; all four colours; 3 views. Not tested on an iPhone; YouTube playback and Microsoft sign-in could not be tested here.
+
+## Build 668 (28 Dec 2026) · Guru Dev only — tools/patches/p668.py + p668a..c.js + p668.css (run on build 667)
+- Only the four new styles (hs65 1..4).
+- Back: `W.navA68` (the very first click listener, in p668.py) + `step()` in p668a keep a stack of places {view, HT, HMS, OWNP, LP, section, stotra, scroll}. Back and Close return to the previous place; a bottom tab starts a new stack. `W.nav68()` resets it (used by tools/crawl-back.py).
+- One screen for each thing: `remap()` sends HT 'sat' to section sa, the organise form to section so, HMS 'jr' to section jo. `Q.set(sec)` sets the section without drawing.
+- Home: tabs `W.tb68`, three tabs became the default once (S.nv68); favourites only behind the heart; title design S.tt68 = '' silk | g garland | p plain.
+- Practice: `W.pr68` draws the whole page; the old blocks are hidden (html[data-pr68]); "Mark many" still opens the old panel (RVM.br). mark() changes S.learned / S.rev as the old sheet did.
+- You: `W.yo68`. Old rows stay hidden in the page and are clicked through (OR[]), so a new old-style row appears by itself in "For me" or "Help".
+- Satsang: join(), talkP(), holy() in p668c. Talks come from content/videos.json (g = g|s|k|f topic, min) plus S.vd67; watched S.wv68. Holy days = satsang.json days + the app's calendar for 120 days, .ics per day.
+- Header: --sky without white haze, --hd68 per style.
+- Tests: node --check; smoke 13 clean; check-standard; crawl-back on 27 pages: only practice left, where ✕ first pauses and the second ✕ leaves; en 393, te 320, hi 360; all four colours. Not tested on an iPhone; YouTube and calendar files not tested on a phone.
