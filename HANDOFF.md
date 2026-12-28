@@ -2026,3 +2026,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Stotra pages: Learn starts in one tap (`lrn:k`), revise card, coloured tiles, picture button; PDF sheet; sankalpa `S.sk56` + reminder time `S.sr66` (.ics file, Home strip `W.san66`; no push).
 - Tabs: Home, Practice (was Revise), Satsang, You. My sadhana `S.ms65` = r (rows) | c (circles), switch in the test bar.
 - Known: Tiruppavai opening verse still scrolls on short screens. Not tested on an iPhone.
+
+## Build 667 (28 Dec 2026) · Guru Dev only — tools/patches/p667.py + p667a..e.js + p667.css (run on build 666)
+- Only the four new styles (hs65 1..4), except the "App style: Earlier / New" switch (You tab and test bar), which is in every style. S.old67 = the style to go back to, S.lp67 = last colour. S.lay67 't' = Home with three tabs (My sadhana, Today, Grow).
+- Hooks in older code: t34 → W.tx67 (word Sankalpam); W.hm67 (Home sheet), W.ap67 (sections), W.x62 (daily chanting: DQ, run, card…), W.fc67 (top of the full chant), W.ce67 (buttons after Skip). `IN` in p667a = the short guide of every page.
+- New pages: sn sankalpam, pt parts of any stotra (PT), sf my shelf (S.sh67; files in IndexedDB sg_u67), md my discipline (owner only, S.md67), mh Muthyala Harathi (content/stotras/muthyala-harathi.json; PDF te2). Own items in the daily list have the key u:<id>.
+- S.dm67 = d (private pages hidden) | n (as a new person). S.lg67 = day log for My journey. S.po67 = 0 turns the 5-minute window off. S.lt54 = one view for all lists ('' tiles, b big, l list).
+- pickGo(): chosen verses; a due one counts as revision, the others run with rt 'free' and change nothing.
+- --gb clash fixed: the night Home (b660) also uses --gb; sheets and windows set it back.
+- Tests: node --check; smoke 13 clean; check-standard 18 same, As now = the one known line; 221 buttons tapped on 22 pages; en 393, te 320, hi 360; all four colours; 3 views. Not tested on an iPhone; YouTube playback and Microsoft sign-in could not be tested here.

@@ -28,7 +28,9 @@ assert len(V)==24
 R='<div class="ref"><img src="S/lot.webp">జయమంగళం నిత్య శుభ మంగళం<br>జయమంగళం నిత్య శుభ మంగళం</div>'
 def v(i):return f'<div class="v"><i>{i+1}</i><p>{V[2*i]}</p><p>{V[2*i+1]}</p></div>'
 hd='<header><img src="S/dip.webp"><h1>ముత్యాల హారతి</h1><div class="by">తరిగొండ వెంగమాంబ</div><div class="en">Muthyala Harathi</div></header>'
-pg=[hd+v(0)+R+v(1),''.join(v(i) for i in(2,3,4)),''.join(v(i) for i in(5,6,7)),''.join(v(i) for i in(8,9,10)),v(11)+'<footer><img src="S/dip.webp"><b>ఓం నమో వేంకటేశాయ</b></footer>']
+# owner, 28 Dec: the two refrain lines come after every verse (file muthyala-harathi-te2.pdf)
+w=lambda *a:''.join(v(i)+R for i in a)
+pg=[hd+w(0),w(1,2),w(3,4),w(5,6),w(7,8),w(9,10),w(11)+'<footer><img src="S/dip.webp"><b>ఓం నమో వేంకటేశాయ</b></footer>']
 css='''@font-face{font-family:T;src:url(F/tiro-telugu/package/files/tiro-telugu-telugu-400-normal.woff2)}@font-face{font-family:H;src:url(F/ramabhadra/package/files/ramabhadra-telugu-400-normal.woff2)}@font-face{font-family:L;src:url(F/tiro-telugu/package/files/tiro-telugu-latin-400-normal.woff2)}
 @page{size:148mm 210mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:T,L;color:#3a1410}
 .p:first-of-type .v p{font-size:16.5pt}.p{position:relative;width:148mm;height:210mm;padding:13mm 13mm 15mm;background:radial-gradient(circle at 50% 30%,#fffdf5,#fdf1d6);page-break-after:always;display:flex;flex-direction:column;justify-content:space-evenly;overflow:hidden}.p:last-child{page-break-after:auto}
