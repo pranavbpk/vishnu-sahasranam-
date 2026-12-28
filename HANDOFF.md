@@ -2054,3 +2054,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - My sadhana (`W.sa69`): plan S.sp69, page pl; morning and evening tabs (default for the owner, one list for others); page mn (word for morning and night, thankful line, weekly calendar file); page hf (plays today's verses, the Sahasranamam and japam with the phone locked; #listen opens it).
 - My own sankalpams (p669d, owner only): S.mk69. The words are pasted on the phone. They must never be put in the repo, it is public.
 - Tests: tools/check-options.py (new) 246 choices, 0 wrong; Back check; smoke 13 clean; check-standard as before; microphone test with a made sound 12 of 12; one mala counted 108; short meaning checked at 4 heights in 3 languages. Not tested on an iPhone: locked phone, vibration, microphone, calendar files.
+
+## Build 670 (29 Dec 2026) · Guru Dev only — tools/patches/p670.py + p670a, b.js + p670.css (run on build 669)
+- Auto, every style: `scrStep` / `scrOnScroll` stopped when HT was not 'lib' (all new styles). Other stotras: "Read by myself" now opens one long page (`W.pg70(k,n,go)`) with a pill `#au70` (Auto, Pause, − speed +; S.au70). A finger on the page holds it, it goes on after 2 seconds. Also in the whole meaning. Not in #rd57, which has its own.
+- Four new styles only, from here. Bell = own sheet `bellS()`: to do, coming up, messages (content/notices.json, added by hand; id, from, until, t, s, go), take care (S.bk70 = last saved copy), reminders, what to show (S.bl70), hidden lines (S.bs70). Red number = to do + messages + care + events today or tomorrow.
+- Favourites: heart in every top band (`.hh70`): the page, or pick one thing on it (`pickable()`, `selOf()`), kept in S.fx70 {a: 'section|selector' or vs: go: yt: word:, t, i, s, g}. Whole stotras and pages stay in S.fv56. The heart on a verse, a meaning, a talk and the word of the day.
+- Home: `W.st70` time a day for a new person (S.sp69.pl; S.np70 while shown as a new person), `W.hc70` hands-free card, `W.pt70` lotus petals instead of the temples (styles 2, 4), S.tc70 title colour, S.cs70 card size, You › Look › My saved look.
+- Top band on iPhone starts at the very top; the notch space was counted twice.
+- Tests: tools/check-stotras.py (new: taps every feature of the 5 stotras, 119 things), check-options 257 and 0 wrong, smoke 13 clean, check-standard as before, notch imitated in Chrome. Not tested on an iPhone.
+- Branch `pearl-tabs-b670` keeps this build.
