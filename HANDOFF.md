@@ -2077,3 +2077,7 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - content/deep.json (15 longer Dharma answers), content/kids.json (17 story questions, 3 acharya stories). Drafts for Swamy.
 - Reminders: One, Two or My own; the calendar way is folded.
 - Tests: tools/check-headings.py (new) 276 pages in 6 set-ups, 0 wrong; 34 flows; check-stotras 119; check-options 214 (2 expected); smoke 13 clean; check-standard 18 same + the known line; crawl-back as build 670. Chrome only, not an iPhone.
+
+## Build 672 (29 Dec 2026) · Guru Dev only — tools/patches/p672.py (run on build 671)
+- Pranav's picture of Sri Ramanuja on his story (img/story/ramanuja.jpg). Swamy to check the picture (shikha, beads).
+- HOSTING LIMIT: the Azure build is about 237 MB and the Free plan stops at 250 MB. Before adding more audio or pictures, take out files no page uses (check index.html, index-proto.html and index-dev.html first; audio/lesson1.m4a and the old full*.m4a are the first to look at).
