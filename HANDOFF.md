@@ -2063,3 +2063,17 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Top band on iPhone starts at the very top; the notch space was counted twice.
 - Tests: tools/check-stotras.py (new: taps every feature of the 5 stotras, 119 things), check-options 257 and 0 wrong, smoke 13 clean, check-standard as before, notch imitated in Chrome. Not tested on an iPhone.
 - Branch `pearl-tabs-b670` keeps this build.
+
+## Build 671 (29 Dec 2026) · Guru Dev only — tools/patches/p671.py + p671a, b.js + p671.css (run on build 670)
+- Faded headings: an older saved look (S.lkK 'r', html[data-lkk=r]) painted the band pale while the title stayed cream. The new styles now win over every older look and data-lkk is held at 's'.
+- Practice: `W.bn71` gives the banner two lines only: who chants, and "1 of 3 · Whole verse". Steps, path and "Revision 1 of 3, 2 more times" are gone from the screen (new styles). `#hp71` = His picture in the empty space (S.hm71), no words of meaning.
+- Daily chanting: `W.fn71` marks the day only when nothing was skipped; `W.en71` asks when the end came before 30% of the usual time; closing with ✕ asks (`askS`). S.dq62.el = seconds per stotra.
+- My sadhana: `tkS()` ticks what was done without the app (S.sd69); it never changes learned verses. Sankalpam moves to Done today.
+- Home test bar is off; styles are a list in You (`W.sty71`), in every style. The Learn test bar stays.
+- Tradition S.tr71 vai | gen: greeting on Home, pranam screen, opening of the full chant, S.fctrad.
+- Japam: settings in a sheet (`jsS`), tanpura audio/bell/tanpura.m4a (made by us, 16 s loop from 1 s to 17 s), Web Audio only on the Japam page and only in "I tap"; mixed into the WAV in "App says it".
+- Hands-free: audio of My shelf (S.hf69['x_'+id]), See the words, Check later (S.ck71).
+- New person: `W.st70` first glance (S.gl71); invitations `inv()` after 7, 21 and 40 days of practice, one a week, never twice, counted on the phone, never for students.
+- content/deep.json (15 longer Dharma answers), content/kids.json (17 story questions, 3 acharya stories). Drafts for Swamy.
+- Reminders: One, Two or My own; the calendar way is folded.
+- Tests: tools/check-headings.py (new) 276 pages in 6 set-ups, 0 wrong; 34 flows; check-stotras 119; check-options 214 (2 expected); smoke 13 clean; check-standard 18 same + the known line; crawl-back as build 670. Chrome only, not an iPhone.
