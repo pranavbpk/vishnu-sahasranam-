@@ -2081,3 +2081,15 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 ## Build 672 (29 Dec 2026) · Guru Dev only — tools/patches/p672.py (run on build 671)
 - Pranav's picture of Sri Ramanuja on his story (img/story/ramanuja.jpg). Swamy to check the picture (shikha, beads).
 - HOSTING LIMIT: the Azure build is about 237 MB and the Free plan stops at 250 MB. Before adding more audio or pictures, take out files no page uses (check index.html, index-proto.html and index-dev.html first; audio/lesson1.m4a and the old full*.m4a are the first to look at).
+
+## Build 673 (30 Dec 2026) · Guru Dev only — tools/patches/p673.py + p673a, b.js + p673.css (run on build 672)
+- Owner's eighth list (31 points) and "a quick glance for the day". Only the four new styles, except the saving of a finished verse (every style).
+- Verse repeating: a verse chanted to the end but closed on the last screen (app closed, phone locked) was not saved, so it came again. `S.rp73` is set at 'revdone' / 'done', removed in goNext / stopSave, and `settle()` applies it on the next Home. This is the likely cause of the owner's "verse 82 repeats"; it was not reproduced on his phone.
+- Hands-free: order (`S.hf69.or`), pace (`sp`), Dhyanam (`d`), go on where it stopped (`S.hr73`), and at the end one question "did you chant along" (`S.hh73`). Yes = parayanam and due revisions counted. A new verse is never learned by listening.
+- My list (`edS`): tick, add, remove, move, rename. Morning lines still open move to the evening (`co73`). A stotra of the daily list chanted from its own page counts (`sg73`).
+- Japam: page put together again in p673b (name, way, mala, count, four tools); own text up to 700 letters; a long unit makes a shorter file (`UC` names per file) to save memory.
+- New pages: qt Nārāyaṇa time, ac How our ācāryas lived (drafts for Swamy). Today = one card (`today()`). Rolling line `#gl73`, off with S.gl73 = 0. Home movement S.mv73.
+- Bell: the red number counts only new messages, near dates and backup; it goes when opened (`S.bl73`).
+- Settings: "See it on Home" and "Back to settings" (`#bs73`); the You tab opens where it was left for 30 minutes.
+- The Parayanam side tab (#partab) is off in the new styles.
+- Tests: node --check; own flow test of saving, hands-free, list, evening, settings, find; smoke 13 clean; check-headings 276, 0 wrong; check-options 218 (2 expected); check-stotras 119, 0 wrong; check-standard same + the known line; en 393, te 320, hi 360. Chrome only, not an iPhone.
