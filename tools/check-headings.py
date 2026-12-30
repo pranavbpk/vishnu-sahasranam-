@@ -10,7 +10,7 @@ async def main():
         for st,lang,w,h,lk in [(1,'en',393,852,'r'),(1,'te',320,568,'r'),(2,'hi',360,640,'o'),(3,'en',430,932,'s'),(4,'te',393,852,'r'),(1,'en',768,1024,'r')]:
             pg=await b.page({'st':st,'lang':lang,'main':'te' if lang=='te' else 'sa'},w,h);ev=pg.evaluate
             await ev("(l)=>{S.lkK=l;S.sk56={k:'nk',t:11,d:[tdy()],s:tdy(),tm:'06:00'};sv();render(1)}",lk)
-            P=[('sec:'+s,f"x51.X.act('ht','today');HMS='';LP='';OWNP=null;x56.sec('{s}')") for s in 'st dp bk ka ds ts jo dd sk ch pa sa fv rm dc jp gp sn pt sf md mh so pl mn hf'.split()]
+            P=[('sec:'+s,f"x51.X.act('ht','today');HMS='';LP='';OWNP=null;x56.sec('{s}')") for s in 'st dp bk ka ds ts jo dd sk ch pa sa fv rm dc jp gp sn pt sf md mh so pl mn hf qt ac rh'.split()]
             P+=[('me:'+s,f"x56.sec('');x51.X.act('ht','me');HMS='';render(1);x51.X.act('mesub','{s}')") for s in 'rem bk recs voice set again'.split()]
             P+=[('tab:prac',"x56.sec('');HMS='';x51.X.act('ht','prac')"),('tab:me',"HMS='';x51.X.act('ht','me')"),('home',"x51.X.act('ht','today')")]
             P+=[('lp:'+s,f"x56.sec('');HMS='';x51.X.act('ht','today');x51.X.act('lpopen','{s}')") for s in 'mean why read dhy fc arr needs how rules'.split()]+[('story',"x51.X.act('ht','today');x51.X.act('stopen','andal')"),('sw',"LP='';x51.X.act('ownp','sw')")]

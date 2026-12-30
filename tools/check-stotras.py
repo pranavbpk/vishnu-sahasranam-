@@ -9,7 +9,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
         R=[];er=[];N=0
-        for k in ['vsn','tp','nk','hc','lk']:
+        for k in (sys.argv[3].split(',') if len(sys.argv)>3 else ['vsn','tp','nk','hc','lk']):
             pg=await b.new_page(viewport={'width':393,'height':852});pg.on('pageerror',lambda e:er.append(k+' '+str(e)[:160]))
             await pg.goto('http://localhost:8765/'+F);await pg.wait_for_timeout(1500);await pg.evaluate(SET,ST);await pg.wait_for_timeout(400)
             ev=pg.evaluate
@@ -20,6 +20,9 @@ async def main():
             async def tap(s,w=700):
                 r=await ev("(s)=>{var e=document.querySelector(s);if(!e||!e.getClientRects().length)return 0;e.click();return 1}",s);await pg.wait_for_timeout(w);return r
             async def before():
+                for _ in range(12):
+                    if await ev("()=>!!document.getElementById('b26ab')||!!document.querySelector('#b20tp .o31-v,#b20tp .f35')"): break
+                    await pg.wait_for_timeout(250)
                 for _ in range(8):
                     if not await ev("()=>{var x=[].filter.call(document.querySelectorAll('#b26ab button'),function(b){return /Start/.test(b.textContent)})[0];if(x){x.click();return 1}return 0}"):
                         if not await ev("()=>!!document.getElementById('b26ab')"): break
