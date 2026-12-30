@@ -50,7 +50,7 @@ async def main():
         # satsang
         await ev("()=>x51.X.act('ht','sat')");await pg.wait_for_timeout(200);T=[]
         for i in range(5):await tap(f'[data-m75="sf:{i}"]');T.append(await ev("()=>document.querySelector('.sf75 .dt b').textContent+'|'+document.querySelectorAll('.sf75 .dt>button,.sf75 .dt>a').length"))
-        t('five steps',[len(set(T)),all(x.endswith('|1') for x in T)],[5,True]);t('folded parts',await ev("()=>document.querySelectorAll('.fg75 details').length"),4)
+        t('five steps',[len(set(T)),all(x.endswith('|1') for x in T)],[5,True]);t('boxes',await ev("()=>document.querySelectorAll('.sg76 .gr>*').length"),6)
         # You
         await ev("()=>x51.X.act('ht','me')");await pg.wait_for_timeout(200);t('search is above',await ev("()=>document.querySelector('#ssbox').getBoundingClientRect().top<document.querySelector('.me68').getBoundingClientRect().top"))
         for k in ['sad','lg','hm','lk','prac','safe','help','own']:

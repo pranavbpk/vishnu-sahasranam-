@@ -2103,6 +2103,15 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - One picture of the Lord in the new styles: `W.im74` changes dhyanam.jpg and b-vs.webp to img/story/nar(-s).webp when a page is drawn. New: art/sty/sym/mal.webp (drawn by tools/art674.py).
 - Tests: check-ticks.py (24, simulated clock), check-plan.py (21), check-handsfree.py, check-stotras 116 and 0 wrong (now waits for the page), check-headings 294 and 0, check-options 223 (the two known, plus the three ready ways of hands-free, where none is chosen until tapped), smoke 13 clean, check-standard 18 same + the known line. Chrome only, not an iPhone.
 
+## Build 676 (31 Dec 2026, Guru Dev only)
+Patch: tools/patches/p676.py + p676a/b/c.js + p676.css, on build 675. Test: tools/check-676.py (270 checks).
+- Colour per section: html[data-pg76] (b blue learn, p purple chant, g green japam, s saffron prayers, t teal Swadhyayam/hands-free, r rose satsang, o red stories, k peacock temples/gurus, y gold books/journey, i indigo). S.hd75.col turns it off.
+- Learn boxes: S.lh76 hidden, S.lx76 own boxes, content/boxes.json {who:{box:all|guru|me|off}} for all phones, S.lv76 the owner's draft. It hides a box, it does not protect a page.
+- Narayana time: S.q73.n 0|1|'k'|'v'; eyes closed = a queue of sounds (W.qo76), hands-free choices are given back. Way 'd' Walk to Srirangam. Words are drafts for Swamy.
+- Japam: .jp76 page; W.jw76 = japam in the Narayana view; W.vg76 silence needed for one count (long mantra needs more); small player W.mb76 (S.dk76 side).
+- Praise: W.pr76, shown once (S.ms76). News line: W.nw76. Petals .fs76.
+- check-standard.py shows changes between midnight and 03:00 because the app keeps the old day until 03:00. Compare with the build before.
+
 ## Build 675 (30 Dec 2026) · Guru Dev only — tools/patches/p675.py + p675.js + p675.css (run on build 674)
 - His Home uses CIRCLES (S.ms65 'c'); build 674 was tried only in rows, so Sankalpam was there twice. Test both (check-675.py does).
 - Home: `.dy75` parts of the day with bars; `.it75` one tile for each line, done or not, circle to tick; a done tile opens "when and how" (`wy:`), with Not done. In rows the done ones are small tiles below; no "show more". `merge()`: an own line with the name of a line of the app (his "Japam") is joined with it, ticks kept.
