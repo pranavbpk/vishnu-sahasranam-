@@ -2102,3 +2102,12 @@ Learn (meanings, stories, how to read), Telugu/Hindi interface.
 - Today `W.td74`; Japam `W.md74` (rings), Narayana time `W.q74` (four ways, camera on the picture, flowers, voice, audio/bell/tanpura-soft.m4a); stotra page path, flow, verses a day; Find by section `W.fc74`.
 - One picture of the Lord in the new styles: `W.im74` changes dhyanam.jpg and b-vs.webp to img/story/nar(-s).webp when a page is drawn. New: art/sty/sym/mal.webp (drawn by tools/art674.py).
 - Tests: check-ticks.py (24, simulated clock), check-plan.py (21), check-handsfree.py, check-stotras 116 and 0 wrong (now waits for the page), check-headings 294 and 0, check-options 223 (the two known, plus the three ready ways of hands-free, where none is chosen until tapped), smoke 13 clean, check-standard 18 same + the known line. Chrome only, not an iPhone.
+
+## Build 675 (30 Dec 2026) · Guru Dev only — tools/patches/p675.py + p675.js + p675.css (run on build 674)
+- His Home uses CIRCLES (S.ms65 'c'); build 674 was tried only in rows, so Sankalpam was there twice. Test both (check-675.py does).
+- Home: `.dy75` parts of the day with bars; `.it75` one tile for each line, done or not, circle to tick; a done tile opens "when and how" (`wy:`), with Not done. In rows the done ones are small tiles below; no "show more". `merge()`: an own line with the name of a line of the app (his "Japam") is joined with it, ticks kept.
+- Show or hide: S.hd75 {part:1}, S.hp75 '' | 's' | 'n' (picture), html[data-hd75], html[data-hp75].
+- `band()` after each drawing: language and ? go to the top band, the description is one line (`.ds75`, short texts in SH), title and line shrink to fit.
+- Hands-free: hf().mx = 'p' plan, 'm','e','w' ready, or id in S.mx75 (own mixes); new part 'q' quiet time (bell, tanpura-soft, bell). Chant lines and Swadhyayam are not in it: no recordings of those stotras exist.
+- Satsang: `.sf75` flow, `.fg75` folds. You: search on top, S.fd68.o75 = the open group; "look" is split into lg, hm, lk. The DEV badge and "Looks for this screen" are hidden in the four new styles.
+- Tests: check-675 134 right, check-ticks 24, check-plan 21, check-stotras 118 and 0 wrong, check-headings 294 and 0, check-options 186 (one known: no ready way chosen until tapped), smoke 13, check-standard 18 same + the known line. Chrome only, not an iPhone.

@@ -6,7 +6,7 @@ async def main():
             await pg.wait_for_timeout(w);f=f'/tmp/h_{n}.png';await pg.screenshot(path=f,full_page=full);F.append(f)
         S0="()=>{var a=hq74(),e=a.a;return JSON.stringify([a.i,a.q.length,a.q[a.i]&&a.q[a.i].t,e&&e.paused,e&&Math.round(e.currentTime)])}"
         await pg.wait_for_timeout(3000);await ev("()=>{x56.sec('hf');scrollTo(0,0)}");await sh('page',True)
-        await ev("()=>document.querySelector('[data-m74=\"hp:m\"]').click()");await ev("()=>document.querySelector('.sg7 .go66').click()");await pg.wait_for_timeout(4000);print('started',await ev(S0));await sh('play',True)
+        await ev("()=>document.querySelector('[data-m75=\"mx:m\"]').click()");await ev("()=>document.querySelector('.sg7 .go66').click()");await pg.wait_for_timeout(4000);print('started',await ev(S0));await sh('play',True)
         await ev("()=>document.querySelector('.hp74 .pp').click()");await pg.wait_for_timeout(500);print('pause',await ev(S0));await sh('paused')
         await ev("()=>document.querySelector('.hp74 .pp').click()");await pg.wait_for_timeout(1500);print('play',await ev(S0))
         await ev("()=>document.querySelectorAll('.hp74 .ct button')[2].click()");await pg.wait_for_timeout(1500);print('next',await ev(S0))

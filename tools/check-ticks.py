@@ -39,8 +39,9 @@ async def main():
         # study
         await ev("()=>{S.swd[tdy()]=0;sv();render(1);document.querySelector('[data-m73^=\"tk:s\"]').click()}");s=await ev(ST);t('study: asked first, not ticked',[s['s:e'],await ev("()=>/without the app/.test(document.querySelector('#sh56').textContent)")],[False,True])
         await ev("()=>document.querySelector('[data-m74^=\"sw1\"]').click()");s=await ev(ST);t('study: ticked after yes',s['s:e'],True)
-        await ev("()=>document.querySelector('.dc74').click()");print(await ev("()=>document.querySelector('.dl74').innerText"));await pg.screenshot(path='/tmp/dl.png')
-        await ev("()=>document.querySelector('[data-m74=\"no:s\"]').click()");await ev("()=>document.querySelector('[data-m74=\"no:j\"]').click()");s=await ev(ST);t('Not done takes them back',[s['s:e'],s['j:e']],[False,False])
+        for k in 'sj':
+            await ev("(k)=>{document.querySelector('[data-m75=\"wy:'+k+':e\"]').click()}",k);print(await ev("()=>document.querySelector('#sh56 .wy75').innerText.replace(/\\n/g,' | ')"));await ev("(k)=>document.querySelector('#sh56 [data-m75=\"no:'+k+'\"]').click()",k)
+        s=await ev(ST);t('Not done takes them back',[s['s:e'],s['j:e']],[False,False])
         # late morning things move, and the next day is empty
         t('morning lines wait in the evening',await ev("()=>b669.view69('e').some(x=>x.id==='q')"),True)
         await ev("()=>{var i=b669.view69('m').filter(x=>x.id==='q')[0];lg69('q');}");s=await ev(ST);t('a morning line done late',s['q:m'],True)
