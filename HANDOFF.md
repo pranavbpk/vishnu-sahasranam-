@@ -2137,3 +2137,13 @@ Patch: tools/patches/p678.py + p678.js + p678.css, on build 677. Test: tools/che
 - Today: Dhanurmasam and Our acharyas = big heading, smaller text. Offered act: tap opens it, folds after 9 s (`data-m78="of"`). Name question: small pills; after an answer it shows the result for 8 s and folds to one line (`.f78`, `data-m78="qo"`). What is open is not saved.
 - My sadhana: `.ds77` shows a thin bar and "6/7" instead of ticks in dots; boxes about 50 px picture, 20 px tick, touch area still 44 px. The 'b' (as before) look is not changed.
 - Pictures: img/story/r-*.webp (200 px, cut on the face) for the sky on Home. Before, the round picture was the middle of a wide one, so Vamana showed King Bali. A CSS rule keeps Vamana and Parashurama in the frame wherever the wide picture is cropped.
+
+## Build 679 (31 Dec 2026, Guru Dev only)
+Patch: tools/patches/p679.py + p679.js + p679.css, on build 678. Test: tools/check-679.py (270 checks, 3 languages, 393 and 320 px, owner and general user, two and three parts of the day).
+- My sadhana: `.ds77` in the default look ('' = data-ds77 p) is now two or three separate cards (gold, sky blue, night) with one bar `.b79`. 'm' and 'b' looks keep their marks. At most 6 boxes (5 rows in the rows view, 3 when all are done), what is left comes first; the rest under `.mo79` (not saved). Title fits one line (late73).
+- The eye (`data-m75=hs`) shows only for the owner (`html[data-own79]`). Someone who already hid a part keeps the row in You (`data-hid79`).
+- "All of it is His. Rest now." and the other lines (`.bl76`) are gone; when every part of the day is done: Narayanayeti samarpayami (`.sm79`).
+- One stotra (all): `.ok67` one line, `.pc74.p79` one row of round numbers, `.t66` tiles in one low row.
+- The line under Nitya Sadhana: `#gl73` looks like a button; opens `.g79` (the line shown first with a picture, then the others). Texts in SB.
+- Words: a line read alone names Narayana or Sri Krishna; He / His only after the name. Learn tab icon: gra.webp (palm-leaf book). My discipline page uses the blue of the app.
+- Known: check-standard shows the old line "CHANGED As now", same as before.
