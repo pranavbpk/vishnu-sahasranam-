@@ -2176,3 +2176,6 @@ Patch: tools/patches/p683.py + p683.js + p683.css, on build 682. Test: tools/che
 Patch: tools/patches/p684.py + p684.js + p684.css, on build 683. New files: audio/bell/{veena,flute,dawn}-soft.m4a (tools/make-sounds684.py), img/lock/{morning,evening}.jpg.
 - Every style: a play() wrapper keeps hands-free and any other sound apart; `MediaMetadata` wrapper gives every player the lock screen picture (`W.aw84`: 3 am to 3 pm orange, else blue); full screen practice sets a floor for the verse size (`fs()` after `b17Fill`).
 - Four new styles: Narayana time ways 'a' (seva, steps in `SV`, drawings in `art()`, flower and naivedyam by weekday in `FL`, `NV`) and 'v' (avataras); painted tabs (S.tb84), morning and evening colours (S.mc84), done boxes in one line (`W.dl84`, called from b679), one button for the whole plan (`RN`: hands-free first, then each open item with its own card), seek bar in hands-free (not in japam), You groups as tiles, Aa in full screen readers (data-f84).
+
+## Build 685 (1 Jan 2027, Guru Dev only)
+Patch: tools/patches/p685.py. The owner did not like the painted tabs of 684: My sadhana, Today and Learn are as in build 683 again, and the setting is gone. Do not put pictures in these tabs.
