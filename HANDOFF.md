@@ -2131,3 +2131,9 @@ Patch: tools/patches/p677.py + p677a/b.js + p677.css, on build 676. Pictures: to
 - Japam "It hears me": rewritten. New AudioContext for each start (the shared one is only the second try), autoGainControl on, threshold follows the voice (`W.hr77`), length of one name learned from the first three (S.jm69.pl). Made-sound test: 12/12, very quiet 12/12, noisy 12/12, slow 8/8, long mantra with a breath 4/4, no pause at all 11/14, room noise only 0. NOT tested on an iPhone.
 - Narayana time: 'n' meaning of the name, 'p' five forms, 't' twelve names. One touch button `.nt77` on the picture. Drafts for Swamy.
 
+
+## Build 678 (31 Dec 2026, Guru Dev only)
+Patch: tools/patches/p678.py + p678.js + p678.css, on build 677. Test: tools/check-678.py (106 checks, 3 languages, 393 and 320 px).
+- Today: Dhanurmasam and Our acharyas = big heading, smaller text. Offered act: tap opens it, folds after 9 s (`data-m78="of"`). Name question: small pills; after an answer it shows the result for 8 s and folds to one line (`.f78`, `data-m78="qo"`). What is open is not saved.
+- My sadhana: `.ds77` shows a thin bar and "6/7" instead of ticks in dots; boxes about 50 px picture, 20 px tick, touch area still 44 px. The 'b' (as before) look is not changed.
+- Pictures: img/story/r-*.webp (200 px, cut on the face) for the sky on Home. Before, the round picture was the middle of a wide one, so Vamana showed King Bali. A CSS rule keeps Vamana and Parashurama in the frame wherever the wide picture is cropped.
