@@ -2155,3 +2155,8 @@ Patch: tools/patches/p680.py + p680.js + p680.css, on build 679. Test: tools/che
 - Sankalpam: `.sk80`, a card of its own under My sadhana, only while one is running. My discipline: `.md80` on You, owner only; 'disc' is gone from Show or hide. `.xr74` is no longer used in the four new styles.
 - `#gl73`: no box, a small arrow only (owner's wish).
 - check-stotras stops at Tiruppavai: its home() step jumps from page to page through x56.sk in a way no tap does. It failed before this build too. By tapping it opens correctly.
+
+## Build 681 (31 Dec 2026, Guru Dev only)
+Patch: tools/patches/p681.py + p681.js, on build 680. Test: tools/check-681.py (72 checks, 3 languages, 393 and 320 px). Four new styles only.
+- Books (`bk`) = longer texts: Sankshepa Ramayanam, Gita 15, meaning of the whole Sahasranamam, Sahasranamam PDFs, books by others, My shelf, How to read, and a line to Stotras (`.to81`). The five stotras are no longer there.
+- Page of each stotra (`sk`): Read first (opens the long page with Auto), then Chant, Meaning, Part by part, Choose verses (only the one being learned), PDF.
