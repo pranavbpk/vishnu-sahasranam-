@@ -2165,3 +2165,9 @@ Patch: tools/patches/p681.py + p681.js, on build 680. Test: tools/check-681.py (
 Patch: tools/patches/p682.py + p682.js + p682.css, on build 681. Test: tools/check-682.py (36 checks). Four new styles only.
 - Today: a folded line has a small heading (Today's small act / Know a name of Narayana). Our acharyas shows the lesson (`em`, was hidden since 674).
 - Practice: `.jy82` on top, learn, revise, by heart, with counts (by heart = learned and not in S.rev). Opens the lh67 sheet, now with three parts. The line "Revise first, then learn a little more" is hidden there.
+
+## Build 683 (31 Dec 2026, Guru Dev only)
+Patch: tools/patches/p683.py + p683.js + p683.css, on build 682. Test: tools/check-683.py (44 checks). Four new styles only.
+- One list `W.gu83.GU`: 14 kalyana gunas [name, few words, thought, how to carry it, where to look], en/te/hi, one a day by date. Drafts for Swamy.
+- Used in: Today (`.gu83`, after Krishna says; part 'gu' in Show or hide), Narayana time way 'g' (`WY74.g`, steps made each time, starts with today's; opened from Today it skips "Sit easily"), one of the lines under Nitya Sadhana (`W.sb83` gives its text in the sheet).
+- Known line in check-standard ("As now") is the same as before.
