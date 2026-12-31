@@ -1,0 +1,1 @@
+Fonts under the SIL Open Font License 1.1 (openfontlicense.org): Tiro Telugu, Tiro Devanagari Hindi, Gentium Book Plus, Mandali, Mukta, Marcellus, Ramaraja. From github.com/google/fonts, cut to the letters this app uses.
