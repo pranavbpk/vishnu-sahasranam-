@@ -1,0 +1,105 @@
+/* the three doors of Home: a painting in each */
+html[data-tb84=p] #h36 .tb68{gap:8px;align-items:end}
+html[data-tb84=p] #h36 .tb68 button:not(#z){--p:50% 30%;min-height:104px!important;justify-content:flex-end;gap:0;padding:0 4px 8px!important;overflow:visible;border:2px solid #d9ab4c!important;border-bottom:0!important;border-radius:54px 54px 0 0/46px 46px 0 0!important;background:linear-gradient(180deg,#0000 34%,color-mix(in srgb,var(--l) 78%,#0000) 66%,var(--l)),var(--im) var(--p)/cover no-repeat!important;box-shadow:inset 0 0 0 2px #fff8e4cc!important;opacity:1}
+html[data-tb84=p] #h36 .tb68 .k-me:not(#z){--im:url(img/home/b-dp.webp);--p:62% 24%}
+html[data-tb84=p] #h36 .tb68 .k-to:not(#z){--im:url(img/home/b-nm.webp);--p:52% 40%}
+html[data-tb84=p] #h36 .tb68 .k-ex:not(#z){--im:url(img/home/b-sw.webp);--p:30% 30%}
+html[data-tb84=p] #h36 .tb68 button>i:not(#z){position:absolute;left:50%;top:-10px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff6df;box-shadow:0 0 0 1.6px #d9ab4c}
+html[data-tb84=p] #h36 .tb68 button>i img:not(#z){width:19px;height:19px}
+html[data-tb84=p] #h36 .tb68 button b:not(#z){font:700 14.8px/1.2 Georgia,"Noto Serif Telugu","Noto Serif Devanagari",serif!important;color:#fff!important;text-shadow:0 1px 3px #000a}
+html[data-tb84=p] #h36 .tb68 button small:not(#z){font-size:12.4px!important;line-height:1.25;color:#fff3d6!important;text-shadow:0 1px 2px #0009}
+html[data-tb84=p] #h36 .tb68 [aria-selected=false]:not(#z){filter:saturate(.72) brightness(.96)}
+html[data-tb84=p] #h36 .tb68 [aria-selected=true]:not(#z){min-height:120px!important;border-color:#f0c04e!important;box-shadow:inset 0 0 0 2px #fff3c8,0 0 18px #f3b63c99!important}
+html[data-tb84=p] #h36 .tb68 [aria-selected=true] b:not(#z){color:#ffe28f!important;font-size:15.6px!important}
+html[data-tb84=p] #h36 .tb68 button::before,html[data-tb84=p] #h36 .tb68 [aria-selected=true]::after{content:none!important}
+/* one touch to Narayana: a small medal */
+#h36 .nt77:not(#z){width:58px;min-height:0;padding:0;gap:3px;border:0;border-radius:0;background:none}
+#h36 .nt77 img:not(#z){box-sizing:border-box;width:46px;height:46px;padding:5px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#3a2a7a,#0b1034);box-shadow:0 0 0 1.5px #f0c96a,0 0 0 4px #0b103499,0 0 0 5px #f0c96a66,0 0 16px #ffd76a77}
+#h36 .nt77 span:not(#z){margin-top:4px;font:600 11.6px/1.15 Georgia,"Noto Serif Telugu","Noto Serif Devanagari",serif;color:#ffe7b3!important;text-shadow:0 1px 3px #000,0 0 6px #000}
+/* morning, afternoon, evening: chosen colours */
+html[data-ds77=p][data-mc84] #h36 .ds77 .m:not(#z):not(#y):not(#x){background:linear-gradient(135deg,var(--m1),var(--m2) 58%,var(--m3))!important}
+html[data-ds77=p][data-mc84] #h36 .ds77 .e:not(#z):not(#y):not(#x){background:radial-gradient(circle at 84% 24%,#fff 0 1px,#0000 1.6px),radial-gradient(circle at 70% 14%,#ffe9a8 0 1px,#0000 1.6px),radial-gradient(circle at 93% 52%,#fff 0 .8px,#0000 1.4px),linear-gradient(135deg,var(--e1),var(--e2) 62%,var(--e3))!important}
+html[data-ds77=p][data-mc84] #h36 .ds77 .m :is(b,small):not(#z):not(#y):not(#x){color:var(--mk)!important}
+html[data-ds77=p][data-mc84] #h36 .ds77 .m .sm77:not(#z){color:var(--mk)}
+html[data-mc84=sun]{--m1:#ff9130;--m2:#ffbd55;--m3:#ffe6a6;--mk:#4d2003;--e1:#101a5e;--e2:#2b45a8;--e3:#4f7bd6}
+html[data-mc84=lotus]{--m1:#ff93b4;--m2:#ffc3d4;--m3:#ffeaf0;--mk:#5b1132;--e1:#43104f;--e2:#76287a;--e3:#a8489a}
+html[data-mc84=tulasi]{--m1:#a3d560;--m2:#cfe99c;--m3:#f2f9dc;--mk:#23400c;--e1:#0b3a32;--e2:#14604f;--e3:#23806d}
+html[data-mc84=mayur]{--m1:#4cc6c2;--m2:#9ae2dd;--m3:#e0f7f5;--mk:#053f42;--e1:#0b2752;--e2:#134a86;--e3:#1a7694}
+html[data-mc84=koil]{--m1:#ffcd45;--m2:#ffe189;--m3:#fff5cf;--mk:#5a2a02;--e1:#560b20;--e2:#86142e;--e3:#ad3745}
+/* done: one line */
+#h36 .dl84:not(#z){display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:48px;margin:9px 0 11px;padding:6px 13px 6px 9px;border:0;border-radius:16px;background:linear-gradient(100deg,#fdf3da,#fffaf0);box-shadow:inset 0 0 0 1.2px #e6c985;text-align:left;color:#5f3a10!important}
+#h36 .dl84 i:not(#z){flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#23834f;color:#fff;font:700 15px system-ui}
+#h36 .dl84 span:not(#z){flex:1;min-width:0;font-size:13.8px;line-height:1.35;color:#5f3a10!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#h36 .dl84 b:not(#z){font-size:14.8px;color:#1d6b40!important}
+#h36 .dl84 u:not(#z){flex:none;font-size:17px;text-decoration:none;color:#a06a1c}
+#h36 .gd84:not(#z){margin-bottom:10px}
+/* "4 more" in the colour of its part of the day */
+#h36 .mo79:not(#z):not(#y){width:auto;min-width:138px;min-height:44px;margin:10px auto 12px;padding:4px 22px;border-radius:99px;font-size:15px;background:linear-gradient(100deg,var(--m1),var(--m2));color:var(--mk)!important;box-shadow:0 0 0 1.4px #fff,0 0 0 2.6px var(--m1)}
+html[data-sl84=e] #h36 .mo79:not(#z):not(#y){background:linear-gradient(100deg,var(--e2),var(--e3));color:#fff!important;box-shadow:0 0 0 1.4px #fff,0 0 0 2.6px var(--e2)}
+html[data-sl84=a] #h36 .mo79:not(#z):not(#y){background:linear-gradient(100deg,#6cbcf0,#bfe4fb);color:#0d3558!important;box-shadow:0 0 0 1.4px #fff,0 0 0 2.6px #6cbcf0}
+/* everything with one button */
+#h36 .al84:not(#z){display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;min-height:58px;margin:0 0 13px;padding:7px 14px 7px 8px;border:0;border-radius:99px;background:linear-gradient(180deg,#ffe08a,#f0b83a 60%,#dd9a1c);box-shadow:0 5px 14px #a8690b4d,inset 0 1px 0 #fff8;text-align:left;color:#3d1d02!important}
+#h36 .al84>i:not(#z){flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#7a1230;color:#ffe28f;font:700 17px system-ui}
+#h36 .al84 span:not(#z){flex:1;min-width:0}
+#h36 .al84 b:not(#z){display:block;font-size:16px;line-height:1.25;color:#3d1d02!important}
+#h36 .al84 small:not(#z){display:block;overflow:hidden;font-size:12.8px;line-height:1.35;white-space:nowrap;text-overflow:ellipsis;color:#57300a!important}
+#rn84{position:fixed;inset:0;z-index:100020;display:grid;place-items:center;padding:20px;background:#0b1034b8}
+#rn84>div{box-sizing:border-box;width:100%;max-width:360px;padding:22px 20px 14px;border-radius:26px;background:linear-gradient(180deg,#fffaf0,#fff);box-shadow:0 0 0 2px #e2b85a;text-align:center}
+#rn84 img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px #e2b85a}
+#rn84 small{display:block;margin-bottom:10px;font-size:14px;color:#6d5a40}
+#rn84 h2{margin:12px 0 5px;font:700 21px/1.3 Georgia,"Noto Serif Telugu","Noto Serif Devanagari",serif;color:#7a1230}
+#rn84 p{margin:0 0 14px;font-size:14.6px;line-height:1.45;color:#4c4030}
+#rn84 button{display:block;width:100%;min-height:48px;margin:0;border:0;border-radius:99px;background:none;font:650 15px system-ui,"Noto Sans Telugu","Noto Sans Devanagari",sans-serif;color:#5a4a7a}
+#rn84 .g{margin-bottom:4px;background:linear-gradient(180deg,#ffe08a,#e8a92a);font-size:17px;color:#3d1d02}
+/* hands-free: the bar can be moved by hand */
+.hp74 .br.sk84:not(#z){position:relative;height:9px;overflow:visible;touch-action:none;cursor:pointer}
+.hp74 .br.sk84::before{content:"";position:absolute;left:-6px;right:-6px;top:-18px;bottom:-16px}
+.hp74 .br.sk84 i:not(#z){position:relative;min-width:9px}
+.hp74 .br.sk84 i::after{content:"";position:absolute;right:-11px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #ffd76a,0 2px 7px #0008}
+.hp74 .br.sk84.mv i{transition:none}
+.hp74 .br.sk84.mv i::after{transform:scale(1.25)}
+/* tomorrow's verses, learn early */
+#app .e64 small:not(#z){display:inline-block;margin-left:9px;font-size:13.4px;font-weight:600;opacity:.86}
+/* You: groups as tiles */
+#app .yg84{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:10px;margin:0 0 12px}
+#app .yg84>.gp68:not(#z){margin:0;min-width:0}
+#app .yg84>.gp68.o:not(#z){grid-column:1/-1;scroll-margin-top:110px}
+#app .yg84>.gp68:not(.o) .gh:not(#z){display:grid;grid-template-columns:36px 1fr;align-items:center;gap:2px 9px;width:100%;height:100%;min-height:78px;padding:10px 11px;text-align:left}
+#app .yg84>.gp68:not(.o) .gh>img:not(#z){grid-row:1/3;width:34px;height:34px;margin:0}
+#app .yg84>.gp68:not(.o) .gh b:not(#z){align-self:end;font-size:14.8px;line-height:1.22}
+#app .yg84>.gp68:not(.o) .gh small{align-self:start;font-size:12.6px;line-height:1.3;color:var(--g-mu,#5d5b78)}
+#app .yg84>.gp68:not(.o) .gh :is(u,em){display:none}
+#app .yg84>.gp68.o .gh small{display:none}
+.sw84 button:not(#z){display:grid!important;place-items:center;padding:4px!important;min-width:42px}
+.sw84 button i{display:block;width:27px;height:27px;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #0003}
+/* reading on the whole screen: the choices can be called */
+#fx62 .c84{position:absolute;right:62px;top:calc(5px + env(safe-area-inset-top,0px));width:44px;height:44px;padding:0;border:1.5px solid #d9b56a;border-radius:50%;background:#fffdf8;color:#7a1f2b;font:700 16px Georgia,serif}
+#fx62.h84{padding-right:114px!important}
+html[data-f26][data-f84] #b20tp#b20tp#b20tp .t20-h{display:block!important;z-index:30;box-shadow:0 8px 22px #0003}
+html[data-f26][data-f84] :is(#fx62,#b26x){display:none!important}
+/* Narayana time: quieter words */
+#q74 .tx p:not(#z){font-size:19px!important;line-height:1.5!important}
+#q74 .tx h2:not(#z):not(.lg77h){font-size:17px!important;letter-spacing:.12em;opacity:.75}
+/* seva */
+.sv84{position:absolute;pointer-events:none;transform-origin:0 0;transition:transform 7.5s cubic-bezier(.45,.05,.3,1)}
+.sv84 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sv84 g[data-s]{opacity:0;transition:opacity 1.6s}
+.sv84 g[data-s].on{opacity:1}
+.sv84 .gr{transform:translateY(-70px);transition:opacity 1.6s,transform 2.2s cubic-bezier(.3,.9,.4,1)}
+.sv84 .gr.on{transform:none}
+.sv84 .lp{animation:lp84 5.5s linear infinite}
+.sv84 .dr{animation:dr84 1.5s ease-in infinite}.sv84 .dr:nth-of-type(2n){animation-delay:.5s}.sv84 .dr:nth-of-type(3n){animation-delay:1s}
+.sv84 .tw{animation:tw84 1.8s ease-in-out infinite}.sv84 .tw:nth-of-type(2n){animation-delay:.6s}.sv84 .tw:nth-of-type(3n){animation-delay:1.1s}
+.sv84 .st{animation:st84 3s ease-out infinite}.sv84 .st:nth-of-type(2n){animation-delay:1.3s}
+@keyframes lp84{0%{transform:translate(0,0)}25%{transform:translate(-190px,-260px)}50%{transform:translate(0,-520px)}75%{transform:translate(190px,-260px)}100%{transform:translate(0,0)}}
+@keyframes dr84{0%{transform:translateY(-16px);opacity:0}30%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+@keyframes tw84{0%,100%{opacity:.1}50%{opacity:1}}
+@keyframes st84{0%{transform:translateY(0);opacity:0}30%{opacity:.7}100%{transform:translateY(-60px);opacity:0}}
+#q74 .of84{position:absolute;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:9px;min-height:50px;padding:5px 22px 5px 9px;transform:translateX(-50%);border:1.5px solid #f0c96a;border-radius:99px;background:linear-gradient(180deg,#ffe08a,#e8a92a);color:#3d1d02;font:700 16px system-ui,"Noto Sans Telugu","Noto Sans Devanagari",sans-serif;white-space:nowrap}
+#q74 .of84 img{width:36px;height:36px;object-fit:contain}
+#q74 .of84.d{background:#0b1034c9;color:#ffe7b3;border-color:#f0c96a88}
+#q74.sv84x .hn{display:none}
+#q74.sv84x .tx:not(#z){padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+#q74.sv84x.end .of84{display:none}
+@media (prefers-reduced-motion:reduce){.sv84,.sv84 *{animation:none!important;transition:none!important}}
+html[data-g65="4"] #app .md80 b:not(#z){color:#ffe7b3!important}html[data-g65="4"] #app .md80 small:not(#z){color:#d5d2f5!important}

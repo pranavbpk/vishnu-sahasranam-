@@ -2171,3 +2171,8 @@ Patch: tools/patches/p683.py + p683.js + p683.css, on build 682. Test: tools/che
 - One list `W.gu83.GU`: 14 kalyana gunas [name, few words, thought, how to carry it, where to look], en/te/hi, one a day by date. Drafts for Swamy.
 - Used in: Today (`.gu83`, after Krishna says; part 'gu' in Show or hide), Narayana time way 'g' (`WY74.g`, steps made each time, starts with today's; opened from Today it skips "Sit easily"), one of the lines under Nitya Sadhana (`W.sb83` gives its text in the sheet).
 - Known line in check-standard ("As now") is the same as before.
+
+## Build 684 (31 Dec 2026, Guru Dev only)
+Patch: tools/patches/p684.py + p684.js + p684.css, on build 683. New files: audio/bell/{veena,flute,dawn}-soft.m4a (tools/make-sounds684.py), img/lock/{morning,evening}.jpg.
+- Every style: a play() wrapper keeps hands-free and any other sound apart; `MediaMetadata` wrapper gives every player the lock screen picture (`W.aw84`: 3 am to 3 pm orange, else blue); full screen practice sets a floor for the verse size (`fs()` after `b17Fill`).
+- Four new styles: Narayana time ways 'a' (seva, steps in `SV`, drawings in `art()`, flower and naivedyam by weekday in `FL`, `NV`) and 'v' (avataras); painted tabs (S.tb84), morning and evening colours (S.mc84), done boxes in one line (`W.dl84`, called from b679), one button for the whole plan (`RN`: hands-free first, then each open item with its own card), seek bar in hands-free (not in japam), You groups as tiles, Aa in full screen readers (data-f84).
