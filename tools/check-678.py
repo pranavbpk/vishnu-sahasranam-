@@ -19,7 +19,7 @@ async def main():
                 await ev("()=>document.querySelector('.of .bl').click()");await w(200);H="()=>document.querySelector('.of').offsetHeight";a=await ev(H)
                 await ev("()=>document.querySelector('[data-m78=of]').click()");await w(200);t(n+'act opens, not cut',await ev(H)>a and await ev("()=>{var e=document.querySelector('.of b');return e.scrollWidth<=e.clientWidth+1}"))
                 await ev("()=>document.querySelector('.qz [data-m74]').click()");await w(400);t(n+'answer is seen',await ev("()=>!!document.querySelector('.qz .y')&&!!document.querySelector('.qz .mo')"))
-                await w(9200);t(n+'both folded',await ev("()=>document.querySelector('.qz').offsetHeight<56&&!document.querySelector('.o78')"))
+                await w(9200);t(n+'both folded',await ev("()=>document.querySelector('.qz').offsetHeight<74&&!document.querySelector('.o78')"))
                 await ev("()=>document.querySelector('[data-m78=qo]').click()");await w(200);t(n+'question opens',await ev("()=>!!document.querySelector('.qz .mo')"))
                 await ev("()=>{document.querySelector('.of .bl').click()}");await w(200);t(n+'act can be taken back',await ev("()=>!document.querySelector('.of.d')"))
                 t(n+'wide',await ev("()=>![...document.querySelectorAll('.t77 *')].some(e=>e.getBoundingClientRect().right>innerWidth+1)"))

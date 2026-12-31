@@ -2160,3 +2160,8 @@ Patch: tools/patches/p680.py + p680.js + p680.css, on build 679. Test: tools/che
 Patch: tools/patches/p681.py + p681.js, on build 680. Test: tools/check-681.py (72 checks, 3 languages, 393 and 320 px). Four new styles only.
 - Books (`bk`) = longer texts: Sankshepa Ramayanam, Gita 15, meaning of the whole Sahasranamam, Sahasranamam PDFs, books by others, My shelf, How to read, and a line to Stotras (`.to81`). The five stotras are no longer there.
 - Page of each stotra (`sk`): Read first (opens the long page with Auto), then Chant, Meaning, Part by part, Choose verses (only the one being learned), PDF.
+
+## Build 682 (31 Dec 2026, Guru Dev only)
+Patch: tools/patches/p682.py + p682.js + p682.css, on build 681. Test: tools/check-682.py (36 checks). Four new styles only.
+- Today: a folded line has a small heading (Today's small act / Know a name of Narayana). Our acharyas shows the lesson (`em`, was hidden since 674).
+- Practice: `.jy82` on top, learn, revise, by heart, with counts (by heart = learned and not in S.rev). Opens the lh67 sheet, now with three parts. The line "Revise first, then learn a little more" is hidden there.
