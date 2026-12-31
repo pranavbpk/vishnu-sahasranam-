@@ -24,9 +24,9 @@ async def main():
             await ev("()=>{document.querySelector('[data-m76=\"lv:me\"]').click();S.lv76={};x56.shut()}")
             t(n+'levels: guest',await ev("()=>{OWN=false;var r=[b676.may('md'),b676.may('sw'),b676.may('st')];OWN=true;return r.join()}")=='false,false,true')
             # hide a Satsang box and flowers
-            t(n+'petals',await ev("()=>!!document.querySelector('.fs76')"));await ev("()=>{S.hd75={fl:1,stin:1,col:1};render()}");await w(200);t(n+'no petals',not await ev("()=>!!document.querySelector('.fs76')"))
+            t(n+'petals',await ev("()=>!!document.querySelector('.fs76')"));await ev("()=>{S.hd75={stin:1,col:1};S.sh77={h:'0',x:{}};render()}");await w(200);t(n+'no petals',not await ev("()=>!!document.querySelector('.fs76')"))
             await ev("()=>x56.sec('sa')");await w(300);t(n+'invite hidden',await ev("()=>!document.querySelector('.sg76 [data-m67=inv]')&&!!document.querySelector('.sg76 [data-m57=org]')"));t(n+'no colour',await ev("()=>!document.documentElement.hasAttribute('data-pg76')"))
-            await ev("()=>{S.hd75={};render()}")
+            await ev("()=>{S.hd75={};delete S.sh77;render()}")
             # praise once
             await ev("()=>{x56.sec('');x51.X.act('ht','today');S.days=[0,1,2,3,4,5,6].map(i=>x67.dday(i));sv();render()}");await w(2200);t(n+'praise 7',await ev("()=>!!document.querySelector('#ms76')"));await ev("()=>document.querySelector('[data-m76=px]').click()");
             await ev("()=>{S.ms76.w=tdy();render()}");await w(2200);t(n+'praise once',not await ev("()=>!!document.querySelector('#ms76')"))

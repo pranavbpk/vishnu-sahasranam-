@@ -2120,3 +2120,14 @@ Patch: tools/patches/p676.py + p676a/b/c.js + p676.css, on build 675. Test: tool
 - Hands-free: hf().mx = 'p' plan, 'm','e','w' ready, or id in S.mx75 (own mixes); new part 'q' quiet time (bell, tanpura-soft, bell). Chant lines and Swadhyayam are not in it: no recordings of those stotras exist.
 - Satsang: `.sf75` flow, `.fg75` folds. You: search on top, S.fd68.o75 = the open group; "look" is split into lg, hm, lk. The DEV badge and "Looks for this screen" are hidden in the four new styles.
 - Tests: check-675 134 right, check-ticks 24, check-plan 21, check-stotras 118 and 0 wrong, check-headings 294 and 0, check-options 186 (one known: no ready way chosen until tapped), smoke 13, check-standard 18 same + the known line. Chrome only, not an iPhone.
+
+## Build 677 (31 Dec 2026, Guru Dev only)
+Patch: tools/patches/p677.py + p677a/b.js + p677.css, on build 676. Pictures: tools/art677.py (jmal, gad, nan, sar). Test: tools/check-677.py (405 checks, 3 languages, 393 and 320 px).
+- Morning and evening switch: S.ds77 '' sun and moon | 'm' temple band | 'b' as in 676 (`html[data-ds77]`). Done boxes: cream and gold with a green tick; no green backgrounds in the four new styles.
+- The sky on Home: `W.fl77`, one blessing about every 95 s (13 s long): flowers, five ayudhas (with the Alvar of each), avatars, acharya. S.sh77 {h:'n'|'o'|'0', x:{kind off}}. Galaxies turn in 70 to 110 s.
+- Who sees each part of Home: same store as Learn boxes, keys 'h_'+part (S.lv76 draft, content/boxes.json who). `W.hk77` gives the hidden list. It hides, it does not lock.
+- Today: special day first, S.td77 {d,k} what was read. Words page `mn`: `.g77`.
+- Practice: `.dt77` = tick for each finished time, number for the one now (bn71). My verses folded: S.mv77.
+- Japam "It hears me": rewritten. New AudioContext for each start (the shared one is only the second try), autoGainControl on, threshold follows the voice (`W.hr77`), length of one name learned from the first three (S.jm69.pl). Made-sound test: 12/12, very quiet 12/12, noisy 12/12, slow 8/8, long mantra with a breath 4/4, no pause at all 11/14, room noise only 0. NOT tested on an iPhone.
+- Narayana time: 'n' meaning of the name, 'p' five forms, 't' twelve names. One touch button `.nt77` on the picture. Drafts for Swamy.
+
