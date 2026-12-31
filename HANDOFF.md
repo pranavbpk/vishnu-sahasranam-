@@ -2147,3 +2147,11 @@ Patch: tools/patches/p679.py + p679.js + p679.css, on build 678. Test: tools/che
 - The line under Nitya Sadhana: `#gl73` looks like a button; opens `.g79` (the line shown first with a picture, then the others). Texts in SB.
 - Words: a line read alone names Narayana or Sri Krishna; He / His only after the name. Learn tab icon: gra.webp (palm-leaf book). My discipline page uses the blue of the app.
 - Known: check-standard shows the old line "CHANGED As now", same as before.
+
+## Build 680 (31 Dec 2026, Guru Dev only)
+Patch: tools/patches/p680.py + p680.js + p680.css, on build 679. Test: tools/check-680.py (104 checks, English 393 px and Telugu 320 px).
+- Auto (`#au70`): `box()` now also knows the PDF reader (`#b14pd .pd-s`, k 'pdf') and pages that scroll the window (`W.bx80`: full chant page, Dhyanam read all, full text of 108). Not shown while the guide's voice plays there. Works in every style. A− A+ on the button for one page of a stotra. "Move with me" in Ramayanam, Gita, Lalitha is now called Auto too.
+- One page of a stotra: choices folded under `.sh80` (What to show), so the verses are on top. PDF sheets: `.rs80` "Read on the screen" first.
+- Sankalpam: `.sk80`, a card of its own under My sadhana, only while one is running. My discipline: `.md80` on You, owner only; 'disc' is gone from Show or hide. `.xr74` is no longer used in the four new styles.
+- `#gl73`: no box, a small arrow only (owner's wish).
+- check-stotras stops at Tiruppavai: its home() step jumps from page to page through x56.sk in a way no tap does. It failed before this build too. By tapping it opens correctly.

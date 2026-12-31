@@ -18,10 +18,10 @@ async def main():
         t('his Japam and ours are one',await ev("()=>b669.view69('e').filter(x=>/^Japam/.test(x.t)).length"),1);t('its tick is kept',await ev("()=>!!b669.dn(b669.view69('e').filter(x=>x.id==='j')[0],'e')"));t('the other own line stays',await ev("()=>S.sp69.own.map(x=>x.n)"),['Walk'])
         for m in 'cr':
             await ev("(m)=>{S.ms65=m;sv();render(1)}",m);n=await ev("()=>b669.view69('e').length")
-            t('every line on the screen '+m,await ev("()=>document.querySelectorAll('#h36 .it75,#h36 .rs69 .rd69').length"),n);t('sankalpam once '+m,await ev("()=>[...document.querySelectorAll('#h36 .ms69 b')].filter(x=>/Sankalpam/.test(x.textContent)).length"),1);t('discipline once '+m,await ev("()=>[...document.querySelectorAll('#h36 .ms69 b')].filter(x=>/My discipline/.test(x.textContent)).length"),1)
+            t('every line on the screen '+m,await ev("()=>document.querySelectorAll('#h36 .it75,#h36 .rs69 .rd69').length"),n);t('sankalpam once '+m,await ev("()=>[...document.querySelectorAll('#h36 .sk80 small')].filter(x=>/sankalpam/.test(x.textContent)).length"),1);t('discipline once '+m,await ev("()=>[...document.querySelectorAll('#h36 .ms69 b')].filter(x=>/My discipline/.test(x.textContent)).length"),0)
         await ev("()=>{S.ms65='c';sv();render(1)}");await tap('.it75 [data-m73^="tk:c"]');t('circle ticks',await ev("()=>!!document.querySelector('[data-m75=\"wy:c:e\"]')"));await tap('[data-m75="wy:c:e"]');t('a done one says how',await ev("()=>/by hand/.test(document.querySelector('.wy75').textContent)"));await tap('[data-m75="no:c"]');t('not done again',await ev("()=>!!document.querySelector('.it75 [data-m73^=\"tk:c\"]')"))
         # show or hide
-        for k,q in {'name':'.tp51 .nm','srch':'.fi67h','to':'.k-to','ex':'.k-ex','sank':'.xr74 .n','disc':'.xr74 .g','go':'.go65','hf':'.hc70','wk':'.wk56','line':'#gl73','strk':'.tp51>button:first-child'}.items():
+        for k,q in {'name':'.tp51 .nm','srch':'.fi67h','to':'.k-to','ex':'.k-ex','sank':'.sk80','go':'.go65','hf':'.hc70','wk':'.wk56','line':'#gl73','strk':'.tp51>button:first-child'}.items():
             a=await ev(VIS,'#h36 '+q);await tap('[data-m75="hs"]');await tap(f'[data-m75="ht:{k}"]');h=await ev(VIS,'#h36 '+q);await tap(f'[data-m75="ht:{k}"]');await pg.wait_for_timeout(100);c=await ev(VIS,'#h36 '+q);await ev("()=>x56.shut()");t('hide and show '+k,[a>0,h,c>0],[True,0,True])
         await ev("()=>document.querySelector('[data-m67=\"tb:to\"]').click()")
         for k,q in {'kr':'.kr','of':'.of','qz':'.qz','sy':'.sy74','ac':'.ac74'}.items():
