@@ -2182,3 +2182,10 @@ Patch: tools/patches/p685.py. The owner did not like the painted tabs of 684: My
 
 ## Build 687 (1 Jan 2027, Guru Dev only)
 Patch: tools/patches/p687.py, on build 686. Home picture "As in Narayana time" (`.nv86 .nr`) no longer uses a percent translate inside an animation (Safari placed it to the right); whole figure shown; sky ends above the gold border. Hands-free player buttons follow a language change (in `ln86`).
+
+## Build 688 (1 Jan 2027, Guru Dev only)
+Patch: tools/patches/p688/ (build.py starts from build 687 in git; a.js, c.css). Check: tools/check-688.py (server on port 8765). Only the four new styles.
+- `S.v88` = {top, sv, tv, lt, cw, ra, nw}, defaults in `DEF`; every one has its old look as a choice ("As before", "All big", "Whole verse"). `S.rd88` = boxes read in Today.
+- Home top: search row replaced by `.fd88` (corner), heart hidden (Favourites stay in You), language inside Find. Daily sadhana: `box()` builds `.sd88` from `b669.view69`; the old parts are removed after they are made.
+- A tap on a picture not done yet opens a small sheet (Start, done already, open). Press and hold on Home, or ⋯, opens the choices of that part (`W.pk88`, uses `pick` of b686).
+- Player: `data-cw`, `data-ra` on #pl86; `W.cw88` is called from `up()` and says when to fit the size again.
