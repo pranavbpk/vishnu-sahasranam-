@@ -2189,3 +2189,7 @@ Patch: tools/patches/p688/ (build.py starts from build 687 in git; a.js, c.css).
 - Home top: search row replaced by `.fd88` (corner), heart hidden (Favourites stay in You), language inside Find. Daily sadhana: `box()` builds `.sd88` from `b669.view69`; the old parts are removed after they are made.
 - A tap on a picture not done yet opens a small sheet (Start, done already, open). Press and hold on Home, or ⋯, opens the choices of that part (`W.pk88`, uses `pick` of b686).
 - Player: `data-cw`, `data-ra` on #pl86; `W.cw88` is called from `up()` and says when to fit the size again.
+
+## Build 689 (2 Jan 2027, Guru Dev only)
+Patch: tools/patches/p689/ (starts from build 687 in git and holds all of 688 too, so p688 is history only). Check: tools/check-689.py.
+- Daily sadhana anew: `box()` makes `.g89` (S.v88.ds = gar garlands | line names | old). The owner did not like the boxes, nor Pictures / List / One line of 688; those are gone. Morning is a dawn, evening a night sky; `.gw89` glows with --k (part done). `LAST` lets only a newly finished picture receive its garland with movement. Hands-free is the round headphones button; the list, Day week month and plan are behind ⋯.
