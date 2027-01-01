@@ -2193,3 +2193,9 @@ Patch: tools/patches/p688/ (build.py starts from build 687 in git; a.js, c.css).
 ## Build 689 (2 Jan 2027, Guru Dev only)
 Patch: tools/patches/p689/ (starts from build 687 in git and holds all of 688 too, so p688 is history only). Check: tools/check-689.py.
 - Daily sadhana anew: `box()` makes `.g89` (S.v88.ds = gar garlands | line names | old). The owner did not like the boxes, nor Pictures / List / One line of 688; those are gone. Morning is a dawn, evening a night sky; `.gw89` glows with --k (part done). `LAST` lets only a newly finished picture receive its garland with movement. Hands-free is the round headphones button; the list, Day week month and plan are behind ⋯.
+
+## Build 690 (2 Jan 2027, Guru Dev only)
+Patch: tools/patches/p690/ (from build 687 in git; holds 688 and 689 too). Check: tools/check-690.py.
+- Home picture 43vh (was 35vh), smaller title band, heading "Daily sadhana" back, Begin and Start all as two named buttons, "+ Add" circle (`data-m74="pa:<part>"`), "Take it off my list" in the picture sheet.
+- Plan (S.sp69) and hands-free list (S.hl86) are kept alike: `join90()` once for the owner (morning list into the plan; old plan kept in S.mg90), `sync90()` on every draw (S.sy90 = last seen). Taking something out of the hands-free list does not take it out of the plan. Swadhyayam, own items and the Chant group have no hands-free kind.
+- Evening: what was left from the morning is a small row of its own (`.ca90`). Sankalpam and My discipline are two quiet lines (`ex90()`), hidden with hid77 'sank' / 'disc'.
