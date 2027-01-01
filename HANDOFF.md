@@ -2199,3 +2199,9 @@ Patch: tools/patches/p690/ (from build 687 in git; holds 688 and 689 too). Check
 - Home picture 43vh (was 35vh), smaller title band, heading "Daily sadhana" back, Begin and Start all as two named buttons, "+ Add" circle (`data-m74="pa:<part>"`), "Take it off my list" in the picture sheet.
 - Plan (S.sp69) and hands-free list (S.hl86) are kept alike: `join90()` once for the owner (morning list into the plan; old plan kept in S.mg90), `sync90()` on every draw (S.sy90 = last seen). Taking something out of the hands-free list does not take it out of the plan. Swadhyayam, own items and the Chant group have no hands-free kind.
 - Evening: what was left from the morning is a small row of its own (`.ca90`). Sankalpam and My discipline are two quiet lines (`ex90()`), hidden with hid77 'sank' / 'disc'.
+
+## Build 691 (2 Jan 2027, Guru Dev only)
+Patch: tools/patches/p691/ (from build 687 in git; holds 688 to 690 too). Checks: tools/check-691.py, tools/check-690.py.
+- S.v88.ds = gar | list | thumb | line | old; S.v88.sh = few | all. With "few", a long list shows what was just done, what is next and the way to the rest (`fo:` opens it until the app closes).
+- Start all is peacock green and says hands-free. Sankalpam, My discipline and the week stand on a maroon (evening: indigo) foot, `.ft91`.
+- iPhone fixes from his screenshot: pictures in one straight row (align to the top), no drop-shadow filter on the frames (it drew pale squares), small lines may wrap.
