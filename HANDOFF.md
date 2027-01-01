@@ -2179,3 +2179,6 @@ Patch: tools/patches/p684.py + p684.js + p684.css, on build 683. New files: audi
 
 ## Build 685 (1 Jan 2027, Guru Dev only)
 Patch: tools/patches/p685.py. The owner did not like the painted tabs of 684: My sadhana, Today and Learn are as in build 683 again, and the setting is gone. Do not put pictures in these tabs.
+
+## Build 687 (1 Jan 2027, Guru Dev only)
+Patch: tools/patches/p687.py, on build 686. Home picture "As in Narayana time" (`.nv86 .nr`) no longer uses a percent translate inside an animation (Safari placed it to the right); whole figure shown; sky ends above the gold border. Hands-free player buttons follow a language change (in `ln86`).
