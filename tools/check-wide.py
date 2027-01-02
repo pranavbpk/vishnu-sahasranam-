@@ -1,7 +1,7 @@
-# The wide check of build 699: python3 tools/rserve.py 8765 first, then python3 tools/check-699.py <out folder>
+# The wide check of builds 699 and 700: python3 tools/rserve.py 8765 first, then python3 tools/check-699.py <out folder>
 # every kind of person x language x screen: pages open, nothing runs past the edge, no error, no Kavacham for others, buttons whole. Pictures of each are kept.
 import asyncio,sys,os,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from shot import *
-O=sys.argv[1] if len(sys.argv)>1 else '/tmp/s699';os.makedirs(O,exist_ok=True)
+O=sys.argv[1] if len(sys.argv)>1 else '/tmp/s700';os.makedirs(O,exist_ok=True)
 DEV={'small-320':(320,568,1),'iphone-se':(375,667,1),'android-360':(360,740,1),'iphone-15':(393,852,1),'iphone-max':(430,932,1),'tablet':(820,1180,1),'desktop':(1440,900,0)}
 NEW=['read','learn','know','daily','child','look','read.learn','daily.child']
 OLD={'returning':{'own':0,'n':12},'done-today':{'own':0,'n':12,'done':1},'student':{'own':0,'n':30,'stu':1},'owner':{'own':1,'n':82}}

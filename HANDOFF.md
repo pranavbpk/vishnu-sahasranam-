@@ -2281,3 +2281,12 @@ Patch: tools/patches/p692/ (from build 687 in git; holds 688 to 691 too). Check:
 - Only the Lord: words stand under Him and stay until touched again (data-pk). Bell: one Close; lines have no cross. Pencil in My list no longer covers the cross.
 - Today: "Change the look" in the heading. You (owner only): Show the app as Earlier | New (`.st99`). Title colours k (galaxy) and h (sandal and gold), not the default.
 - Build: python3 tools/patches/p699/build.py (from 698 in git). Check: tools/check-699.py (7 screen sizes, 12 kinds of person, 3 languages, 1164 screens, 0 notes). Same pages opened in WebKitGTK (Safari's engine), 114 screens, but sound did not play there. Not on an iPhone.
+
+
+## Build 700 (Guru Dev only, 2 Jan 2027): title designs, people on one phone, more for children
+- t.js: title below the Lord. S.tt68 = '' silk (as before) | g | p | lo lotus petals | ks milk ocean | ma mandapam | pl gold plaque | op open | sl slim; S.tc70 = 18 colours. `art(k,w,h,c)` draws one SVG in --t1 --t2 --t3 (`.art100`); light colours put data-tl100 on html (dark words). Chooser: `A8.ti100('')`, You > Settings > Home > Title, or index-dev.html?title. The default is not changed.
+- People (p.js, and WHO in the first script): raw keys `<env>who100` and `<env>people100`; everyone after the first has the prefix `<env>u_<id>~` for localStorage and IndexedDB, set before anything is read, so no other code needs to know. ENVP = prefix of the person, ENVE = prefix of the environment (empty in live). Begin again / Bring back never touch other people. The owner's rights and class sign-in belong to one person. Cache of sounds is shared.
+- Children (k.js): picture question and did-you-know for the 10 stories (`Q`), S.ld94.q; garland of 21 from S.lt94; bhajans in IndexedDB `<env>songs100`, shared by the family, never uploaded.
+- Azure: build-site.sh leaves out audio/full.m4a and img/preview and stops with a clear message when over 262144000 bytes. Upload works again. When Test moves past 620, audio/full2.m4a (20 MB) can go too.
+- Checks: tools/check-wide.py (was check-699), tools/check-devices.py (named phones and tablets), tools/check-browsers.py firefox | webkit. Sound runs in Chrome and Firefox; in WebKitGTK here the sound does not play at all, so sound in Safari needs an iPhone.
+- Build: python3 tools/patches/p700/build.py (from 699 in git).
