@@ -2227,3 +2227,14 @@ Patch: tools/patches/p692/ (from build 687 in git; holds 688 to 691 too). Check:
 - Trial for people with data: Find > "First screen", or index-dev.html?first. S.tr94 holds dm67, fq94, gl71, np70, hl86, sy90, lt94, ld94 and "Back to mine" puts them back. Lessons done and language changed during a trial are real.
 - Letters follow the language: te Telugu, hi Devanagari, en English. 5-minute pop-up is off for new people (S.po67 0).
 - Code: tools/patches/p694/f.js and the end of c.css. Build: python3 tools/patches/p694/build.py. Check: tools/check-694.py.
+
+## Build 695 (Guru Dev only, 2 Jan 2027): light first screen, settings in place, simple You
+- First screen: ivory and gold (nar-ivory). After Learn, My daily sadhana, For my child, Look around comes one short page with everything already chosen (`rdy(k)` in f.js): verses a day 1 | 2 | 3 and pace; what to do each day (japam, Sahasranamam, Narayana time ticked); story and verse or only a story (S.ks95 0); eight doors. Chant goes straight to the Chant page. The trial also puts back S.pace, S.level, S.ks95.
+- g.js: `A8.st(k)` opens the settings of home | sad | today | chant | learn | lang | col | safe | help | own | page. home, sad, today, col keep the page in view above (html.lv95on, #sh56.lv95). Rows are taken from the old yo68(), sorted by RX, so nothing is lost. Done goes back to where it was opened; a row that opens another page leaves "Back to settings" (#bk95). Listeners are on window, because the older handlers stop the event there.
+- You: Mine | Settings (YT). fd75() and the old "All settings of …" links open the same sheets.
+- One settings button (.gr95) in page headers, on Today (new heading "Today with Him", the old line at the bottom is hidden) and on Daily sadhana. It replaces EN and the view button in page headers; both are inside it.
+- Chant: "Where to chant" replaces the old start page (fcds map): parts, every verse, go on | stop after this part | repeat 3, 5, 11, until stopped. Before, the part being chanted had no buttons.
+- Daily sadhana, next few: what is left comes first, finished ones sit in one round (✓6 offered).
+- Pranam page is light, with Śrī Rāmānuja. The phone's top strip is no longer teal in the new styles.
+- All settings list: headings were wrong since 690 (entries added in front); fixed.
+- tools/rserve.py: test server with Range, needed to test jumps in the sound. Check: tools/check-695.py [en|te|hi] [width].

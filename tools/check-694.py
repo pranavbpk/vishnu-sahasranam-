@@ -16,7 +16,9 @@ async def main():
                 if l!='en' and k not in('read','child'):continue
                 pg=await fresh(l,360 if l=='hi' else 390)
                 if k=='read':await s(pg,l+'-first')
-                await pg.click(f'#f94 [data-m86="f9:{k}"]');await pg.wait_for_timeout(1500);await s(pg,l+'-'+k,None if k in('read','look') else 330)
+                await pg.click(f'#f94 [data-m86="f9:{k}"]');await pg.wait_for_timeout(300)
+                if k!='read':await pg.click('#f94 .go')
+                await pg.wait_for_timeout(1500);await s(pg,l+'-'+k,None if k in('read','look') else 330)
                 print(l,k,await pg.evaluate("()=>[S.fq94,S.hs65,S.main,S.lang,S.setupDone,!!document.querySelector('#f94'),document.documentElement.scrollWidth,innerWidth].join()"),pg.errs)
                 if k=='read':
                     await pg.evaluate("()=>x56.sec('')");await s(pg,l+'-readhome',330)
@@ -30,8 +32,8 @@ async def main():
         pg=await b.page({'st':1,'lang':'en','own':1,'n':82,'main':'te'});ev=pg.evaluate
         await pg.reload();await pg.wait_for_timeout(3000)
         print('mine',await ev("()=>[!!document.querySelector('#f94'),!!document.querySelector('.a94'),S.fq94].join()"))
-        J="()=>JSON.stringify([S.dm67||'',S.fq94,S.sp69,S.hl86,S.gl71,S.main,S.setupDone,S.learned.length])";a=await ev(J)
-        await ev("()=>act86.f9('try')");await pg.wait_for_timeout(500);await pg.click('#f94 [data-m86="f9:child"]');await pg.wait_for_timeout(1000);await s(pg,'try',330);await pg.click('.tr94');await pg.wait_for_timeout(900);c=await ev(J);print('back same',a==c,pg.errs)
+        J="()=>JSON.stringify([S.dm67||'',S.fq94,S.sp69,S.hl86,S.gl71,S.main,S.pace||1,S.level,S.ks95,S.setupDone,S.learned.length])";a=await ev(J)
+        await ev("()=>act86.f9('try')");await pg.wait_for_timeout(500);await pg.click('#f94 [data-m86="f9:child"]');await pg.click('#f94 .go');await pg.wait_for_timeout(1000);await s(pg,'try',330);await pg.click('.tr94');await pg.wait_for_timeout(900);c=await ev(J);print('back same',a==c,pg.errs)
         if a!=c:print(a[:900]);print(c[:900])
         sheet(F,O+'all.png',6)
 asyncio.run(main())
