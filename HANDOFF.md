@@ -2205,3 +2205,10 @@ Patch: tools/patches/p691/ (from build 687 in git; holds 688 to 690 too). Checks
 - S.v88.ds = gar | list | thumb | line | old; S.v88.sh = few | all. With "few", a long list shows what was just done, what is next and the way to the rest (`fo:` opens it until the app closes).
 - Start all is peacock green and says hands-free. Sankalpam, My discipline and the week stand on a maroon (evening: indigo) foot, `.ft91`.
 - iPhone fixes from his screenshot: pictures in one straight row (align to the top), no drop-shadow filter on the frames (it drew pale squares), small lines may wrap.
+
+## Build 692 (2 Jan 2027, Guru Dev only)
+Patch: tools/patches/p692/ (from build 687 in git; holds 688 to 691 too). Check: tools/check-692.py.
+- Player: S.v88.cw line | whole | para | only, S.v88.wd b (verse and read-aloud) | v | r, S.v88.mn 1 | 0. `para()` draws the flowing page (.pa92) from `W.nb86(from,to)`, the verses around the one that plays (added inside b686 by build.py). Only the Lord: a touch shows the words for 12 s (`PK`).
+- Choices in every "Change this part" sheet are drawn (`MI`), or a list (S.v88.op).
+- Home: tabs without the gold line, pointer on the open one; Morning / Evening as one filled switch; finished = tulasi green ring, tick, "✓ offered".
+- Start all: what is ticked in the plan is left out (`dn` in b686); when nothing is left it says Hear again. Week lotus lights on any day with something offered (S.sd69).
