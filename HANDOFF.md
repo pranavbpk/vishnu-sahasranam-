@@ -2248,3 +2248,14 @@ Patch: tools/patches/p692/ (from build 687 in git; holds 688 to 691 too). Check:
 - Chant along card: two buttons (Read by myself, Other stotras). "Also here for you" is boxes with one line each. The second "Today 0 of 1" strip is hidden on these Homes.
 - Build: python3 tools/patches/p696/build.py (from 695 in git). Check: tools/check-696.py [en|te|hi] [width] [height].
 - tools/check-standard.py now closes the first screen before it compares (since 694 it was comparing that screen). "As now" differs from b617 only in the day line, same as 695.
+
+
+## Build 697 (Guru Dev only, 2 Jan 2027): how much, which stotra, seen on Home
+- i.js, `W.A97`: S.am97 = {v:{p:'dhy'} | {a,b}, c_<id>:{a,b,c}}, nothing = whole. Set on the first screen ("Whole ⌄" beside a ticked stotra), from the picture sheet on Home (How much), and in Chant > Change. Begin, Start all and the hands-free list all follow it. `b686.play1(list)` plays one item; kind 'y' = one verse file of the whole chant (fcAu). Reaching the end counts it as offered.
+- Learn: stotra (from ST31, with search), verses a day; More choices = guide, first verse (S.startV, only when nothing is learned yet). Revision 1, 3, 7 days and line 1, line 2, whole are only explained.
+- `.ln97` on Home: what is chosen and Change (`A8.cg97(k)` opens the same page with Done, `sv97` saves). Only when S.fq94 is set. S.ch97 = stotra of the Chant card.
+- Look around: a touch opens; the heart keeps it on Home (S.kp97), shown in place of "Also here for you".
+- Trial also puts back am97, ch97, kp97, my34 and the stotra being learned.
+- Player: a long word no longer runs past the edge (fit() measures the text, and again when the font arrives).
+- Console notes "b636 TypeError W.sc71 / sd71 / did76" while loading were there in 696 too; the page draws again after.
+- Build: python3 tools/patches/p697/build.py (from 696 in git). Check: tools/check-697.py [en|te|hi] [width] [height].
