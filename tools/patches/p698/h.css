@@ -1,0 +1,14 @@
+/* b698 */
+/* Morning | Evening sits in the top row of the box, in place of the title */
+#h36 .g89:has(>.tb89)>.h90:not(#z):not(#y){position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;overflow:hidden;clip-path:inset(50%)}
+#h36 .g89>.tb89:not(#z):not(#y){width:auto!important;max-width:none!important;min-height:0!important;margin:-2px 46px 0 72px!important;padding:2px!important}#h36 .g89>.tb89 button:not(#z):not(#y){flex:1;min-width:0;min-height:40px!important;gap:5px;padding:0 4px!important;font-size:15.5px!important;white-space:nowrap}#h36 .g89>.tb89 svg:not(#z){width:17px;height:17px;flex:none}
+html[lang=te] #h36 .g89>.tb89 button:not(#z):not(#y),html[lang=hi] #h36 .g89>.tb89 button:not(#z):not(#y){font-size:14px!important}
+/* what is chosen: one thin line, in place of the small verse */
+.ln98:not(#z):not(#y):not(#x){position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:auto;max-width:100%;min-height:30px;margin:0 auto;padding:3px 8px!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--sf,#6f4a3b)!important;font-size:14.5px!important;line-height:1.3;text-align:center}.ln98::before{content:"";position:absolute;inset:-7px 0}.ln98 span{flex:0 1 auto}.ln98 b:not(#z){display:inline;font-size:14.5px;color:inherit}.ln98 em{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;color:inherit}
+.r94 .ln98:not(#z):not(#y):not(#x){color:#f6e3bb!important;min-height:26px;margin:-5px auto 6px}.c94 .ln98:not(#z):not(#y):not(#x){color:#8a4a10!important;margin-top:6px}
+/* offered: the garland and the tick say it, no words under it */
+#h36 .m89 .d small:not(#z):not(#y),#h36 .l91 .d small:not(#z):not(#y){display:none!important}#h36 .m89 .d b:not(#z):not(#y){font-weight:500!important;opacity:.82}
+/* small messages: never an oval over the words */
+.rdtoast.g4toast{width:max-content;max-width:min(88vw,380px);border-radius:20px;line-height:1.4;text-align:center}
+.hw98{margin:14px 0 4px;padding:13px 15px;border-radius:18px;background:#fff8e6;box-shadow:inset 0 0 0 1.2px #e6c987;color:#4a2030;font-size:15px;line-height:1.5;text-align:left}.hw98 b{display:block;margin-bottom:3px;color:#7d1030}.hw98 small{font-size:14px}
+.te98{margin:20px 4px 8px;font-size:16px;color:#7d1030}.ls95.t98{margin-bottom:16px}.t98 b small{display:block;font-weight:500;font-size:14px;color:#6f4a3b}#f94 .bb98{margin-top:0}

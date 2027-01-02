@@ -2259,3 +2259,12 @@ Patch: tools/patches/p692/ (from build 687 in git; holds 688 to 691 too). Check:
 - Player: a long word no longer runs past the edge (fit() measures the text, and again when the font arrives).
 - Console notes "b636 TypeError W.sc71 / sd71 / did76" while loading were there in 696 too; the page draws again after.
 - Build: python3 tools/patches/p697/build.py (from 696 in git). Check: tools/check-697.py [en|te|hi] [width] [height].
+
+
+## Build 698 (Guru Dev only, 2 Jan 2027): less on Home, begin again, Hear it
+- The "Change" line no longer has its own box. Learn and Daily: in place of the small verse in the Daily sadhana box (`W.ln98`); Chant: inside the Chant card; Child: last line of the card.
+- Morning | Evening sits in the top row of the Daily sadhana box, where the title was (title kept for screen readers). Only people who use both times see it.
+- Offered things: garland and tick only, no "✓ offered" under each name.
+- You > Settings > For testing (Dev and Test only, `ENVP`): Look as a new person; Begin again (`A8.rs98`, keeps the first copy in sg_bak98, a second reset never replaces it); Bring back what I had (`A8.bk98`), also on the first screen. Recordings (IndexedDB) are never touched. The live app's data has other names and is never changed.
+- Hear it with no Telugu/Hindi voice on the phone: a card with Hear it in English and how to add the voice. Messages (.g4toast) are no longer an oval.
+- Build: python3 tools/patches/p698/build.py (from 697 in git). Check: tools/check-698.py [en|te|hi] [width] [height].
