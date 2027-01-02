@@ -2238,3 +2238,13 @@ Patch: tools/patches/p692/ (from build 687 in git; holds 688 to 691 too). Check:
 - Pranam page is light, with Śrī Rāmānuja. The phone's top strip is no longer teal in the new styles.
 - All settings list: headings were wrong since 690 (entries added in front); fixed.
 - tools/rserve.py: test server with Range, needed to test jumps in the sound. Check: tools/check-695.py [en|te|hi] [width].
+
+
+## Build 696 (Guru Dev only, 2 Jan 2027)
+- First screen: the whole picture shows, with the halo (`.him` keeps the shape of the picture, soft edges).
+- Language button (EN / తె / हि, `.ln96`) on the Daily sadhana box and on Today; opens the Language sheet. 695 had hidden it in the settings.
+- Small player (#fcbar, #npbar): a thin light strip that sits on the tabs (`--nv96`); no drag up, still swipes to the side.
+- My daily sadhana on the first screen: every stotra in `x62.all`, with search in all three languages. A new stotra appears there once its id is in ALLK and MN (b620 block) and in ST of b674 d.
+- Chant along card: two buttons (Read by myself, Other stotras). "Also here for you" is boxes with one line each. The second "Today 0 of 1" strip is hidden on these Homes.
+- Build: python3 tools/patches/p696/build.py (from 695 in git). Check: tools/check-696.py [en|te|hi] [width] [height].
+- tools/check-standard.py now closes the first screen before it compares (since 694 it was comparing that screen). "As now" differs from b617 only in the day line, same as 695.

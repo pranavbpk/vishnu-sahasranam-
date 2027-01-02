@@ -1,0 +1,28 @@
+/* b696 */
+#f94 .him{--h:min(276px,33vh);height:var(--h);width:min(calc(100% + 32px),calc(var(--h)*1.219));margin:4px auto -12px;-webkit-mask-image:linear-gradient(#0000,#000 7%,#000 86%,#0000),linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(#0000,#000 7%,#000 86%,#0000),linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask-composite:intersect}
+.ln96:not(#z):not(#y){display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;height:36px;padding:0 11px;border:0!important;border-radius:99px;background:#fffaf0!important;box-shadow:inset 0 0 0 1.3px #dfb864!important;color:#7d1030!important;font:700 14px/1 system-ui,"Noto Sans Telugu","Noto Sans Devanagari",sans-serif!important}
+.ln96 svg{width:17px;height:17px;flex:none}.ln96::after{content:"";position:absolute;inset:-4px}
+#h36 .g89>.ln96:not(#z):not(#y){position:absolute;left:10px;top:8px}.th95 .ln96:not(#z):not(#y){position:relative;margin-left:auto;margin-right:8px;flex:none}
+#h36 .g89:has(>.ln96)>.h90:not(#z){padding-left:74px!important;padding-right:74px!important}
+/* the small player: a thin light strip that sits on the tabs */
+html[data-g65] #fcbar.on:not(.tk):not(#z):not(#y),html[data-g65] #npbar.on:not(.tk):not(#z):not(#y){left:0!important;right:0!important;bottom:var(--nv96,0px)!important;width:auto!important;max-width:none!important;min-height:50px;margin:0!important;padding:3px 8px 4px 12px!important;border:0!important;border-top:1.3px solid #e3bd6c!important;border-radius:16px 16px 0 0!important;background:#fffaf0!important;box-shadow:0 -3px 12px #8a5a1a1f!important;color:#4a2030!important}
+html[data-g65] #fcbar.on:not(.tk):not(#z):not(#y)::before,html[data-g65] #npbar.on:not(.tk):not(#z):not(#y)::before,html[data-g65] #fcbar.on:not(.tk):not(#z) .mp-tk,html[data-g65] #npbar.on:not(.tk):not(#z) .mp-tk{display:none!important}
+html[data-g65] #fcbar.on:not(.tk):not(#z) .fb-i:not(#y),html[data-g65] #npbar.on:not(.tk):not(#z) .np-i:not(#y){width:34px!important;height:34px!important;border-radius:50%!important;background:#fff0cc!important;font-size:18px!important;box-shadow:none!important}
+html[data-g65] #fcbar.on:not(.tk):not(#z) .fb-x b:not(#y),html[data-g65] #npbar.on:not(.tk):not(#z) .np-x b:not(#y){color:#7d1030!important;font-size:15px!important;line-height:1.25!important}
+html[data-g65] #fcbar.on:not(.tk):not(#z) .fb-x small:not(#y),html[data-g65] #npbar.on:not(.tk):not(#z) .np-x small:not(#y){color:#6f4a3b!important;font-size:13px!important;line-height:1.3!important}
+html[data-g65] #fcbar.on:not(.tk):not(#z) .fb-p:not(#y),html[data-g65] #npbar.on:not(.tk):not(#z) .np-p:not(#y){width:40px!important;height:40px!important;background:#8f1d3c!important;color:#fff4dc!important;box-shadow:none!important}
+html[data-g65] #fcbar.on:not(.tk):not(#z) .fb-c:not(#y),html[data-g65] #npbar.on:not(.tk):not(#z) .np-c:not(#y){width:40px!important;height:44px!important;background:none!important;color:#7b5a48!important}
+html[data-g65] #fcbar.on:not(.tk):not(#z) .np-bar:not(#y){background:#f0e0bd!important;height:2.5px!important}html[data-g65] #fcbar.on:not(.tk):not(#z) .np-bar u:not(#y){background:#c98a1c!important}
+html[data-mb96] #h36{padding-bottom:58px}
+/* Chant along card: two real buttons */
+.r94 .tw96{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.r94 .tw96 button:not(#z):not(#y){min-width:0;min-height:48px;padding:5px 6px;border:0!important;border-radius:16px;background:#ffffff1f!important;box-shadow:inset 0 0 0 1.4px #ffd98ab0!important;color:#fff1d2!important;font:650 14px/1.25 system-ui,"Noto Sans Telugu","Noto Sans Devanagari",sans-serif!important;text-align:center}.r94 .tw96 button:active{background:#ffffff3d!important}.r94{padding-bottom:13px}.r94>img{width:84px}
+/* the day is already in Daily sadhana: no second count under it */
+.tp67:has(.a94):has(.g89) .dy74{display:none!important}
+.a94 .ro96{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.a94 .ro96 button:not(#z):not(#y){display:flex;flex-direction:column;align-items:center;min-width:0;min-height:138px;padding:12px 5px 10px!important;border:0!important;border-radius:22px;background:#fffdf8!important;box-shadow:inset 0 0 0 1.3px #e6c987,0 4px 14px #8a5a1a17!important;color:#5a1a2b!important;font-size:14.5px;line-height:1.25}.a94 .ro96 button small{display:block;margin-top:3px;font-weight:500;font-size:13px;line-height:1.3;color:#6f4a3b}.a94 .ro96 button:active{background:#fff0cc!important}
+.a94 .ch96:not(#z):not(#y){display:inline-flex;align-items:center;min-height:46px;margin:14px auto 0;padding:0 20px;border:0!important;border-radius:99px;background:none!important;box-shadow:inset 0 0 0 1.4px #cf9a2e!important;color:#8a4a10!important;font:650 15px/1.2 system-ui,"Noto Sans Telugu","Noto Sans Devanagari",sans-serif!important}
+html[data-g65="4"] .a94 .ch96:not(#z):not(#y){color:#ffe3a6!important}
+/* first screen: the whole list, with search */
+#f94 .fs96{display:flex;align-items:center;gap:9px;height:50px;margin:12px 0 4px;padding:0 15px;border-radius:99px;background:#fffdf8;box-shadow:inset 0 0 0 1.3px #e6c987;color:#8a4a10}#f94 .fs96 svg{width:20px;height:20px;flex:none}#f94 .fs96 input{flex:1;min-width:0;height:46px;border:0;outline:0;background:none;color:#4a2030;font:500 16px/1.3 system-ui,"Noto Sans Telugu","Noto Sans Devanagari",sans-serif}#f94 .fs96:focus-within{box-shadow:inset 0 0 0 2px #b57a1c}
+#f94 .ck95 h3{margin:14px 4px 8px;font-size:15px;font-weight:700;text-align:left;color:#7d1030}#f94 .ck95 [hidden]{display:none}#f94 .no96{margin:14px 0}
+.a94 .ro96.f{grid-template-columns:1fr 1fr}.a94 .ro96.f button:not(#z):not(#y){min-height:120px}
+.a94 .ro96:not(#z){align-items:stretch}
