@@ -2218,3 +2218,12 @@ Patch: tools/patches/p692/ (from build 687 in git; holds 688 to 691 too). Check:
 - Found in: ⋯ on the Daily sadhana box (the old box has its own ⋯ now), Show or hide, You > Home screen, and Find ("previous").
 - Only the look changes; plan, ticks and counts stay. The "As before" picture choice is gone, the switch replaces it.
 - Build: python3 tools/patches/p693/build.py. Check: tools/check-693.py.
+
+## Build 694 (Guru Dev only, 2 Jan 2027): the first screen
+- New people only (no setup, no verses, no days, not the owner): "What brings you here?" with language on top. One touch: read | learn | daily | child | look (S.fq94). It replaces the old language page and setup form, and turns on the new Home (S.nh36 d30, S.hs65 1, S.lay67 t), which new people did not get before.
+- read opens the existing Chant page (x56.sec 'ch'); nothing in the reader was changed. Home then has a Chant along card.
+- child: story (10 stories, the next one after each lotus day), today's verse (act start), lotus (S.lt94 days, S.ld94 story heard).
+- "Also here for you" and "Change what opens first" under Home, only when S.fq94 is set.
+- Trial for people with data: Find > "First screen", or index-dev.html?first. S.tr94 holds dm67, fq94, gl71, np70, hl86, sy90, lt94, ld94 and "Back to mine" puts them back. Lessons done and language changed during a trial are real.
+- Letters follow the language: te Telugu, hi Devanagari, en English. 5-minute pop-up is off for new people (S.po67 0).
+- Code: tools/patches/p694/f.js and the end of c.css. Build: python3 tools/patches/p694/build.py. Check: tools/check-694.py.

@@ -8,7 +8,7 @@ class B:
         await s.b.close();await s.p.stop()
     async def page(s,o={},w=393,h=852,f='index-dev.html'):
         c=await s.b.new_context(viewport={'width':w,'height':h},device_scale_factor=1,has_touch=True,is_mobile=True);pg=await c.new_page();pg.errs=[];pg.on('pageerror',lambda e:pg.errs.append(str(e)[:200]))
-        await pg.goto('http://localhost:8765/'+f);await pg.wait_for_timeout(1500);await pg.evaluate(SET,o);await pg.wait_for_timeout(500);return pg
+        await pg.goto('http://localhost:8765/'+f);await pg.wait_for_timeout(1500);await pg.evaluate(SET,o);await pg.evaluate("()=>{const o=document.querySelector('#f94');if(o)o.remove();document.documentElement.classList.remove('f94on')}");await pg.wait_for_timeout(500);return pg
 def sheet(files,out,cols=5):
     from PIL import Image
     I=[Image.open(f).convert('RGB') for f in files];w=max(i.width for i in I);h=max(i.height for i in I);r=-(-len(I)//cols);S=Image.new('RGB',(cols*(w+8),r*(h+8)),'#888')
