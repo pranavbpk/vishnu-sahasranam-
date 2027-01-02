@@ -2212,3 +2212,9 @@ Patch: tools/patches/p692/ (from build 687 in git; holds 688 to 691 too). Check:
 - Choices in every "Change this part" sheet are drawn (`MI`), or a list (S.v88.op).
 - Home: tabs without the gold line, pointer on the open one; Morning / Evening as one filled switch; finished = tulasi green ring, tick, "✓ offered".
 - Start all: what is ticked in the plan is left out (`dn` in b686); when nothing is left it says Hear again. Week lotus lights on any day with something offered (S.sd69).
+
+## Build 693 (Guru Dev only, 2 Jan 2027)
+- "Previous Daily sadhana" is an on / off switch (S.v88.ds 'old' = on; S.v88.dp keeps the look to go back to). Off by default.
+- Found in: ⋯ on the Daily sadhana box (the old box has its own ⋯ now), Show or hide, You > Home screen, and Find ("previous").
+- Only the look changes; plan, ticks and counts stay. The "As before" picture choice is gone, the switch replaces it.
+- Build: python3 tools/patches/p693/build.py. Check: tools/check-693.py.
