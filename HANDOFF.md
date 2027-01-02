@@ -2290,3 +2290,17 @@ Patch: tools/patches/p692/ (from build 687 in git; holds 688 to 691 too). Check:
 - Azure: build-site.sh leaves out audio/full.m4a and img/preview and stops with a clear message when over 262144000 bytes. Upload works again. When Test moves past 620, audio/full2.m4a (20 MB) can go too.
 - Checks: tools/check-wide.py (was check-699), tools/check-devices.py (named phones and tablets), tools/check-browsers.py firefox | webkit. Sound runs in Chrome and Firefox; in WebKitGTK here the sound does not play at all, so sound in Safari needs an iPhone.
 - Build: python3 tools/patches/p700/build.py (from 699 in git).
+
+
+## Build 701 (Guru Dev only, 3 Jan 2027): 13 pictures, flowers, leela, choose first, calm colours
+- s.js `W.sc101`: pictures and skies, S.bg101 = {h,q,f:{p,s}} (Home, Narayana time, hands-free), 'now' = as before. Files img/bhag/<p>.webp (figure cut out), <p>-p (whole painting), <p>-s (small); box/*.json = place of the figure in the painting. Sky 'own' draws the painting, turning galaxies over it, then the figure on top, so nothing covers Him. `cam101` zooms to face, chest, feet for each picture. Picker `A8.bo101(place)`.
+- Cut-outs: union of two rembg models (isnet-general-use, isnet-anime). Check every new one: hands, chakra, lotus.
+- Player: with Only the Lord, words go down when the buttons rest (.q); pace button K9.hf().sp, now also japam; Narayana time lines S.q73.pc. Quick button `.qk101` on Home (S.qk101 0 = hidden).
+- j.js: flowers stay at the feet (`W.fl101`), 108 flowers `A8.of101` (S.of101), to Him, Her or both. Only "Srimate Narayanaya namah" and "Sriyai namah" are said; a full namavali needs the guru's text. Japam: slider, `jr101` start again, `jc101` complete.
+- h.js: S.pk101 chosen verse, S.bf101 what goes first; `W.nx101` is asked by box() in b688. Palettes S.v88.bx (sand default, lotus, tul, sky, lav, pearl, old). Reading page: `W.sh101` holds the scroll only while a finger pulls or a sheet is open; same idea in b670 (AG).
+- l.js: leela. WebGL with a depth picture (img/lila/<k>-d.webp from MiDaS small), steps in SC[k].b. One audio element only (iPhone). Words are drafts for the guru.
+- ti.js: six title designs (to kl pa mo nm pe) inside the b700 title module.
+- PDFs of the whole chant: new look in docs/pdf/v2 (Dev only, the live app keeps docs/pdf).
+- Room left on the Azure free plan: 5 MB. Sounds to Blob storage is the next step, waiting for the owner's yes.
+- tools/check-standard.py says CHANGED for build 700 as well (the old reference differs by the day); against build 700 all 19 designs are the same. check-wide: 1164 screens, 0 notes. Not tried on an iPhone.
+- Build: python3 tools/patches/p701/build.py (from 700 in git).

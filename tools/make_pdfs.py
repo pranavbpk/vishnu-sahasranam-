@@ -2,7 +2,7 @@
 
 Usage: python3 tools/make_pdfs.py FONTDIR [only]
 FONTDIR holds TiroDevanagariSanskrit-Regular.ttf, NotoSerifTelugu.ttf (variable ok), Inter.ttf
-(from github.com/google/fonts, ofl/). Output: docs/pdf/*.pdf, each with an echo and a no-echo copy.
+(from github.com/google/fonts, ofl/). Output: docs/pdf/*.pdf (fullchant-* of build 701 and later is kept in docs/pdf/v2, so that the live app keeps its own), each with an echo and a no-echo copy.
 Needs: playwright (chromium). Serves the repo on localhost while it runs.
 """
 import sys, os, threading, http.server, socketserver, functools, pathlib
@@ -51,7 +51,10 @@ h2{color:#7a1f1f;font-size:16pt;margin:0 0 8px;font-weight:600}
 .ech{color:#a8431a;font-size:.72em;vertical-align:super;line-height:0;margin-left:1px}
 .part{page-break-before:always}
 .sec{border-bottom:2px solid #d4a23c;padding-bottom:4px;margin-bottom:10px}.sec small{font-size:10pt;color:#8a6a3a}
-.sp{color:#a8431a;font-weight:600;margin:10px 0 2px 44px}
+.sp{display:table;margin:14px auto 6px;padding:3px 20px 5px;border-radius:99px;background:var(--pc,#7a1f1f);color:#fff8e6;font-weight:700;font-size:15pt;-webkit-print-color-adjust:exact;page-break-after:avoid}
+/* b701: a colour for each part, the same as on the screen */
+.p-open{--pc:#8a4a06;--ps:#fff0d2}.p-dial{--pc:#7a2048;--ps:#fbe3ec}.p-nyasa{--pc:#1f5d3a;--ps:#e0f0e0}.p-dhy{--pc:#1d4f8a;--ps:#deecfa}.p-v108{--pc:#2b2f7e;--ps:#e6e7f8}.p-phala{--pc:#0d5f63;--ps:#d8efee}.p-end{--pc:#6a3b8c;--ps:#efe2f8}
+.part .sec{padding:6px 14px;border:0;border-radius:10px;background:var(--ps,#fff4df);color:var(--pc,#7a1f1f);-webkit-print-color-adjust:exact}.part .ra{color:var(--pc,#0f5c55)}
 .it,.mh{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #f0e2c4;page-break-inside:avoid}
 .no{flex:0 0 30px;height:30px;border-radius:50%;background:#7a1f1f;color:#fff;font-weight:600;font-size:10pt;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .no.nb{background:none}
@@ -95,7 +98,7 @@ def main():
     tmp = pathlib.Path('/tmp/sg_pdf')
     tmp.mkdir(exist_ok=True)
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(args=['--no-sandbox'])
         app = b.new_page()
         app.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://127.0.0.1') else r.abort())
         app.goto('http://127.0.0.1:%d/index-dev.html' % port)

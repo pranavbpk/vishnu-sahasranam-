@@ -42,7 +42,7 @@ function fcDoc(lang){var T=TT[lang==='te'?'te':'en'],cls=lang==='te'?'te':lang==
  function item(x){var lines=lang==='en'?x.tr:lang==='te'?x.sa.map(teL):x.sa,sp=x.sp?(lang==='en'?x.spt:lang==='te'?toTe(x.sp):x.sp):'';
   var d=lang==='te'?(x.d||[]).map(teL):(x.de||[]);
   return (sp?'<div class="sp '+cls+'">'+sp+'</div>':'')+'<div class="it'+(x.n?'':' rf')+'">'+(x.n?'<div class="no">'+x.n+'</div>':'<div class="no nb"></div>')+'<div class="bd">'+vt(lines,cls)+(d.length?'<div class="ra"><span class="lab">🗣 '+T.ra+'</span>'+d.map(dl).join('')+'</div>':'')+'</div></div>'}
- ord.forEach(function(k){h+='<section class="part">'+sec(k,T.S[k]);
+ ord.forEach(function(k){h+='<section class="part p-'+k+'">'+sec(k,T.S[k]);
   if(k==='dhy')h+=DHY.map(function(d,i){return item({n:i+1,sa:d.sa,tr:[].concat(d.tr),d:FCDH[i].d,de:FCDH[i].de})}).join('');
   else if(k==='v108')h+=V.slice().sort(function(a,b){return a.n-b.n}).map(function(v){var lines=lang==='en'?v.en:lang==='te'?v.te:v.sa,d=lang==='te'?(DASH.te[v.n]||v.pr):v.pr;
    return '<div class="it"><div class="no">'+v.n+'</div><div class="bd">'+vt(lines,cls)+'<div class="ra"><span class="lab">🗣 '+T.ra+'</span>'+d.map(dl).join('')+'</div>'+(lang!=='te'&&v.tip?'<div class="tip"><b>'+T.tip+':</b> '+v.tip+'</div>':'')+'</div></div>'}).join('');
