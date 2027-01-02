@@ -2268,3 +2268,16 @@ Patch: tools/patches/p692/ (from build 687 in git; holds 688 to 691 too). Check:
 - You > Settings > For testing (Dev and Test only, `ENVP`): Look as a new person; Begin again (`A8.rs98`, keeps the first copy in sg_bak98, a second reset never replaces it); Bring back what I had (`A8.bk98`), also on the first screen. Recordings (IndexedDB) are never touched. The live app's data has other names and is never changed.
 - Hear it with no Telugu/Hindi voice on the phone: a card with Hear it in English and how to add the voice. Messages (.g4toast) are no longer an oval.
 - Build: python3 tools/patches/p698/build.py (from 697 in git). Check: tools/check-698.py [en|te|hi] [width] [height].
+
+
+## Build 699 (Guru Dev only, 2 Jan 2027): Pranav's list after testing 698
+- First screen: "How would you like to begin?", one or more choices (S.fs99), Know added, one page "A few choices" when more than one. Daily takes in Chant and Learn. S.fq94 stays the main one; S.kid99 = child's card above the others. `plan(on,first)` puts only what was chosen in the day; before, Look around and Learn got things nobody chose.
+- Letters: a new person gets S.main te and S.rde 1 (Hindi app: sa); "Verses in" on the first screen changes it (S.sc99). Nobody else's letters change.
+- Look as a new person / ?first is now a real new start: same copy as Begin again (sg_bak98, `A8.tr99`), "Back to mine" puts all back. The old S.tr94 way is only kept to bring back a trial already running. Cause of: Narayana Kavacham, "Go on Hanuman Chalisa", "today's verse is complete" on new Homes.
+- `nkOk`, `nkAr`, `nkSync` (first script): Narayana Kavacham only for OWN, S.swinv, or who already began it. Use nkOk in every new list of stotras.
+- Parayanam page: Sahasranamam, Lalitha, Sankshepa Ramayanam, Gita 15. Tiruppavai, Kavacham, Ashtottaram: text as written first (op31, pd36, player `short9`).
+- Defaults: sound behind = tanpura, soft, normal, in both places (S.bg86.d9; who still had the old default is moved once). Sankalpam 48 days, 18:00, alone, His joy; `tm` may hold more than one time, comma between ("06:00,18:00"), calendar file has one event for each.
+- Daily sadhana: one box only (the Chant card is gone), small when there are 1 to 3 things (`.few99`), Sankalpam only on its foot. `W.mr99` = more after today is done; `av99` = any verse, with the guide; `nx99` = next part of the chant. Hands-free list and plan are one list also with one time of the day (`sync1`).
+- Only the Lord: words stand under Him and stay until touched again (data-pk). Bell: one Close; lines have no cross. Pencil in My list no longer covers the cross.
+- Today: "Change the look" in the heading. You (owner only): Show the app as Earlier | New (`.st99`). Title colours k (galaxy) and h (sandal and gold), not the default.
+- Build: python3 tools/patches/p699/build.py (from 698 in git). Check: tools/check-699.py (7 screen sizes, 12 kinds of person, 3 languages, 1164 screens, 0 notes). Same pages opened in WebKitGTK (Safari's engine), 114 screens, but sound did not play there. Not on an iPhone.
